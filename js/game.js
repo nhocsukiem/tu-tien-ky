@@ -165,8 +165,8 @@ function render(){
       box.innerHTML='';EventEngine.getChoicesFor(eeEv,S).forEach(c=>{const b=document.createElement('button');b.textContent=c.label;b.disabled=!c.enabled;b.onclick=()=>{EventEngine.choose(S,c.id);if(!S.dead&&age()>=S.life)die();render();save();startAuto()};box.appendChild(b)});
     }
   }
-  $("roll").hidden=!S.rolling;
-  $("rCont").hidden=!SAVED||SAVED.dead||!S.rolling;
+  $("roll").hidden=!SAVED;
+  $("rCont").hidden=!SAVED||SAVED.dead;
   $("rGen").textContent=S.gen;$("rN").textContent=S.rolls;
   $("rRoot").textContent=S.rolled?S.root:"Linh căn chưa xác định";$("rTal").textContent=S.rolled?"Thể chất: "+S.tname:"Thể chất chưa xác định";
   $("rMult").textContent=S.rolled?"Tốc độ tu luyện x"+S.mult+(NOTE[S.tname]?". "+NOTE[S.tname]:"")+(S.tl?" Kết Đan không có bình cảnh.":""):"Hãy chọn linh căn và thể chất của ngươi.";
