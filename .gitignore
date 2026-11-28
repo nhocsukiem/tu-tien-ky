@@ -1,0 +1,7 @@
+dev/
+dev/results/local/
+debug.log
+*.log
+_site/
+.DS_Store
+Thumbs.db
