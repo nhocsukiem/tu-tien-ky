@@ -50,7 +50,7 @@ function alchemy(kind){
   const H=kind==='bd'?bdHerbs():3;
   if(S.dead||fxBusy||S.herb<H||(kind==='bd'&&S.realm>=TOP))return;
   const D=kind==='bd'?{n:BDAN[S.realm],g:2+2*S.realm,rank:'Đan đột phá'}:DAN[kind],p=alchP(kind),aq=avgQ();
-  S.hqs=Math.max(0,(S.hqs||0)-H*aq);S.herb-=H;
+  S.hqs=Math.max(0,Math.round((S.hqs||0)-H*aq));S.herb-=H;
   const ok=Math.random()<p,use='Tiêu hao: '+H+' linh thảo (phẩm chất trung bình: '+QN[Math.round(aq)]+')',rate='Tỉ lệ thành công: '+Math.round(p*100)+'%';
   const caps=['Nhóm linh hỏa dưới lò đan...','Đưa linh thảo vào lò...','Dược lực ngưng tụ, đan khí cuồn cuộn...','Mở lò!'];
   let res;

@@ -44,6 +44,7 @@ function deathCard(){
   if(!S.dead||S.deathShown||fxBusy||(typeof tribuOn!=='undefined'&&tribuOn))return;
   S.deathShown=true;
   const asc=S.realm>=TOP;
-  fxCard({img:asc?'dpOk':(S.dmsg&&S.dmsg.indexOf('tâm ma')>=0?'dpFail':'dpOk'),card:false,bad:!asc,glow:asc?'255,215,120':'255,70,60',title:asc?'Phi Thăng Tiên Giới':'Đạo Lộ Kết Thúc',okText:'Chuyển thế luân hồi',onClose:reborn,
+  const isTmDeath=!!(S.dmsg&&S.dmsg.indexOf('tâm ma')>=0);
+  fxCard({img:asc?'dpOk':(isTmDeath?'dpFail':'dpOk'),card:false,bad:!asc,glow:asc?'255,215,120':'255,70,60',title:asc?'Phi Thăng Tiên Giới':'Đạo Lộ Kết Thúc',okText:'Chuyển thế luân hồi',onClose:reborn,
     lines:[S.dmsg||'',asc?'':'Cảnh giới đạt được: '+REALMS[S.realm],'Tuổi: '+age(),'Đạo Duyên nhận được: +'+(S.pts||0)+' (tổng: '+S.legacy+')','Mỗi điểm Đạo Duyên tăng 5% tốc độ tu luyện ở kiếp sau.'].filter(Boolean)});
 }

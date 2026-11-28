@@ -5,8 +5,10 @@ function bequan(months){
   if(S.dead||fxBusy||S.realm>=TOP)return;
   const q0=S.qi,m0=S.m,max=need(),f0=S.fails||0;
   if(S.qi>=max)return;
-  const left=Math.ceil((max-S.qi)/gain());   // dừng khi tu vi viên mãn, không phí thọ nguyên
-  cult(Math.max(1,Math.min(months,left)));
+  const left=Math.ceil((max-S.qi)/gain());
+  const doMonths=Math.max(1,Math.min(months,left));
+  if(doMonths<1)return;
+  cult(doMonths);
   const spent=S.m-m0;
   if(!S.dead)restTrack(spent);
   render();save();

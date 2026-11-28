@@ -21,7 +21,21 @@ function load(){
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function say(t,c){S.log.unshift({t:t,c:c||""});S.log=S.log.slice(0,40)}
 function advance(months){
-  S.m+=months;if(S.hurt>0){S.hm=(S.hm||0)+months*(S.tname==='Tự Trị Chi Thể'?2:1);if(S.hm>=(S.hurt==2?60:36)){S.hurt--;S.hm=0;say('Thương thế đã thuyên giảm theo thời gian.','g')}}S.evT=(S.evT===undefined?nextEv():S.evT)-months;S.pT=(S.pT===undefined?nextP():S.pT)-months;if(S.pT<=0&&age()<S.life){S.pT=nextP();passive()}if(age()<S.life&&S.ev==null&&!(typeof EventEngine!=='undefined'&&EventEngine.hasPending(S))&&S.evT<=0){if(typeof EventEngine!=='undefined'&&EventEngine.isEnabled())EventEngine.trigger(S);else raiseEvent()}
+  S.m+=months;
+  if(S.hurt>0){
+    S.hm=(S.hm||0)+months*(S.tname==='Tự Trị Chi Thể'?2:1);
+    if(S.hm>=(S.hurt==2?60:36)){S.hurt--;S.hm=0;say('Thương thế đã thuyên giảm theo thời gian.','g')}
+  }
+  const eeEnabled=typeof EventEngine!=='undefined'&&EventEngine.isEnabled();
+  if(!eeEnabled){
+    S.evT=(S.evT===undefined?nextEv():S.evT)-months;
+  }
+  S.pT=(S.pT===undefined?nextP():S.pT)-months;
+  if(S.pT<=0&&age()<S.life){S.pT=nextP();passive()}
+  if(age()<S.life&&S.ev==null&&!eeEnabled&&S.evT<=0){raiseEvent()}
+  else if(age()<S.life&&eeEnabled&&!EventEngine.hasPending(S)&&S.ev==null){
+    EventEngine.trigger(S);
+  }
   if(age()>=S.life)die();
 }
 function die(msg){S.ev=null;

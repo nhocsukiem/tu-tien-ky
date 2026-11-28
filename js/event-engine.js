@@ -12,7 +12,7 @@
         if(/[?&]events=legacy(?:&|$)/.test(location.search))return false;
       }
     }catch(e){}
-    return true;
+    return false;
   })();
 
   let enabled=DEFAULT_ENABLED;
@@ -120,7 +120,7 @@
     if(typeof NEEDT!=='undefined'&&Array.isArray(NEEDT)){
       return 24*Math.pow(3,s.realm)*NEEDT[Math.min(s.realm,9)];
     }
-    return 1;
+    throw new Error('EventEngine.getNeed: need() or NEEDT not available. Ensure character.js loads first.');
   }
 
   function getAge(s){
@@ -518,7 +518,6 @@
     if(!ev)return null;
     ee.turns++;
     ee.pending=ev.id;
-    if(typeof nextEv==='function')s.evT=nextEv();
     if(typeof stopAuto==='function')stopAuto();
     return ev;
   }
@@ -572,7 +571,6 @@
 
     if(typeof effects.log==='string'&&effects.log){
       if(typeof say==='function')say(effects.log,effects.logColor||'');
-      else if(Array.isArray(s.log)){s.log.unshift({t:effects.log,c:effects.logColor||''});s.log=s.log.slice(0,40)}
     }
   }
 

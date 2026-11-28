@@ -261,4 +261,1530 @@
       }
     ]
   });
+
+  // ================================================================
+  // PHASE 1 CONTENT EXPANSION – 5 HOẠT ĐỘNG (Tu luyện / Bế quan / Thám hiểm / Thúc linh thảo / Luyện đan)
+  // ================================================================
+
+  // ---------------- A. TU LUYỂN (10 sự kiện) ----------------
+
+  // A1. Linh khí hội tụ
+  EE.register({
+    id:'ee_cult_qi_gathering',
+    category:'cultivation',
+    title:'Linh khí hội tụ',
+    description:'Trong lúc vận chuyển công pháp, ngươi phát hiện linh khí xung quanh đột nhiên trở nên tinh thuần. Đây là cơ hội tốt để củng cố căn cơ.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:3,months:12},
+    weight:3,
+    choices:[
+      {
+        id:'absorb',
+        label:'Vận công hấp thụ (nhận một lượng tu vi nhỏ)',
+        effects:{qiScale:6,log:'Ngươi vận công hấp thụ linh khí tinh thuần, tu vi tăng nhẹ.',logColor:'g'}
+      },
+      {
+        id:'stabilize',
+        label:'Tập trung điều tức (tăng độ ổn định căn cơ)',
+        effects:{qiScale:3,log:'Ngươi tập trung điều tức, kinh mạch trở nên ổn định hơn.',logColor:'g'}
+      },
+      {
+        id:'observe',
+        label:'Quan sát dòng linh khí (có cơ hội nhận cảm ngộ)',
+        chance:0.35,
+        success:{effects:{qiScale:10,log:'Ngươi quan sát được vận hành của dòng linh khí, nhận được một mảnh cảm ngộ.',logColor:'y'}},
+        failure:{effects:{log:'Ngươi quan sát lâu nhưng chẳng thu được gì đặc biệt.'}}
+      }
+    ]
+  });
+
+  // A2. Tâm thần bất định
+  EE.register({
+    id:'ee_cult_mind_unstable',
+    category:'cultivation',
+    title:'Tâm thần bất định',
+    description:'Tu luyện hôm nay không hiệu quả, ngươi cảm thấy tâm trạng lo lắng. Có thể nghỉ ngơi hoặc tiếp tục khổ tu.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:4,months:18},
+    weight:3,
+    choices:[
+      {
+        id:'rest',
+        label:'Nghỉ ngơi một hồi, điều chỉnh tâm trạng',
+        effects:{months:2,log:'Ngươi nghỉ ngơi, tâm thần dần bình phục.'}
+      },
+      {
+        id:'continue',
+        label:'Tiếp tục tu luyện bất chấp tâm trạng',
+        chance:0.5,
+        success:{effects:{qiScale:4,log:'Dù tâm thần bất định, ngươi vẫn cố gắng tu luyện và thu được một ít.'}},
+        failure:{effects:{months:3,log:'Tâm trạng quá loạn, tu luyện không vào được, thậm chí hao mất thời gian.'}}
+      }
+    ]
+  });
+
+  // A3. Nghe tiếng Đạo âm
+  EE.register({
+    id:'ee_cult_dao_sound',
+    category:'cultivation',
+    title:'Nghe tiếng Đạo âm',
+    description:'Trong thiên nhiên tĩnh mịch, ngươi dường như nghe thấy một cơn gió mang theo tiếng Đạo âm mờ ẩn.',
+    conditions:{remainingLife:{min:10}},
+    cooldown:{turns:5,months:24},
+    weight:2,
+    choices:[
+      {
+        id:'listen',
+        label:'Lắng chăm chú tiếng Đạo âm',
+        chance:0.4,
+        success:{effects:{mult:0.02,qiScale:5,log:'Tiếng Đạo âm vang lên trong đầu, ngươi lĩnh ngộ được một tia diệu ý (+2% tốc độ tu luyện).',logColor:'y'}},
+        failure:{effects:{qiScale:2,log:'Ngươi lắng nghe lâu mà chỉ nghe thấy gió qua cành cây.'}}
+      },
+      {
+        id:'ignore',
+        label:'Bỏ qua, tiếp tục tu luyện theo nhịp cũ',
+        effects:{log:'Ngươi không để ý đến tiếng âm lạ, tiếp tục tu luyện như bình thường.'}
+      }
+    ]
+  });
+
+  // A4. Linh khí xung đột
+  EE.register({
+    id:'ee_cult_qi_surge',
+    category:'cultivation',
+    title:'Linh khí xung đột',
+    description:'Dòng linh khí xung quanh đột nhiên bạo động, có thể hấp thụ nhanh nhưng cũng nguy hiểm.',
+    conditions:{realm:{min:1}},
+    cooldown:{turns:4,months:18},
+    weight:2,
+    choices:[
+      {
+        id:'regulate',
+        label:'Điều tốc, hấp thụ chậm nhưng ổn định',
+        effects:{months:1,qiScale:4,log:'Ngươi điều tốc hít thở theo linh khí, tu vin tăng ổn định.',logColor:'g'}
+      },
+      {
+        id:'force',
+        label:'Cưỡng ép hấp thụ (có rủi ro)',
+        chance:0.6,
+        success:{effects:{qiScale:18,log:'Ngươi cưỡng ép hấp thụ dòng linh khí bạo động, tu vi đại tiến!',logColor:'y'}},
+        failure:{effects:{hurt:1,months:2,log:'Linh khí quá bạo liệt, kinh mạch bị xung kích, ngươi bị thương nhẹ.',logColor:'b'}}
+      }
+    ]
+  });
+
+  // A5. Tâm ma quấy nhiễu
+  EE.register({
+    id:'ee_cult_demon_interference',
+    category:'cultivation',
+    title:'Tâm ma quấy nhiễu',
+    description:'Trong lúc tu luyện, ngươi đột nhiên nhìn thấy những tấm ảnh Quái dị, tâm cảnh bị dao động.',
+    conditions:{realm:{min:1}},
+    cooldown:{turns:5,months:24},
+    weight:2,
+    choices:[
+      {
+        id:'face',
+        label:'Đối diện với tâm ma',
+        chance:0.55,
+        success:{effects:{qiScale:8,log:'Ngươi đối mặt với nỗi sợ, tâm ma tan biến, đạo tâm vững vàng hơn.',logColor:'y'}},
+        failure:{effects:{months:4,log:'Tâm ma quấy nhiễm quá mạnh, ngươi bị lắc loses tập trung, hao phí nhiều thời gian.'}}
+      },
+      {
+        id:'avoid',
+        label:'Tránh né, không để tâm ma xâm nhập',
+        effects:{months:2,log:'Ngươi chọn tránh né, tâm ma dần mất đi nhưng tu luyện bị ch� dứt.'}}
+    ]
+  });
+
+  // A6. Ngẫu nhiên khai thông kinh mạch
+  EE.register({
+    id:'ee_cult_meridian_open',
+    category:'cultivation',
+    title:'Khai thông kinh mạch',
+    description:'Một nút kinh mạch bị tắc bỗng nhiên mở ra, linh khí vận chuyển linh hoạt hơn.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:4,months:18},
+    weight:2,
+    choices:[
+      {
+        id:'follow',
+        label:'Vận công theo kinh mạch vừa mở',
+        effects:{months:1,qiScale:12,log:'Kinh mạch thông suốt, hiệu quả tu luyện tăng trong khoảng thời gian này.',logColor:'g'}
+      },
+      {
+        id:'cautious',
+        label:'Cẩn thận điều độ, không ân cần',
+        effects:{qiScale:6,log:'Ngươi cẩn thận điều độ, tránh được rủi ro khi kinh mạch vừa mở.'}
+      }
+    ]
+  });
+
+  // A7. Động phủ có dị tượng
+  EE.register({
+    id:'ee_cult_cave_anomaly',
+    category:'cultivation',
+    title:'Động phủ có dị tượng',
+    description:'Trong động phủ tu luyện, linh khí xuất hiện những đường màu lạ, dị thường nhưng không nguy hiểm.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:4,months:20},
+    weight:2,
+    choices:[
+      {
+        id:'investigate',
+        label:'Điều tra nguồn dị tượng',
+        chance:0.5,
+        success:{effects:{qiScale:10,stone:1,log:'Ngươi tìm thấy một tia linh khí ẩn sau dị tượng, thu hoạch không ít.',logColor:'y'}},
+        failure:{effects:{months:2,log:'Ngươi điều tra lâu nhưng chẳng tìm ra nguồn gốc của dị tượng.'}}
+      },
+      {
+        id:'skip',
+        label:'Không quan tâm, tiếp tục tu luyện',
+        effects:{log:'Ngươi không để ý đến dị tượng, tiếp tục tu luyện như bình thường.'}
+      }
+    ]
+  });
+
+  // A8. Được người khác chỉ điểm
+  EE.register({
+    id:'ee_cult_master_advice',
+    category:'cultivation',
+    title:'Được người khác chỉ điểm',
+    description:'Một lão tu sĩ ngang qua chỉ cho ngươi một vài chi tiết về công pháp, nhưng cần có lễ vật cảm tạ.',
+    conditions:{stone:{min:1}},
+    cooldown:{turns:5,months:30},
+    weight:2,
+    choices:[
+      {
+        id:'gift',
+        label:'Mời uống rượu cầu chỉ điểm (tốn 1 linh thạch)',
+        conditions:{stone:{min:1}},
+        chance:0.6,
+        success:{effects:{stone:-1,mult:0.02,qiScale:6,log:'Lão tu sĩ chỉ điểm chi tiết, tốc độ tu luyện vĩnh viễn tăng 2%.',logColor:'y'}},
+        failure:{effects:{stone:-1,log:'Ngươi mời uống rượu nhưng lão tu sĩ chỉ nói chung chung, không có ích lợi gì.'}}
+      },
+      {
+        id:'self_study',
+        label:'Tự mình tìm hiểu, không tiêu hao',
+        effects:{qiScale:3,log:'Ngươi tự mình ngộ ra được một ít, tu vin tăng nhẹ.'}
+      }
+    ]
+  });
+
+  // A9. Linh khí suy yếu
+  EE.register({
+    id:'ee_cult_qi_weak',
+    category:'cultivation',
+    title:'Linh khí suy yếu',
+    description:'Nơi ngươi đang tu luyện linh khí渐渐 suy yếu, hiệu quả giảm rõ rệt.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:4,months:18},
+    weight:3,
+    choices:[
+      {
+        id:'move',
+        label:'Đổi chỗ tu luyện khác',
+        effects:{months:1,qiScale:4,log:'Ngươi chuyển đến nơi linh khí dày đặc hơn, tu vin ổn định lại.'}
+      },
+      {
+        id:'stone_nourish',
+        label:'Tiêu hao linh thạch bồi dưỡng (tốn 2 linh thạch)',
+        conditions:{stone:{min:2}},
+        effects:{stone:-2,qiScale:8,log:'Ngươi dùng linh thạch bồi dưỡng, hiệu quả tu luyện tăng lại.',logColor:'g'}
+      },
+      {
+        id:'pause',
+        label:'Ngừng tu luyện tạm thời',
+        effects:{months:2,log:'Ngươi quyết định ngừng tu luyện một lúc, chờ linh khí khôi phục.'}
+      }
+    ]
+  });
+
+  // A10. Chợt có cảm ngộ
+  EE.register({
+    id:'ee_cult_sudden_insight',
+    category:'cultivation',
+    title:'Chợt có cảm ngộ',
+    description:'Trong lúc đang ngồi thiền, ngươi đột nhiên ngộ ra một chân lý nhỏ về con đường tu hành.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:6,months:36},
+    weight:2,
+    choices:[
+      {
+        id:'record',
+        label:'Ghi lại cảm ngộ ngay',
+        effects:{qiScale:4,log:'Ngươi ghi lại cảm ngộ, dù không tăng nhiều tu vin nhưng tâm cảnh được thâm nhập.',logColor:'g'}
+      },
+      {
+        id:'pass',
+        label:'Không để ý, tiếp tục tu luyện',
+        effects:{log:'Ngươi không để ý đến cảm ngộ đó, tiếp tục tu luyện theo nhịp cũ.'}
+      }
+    ]
+  });
+
+  // ---------------- B. BẾ QUAN (10 sự kiện) ----------------
+
+  // B1. Bình cảnh xuất hiện
+  EE.register({
+    id:'ee_closed_plateau',
+    category:'quan',
+    title:'Bình cảnh xuất hiện',
+    description:'Trong lúc bế quan, ngươi cảm thấy tu vin không còn tăng như trước, dường như đi vào bình cảnh.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:4,months:24},
+    weight:3,
+    choices:[
+      {
+        id:'continue',
+        label:'Tiếp tục bế quan cố gắng vượt quá',
+        chance:0.4,
+        success:{effects:{qiScale:10,log:'Sau nỗ lực, ngươi phá vỡ bình cảnh, tu vin tăng rõ rệt!',logColor:'y'}},
+        failure:{effects:{months:6,log:'Bình cảnh khó vượt, nhiều thời gian trôi qua nhưng chẳng có tiến bộ đáng kể.'}}
+      },
+      {
+        id:'exit',
+        label:'Xuất quan ngay, tìm cách khác',
+        effects:{log:'Ngươi quyết định xuất quan, không muốn lãng phí thời gian trong bình cảnh.'}}
+    ]
+  });
+
+  // B2. Tâm cảnh bất ổn
+  EE.register({
+    id:'ee_closed_mind_unstable',
+    category:'quan',
+    title:'Tâm cảnh bất ổn',
+    description:'Thời gian bế quan dài ngày, tâm cảnh ngươi bắt đầu dao động, không thể tập trung.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:5,months:30},
+    weight:3,
+    choices:[
+      {
+        id:'pause',
+        label:'Tạm dừng bế quan để điều chỉnh tâm cảnh',
+        effects:{months:3,log:'Ngươi tạm dừng, điều chỉnh tâm trạng, sau đó cảm thấy dễ chịu hơn.'}
+      },
+      {
+        id:'force',
+        label:'Khước tự khắc phục, tiếp tục',
+        chance:0.5,
+        success:{effects:{qiScale:5,log:'Ngươi tự khắc phục được, tâm cảnh ổn định trở lại.'}},
+        failure:{effects:{months:4,log:'Tâm cảnh quá loạn, bế quan không vào được, hao phí thời gian.'}}
+      }
+    ]
+  });
+
+  // B3. Công pháp vận hành thông suốt
+  EE.register({
+    id:'ee_closed_smooth',
+    category:'quan',
+    title:'Công pháp vận hành thông suốt',
+    description:'Khi bế quan, công pháp trong cơ thể ngươi đột nhiên vận hành vô cùng mượt mà.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:5,months:24},
+    weight:2,
+    choices:[
+      {
+        id:'seize',
+        label:'Tận dụng thời điểm, tu luyện tăng cường',
+        effects:{months:4,qiScale:15,log:'Ngươi nắm bắt thời điểm công pháp thông suốt, tu vin tiến bộ nhanh.',logColor:'g'}
+      }
+    ]
+  });
+
+  // B4. Đan dược phát huy tác dụng
+  EE.register({
+    id:'ee_closed_medicine_effect',
+    category:'quan',
+    title:'Đan dược phát huy tác dụng',
+    description:'Trong người ngươi còn có dược lực từ viên đan trước đó, bây giờ bắt đầu phát huy tác dụng.',
+    conditions:{pill:{min:1}},
+    cooldown:{turns:4,months:24},
+    weight:2,
+    choices:[
+      {
+        id:'use_pill',
+        label:'Dùng Tụ Linh Đan hỗ trợ bế quan (tốn 1 viên)',
+        conditions:{pill:{min:1}},
+        effects:{pill:-1,qiScale:20,months:2,log:'Dược lực đan dược trộn vào bế quan, tu vin tăng mạnh.',logColor:'y'}}
+      ,
+      {
+        id:'save_pill',
+        label:'Tiết kiệm đan dược, tự tu luyện',
+        effects:{qiScale:5,log:'Ngươi tiết kiệm đan dược, chỉ dựa vào bản thân tu luyện.'}
+      }
+    ]
+  });
+
+  // B5. Linh khí trong động phủ cạn dần
+  EE.register({
+    id:'ee_closed_qi_depleted',
+    category:'quan',
+    title:'Linh khí cạn dần',
+    description:'Linh khí trong động phủ bị hút cạn một phần, hiệu quả bế quan giảm.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:4,months:24},
+    weight:3,
+    choices:[
+      {
+        id:'stone_nourish',
+        label:'Bôi dưỡng bằng linh thạch (tốn 3 linh thạch)',
+        conditions:{stone:{min:3}},
+        effects:{stone:-3,qiScale:10,months:3,log:'Ngươi dùng linh thạch bồi dưỡng động phủ, hiệu quả bế quan khôi phục.',logColor:'g'}
+      },
+      {
+        id:'reduce',
+        label:'Giảm cường độ bế quan',
+        effects:{months:6,qiScale:2,log:'Ngươi giảm cường độ, linh khí cạn chậm hơn nhưng hiệu quả cũng thấp.'}}
+    ]
+  });
+
+  // B6. Ngộ ra một tầng công pháp
+  EE.register({
+    id:'ee_closed_realm_insight',
+    category:'quan',
+    title:'Ngộ ra một tầng công pháp',
+    description:'Trong lúc bế quan, ngươi ngộ ra một tầng mới của công pháp đang tu.',
+    conditions:{realm:{min:1}},
+    cooldown:{turns:6,months:36},
+    weight:2,
+    choices:[
+      {
+        id:'study_new',
+        label:'Nghiên cứu tầng công pháp mới',
+        effects:{months:5,mult:0.02,qiScale:8,log:'Ngươi nghiên cứu thành công, tốc độ tu luyện vĩnh viễn tăng 2%.',logColor:'y'}}
+      ,
+      {
+        id:'keep_old',
+        label:'Giữ nguyên công pháp cũ',
+        effects:{qiScale:4,log:'Ngươi quyết định không đổi công pháp, tiếp tục theo nhịp cũ.'}
+      }
+    ]
+  });
+
+  // B7. Tâm ma sinh ra
+  EE.register({
+    id:'ee_closed_demon_arise',
+    category:'quan',
+    title:'Tâm ma sinh ra',
+    description:'Bế quan lâu ngày, tâm ma trong lòng ngươi dậy sóng, đây là thử thách về tâm cảnh.',
+    conditions:{realm:{min:2}},
+    cooldown:{turns:5,months:30},
+    weight:2,
+    choices:[
+      {
+        id:'confront',
+        label:'Đối đầu với tâm ma',
+        chance:0.5,
+        success:{effects:{qiScale:15,log:'Ngươi chiến thắng tâm ma, đạo tâm thâm thúy hơn trước.',logColor:'y'}},
+        failure:{effects:{months:6,log:'Tâm ma quá mạnh, ngươi bị lắc loses tâm cảnh, nhiều thời gian trôi qua.'}}
+      },
+      {
+        id:'suppress',
+        label:'Áp chế tâm ma, không để nó dậy sóng',
+        effects:{months:4,qiScale:2,log:'Ngươi áp chế tâm ma, bế quan tiếp tục nhưng chẳng có tiến bộ lớn.'}}
+    ]
+  });
+
+  // B8. Căn cơ được củng cố
+  EE.register({
+    id:'ee_closed_foundation_solid',
+    category:'quan',
+    title:'Căn cơ được củng cố',
+    description:'Thời gian bế quan giúp ngươi củng cố căn cơ, chuẩn bị tốt hơn cho lần đột phá tiếp theo.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:5,months:24},
+    weight:2,
+    choices:[
+      {
+        id:'consolidate',
+        label:'Tiếp tục củng cố căn cơ',
+        effects:{months:3,qiScale:6,log:'Căn cơ thêm vững chắc, rủi ro khi đột phá sau này sẽ giảm.',logColor:'g'}}
+      ,
+      {
+        id:'prepare_break',
+        label:'Chuẩn bị đột phá ngay',
+        effects:{qiScale:10,log:'Ngươi cảm thấy căn cơ đủ vững, chuẩn bị cho lần đột phá tới.'}
+      }
+    ]
+  });
+
+  // B9. Có người đến quấy nhiễu
+  EE.register({
+    id:'ee_closed_visitor',
+    category:'quan',
+    title:'Có người đến quấy nhiễu',
+    description:'Trong lúc bế quan, có người đến động phủ của ngươi, muốn gặp mặt.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:4,months:20},
+    weight:3,
+    choices:[
+      {
+        id:'meet',
+        label:'Tiếp khách, nghe có gì',
+        effects:{stone:+1,months:2,log:'Người đến dành cho ngươi một ít linh thạch và một số tin tức.',logColor:'g'}}
+      ,
+      {
+        id:'refuse',
+        label:'Từ chối tiếp khách, tiếp tục bế quan',
+        effects:{qiScale:4,log:'Ngươi từ chối mọi ngoại giao, tập trung hoàn toàn vào tu luyện.'}
+      }
+    ]
+  });
+
+  // B10. Xuất hiện dị tượng
+  EE.register({
+    id:'ee_closed_anomaly',
+    category:'quan',
+    title:'Dị tượng xuất hiện',
+    description:'Khi bế quan, động phủ xuất hiện những ánh sáng lạ, có thể là cơ hội cũng có thể thu hút sự chú ý.',
+    conditions:{realm:{min:1}},
+    cooldown:{turns:5,months:30},
+    weight:2,
+    choices:[
+      {
+        id:'comprehend',
+        label:'Lĩnh ngộ dị tượng',
+        chance:0.4,
+        success:{effects:{qiScale:20,mult:0.01,log:'Ngươi lĩnh ngộ từ dị tượng, tu vin và tốc độ tu luyện tăng!',logColor:'y'}},
+        failure:{effects:{months:4,log:'Dị tượng chỉ là hiện tượng tự nhiên, ngươi không lĩnh ngộ được gì.'}}
+      },
+      {
+        id:'hide',
+        label:'Che giấu dị tượng, tránh thu hút chú ý',
+        effects:{log:'Ngươi che giấu mọi dấu hiệu, tránh được các mét mắt không mong muốn.'}}
+    ]
+  });
+
+  // ---------------- C. THÁM HIỂM (15 sự kiện) ----------------
+
+  // C1. Hang động bí ẩn
+  EE.register({
+    id:'ee_explore_cave',
+    category:'explore',
+    title:'Hang động bí ẩn',
+    description:'Ngươi phát hiện một hang động sâu bên sườn núi, bên trong có ánh sáng lạ rò rỉ ra.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:4,months:18},
+    weight:3,
+    choices:[
+      {
+        id:'enter',
+        label:'Vào hang khám phá',
+        chance:0.5,
+        success:{effects:{stone:+2,qiScale:5,log:'Trong hang có một mạch linh thạch nhỏ, ngươi thu được 2 linh thạch.',logColor:'g'}},
+        failure:{effects:{months:2,log:'Hang động rỗng rãng, ngươi chỉ bỏ lỡ thời gian.'}}
+      },
+      {
+        id:'stay_out',
+        label:'Không vào, từ chối rủi ro',
+        effects:{log:'Ngươi quyết định không vào hang, an toàn hơn.'}}
+    ]
+  });
+
+  // C2. Cổ trận
+  EE.register({
+    id:'ee_explore_ancient_array',
+    category:'explore',
+    title:'Cổ trận bị lưu ngừng',
+    description:'Trong rừng sâu, ngươi phát hiện một cổ trận đã bị 時間 làm mờ, có thể có di vật bên trong.',
+    conditions:{realm:{min:1}},
+    cooldown:{turns:5,months:24},
+    weight:2,
+    choices:[
+      {
+        id:'break',
+        label:'Thử phá trận',
+        chance:0.45,
+        success:{effects:{stone:+3,qiScale:8,log:'Ngươi phá được cổ trận, tìm được 3 linh thạch và một ít tu vin.',logColor:'y'}},
+        failure:{effects:{months:3,hurt:1,log:'Trận pháp phản phệ, ngươi bị thương nhẹ và bị kẹt trong trận một thời gian.',logColor:'b'}}
+      },
+      {
+        id:'avoid',
+        label:'Không chạm vào cổ trận',
+        effects:{log:'Ngươi tránh xa cổ trận, không muốn rước họa.'}}
+    ]
+  });
+
+  // C3. Di tích
+  EE.register({
+    id:'ee_explore_ruins',
+    category:'explore',
+    title:'Di tích cổ xưa',
+    description:'Ngươi đi vào một khu di tích bỏ hoang, tường tà ghi chép những câu chuyện cổ xưa.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:5,months:30},
+    weight:2,
+    choices:[
+      {
+        id:'read',
+        label:'Đọc tường tà di tích',
+        chance:0.4,
+        success:{effects:{qiScale:6,log:'Ngươi đọc được một ít kinh nghiệm từ tường tà, tu vin tăng nhẹ.',logColor:'g'}},
+        failure:{effects:{months:2,log:'Tường tà đã mờ nhạt, chẳng đọc được gì.'}}
+      },
+      {
+        id:'search',
+        label:'Tìm kiếm di vật trong di tích',
+        chance:0.3,
+        success:{effects:{stone:+2,log:'Ngươi tìm được 2 linh thạch trong di tích.',logColor:'g'}},
+        failure:{effects:{months:3,log:'Ngươi tìm kiếm lâu mà chẳng tìm thấy gì.'}}
+      }
+    ]
+  });
+
+  // C4. Tán tu bị thương
+  EE.register({
+    id:'ee_explore_rogue_cultivator',
+    category:'explore',
+    title:'Một tu sĩ bị thương bên đường',
+    description:'Ngươi bắt gặp một tu sĩ áo xám nằm bên cạnh gốc cổ thụ. Hơi thở yếu ớt, bên cạnh có một chiếc túi trữ vật.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:4,months:24},
+    weight:4,
+    choices:[
+      {
+        id:'rescue',
+        label:'Cứu giúp (tốn 1 Hồi Thương Đan)',
+        conditions:{heal:{min:1}},
+        effects:{heal:-1,stone:+2,log:'Ngươi cứu giúp tu sĩ, hắn cảm ơn và tặng ngươi 2 linh thạch.',logColor:'g'},unlock:'ee_rescue_friend'
+      },
+      {
+        id:'ask',
+        label:'Hỏi thăm nguyên nhân',
+        effects:{log:'Tu sĩ kể cho ngươi về một khu vực nguy hiểm gần đây.'}
+      },
+      {
+        id:'leave',
+        label:'Rời đi, không can thiệp',
+        effects:{log:'Ngươi không muốn rước họa, lặng lẽ rời đi.'}
+      },
+      {
+        id:'check_bag',
+        label:'Kiểm tra túi trữ vật',
+        chance:0.6,
+        success:{effects:{stone:+1,log:'Ngươi tìm được 1 linh thạch trong túi trữ vật.'}},
+        failure:{effects:{log:'Ngươi bị tu sĩ phát hiện, hắn giận dữ nhưng cuối cùng cũng bỏ đi.'}}
+      }
+    ]
+  });
+
+  // C5. Thương nhân
+  EE.register({
+    id:'ee_explore_merchant',
+    category:'explore',
+    title:'Thương nhân du lịch',
+    description:'Một thương nhân bí ẩn đi ngang qua, mang theo các loại linh dược và linh thạch để giao dịch.',
+    conditions:{stone:{min:2}},
+    cooldown:{turns:4,months:24},
+    weight:3,
+    choices:[
+      {
+        id:'buy_pill',
+        label:'Mua 1 Tụ Linh Đan (2 linh thạch)',
+        conditions:{stone:{min:2}},
+        effects:{stone:-2,pill:1,log:'Ngươi mua được 1 viên Tụ Linh Đan.',logColor:'g'}}
+      ,
+      {
+        id:'buy_herb',
+        label:'Mua 2 gốc linh thảo (2 linh thạch)',
+        conditions:{stone:{min:2}},
+        effects:{stone:-2,herb:2,log:'Ngươi mua được 2 gốc linh thảo.',logColor:'g'}}
+      ,
+      {
+        id:'just_look',
+        label:'Chỉ xem rồi đi',
+        effects:{log:'Ngươi dạo một vòng rồi rời đi, không mua gì.'}}
+    ]
+  });
+
+  // C6. Cơ duyên - tàn quyển
+  EE.register({
+    id:'ee_explore_opportunity',
+    category:'explore',
+    title:'Tàn quyển được nhặt được',
+    description:'Trong một khu di tích, ngươi nhặt được một mảnh tàn quyển ghi chép công pháp cổ.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:6,months:36},
+    weight:2,
+    choices:[
+      {
+        id:'study',
+        label:'Nghiên cứu tàn quyển',
+        effects:{months:3,qiScale:6,log:'Ngươi dành thời gian nghiên cứu, thu được một ít kinh nghiệm tu hành.',logColor:'g'}}
+      ,
+      {
+        id:'sell',
+        label:'Bán tàn quyển cho thương nhân',
+        effects:{stone:+3,log:'Ngươi bán tàn quyển, nhận được 3 linh thạch.',logColor:'g'}}
+      ,
+      {
+        id:'keep',
+        label:'Giữ lại để ngày sau',
+        effects:{log:'Ngươi giữ tàn quyển, hy vọng một ngày có thể dùng được.'}}
+    ]
+  });
+
+  // C7. Nguy hiểm - yêu thú
+  EE.register({
+    id:'ee_explore_danger',
+    category:'explore',
+    title:'Gặp yêu thú',
+    description:'Trong rừng sâu, ngươi bị một yêu thú cản đường, nó nhìn ngươi như một mảnh thịt.',
+    conditions:{realm:{min:1}},
+    cooldown:{turns:5,months:30},
+    weight:3,
+    choices:[
+      {
+        id:'fight',
+        label:'L quyết chiến (có thể bị thương)',
+        chance:0.4,
+        success:{effects:{stone:+3,herb:1,log:'Ngươi đánh bại yêu thú, thu được linh thạch và linh thảo.',logColor:'y'}},
+        failure:{effects:{hurt:1,months:2,qiLoss:0.1,log:'Ngươi bị yêu thú thương, kinh mạch hao tổn.',logColor:'b'}}
+      },
+      {
+        id:'run',
+        label:'Bỏ chạy, tránh détermin',
+        effects:{months:1,log:'Ngươi chạy thoát được yêu thú nhưng mất đi một ít thời gian.'}}
+    ]
+  });
+
+  // C8. Độc chướng
+  EE.register({
+    id:'ee_explore_poison',
+    category:'explore',
+    title:'Độc chướng độc hại',
+    description:'Ngươi đi vào một khu vực có sương mù màu xanh, dường như có độc khí trong không khí.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:4,months:20},
+    weight:2,
+    choices:[
+      {
+        id:'hold_breath',
+        label:'Trị hơi thở, chạy qua nhanh',
+        effects:{months:1,log:'Ngươi trị hơi thở chạy qua khu vực độc khí.'}}
+      ,
+      {
+        id:'use_pill',
+        label:'Dùng Hồi Thương Đan giải độc (tốn 1 viên)',
+        conditions:{heal:{min:1}},
+        effects:{heal:-1,log:'Hồi Thương Đan giúp ngươi giải độc thành công.',logColor:'g'}}
+      ,
+      {
+        id:'turn_back',
+        label:'Ngược lui ngay',
+        effects:{log:'Ngươi quyết định không đi vào khu vực độc khí.'}}
+    ]
+  });
+
+  // C9. Cạm bẫy
+  EE.register({
+    id:'ee_explore_trap',
+    category:'explore',
+    title:'Cạm bẫy cổ đại',
+    description:'Ngươi vô tình bước vào một cạm bẫy được thiết lập bởi người cũ.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:5,months:24},
+    weight:2,
+    choices:[
+      {
+        id:'disarm',
+        label:'Thử phá cạm bẫy',
+        chance:0.5,
+        success:{effects:{stone:+1,log:'Ngươi phá được cạm bẫy, tìm được 1 linh thạch.',logColor:'g'}},
+        failure:{effects:{hurt:1,months:2,log:'Cạm bẫy kích hoạt, ngươi bị thương nhẹ.',logColor:'b'}}
+      },
+      {
+        id:'avoid',
+        label:'Tránh xa cạm bẫy',
+        effects:{log:'Ngươi nhận ra cạm bẫy và tránh đi.'}}
+    ]
+  });
+
+  // C10. Giao dịch bí ẩn
+  EE.register({
+    id:'ee_explore_trade',
+    category:'explore',
+    title:'Thương nhân bí ẩn',
+    description:'Một người láng cùng Appear in the woods, muốn trao đổi vật phẩm ngonas.',
+    conditions:{stone:{min:3}},
+    cooldown:{turns:6,months:36},
+    weight:2,
+    choices:[
+      {
+        id:'trade_stone',
+        label:'Trao 3 linh thạch lấy 1 bí mật',
+        conditions:{stone:{min:3}},
+        effects:{stone:-3,qiScale:4,log:'Ngươi đổi lấy một bí mật về linh mạch gần đây.',logColor:'y'}}
+      ,
+      {
+        id:'trade_herb',
+        label:'Trao 2 linh thảo lấy 1 linh thạch',
+        conditions:{herb:{min:2}},
+        effects:{herb:-2,stone:+1,log:'Ngươi đổi lấy 1 linh thạch.',logColor:'g'}}
+      ,
+      {
+        id:'refuse_trade',
+        label:'Từ chối giao dịch',
+        effects:{log:'Ngươi không tin tưởng người lạ, từ chối giao dịch.'}}
+    ]
+  });
+
+  // C11. Tranh chấp
+  EE.register({
+    id:'ee_explore_dispute',
+    category:'explore',
+    title:'Hai tu sĩ tranh chấp',
+    description:'Hai tu sĩ đang cãi nhau vì một chiếc túi trữ vật rơi trên đất.',
+    conditions:{realm:{min:1}},
+    cooldown:{turns:4,months:24},
+    weight:3,
+    choices:[
+      {
+        id:'help_one',
+        label:'Giúp một bên (tốn 1 linh thạch, nhận lòng)',
+        conditions:{stone:{min:1}},
+        effects:{stone:-1,stone:+2,log:'Bên được giúp tặng ngươi 2 linh thạch.',logColor:'g'}}
+      ,
+      {
+        id:'take_bag',
+        label:'Lấy túi trữ vật khi hai bên phân tâm',
+        chance:0.4,
+        success:{effects:{stone:+3,log:'Ngươi lấy được túi trữ vật, trong đó có 3 linh thạch.',logColor:'y'}},
+        failure:{effects:{hurt:1,months:2,log:'Hai bạn phát hiện, đánh ngươi thương nhẹ.',logColor:'b'}}
+      },
+      {
+        id:'leave_dispute',
+        label:'Rời đi',
+        effects:{log:'Ngươi không muốn tham gia vào chuyện này.'}}
+    ]
+  });
+
+  // C12. Linh tuyền
+  EE.register({
+    id:'ee_explore_spirit_vein',
+    category:'explore',
+    title:'Phát hiện linh tuyền',
+    description:'Ngươi tìm thấy một mạch nước linh khí trong lòng đất, dịu dàng và tinh khiết.',
+    conditions:{realm:{min:1}},
+    cooldown:{turns:5,months:36},
+    weight:2,
+    choices:[
+      {
+        id:'absorb_vein',
+        label:'Hấp thụ từ linh tuyền',
+        effects:{months:2,qiScale:10,log:'Ngươi ngồi bằng hủ beside linh tuyền, tu vin tăng rõ rệt.',logColor:'g'}}
+      ,
+      {
+        id:'mark_vein',
+        label:'Đánh dấu và trở về sau',
+        effects:{log:'Ngươi đánh dấu vị trí linh tuyền, có thể quay lại sau.'}}
+    ]
+  });
+
+  // C13. Bia đá cổ
+  EE.register({
+    id:'ee_explore_stele',
+    category:'explore',
+    title:'Bia đá cổ',
+    description:'Trong một khu rừng yên tĩnh, ngươi tìm thấy một bia đá cổ khắc những lời dạy.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:6,months:48},
+    weight:2,
+    choices:[
+      {
+        id:'read_stele',
+        label:'Đọc bài khắc trên bia',
+        chance:0.45,
+        success:{effects:{mult:0.02,qiScale:5,log:'Ngươi lĩnh ngộ từ bia đá, tốc độ tu luyện vĩnh viễn tăng 2%.',logColor:'y'}},
+        failure:{effects:{months:3,log:'Ngươi đọc không hiểu nội dung trên bia đá.'}}
+      },
+      {
+        id:'ignore_stele',
+        label:'Không đọc',
+        effects:{log:'Ngươi bỏ qua bia đá, tiếp tục đường đi.'}}
+    ]
+  });
+
+  // C14. Nhân quả - cứu người
+  EE.register({
+    id:'ee_explore_karma',
+    category:'explore',
+    title:'Cứu người gặp nạn',
+    description:'Ngươi gặp một người thường bị rơi xuống vực sâu, có thể cứu hoặc bỏ qua.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:5,months:30},
+    weight:3,
+    choices:[
+      {
+        id:'save',
+        label:'Cứu người (tốn 3 tháng, có thể nhận hậu quả tốt)',
+        effects:{months:3,stone:+1,log:'Ngươi cứu được người, hắn tặng ngươi 1 linh thạch làm cảm ơn.',logColor:'g'},unlock:'ee_rescue_friend'
+      },
+      {
+        id:'ignore_karma',
+        label:'Bỏ qua',
+        effects:{log:'Ngươi không muốn can thiệp vào chuyện của người thường.'}}
+    ]
+  });
+
+  // C15. Sự kiện hiếm - bí cảnh mở cửa
+  EE.register({
+    id:'ee_explore_rare',
+    category:'explore',
+    title:'Bí cảnh mở cửa',
+    description:'Một bí cảnh nhỏ bỗng nhiên mở ra trước mắt ngươi, bên trong có vô số cơ duyên.',
+    conditions:{realm:{min:2},remainingLife:{min:20}},
+    cooldown:{turns:8,months:72},
+    weight:1,
+    choices:[
+      {
+        id:'enter',
+        label:'Vào bí cảnh khám phá',
+        chance:0.6,
+        success:{effects:{stone:+4,qiScale:15,months:4,log:'Trong bí cảnh ngươi thu hoạch lớn: 4 linh thạch và tu vin tăng mạnh!',logColor:'y'}},
+        failure:{effects:{months:6,hurt:1,log:'Bí cảnh nguy hiểm, ngươi bị thương nhẹ và mất nhiều thời gian.',logColor:'b'}}
+      },
+      {
+        id:'avoid_rare',
+        label:'Không vào,太 nguy hiểm',
+        effects:{log:'Ngươi quyết định không rủi ro vào bí cảnh.'}}
+    ]
+  });
+
+  // ---------------- D. THÚC LINH THẢO (10 sự kiện) ----------------
+
+  // D1. Linh thảo hấp thụ linh khí
+  EE.register({
+    id:'ee_plant_absorb',
+    category:'plant',
+    title:'Linh thảo hấp thụ linh khí',
+    description:'Cây linh thảo đang được thúc đang hấp thụ linh khí từ 주변, phát triển tốt hơn dự kiến.',
+    conditions:{herb:{min:1}},
+    cooldown:{turns:4,months:24},
+    weight:3,
+    choices:[
+      {
+        id:'encourage',
+        label:'Tiếp tục thúc trồng',
+        effects:{herb:+1,log:'Cây linh thảo phát triển mạnh, ngươi thu được thêm 1 gốc.',logColor:'g'}}
+      ,
+      {
+        id:'normal',
+        label:'Giữ nguyên phương pháp',
+        effects:{log:'Ngươi tiếp tục thúc theo cách bình thường.'}}
+    ]
+  });
+
+  // D2. Sâu linh ăn lá
+  EE.register({
+    id:'ee_plant_worms',
+    category:'plant',
+    title:'Sâu linh ăn lá',
+    description:'Một loài sâu linh xuất hiện trên cây linh thảo, đang ăn các chiếc lá.',
+    conditions:{herb:{min:1}},
+    cooldown:{turns:4,months:24},
+    weight:3,
+    choices:[
+      {
+        id:'kill_worms',
+        label:'Diệt trừ sâu linh',
+        effects:{herb:-1,log:'Ngươi diệt sâu linh nhưng mất đi 1 gốc linh thảo bị hỏng.'}}
+      ,
+      {
+        id:'use_spirit_liquid',
+        label:'Dùng linh dịch dissuade',
+        effects:{stone:-1,log:'Ngươi dùng linh dịch, sâu linh bỏ đi nhưng tốn 1 linh thạch.'}}
+      ,
+      {
+        id:'ignore_worms',
+        label:'Bỏ qua',
+        effects:{log:'Ngươi để sâu linh ăn, không muốn can thiệp.'}}
+    ]
+  });
+
+  // D3. Đất thiếu linh khí
+  EE.register({
+    id:'ee_plant_poor_soil',
+    category:'plant',
+    title:'Đất thiếu linh khí',
+    description:'Đất nơi trồng linh thảo thiếu linh khí, cây không thể phát triển tốt.',
+    conditions:{herb:{min:1}},
+    cooldown:{turns:4,months:24},
+    weight:3,
+    choices:[
+      {
+        id:'add_stone',
+        label:'Bón linh thạch vào đất (tốn 2 linh thạch)',
+        conditions:{stone:{min:2}},
+        effects:{stone:-2,herb:+1,log:'Sau khi bón linh thạch, cây phát triển, ngươi thu được thêm 1 gốc.',logColor:'g'}}
+      ,
+      {
+        id:'change_soil',
+        label:'Thay đất cho cây',
+        effects:{months:1,log:'Ngươi thay đất, nhưng cây cần thời gian để khôi phục.'}}
+      ,
+      {
+        id:'give_up',
+        label:'Bỏ cây',
+        effects:{herb:-1,log:'Ngươi quyết định bỏ cây, mất 1 gốc linh thảo.'}}
+    ]
+  });
+
+  // D4. Xuất hiện biến dị
+  EE.register({
+    id:'ee_plant_mutation',
+    category:'plant',
+    title:'Cây linh thảo biến dị',
+    description:'Cây linh thảo đột nhiên xuất hiện hoa màu tím, không giống giống nào ngươi từng thấy.',
+    conditions:{herb:{min:1}},
+    cooldown:{turns:5,months:36},
+    weight:2,
+    choices:[
+      {
+        id:'harvest_flower',
+        label:'Thu hoạch hoa ngay',
+        effects:{herb:+2,herbQuality:2,log:'Hoa tím mang theo dược lực đặc biệt, ngươi thu được 2 linh thảo thượng phẩm.',logColor:'y'}}
+      ,
+      {
+        id:'observe_flower',
+        label:'Quan sát thêm',
+        effects:{months:1,log:'Ngươi quan sát hoa tím, chưa quyết định thu hoạch.'}}
+    ]
+  });
+
+  // D5. Mưa linh khí
+  EE.register({
+    id:'ee_plant_spirit_rain',
+    category:'plant',
+    title:'Mưa linh khí',
+    description:'Trời Troi có mưa linh khí dịu dàng, cây linh thảo được tắm trong mưa.',
+    conditions:{herb:{min:1}},
+    cooldown:{turns:5,months:36},
+    weight:2,
+    choices:[
+      {
+        id:'enjoy_rain',
+        label:'Để cây tắm mưa linh khí',
+        effects:{herb:+1,log:'Cây linh thảo phát triển tốt sau mưa linh khí, thu được thêm 1 gốc.',logColor:'g'}}
+    ]
+  });
+
+  // D6. Rễ cây bị tổn thương
+  EE.register({
+    id:'ee_plant_damaged_roots',
+    category:'plant',
+    title:'Rễ cây bị tổn thương',
+    description:'Rễ cây linh thảo bị côn trùng phá hỏng, cần chữa trị ngay.',
+    conditions:{herb:{min:1}},
+    cooldown:{turns:4,months:24},
+    weight:2,
+    choices:[
+      {
+        id:'treat_roots',
+        label:'Chữa trị rễ cây',
+        effects:{stone:-1,months:1,log:'Ngươi dùng linh thạch chữa trị rễ cây, cây sống sót.',logColor:'g'}}
+      ,
+      {
+        id:'abandon',
+        label:'Bỏ cây',
+        effects:{herb:-1,log:'Ngươi bỏ cây, mất 1 gốc linh thảo.'}}
+    ]
+  });
+
+  // D7. Linh thú ăn vụng
+  EE.register({
+    id:'ee_plant_spirit_beast',
+    category:'plant',
+    title:'Linh thú ăn vụng',
+    description:'Một linh thú nhỏ vào vườn thuốc, đang ăn các cây linh thảo.',
+    conditions:{herb:{min:1}},
+    cooldown:{turns:4,months:24},
+    weight:2,
+    choices:[
+      {
+        id:'scare',
+        label:'Đuổi linh thú',
+        effects:{log:'Ngươi đánh đuổi linh thú, cây vẫn còn.'}}
+      ,
+      {
+        id:'feed',
+        label:'Cho linh thú ăn',
+        effects:{stone:-1,log:'Ngươi dùng linh thạch mời linh thú, nó bỏ đi không ăn cây.'}}
+      ,
+      {
+        id:'catch',
+        label:'Bắt linh thú',
+        chance:0.5,
+        success:{effects:{stone:+2,log:'Ngươi bắt được linh thú, bán được 2 linh thạch.',logColor:'y'}},
+        failure:{effects:{herb:-1,log:'Linh thú chạy đi nhưng mà ăn được 1 gốc cây trước khi chạy.'}}
+      }
+    ]
+  });
+
+  // D8. Cây xuất hiện hoa lạ
+  EE.register({
+    id:'ee_plant_strange_flower',
+    category:'plant',
+    title:'Cây xuất hiện hoa lạ',
+    description:'Một ngả hoa lạ xuất hiện trên cây linh thảo, có mùi thơm đặc biệt.',
+    conditions:{herb:{min:1}},
+    cooldown:{turns:5,months:36},
+    weight:2,
+    choices:[
+      {
+        id:'harvest_special',
+        label:'Thu hoạch hoa đặc biệt',
+        effects:{herb:+2,log:'Ngươi thu hoạch được hoa đặc biệt, tương đương 2 gốc linh thảo.',logColor:'g'}}
+      ,
+      {
+        id:'keep_seed',
+        label:'Giữ lại để lấy hạt',
+        effects:{months:1,log:'Ngươi giữ hoa để lấy hạt giống, có thể trồng lại sau.'}}
+    ]
+  });
+
+  // D9. Cỏ dại tranh linh khí
+  EE.register({
+    id:'ee_plant_weeds',
+    category:'plant',
+    title:'Cỏ dại tranh linh khí',
+    description:'Cỏ dại xung quanh cây linh thảo đang tranh奪 linh khí, cần dọn dẹp.',
+    conditions:{herb:{min:1}},
+    cooldown:{turns:4,months:24},
+    weight:3,
+    choices:[
+      {
+        id:'weed',
+        label:'Dọn dẹp cỏ dại',
+        effects:{months:1,log:'Ngươi dọn dẹp cỏ dại, cây linh thảo được linh khí đầy đủ.'}}
+      ,
+      {
+        id:'ignore_weeds',
+        label:'Bỏ qua',
+        effects:{log:'Ngươi để cỏ dại còn, cây phát triển chậm hơn.'}}
+    ]
+  });
+
+  // D10. Linh thảo kết hạt
+  EE.register({
+    id:'ee_plant_seeds',
+    category:'plant',
+    title:'Linh thảo kết hạt',
+    description:'Cây linh thảo đã trưởng thành và kết hạt, có thể giữ hạt giống để trồng tiếp.',
+    conditions:{herb:{min:1}},
+    cooldown:{turns:5,months:36},
+    weight:2,
+    choices:[
+      {
+        id:'harvest_seeds',
+        label:'Thu hoạch và giữ hạt',
+        effects:{herb:+1,log:'Ngươi thu hoạch được 1 gốc và giữ được hạt giống.',logColor:'g'}}
+      ,
+      {
+        id:'sell_seeds',
+        label:'Bán hạt giống',
+        effects:{stone:+2,log:'Ngươi bán hạt giống, nhận được 2 linh thạch.',logColor:'g'}}
+    ]
+  });
+
+  // ---------------- E. LUYỆN ĐAN (10 sự kiện) ----------------
+
+  // E1. Hỏa hầu ổn định
+  EE.register({
+    id:'ee_alch_stable_fire',
+    category:'alchemy',
+    title:'Hỏa hầu ổn định',
+    description:'Lửa dưới lò đan cháy ổn định, nhiệt độ thích hợp cho việc luyện đan.',
+    conditions:{herb:{min:3}},
+    cooldown:{turns:4,months:24},
+    weight:3,
+    choices:[
+      {
+        id:'proceed',
+        label:'Tiếp tục luyện đan',
+        effects:{alch:+1,qiScale:4,log:'Hỏa hầu ổn định giúp đan dược chất lượng tốt hơn.',logColor:'g'}}
+    ]
+  });
+
+  // E2. Hỏa diễm bất ổn
+  EE.register({
+    id:'ee_alch_unstable_fire',
+    category:'alchemy',
+    title:'Hỏa diễm bất ổn',
+    description:'Hỏa lực trong lò đan時 lớn時 nhỏ, khó kiểm soát.',
+    conditions:{herb:{min:3}},
+    cooldown:{turns:4,months:24},
+    weight:3,
+    choices:[
+      {
+        id:'adjust',
+        label:'Điều chỉnh nhiệt độ',
+        effects:{months:1,log:'Ngươi điều chỉnh hỏa lực, tránh được hỏng đan.'}}
+      ,
+      {
+        id:'force',
+        label:'Cưỡng ép luyện',
+        chance:0.5,
+        success:{effects:{pill:1,alch:+1,log:'May mắn, đan vẫn thành công despite hỏa bất ổn.',logColor:'y'}},
+        failure:{effects:{herb:-3,log:'Hỏa lực quá lớn, đan bị hỏng, 3 linh thảo thất bại.',logColor:'b'}}
+      }
+    ]
+  });
+
+  // E3. Dược tính xung đột
+  EE.register({
+    id:'ee_alch_medicine_surge',
+    category:'alchemy',
+    title:'Dược tính xung đột',
+    description:'Dược tính của linh thảo trong lò bỗng nhiên bạo dƯợc, cần điều chỉnh phương thuốc.',
+    conditions:{herb:{min:3}},
+    cooldown:{turns:4,months:24},
+    weight:2,
+    choices:[
+      {
+        id:'adjust_recipe',
+        label:'Điều chỉnh phương thuốc',
+        effects:{months:1,qiScale:3,log:'Ngươi điều chỉnh phương thuốc, dược tính được cân bằng lại.',logColor:'g'}}
+      ,
+      {
+        id:'ignore_surge',
+        label:'Không điều chỉnh',
+        chance:0.4,
+        success:{effects:{pill:2,log:'Đan dược chất lượng cao do dược tính mạnh.',logColor:'y'}},
+        failure:{effects:{herb:-3,log:'Dược tính quá mạnh, đan bị hỏng.',logColor:'b'}}
+      }
+    ]
+  });
+
+  // E4. Lò đan rung chuyển
+  EE.register({
+    id:'ee_alch_furnace_shake',
+    category:'alchemy',
+    title:'Lò đan rung chuyển',
+    description:'Lò đan đột nhiên rung chuyển, có nguy cơ làm hỏng một phần nguyên liệu.',
+    conditions:{herb:{min:3}},
+    cooldown:{turns:4,months:24},
+    weight:2,
+    choices:[
+      {
+        id:'steady',
+        label:'Bưng đỡ lò đan',
+        effects:{months:1,herb:-1,log:'Ngươi bưng đỡ lò, nhưng vẫn mất 1 gốc linh thảo do rung.'}}
+      ,
+      {
+        id:'continue_shake',
+        label:'Tiếp tục đỡ',
+        chance:0.5,
+        success:{effects:{pill:1,alch:+1,log:'May mắn, đan vẫn thành.',logColor:'y'}},
+        failure:{effects:{herb:-3,hurt:1,log:'Lò đan vrij forte rung, 3 linh thảo bị hỏng và ngươi bị thương nhẹ.',logColor:'b'}}
+      }
+    ]
+  });
+
+  // E5. Hương đan lan tỏa
+  EE.register({
+    id:'ee_alch_fragrance',
+    category:'alchemy',
+    title:'Hương đan lan tỏa',
+    description:'Một loại hương thơm từ lò đan lan tỏa ra, dấu hiệu đan dược sắp thành.',
+    conditions:{herb:{min:3}},
+    cooldown:{turns:5,months:30},
+    weight:2,
+    choices:[
+      {
+        id:'wait',
+        label:'Đợi đan thành',
+        effects:{pill:1,alch:+1,log:'Hương đan báo hiệu đan thành công, thu được 1 viên.',logColor:'g'}}
+      ,
+      {
+        id:'rush',
+        label:'Mở lò sớm',
+        chance:0.5,
+        success:{effects:{pill:1,log:'May mắn, đan vẫn thành.',logColor:'y'}},
+        failure:{effects:{herb:-3,log:'Mở lò sớm khiến đan không thành, 3 linh thảo bị hỏng.',logColor:'b'}}
+      }
+    ]
+  });
+
+  // E6. Đan dược có tạp chất
+  EE.register({
+    id:'ee_alch_impure',
+    category:'alchemy',
+    title:'Đan dược có tạp chất',
+    description:'Đan dược thành công nhưng có tạp chất, chất lượng không cao.',
+    conditions:{herb:{min:3}},
+    cooldown:{turns:4,months:24},
+    weight:2,
+    choices:[
+      {
+        id:'refine_again',
+        label:'Luyện lại để loại bỏ tạp chất',
+        effects:{months:2,herb:-1,pill:1,alch:+1,log:'Sau khi luyện lại, chất lượng đan cải thiện.',logColor:'g'}}
+      ,
+      {
+        id:'accept_impure',
+        label:'Chấp nhận chất lượng thấp',
+        effects:{pill:1,alch:+1,log:'Ngươi chấp nhận đan có tạp chất, vẫn có thể dùng.',logColor:'g'}}
+    ]
+  });
+
+  // E7. Xuất hiện đan văn
+  EE.register({
+    id:'ee_alch_dan_pattern',
+    category:'alchemy',
+    title:'Đan văn xuất hiện',
+    description:'Trên vỏ đan hiện ra những văn patterns lạ, dấu hiệu đan dược chất lượng cao.',
+    conditions:{herb:{min:3}},
+    cooldown:{turns:6,months:48},
+    weight:2,
+    choices:[
+      {
+        id:'keep_pattern',
+        label:'Giữ đan văn, không tiêu hủy',
+        effects:{pill:1,alch:+2,log:'Đan có văn patterns, chất lượng cực phẩm!',logColor:'y'}}
+      ,
+      {
+        id:'break_pattern',
+        label:'Ẩn đan văn, tránh gây chú ý',
+        effects:{pill:1,alch:+1,log:'Ngươi ẩn nấp đan văn, tránh được sự chú ý.'}}
+    ]
+  });
+
+  // E8. Nguyên liệu biến dị
+  EE.register({
+    id:'ee_alch_rare_material',
+    category:'alchemy',
+    title:'Nguyên liệu biến dị',
+    description:'Một trong các linh thảo dùng để luyện đã biến dị, có thể tạo ra loại đan mới.',
+    conditions:{herb:{min:3}},
+    cooldown:{turns:5,months:36},
+    weight:2,
+    choices:[
+      {
+        id:'try_variant',
+        label:'Thử biến thể mới',
+        chance:0.5,
+        success:{effects:{pill:2,alch:+2,log:'Biến thể thành công, thu được 2 viên đan đặc biệt.',logColor:'y'}},
+        failure:{effects:{herb:-3,log:'Biến thể thất bại, 3 linh thảo bị hỏng.',logColor:'b'}}
+      },
+      {
+        id:'use_normal',
+        label:'Dùng cách truyền thống',
+        effects:{pill:1,alch:+1,log:'Ngươi dùng cách truyền thống, thu được 1 viên đan.',logColor:'g'}}
+    ]
+  });
+
+  // E9. Khống chế hỏa hầu thành công
+  EE.register({
+    id:'ee_alch_fire_control',
+    category:'alchemy',
+    title:'Khống chế hỏa hầu thành công',
+    description:'Ngươi kiểm soát được hỏa lực hoàn hảo, đây là kinh nghiệm quý giá.',
+    conditions:{herb:{min:3}},
+    cooldown:{turns:5,months:30},
+    weight:2,
+    choices:[
+      {
+        id:'record_exp',
+        label:'Ghi lại kinh nghiệm',
+        effects:{alch:+2,qiScale:5,log:'Ngươi ghi lại kinh nghiệm khống chế hỏa, kinh nghiệm luyện đan tăng 2.',logColor:'g'}}
+      ,
+      {
+        id:'immediate_use',
+        label:'Dùng ngay để luyện',
+        effects:{pill:1,alch:+1,log:'Ngươi áp dụng ngay, thu được 1 viên đan.',logColor:'g'}}
+    ]
+  });
+
+  // E10. Lò đan xuất hiện vết nứt
+  EE.register({
+    id:'ee_alch_crack',
+    category:'alchemy',
+    title:'Lò đan xuất hiện vết nứt',
+    description:'Lò đan của ngươi có vết nứt nhỏ, cần sửa chữa trước lần luyện tiếp theo.',
+    conditions:{herb:{min:3}},
+    cooldown:{turns:5,months:36},
+    weight:2,
+    choices:[
+      {
+        id:'repair',
+        label:'Sửa chữa lò đan (tốn 2 linh thạch)',
+        conditions:{stone:{min:2}},
+        effects:{stone:-2,log:'Ngươi sửa chữa lò đan, có thể tiếp tục luyện sau.',logColor:'g'}}
+      ,
+      {
+        id:'ignore_crack',
+        label:'Tiếp tục dùng lò nứt',
+        chance:0.4,
+        success:{effects:{pill:1,log:'May mắn, lò nứt không ảnh hưởng nhiều.',logColor:'y'}},
+        failure:{effects:{herb:-3,hurt:1,log:'Lò nứt vỡ, 3 linh thảo bị hỏng và ngươi bị thương nhẹ.',logColor:'b'}}
+      }
+    ]
+  });
+
+  // ================================================================
+  // CHAINS – SUY KIẾN LIÊN KẾT
+  // ================================================================
+
+  // Chain 1: Hạt giống bí ẩn (Khám phá → Gieo trồng → Biến dị → Luyện đan → Tu luyện)
+  EE.register({
+    id:'ee_seed_found',
+    category:'explore',
+    title:'Hạt giống bí ẩn',
+    description:'Trong một khu di tích, ngươi tìm thấy một hạt giống kỳ lạ, bao hạt loại tl nào không rõ.',
+    conditions:{realm:{min:0}},
+    cooldown:{turns:6,months:48},
+    weight:2,
+    chain:{id:'secret_seed',step:1,isStart:true},
+    choices:[
+      {
+        id:'take_seed',
+        label:'Nhặt hạt giống về',
+        effects:{log:'Ngươi nhặt hạt giống bí ẩn về.',logColor:'y'},unlock:'ee_seed_plant',chain:{id:'secret_seed',step:1,branch:'take'}},
+      {
+        id:'leave_seed',
+        label:'Bỏ hạt giống',
+        effects:{log:'Ngươi bỏ lại hạt giống.'}}
+    ]
+  });
+
+  EE.register({
+    id:'ee_seed_plant',
+    category:'plant',
+    title:'Gieo hạt giống bí ẩn',
+    description:'Hạt giống cần loại đất và linh khí đặc biệt để sinh trưởng.',
+    conditions:{chain:{id:'secret_seed',step:1,branch:'take',completed:false}},
+    chain:{id:'secret_seed',step:2},
+    choices:[
+      {
+        id:'plant_seed',
+        label:'Gieo trồng hạt giống',
+        effects:{months:1,log:'Ngươi gieo hạt giống vào đất linh khí.',logColor:'g'},unlock:'ee_seed_mutate',chain:{id:'secret_seed',step:2,branch:'planted'}},
+      {
+        id:'sell_seed',
+        label:'Bán hạt giống',
+        effects:{stone:+2,log:'Ngươi bán hạt giống, nhận được 2 linh thạch.',logColor:'g'},chain:{id:'secret_seed',step:2,end:true}}
+    ]
+  });
+
+  EE.register({
+    id:'ee_seed_mutate',
+    category:'plant',
+    title:'Hạt giống biến dị',
+    description:'Cây từ hạt giống bỗng nảy mầm, hoa tím rực rỡ nhưng chưa thể thu hoạch.',
+    conditions:{chain:{id:'secret_seed',step:2,branch:'planted',completed:false}},
+    chain:{id:'secret_seed',step:3},
+    choices:[
+      {
+        id:'wait_flower',
+        label:'Đợi hoa nở hoàn toàn',
+        effects:{months:2,log:'Ngươi đợi hoa nở completamente.',logColor:'g'},unlock:'ee_seed_alch',chain:{id:'secret_seed',step:3,branch:'waiting'}},
+      {
+        id:'pick_early',
+        label:'Hái sớm',
+        effects:{herb:+1,log:'Ngươi hái sớm, thu được 1 gốc linh thảo nhưng hạt giống không còn.',chain:{id:'secret_seed',step:3,end:true}}}
+    ]
+  });
+
+  EE.register({
+    id:'ee_seed_alch',
+    category:'alchemy',
+    title:'Khám phá dược tính hoa tím',
+    description:'Hoa tím từ hạt giống có dược tính lạ, có thể dùng làm nguyên liệu đan dược.',
+    conditions:{chain:{id:'secret_seed',step:3,branch:'waiting',completed:false}},
+    chain:{id:'secret_seed',step:4},
+    choices:[
+      {
+        id:'make_pill',
+        label:'Luyện đan từ hoa tím',
+        effects:{herb:-1,pill:1,alch:+1,log:'Ngươi luyện thành 1 viên đan từ hoa tím.',logColor:'y'},unlock:'ee_seed_cult',chain:{id:'secret_seed',step:4,branch:'alchemy'}},
+      {
+        id:'sell_flower',
+        label:'Bán hoa tím',
+        effects:{stone:+4,log:'Ngươi bán hoa tím, nhận được 4 linh thạch.',logColor:'g'},chain:{id:'secret_seed',step:4,end:true}}
+    ]
+  });
+
+  EE.register({
+    id:'ee_seed_cult',
+    category:'cultivation',
+    title:'Hiệu quả đặc biệt từ đan hoa tím',
+    description:'Dùng đan hoa tím hỗ trợ tu luyện, nhận hiệu quả trong thời gian giới hạn.',
+    conditions:{chain:{id:'secret_seed',step:4,branch:'alchemy',completed:false}},
+    chain:{id:'secret_seed',step:5,isEnd:true},
+    choices:[
+      {
+        id:'use_pill_cult',
+        label:'Dùng đan hỗ trợ tu luyện',
+        effects:{qiScale:12,months:1,log:'Đan hoa tím giúp tu vin tăng rõ rệt trong thời gian ngắn.',logColor:'y'}
+      },
+      {
+        id:'save_pill_cult',
+        label:'Giữ đan cho ngày sau',
+        effects:{log:'Ngươi giữ đan hoa tím cho lần sau.',chain:{id:'secret_seed',step:5,end:true}}}
+    ]
+  });
+
+  // Chain 2: Cứu tán tu → kết giao → nhận tin bí cảnh → tìm truyền thừa
+  EE.register({
+    id:'ee_rescue_friend',
+    category:'general',
+    title:'Tan tu bạn bè',
+    description:'Tu sĩ mà ngươi từng cứu đã hồi phục, hắn muốn nhận ngươi là bạn đạo.',
+    conditions:{choices:{picked:['ee_explore_rogue_cultivator.rescue']}},
+    cooldown:{turns:6,months:48},
+    weight:2,
+    chain:{id:'rescue_chain',step:2},
+    choices:[
+      {
+        id:'accept_friend',
+        label:'Chấp nhận làm bạn đạo',
+        effects:{stone:+1,log:'Tan tu bạn tặng ngươi 1 linh thạch.',logColor:'g'},unlock:'ee_rescue_secret',chain:{id:'rescue_chain',step:2,branch:'friend'}},
+      {
+        id:'decline_friend',
+        label:'Từ chối',
+        effects:{log:'Ngươi từ chối, tan tu đi đường của mình.',chain:{id:'rescue_chain',step:2,end:true}}}
+    ]
+  });
+
+  EE.register({
+    id:'ee_rescue_secret',
+    category:'explore',
+    title:'Tin tức bí cảnh',
+    description:'Bạn đạo tan tu kể cho ngươi về một bí cảnh nhỏ gần đây.',
+    conditions:{chain:{id:'rescue_chain',step:2,branch:'friend',completed:false}},
+    chain:{id:'rescue_chain',step:3},
+    choices:[
+      {
+        id:'go_secret',
+        label:'Đi theo bạn đến bí cảnh',
+        effects:{months:2,stone:+2,log:'Cùng bạn đạo tìm được một ít linh thạch trong bí cảnh.',logColor:'g'},unlock:'ee_rescue_legacy',chain:{id:'rescue_chain',step:3,branch:'went'}},
+      {
+        id:'stay_secret',
+        label:'Không đi',
+        effects:{log:'Ngươi không đi theo bạn đạo.',chain:{id:'rescue_chain',step:3,end:true}}}
+    ]
+  });
+
+  EE.register({
+    id:'ee_rescue_legacy',
+    category:'general',
+    title:'Truyền thừa của tiền bối',
+    description:'Trong bí cảnh, ngươi tìm thấy một bí kíp ghi chép kinh nghiệm tu hành của tiền bối.',
+    conditions:{chain:{id:'rescue_chain',step:3,branch:'went',completed:false}},
+    chain:{id:'rescue_chain',step:4,isEnd:true},
+    choices:[
+      {
+        id:'learn_legacy',
+        label:'Học tập truyền thừa',
+        effects:{months:3,mult:0.02,qiScale:8,log:'Truyền thừa giúp tốc độ tu luyện vĩnh viễn tăng 2%.',logColor:'y'}
+      },
+      {
+        id:'sell_legacy',
+        label:'Bán bí kíp',
+        effects:{stone:+5,log:'Ngươi bán bí kíp, nhận được 5 linh thạch.',logColor:'g'}}
+    ]
+  });
+
 })(typeof window!=='undefined'?window:globalThis);
