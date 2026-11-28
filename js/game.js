@@ -1,6 +1,6 @@
 ﻿// ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
 const KEY="tutien_save_v2";
-const APP_VERSION="v1.0.0";
+const APP_VERSION="v2.0.0";
 let S,auto=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -165,7 +165,7 @@ function render(){
       box.innerHTML='';EventEngine.getChoicesFor(eeEv,S).forEach(c=>{const b=document.createElement('button');b.textContent=c.label;b.disabled=!c.enabled;b.onclick=()=>{EventEngine.choose(S,c.id);if(!S.dead&&age()>=S.life)die();render();save();startAuto()};box.appendChild(b)});
     }
   }
-  $("roll").hidden=!SAVED;
+  $("roll").hidden=!S.rolling;
   $("rCont").hidden=!SAVED||SAVED.dead;
   $("rGen").textContent=S.gen;$("rN").textContent=S.rolls;
   $("rRoot").textContent=S.rolled?S.root:"Linh căn chưa xác định";$("rTal").textContent=S.rolled?"Thể chất: "+S.tname:"Thể chất chưa xác định";
