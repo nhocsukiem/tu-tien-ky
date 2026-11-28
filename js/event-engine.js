@@ -12,7 +12,7 @@
         if(/[?&]events=legacy(?:&|$)/.test(location.search))return false;
       }
     }catch(e){}
-    return false;
+    return true;
   })();
 
   let enabled=DEFAULT_ENABLED;
@@ -487,11 +487,21 @@
 
   function selectNextEvent(s){
     const ee=ensureState(s);
+    const deferred=[];
+    let chosen=null;
     while(ee.queue.length>0){
       const qid=ee.queue.shift();
       const qev=registry.get(qid);
-      if(qev&&isEventEligible(qev,s))return qev;
+      if(!qev)continue;
+      if(qev.chain&&qev.chain.id){
+        const cst=ee.chains&&ee.chains[qev.chain.id];
+        if(cst&&(cst.ended||(!qev.chain.allowRepeat&&Array.isArray(cst.visited)&&cst.visited.indexOf(qev.id)>=0)))continue;
+      }
+      if(isEventEligible(qev,s)){chosen=qev;break}
+      if(deferred.indexOf(qid)<0)deferred.push(qid);
     }
+    if(deferred.length)ee.queue=deferred.concat(ee.queue);
+    if(chosen)return chosen;
     const candidates=[];
     for(const ev of registry.values()){
       if(ev.chain&&!ev.chain.isStart&&ev.chain.step>1)continue;

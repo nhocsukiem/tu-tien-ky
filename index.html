@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/bag.css">
 </head>
 <body>
+<div class="ver-badge" id="verBadge" aria-label="Phiên bản">v1.0.0</div>
 <div id="bag" hidden><div class="card"><div class="bagh">🎒 Túi Trữ Vật</div><div id="bagl"></div><button class="close main" onclick="closeBag()">Đóng túi</button></div></div>
 <div id="cf" hidden><div class="card"><div id="cft"></div><div class="acts"><button class="seal" id="cfy">Đồng ý</button><button id="cfn">Hủy</button></div></div></div>
 <div id="fx" hidden><div class="fxbox"><div id="fxart"></div><div id="fxcap"></div><div id="fxres" hidden><img id="fxim" alt="Kết quả"><div id="fxt"></div><div id="fxl"></div><button class="main" id="fxok">Thu nhận</button></div></div></div>
@@ -21,6 +22,8 @@
 <div class="acts" id="evO"></div></div>
 </div>
 <div id="roll" hidden>
+<div class="roll-card">
+<div class="roll-title">Tu Tiên Ký</div>
 <div class="sub">Kiếp thứ <span id="rGen"></span><span id="rN" hidden></span></div>
 <button id="rCont" hidden></button>
 <input id="nameIn" maxlength="20" placeholder="Đặt tên nhân vật (bắt buộc)" autocomplete="off">
@@ -28,17 +31,24 @@
 <div class="root" id="rTal"></div>
 <div class="sub" id="rMult"></div>
 <div class="acts">
-
 <button id="rAuto">Tự động roll</button>
 <button class="main" id="rGo">Bắt đầu tu tiên</button>
 </div>
 <div class="sub">Mỗi kiếp chỉ được chọn một lần. Muốn chọn lại, ngươi phải chết và chuyển thế.</div>
-<div class="sub" style="margin-top:14px">Tác giả: nhocsukiem. Góp ý: Trinh Dat.</div>
+<div class="sub" style="margin-top:10px">Tác giả: nhocsukiem. Góp ý: Trinh Dat.</div>
+</div>
 </div>
 <main>
-<section class="hero">
-<div class="sub" id="pname" style="font-size:17px;font-weight:700;margin-bottom:8px"></div>
-<div class="ring" id="ring"><div><div class="realm" id="realm"></div><div class="sub" id="qi"></div></div></div>
+<header class="journal-head">
+  <span class="seal-mark">Đạo Ký</span>
+  <h1>Tu Tiên Ký</h1>
+  <div class="divider"><span></span></div>
+</header>
+<div class="layout-grid">
+<div class="col-left">
+<section class="hero card-surface">
+<div class="pname" id="pname"></div>
+<div class="ring" id="ring"><div><div class="realm" id="realm"></div><div class="stage" id="stage"></div><div class="sub" id="qi"></div></div></div>
 <div class="root" id="root"></div>
 </section>
 <div class="stats">
@@ -46,16 +56,19 @@
 <div class="stat"><b id="stone"></b><span>Linh thạch</span></div>
 <div class="stat"><b id="legacy"></b><span>Đạo duyên (kiếp <span id="gen"></span>)</span></div>
 </div>
-<div class="life" title="Thọ nguyên"><i id="lifebar"></i></div>
-<div class="sub" id="inv" style="margin:-6px 0 12px"></div>
+<div class="life-wrap"><div class="life-label"><span>Thọ nguyên</span></div><div class="life" title="Thọ nguyên"><i id="lifebar"></i></div></div>
+<div class="inv-bar" id="inv"></div>
 <button id="bBag" class="bag-btn" onclick="openBag()">🎒 Túi trữ vật</button>
+<div class="section-cap">Nhật ký tu hành</div>
 <div id="log"></div>
+</div>
+<div class="col-right">
+<div class="section-cap">Hành động &amp; Tu luyện</div>
 <div class="acts">
 <button class="main" id="bCult">Tu luyện (1 tháng)</button>
 <button id="bYear">Bế quan (1 năm)</button>
 <button id="bYear10" hidden>Bế quan (10 năm)</button>
 <button id="bExp">Thám hiểm (3 tháng)</button>
-
 <button id="bStone">Dùng linh thạch hộ pháp</button>
 <button id="bPlant">Thúc linh thảo bằng bình</button>
 <button id="bAlch">Luyện Tụ Linh Đan (3 linh thảo, tăng tu vi)</button>
@@ -65,9 +78,10 @@
 <button class="seal" id="bBreak" style="grid-column:1/-1">Đột phá</button>
 <div class="sub" id="brkHint" style="grid-column:1/-1;margin:-2px 0 4px"></div>
 </div>
-
 <div class="foot"><span>Mỗi điểm đạo duyên tăng 5% tốc độ tu luyện ở kiếp sau.</span><button id="bReset">Chơi lại từ đầu</button></div>
-<div class="sub" style="margin-top:16px;text-align:center">Tác giả: nhocsukiem. Góp ý: Trinh Dat.</div>
+<div class="sub" style="margin-top:10px;text-align:center">Tác giả: nhocsukiem. Góp ý: Trinh Dat.</div>
+</div>
+</div>
 </main>
 <script src="js/character.js"></script>
 <script src="js/events.js"></script>

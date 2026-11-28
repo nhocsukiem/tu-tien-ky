@@ -1,5 +1,6 @@
 ﻿// ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
 const KEY="tutien_save_v2";
+const APP_VERSION="v1.0.0";
 let S,auto=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -157,6 +158,18 @@ function render(){
   $("rAuto").disabled=S.rolled;
   $("rGo").disabled=!S.rolled||!$("nameIn").value.trim();
   $("realm").textContent=REALMS[S.realm];
+  if($("stage")){
+    let stTxt="";
+    if(typeof EventEngine!=='undefined'&&EventEngine.getCultivationRank){
+      const rk=EventEngine.getCultivationRank(S);
+      if(rk.realm===0)stTxt="Tầng "+rk.layer;
+      else if(rk.stage===1)stTxt="Sơ kỳ";
+      else if(rk.stage===2)stTxt="Trung kỳ";
+      else if(rk.stage===3)stTxt="Hậu kỳ";
+    }
+    $("stage").textContent=stTxt;
+    $("stage").hidden=!stTxt;
+  }
   $("qi").textContent=S.realm<TOP?"Tu vi "+Math.floor(S.qi).toLocaleString("vi-VN")+" / "+max.toLocaleString("vi-VN"):"Đã phi thăng";
   $("ring").style.setProperty("--p",S.realm<TOP?Math.min(100,S.qi/max*100):100);
   $("pname").textContent=S.name||"";
@@ -178,7 +191,11 @@ function render(){
   $("bExp").disabled=dead;
   $("bPlant").disabled=dead;
   $("bAlch").disabled=dead||S.herb<3;
-  $("inv").textContent="Linh thảo: "+S.herb+(S.herb?" ("+QN[Math.round(avgQ())]+")":"")+", Tụ Linh Đan: "+S.pill+", Hồi Thương Đan: "+S.heal+", kinh nghiệm luyện đan: "+S.alch+", thương thế: "+["không","nhẹ","nặng"][S.hurt||0];
+  $("inv").innerHTML='<span class="inv-chip">Linh thảo <b>'+S.herb+'</b>'+(S.herb?' <em>('+QN[Math.round(avgQ())]+')</em>':'')+'</span>'
+    +'<span class="inv-chip">Tụ Linh Đan <b>'+S.pill+'</b></span>'
+    +'<span class="inv-chip">Hồi Thương Đan <b>'+S.heal+'</b></span>'
+    +'<span class="inv-chip">Luyện đan <b>'+S.alch+'</b></span>'
+    +'<span class="inv-chip'+(S.hurt?' hurt':'')+'">Thương thế <b>'+["không","nhẹ","nặng"][S.hurt||0]+'</b></span>';
   $("bAlchH").disabled=dead||S.herb<3;
   $("bAlchB").hidden=S.realm>=TOP;
   $("bAlchB").disabled=dead||S.realm>=TOP||S.herb<bdHerbs();
@@ -235,7 +252,8 @@ if(typeof EventEngine!=='undefined')EventEngine.ensureState(S);
 let SAVED=(()=>{try{const v=load();return v&&typeof v.m==='number'&&v.root&&v.name&&v.rolls!==undefined&&v.heal!==undefined&&v.pill!==undefined&&v.herb!==undefined&&typeof v.life==='number'&&v.realm>=0&&v.realm<=TOP&&!v.rolling?v:null}catch(e){return null}})();
 if(SAVED)$("rCont").textContent='Tiếp tục: '+SAVED.name+' ('+REALMS[SAVED.realm]+', '+Math.floor(SAVED.m/12)+' tuổi'+(SAVED.dead?', đã hết kiếp':'')+')';
 if(S.name)$("nameIn").value=S.name;
+if($("verBadge"))$("verBadge").textContent=APP_VERSION;
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
 save();
-setTimeout(startAuto,0);
+if(!(typeof EventEngine!=='undefined'&&EventEngine.isEnabled()&&EventEngine.hasPending(S)))setTimeout(startAuto,0);
 render();
