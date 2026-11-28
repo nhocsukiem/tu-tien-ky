@@ -11,6 +11,8 @@ function load(){
     const v=localStorage.getItem(KEY);if(!v)return null;
     const o=JSON.parse(v);if(!sane(o))return null;
     const s=Object.assign(newLife(o.legacy||0,o.gen||1),o);
+    // Lưu game cũ có thể không có trường rolling (newLife mặc định true) -> coi là đã qua màn hình roll.
+    if(!('rolling'in o))s.rolling=false;
     if(!s.bdp||typeof s.bdp!=='object')s.bdp={};
     if(s.realm<TOP)s.qi=Math.min(s.qi,24*Math.pow(3,s.realm)*NEEDT[s.realm]);
     if(s.ev!=null&&!(s.ev>=0&&s.ev<EV.length))s.ev=null;
@@ -164,7 +166,7 @@ function render(){
     }
   }
   $("roll").hidden=!S.rolling;
-  $("rCont").hidden=!(SAVED&&!SAVED.dead&&S.rolling&&!S.rolled);
+  $("rCont").hidden=!SAVED||SAVED.dead||!S.rolling;
   $("rGen").textContent=S.gen;$("rN").textContent=S.rolls;
   $("rRoot").textContent=S.rolled?S.root:"Linh căn chưa xác định";$("rTal").textContent=S.rolled?"Thể chất: "+S.tname:"Thể chất chưa xác định";
   $("rMult").textContent=S.rolled?"Tốc độ tu luyện x"+S.mult+(NOTE[S.tname]?". "+NOTE[S.tname]:"")+(S.tl?" Kết Đan không có bình cảnh.":""):"Hãy chọn linh căn và thể chất của ngươi.";
