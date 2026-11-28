@@ -260,7 +260,7 @@ $("bAlchH").onclick=()=>{alchemy("heal");render();save()};
 $("bAlchB").onclick=()=>{alchemy("bd");render();save()};
 $("bStone").onclick=()=>{useStone();render();save()};
 $("bBreak").onclick=()=>{if(S.dead)reborn();else if(!tribuOn&&canBreak()){tribuOn=true;stopAuto();tribulation()}};
-$("bReset").onclick=()=>{if(!resetArm){resetArm=true;$("bReset").textContent="Bấm lần nữa để xác nhận";setTimeout(()=>{resetArm=false;$("bReset").textContent="Chơi lại từ đầu"},3000);return}resetArm=false;$("bReset").textContent="Chơi lại từ đầu";stopAuto();stopRoll();S=newLife(0,1);render();save()};
+$("bReset").onclick=()=>{if(!resetArm){resetArm=true;$("bReset").textContent="Bấm lần nữa để xác nhận";setTimeout(()=>{resetArm=false;$("bReset").textContent="Chơi lại từ đầu"},3000);return}resetArm=false;$("bReset").textContent="Chơi lại từ đầu";stopAuto();stopRoll();localStorage.removeItem(KEY);SAVED=null;S=newLife(0,1);render();};
 S=load();
 if(!S||!S.root||S.rolls===undefined){S=newLife(0,1)}
 if(typeof EventEngine!=='undefined')EventEngine.ensureState(S);
