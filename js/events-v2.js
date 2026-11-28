@@ -205,4 +205,60 @@
       }
     ]
   });
+
+  // 5. Luyện Khí layer-gated event (tầng 5 trở lên)
+  EE.register({
+    id:'ee_lk_foundation',
+    category:'cultivation',
+    title:'Linh khí trong đan điền đã bắt đầu ngưng tụ thành xoáy nhỏ, thích hợp để củng cố căn cơ Luyện Khí.',
+    conditions:{cultivation:{realm:0,layer:{min:5,max:13}}},
+    cooldown:{turns:5,months:24},
+    weight:1,
+    choices:[
+      {
+        id:'compress_qi',
+        label:'Nén linh khí củng cố kinh mạch (mất 2 tháng)',
+        effects:{months:2,qiScale:6,log:'Kinh mạch thêm vững chắc, linh khí vận chuyển thông suốt.',logColor:'g'}
+      },
+      {
+        id:'skip_compress',
+        label:'Giữ nhịp tu luyện bình thường',
+        effects:{log:'Ngươi tiếp tục tu luyện theo nhịp cũ.'}
+      }
+    ]
+  });
+
+  // 6. Kim Đan alias + Trúc Cơ/Kim Đan stage + aptitude beyondLimit event
+  EE.register({
+    id:'ee_dan_dao_reflection',
+    category:'comprehension',
+    title:'Đạo tâm soi chiếu năm tháng tu hành, ngươi cảm nhận rõ dấu ấn của căn cơ và thời gian trên con đường đại đạo.',
+    conditions:{
+      or:[
+        {cultivation:{min:{realm:'Kim Đan',stage:'mid'}}},
+        {agePace:{beyondLimit:true}}
+      ]
+    },
+    cooldown:{turns:6,months:60},
+    weight:1,
+    choices:[
+      {
+        id:'reflect_beyond',
+        label:'Nhớ lại cơ duyên nghịch thiên cải mệnh (chỉ dành cho Phế vật vượt giới hạn)',
+        conditions:{and:[{aptitude:'poor'},{agePace:{beyondLimit:true}}]},
+        effects:{qiScale:10,log:'Dù mang tạp linh căn, ngươi vẫn bước qua giới hạn thường nhân, đạo tâm càng thêm kiên định.',logColor:'y'}
+      },
+      {
+        id:'temper_core',
+        label:'Ôn dưỡng Kim Đan (từ Kim Đan trung kỳ trở lên)',
+        conditions:{cultivation:{min:{realm:'Kim Đan',stage:'mid'}}},
+        effects:{qiScale:8,stone:2,noBonus:true,log:'Đan nguyên tròn đầy, linh khí xung quanh tự động tụ về.',logColor:'y'}
+      },
+      {
+        id:'keep_humble',
+        label:'Thu tâm dưỡng thần, không chấp vào danh tướng',
+        effects:{qiScale:3,log:'Tâm cảnh bình hòa, đạo lộ thêm phần vững vàng.'}
+      }
+    ]
+  });
 })(typeof window!=='undefined'?window:globalThis);

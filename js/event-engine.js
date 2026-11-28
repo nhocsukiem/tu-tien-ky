@@ -127,6 +127,201 @@
     return Math.floor((s.m||0)/12);
   }
 
+  const REALM_ALIASES={
+    'luyện khí':0,'luyen khi':0,
+    'trúc cơ':1,'truc co':1,
+    'kết đan':2,'ket dan':2,'kim đan':2,'kim dan':2,
+    'nguyên anh':3,'nguyen anh':3,
+    'hóa thần':4,'hoa than':4,
+    'luyện hư':5,'luyen hu':5,
+    'hợp thể':6,'hop the':6,
+    'đại thừa':7,'dai thua':7,
+    'độ kiếp':8,'do kiep':8,
+    'phi thăng':9,'phi thang':9
+  };
+
+  const STAGE_ALIASES={
+    1:1,'early':1,'sơ kỳ':1,'so ky':1,
+    2:2,'mid':2,'middle':2,'trung kỳ':2,'trung ky':2,
+    3:3,'late':3,'hậu kỳ':3,'hau ky':3
+  };
+
+  // Read-only reference age milestones (never modifies age, lifespan, cultivation speed, or breakthrough).
+  const AGE_MILESTONES={
+    qi:[
+      {genius:10,normal:12,poor:15},
+      {genius:10.5,normal:14,poor:20},
+      {genius:11,normal:16,poor:27},
+      {genius:11.5,normal:19,poor:36},
+      {genius:12,normal:22,poor:48},
+      {genius:12.5,normal:25,poor:62},
+      {genius:13,normal:29,poor:78},
+      {genius:13.5,normal:33,poor:95},
+      {genius:14,normal:38,poor:{min:110}},
+      {genius:15,normal:43,poor:null},
+      {genius:16,normal:48,poor:null},
+      {genius:17,normal:53,poor:null},
+      {genius:18,normal:58,poor:null}
+    ],
+    stages:{
+      1:{genius:[19,23,28],normal:[60,80,105]},
+      2:{genius:[35,55,80],normal:[130,185,250]},
+      3:{genius:[100,150,210],normal:[320,460,620]},
+      4:{genius:[280,430,620],normal:[800,1250,1800]},
+      5:{genius:[800,1150,1550],normal:[2400,3700,5200]},
+      6:{genius:[2000,2800,3700],normal:[6800,10500,15000]},
+      7:{genius:[4500,6200,8200],normal:[19500,26500,35000]},
+      8:{genius:[10000,12800,15500],normal:[43000,58000,75000]}
+    }
+  };
+
+  function normalizeRealm(r){
+    if(typeof r==='number'&&Number.isFinite(r))return Math.floor(r);
+    if(typeof r==='string'){
+      const k=r.trim().toLowerCase();
+      if(k in REALM_ALIASES)return REALM_ALIASES[k];
+      if(typeof REALMS!=='undefined'&&Array.isArray(REALMS)){
+        const idx=REALMS.findIndex(x=>String(x).toLowerCase()===k);
+        if(idx>=0)return idx;
+      }
+    }
+    return null;
+  }
+
+  function normalizeStage(st){
+    if(st===undefined||st===null)return null;
+    const key=typeof st==='string'?st.trim().toLowerCase():st;
+    return (key in STAGE_ALIASES)?STAGE_ALIASES[key]:null;
+  }
+
+  function getCultivationRank(s){
+    const r=Math.max(0,Math.floor((s&&s.realm)||0));
+    const max=Math.max(1,getNeed(s));
+    const pct=Math.max(0,Math.min(1,((s&&s.qi)||0)/max));
+    const top=(typeof TOP!=='undefined')?TOP:9;
+    if(r===0){
+      const layer=Math.min(13,Math.floor(pct*13)+1);
+      return {realm:0,layer:layer,stage:null,sub:layer,qiPct:pct};
+    }
+    if(r<top){
+      const stage=pct<(1/3)?1:(pct<(2/3)?2:3);
+      return {realm:r,layer:null,stage:stage,sub:stage,qiPct:pct};
+    }
+    return {realm:r,layer:null,stage:null,sub:1,qiPct:1};
+  }
+
+  // Uses original S.root for the current life; never derives or recalculates from S.mult.
+  function getAptitudeGroup(s){
+    const root=String((s&&s.root)||'');
+    if(root.indexOf('Ngụy linh căn')>=0)return 'poor';
+    if(root.indexOf('Chân linh căn')>=0)return 'normal';
+    if(root.indexOf('Biến dị linh căn')>=0||root.indexOf('Thiên linh căn')>=0)return 'genius';
+    return 'normal';
+  }
+
+  function getAgeMilestone(s){
+    const rank=getCultivationRank(s);
+    const apt=getAptitudeGroup(s);
+    const top=(typeof TOP!=='undefined')?TOP:9;
+    if(rank.realm>=top){
+      return {kind:'ascended',beyondLimit:apt==='poor',aptitude:apt,rank:rank};
+    }
+    if(rank.realm===0){
+      const row=AGE_MILESTONES.qi[rank.layer-1];
+      const val=row?row[apt]:null;
+      if(val===null)return {kind:'unreachable',beyondLimit:true,aptitude:apt,rank:rank};
+      if(typeof val==='object'&&val.min!==undefined)return {kind:'min',minAge:val.min,beyondLimit:false,aptitude:apt,rank:rank};
+      return {kind:'exact',targetAge:val,beyondLimit:false,aptitude:apt,rank:rank};
+    }
+    if(apt==='poor'){
+      return {kind:'unreachable',beyondLimit:true,aptitude:apt,rank:rank};
+    }
+    const stRow=AGE_MILESTONES.stages[rank.realm];
+    const arr=stRow?stRow[apt]:null;
+    const val=arr?arr[rank.stage-1]:null;
+    if(val===null||val===undefined)return {kind:'unreachable',beyondLimit:true,aptitude:apt,rank:rank};
+    return {kind:'exact',targetAge:val,beyondLimit:false,aptitude:apt,rank:rank};
+  }
+
+  function compareRankPoint(pt,rank){
+    const r=normalizeRealm(pt.realm);
+    if(r===null)return 0;
+    let sub=1;
+    if(r===0)sub=Number.isFinite(pt.layer)?pt.layer:1;
+    else if(pt.stage!==undefined)sub=normalizeStage(pt.stage)||1;
+    if(rank.realm!==r)return rank.realm-r;
+    return rank.sub-sub;
+  }
+
+  function evalCultivationCond(rule,s){
+    if(!rule||typeof rule!=='object')return true;
+    const rank=getCultivationRank(s);
+    if(rule.realm!==undefined){
+      if(typeof rule.realm==='number'||typeof rule.realm==='string'){
+        const want=normalizeRealm(rule.realm);
+        if(want===null||rank.realm!==want)return false;
+      }else if(typeof rule.realm==='object'){
+        const rRule={};
+        if(rule.realm.eq!==undefined)rRule.eq=normalizeRealm(rule.realm.eq);
+        if(rule.realm.min!==undefined)rRule.min=normalizeRealm(rule.realm.min);
+        if(rule.realm.max!==undefined)rRule.max=normalizeRealm(rule.realm.max);
+        if(!evalNumRange(rank.realm,rRule))return false;
+      }
+    }
+    if(rule.layer!==undefined){
+      if(rank.realm!==0||rank.layer===null)return false;
+      if(!evalNumRange(rank.layer,rule.layer))return false;
+    }
+    if(rule.stage!==undefined){
+      if(rank.stage===null)return false;
+      if(Array.isArray(rule.stage)){
+        if(!rule.stage.some(st=>normalizeStage(st)===rank.stage))return false;
+      }else if(typeof rule.stage==='object'){
+        const sRule={};
+        if(rule.stage.eq!==undefined)sRule.eq=normalizeStage(rule.stage.eq);
+        if(rule.stage.min!==undefined)sRule.min=normalizeStage(rule.stage.min);
+        if(rule.stage.max!==undefined)sRule.max=normalizeStage(rule.stage.max);
+        if(!evalNumRange(rank.stage,sRule))return false;
+      }else{
+        if(rank.stage!==normalizeStage(rule.stage))return false;
+      }
+    }
+    if(rule.qiPct!==undefined&&!evalNumRange(rank.qiPct,rule.qiPct))return false;
+    if(rule.min&&compareRankPoint(rule.min,rank)<0)return false;
+    if(rule.max&&compareRankPoint(rule.max,rank)>0)return false;
+    return true;
+  }
+
+  function evalAgePace(rule,s){
+    if(!rule||typeof rule!=='object')return true;
+    const ms=getAgeMilestone(s);
+    const curAge=(s.m||0)/12;
+    if(rule.beyondLimit!==undefined&&!!ms.beyondLimit!==!!rule.beyondLimit)return false;
+    if(rule.status!==undefined){
+      let status='on_track';
+      if(ms.beyondLimit)status='beyond_limit';
+      else if(ms.kind==='min')status=curAge<ms.minAge?'ahead':'on_track';
+      else if(ms.kind==='exact'){
+        if(curAge<ms.targetAge-1)status='ahead';
+        else if(curAge>ms.targetAge+1)status='behind';
+        else status='on_track';
+      }
+      if(Array.isArray(rule.status)){if(rule.status.indexOf(status)<0)return false}
+      else if(rule.status!==status)return false;
+    }
+    if(rule.aheadBy!==undefined){
+      if(ms.kind!=='exact')return false;
+      const diff=ms.targetAge-curAge;
+      if(diff<=0||!evalNumRange(diff,rule.aheadBy))return false;
+    }
+    if(rule.behindBy!==undefined){
+      if(ms.kind!=='exact')return false;
+      const diff=curAge-ms.targetAge;
+      if(diff<=0||!evalNumRange(diff,rule.behindBy))return false;
+    }
+    return true;
+  }
+
   function evalNumRange(val,rule){
     if(typeof rule==='number')return val===rule;
     if(!rule||typeof rule!=='object')return true;
@@ -148,7 +343,24 @@
     if(Array.isArray(cond.or)&&!cond.or.some(c=>evalCondition(c,s,ee)))return false;
     if(cond.not&&evalCondition(cond.not,s,ee))return false;
 
-    if(cond.realm!==undefined&&!evalNumRange(s.realm||0,cond.realm))return false;
+    if(cond.realm!==undefined){
+      if(typeof cond.realm==='string'){
+        const want=normalizeRealm(cond.realm);
+        if(want===null||(s.realm||0)!==want)return false;
+      }else if(!evalNumRange(s.realm||0,cond.realm))return false;
+    }
+
+    if(cond.cultivation!==undefined&&!evalCultivationCond(cond.cultivation,s))return false;
+
+    if(cond.aptitude!==undefined){
+      const apt=getAptitudeGroup(s);
+      if(Array.isArray(cond.aptitude)){if(cond.aptitude.indexOf(apt)<0)return false}
+      else if(cond.aptitude!==apt)return false;
+    }
+
+    if(cond.age!==undefined&&!evalNumRange(getAge(s),cond.age))return false;
+
+    if(cond.agePace!==undefined&&!evalAgePace(cond.agePace,s))return false;
 
     if(cond.qiPct!==undefined){
       const max=Math.max(1,getNeed(s));
@@ -467,6 +679,10 @@
     hasPending,
     clearPending,
     evalCondition,
+    getCultivationRank,
+    getAptitudeGroup,
+    getAgeMilestone,
+    normalizeRealm,
     isEventEligible,
     selectNextEvent,
     trigger,
