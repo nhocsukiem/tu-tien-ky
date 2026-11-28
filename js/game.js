@@ -13,13 +13,14 @@ function load(){
     if(!s.bdp||typeof s.bdp!=='object')s.bdp={};
     if(s.realm<TOP)s.qi=Math.min(s.qi,24*Math.pow(3,s.realm)*NEEDT[s.realm]);
     if(s.ev!=null&&!(s.ev>=0&&s.ev<EV.length))s.ev=null;
+    if(typeof EventEngine!=='undefined')EventEngine.ensureState(s);
     return s;
   }catch(e){return null}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function say(t,c){S.log.unshift({t:t,c:c||""});S.log=S.log.slice(0,40)}
 function advance(months){
-  S.m+=months;if(S.hurt>0){S.hm=(S.hm||0)+months*(S.tname==='Tự Trị Chi Thể'?2:1);if(S.hm>=(S.hurt==2?60:36)){S.hurt--;S.hm=0;say('Thương thế đã thuyên giảm theo thời gian.','g')}}S.evT=(S.evT===undefined?nextEv():S.evT)-months;S.pT=(S.pT===undefined?nextP():S.pT)-months;if(S.pT<=0&&age()<S.life){S.pT=nextP();passive()}if(age()<S.life&&S.ev==null&&S.evT<=0)raiseEvent();
+  S.m+=months;if(S.hurt>0){S.hm=(S.hm||0)+months*(S.tname==='Tự Trị Chi Thể'?2:1);if(S.hm>=(S.hurt==2?60:36)){S.hurt--;S.hm=0;say('Thương thế đã thuyên giảm theo thời gian.','g')}}S.evT=(S.evT===undefined?nextEv():S.evT)-months;S.pT=(S.pT===undefined?nextP():S.pT)-months;if(S.pT<=0&&age()<S.life){S.pT=nextP();passive()}if(age()<S.life&&S.ev==null&&!(typeof EventEngine!=='undefined'&&EventEngine.hasPending(S))&&S.evT<=0){if(typeof EventEngine!=='undefined'&&EventEngine.isEnabled())EventEngine.trigger(S);else raiseEvent()}
   if(age()>=S.life)die();
 }
 function die(msg){S.ev=null;
@@ -48,7 +49,8 @@ function cult(months){
 }
 function explore(){
   if(S.dead)return;
-  if(S.ev==null&&Math.random()<.5)raiseEvent();else{const s0=S.stone;EVENTS[rnd(EVENTS.length)]();stoneBonus(s0)}
+  const noEv=S.ev==null&&!(typeof EventEngine!=='undefined'&&EventEngine.hasPending(S));
+  if(noEv&&Math.random()<.5){if(typeof EventEngine!=='undefined'&&EventEngine.isEnabled())EventEngine.trigger(S);else raiseEvent()}else{const s0=S.stone;EVENTS[rnd(EVENTS.length)]();stoneBonus(s0)}
   advance(3);
 }
 function useStone(){
@@ -130,10 +132,22 @@ function toggleAuto(){
 }
 function render(){
   const dead=S.dead,max=S.realm<TOP?need():1;
-  const hasEv=S.ev!=null&&!S.dead;
+  const eeEv=(typeof EventEngine!=='undefined'&&EventEngine.isEnabled()&&EventEngine.hasPending(S))?EventEngine.get(S.ee.pending):null;
+  const hasLeg=S.ev!=null&&!S.dead;
+  const hasEv=(hasLeg||!!eeEv)&&!S.dead;
   $("ev").hidden=!hasEv;
-  if(hasEv){const e=EV[S.ev];$("evT").textContent=e.t;
-    const im=$("evim");im.hidden=!e.img;if(e.img&&im.dataset.k!==e.img){im.src=IMG[e.img];im.dataset.k=e.img}const box=$("evO");box.innerHTML='';e.o.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o.l;b.disabled=!!(o.ok&&!o.ok());b.onclick=()=>pick(i);box.appendChild(b)})}
+  if(hasEv){
+    const im=$("evim"),box=$("evO");
+    if(hasLeg){
+      const e=EV[S.ev];$("evT").textContent=e.t;
+      im.hidden=!e.img;if(e.img&&im.dataset.k!==e.img){im.src=IMG[e.img];im.dataset.k=e.img}
+      box.innerHTML='';e.o.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o.l;b.disabled=!!(o.ok&&!o.ok());b.onclick=()=>pick(i);box.appendChild(b)});
+    }else{
+      $("evT").textContent=eeEv.title;
+      im.hidden=!eeEv.img;if(eeEv.img&&im.dataset.k!==eeEv.img){im.src=IMG[eeEv.img];im.dataset.k=eeEv.img}
+      box.innerHTML='';EventEngine.getChoicesFor(eeEv,S).forEach(c=>{const b=document.createElement('button');b.textContent=c.label;b.disabled=!c.enabled;b.onclick=()=>{EventEngine.choose(S,c.id);if(!S.dead&&age()>=S.life)die();render();save();startAuto()};box.appendChild(b)});
+    }
+  }
   $("roll").hidden=!S.rolling;
   $("rCont").hidden=!(SAVED&&!SAVED.dead&&S.rolling&&!S.rolled);
   $("rGen").textContent=S.gen;$("rN").textContent=S.rolls;
@@ -216,6 +230,7 @@ $("bBreak").onclick=()=>{if(S.dead)reborn();else if(!tribuOn&&canBreak()){tribuO
 $("bReset").onclick=()=>{if(!resetArm){resetArm=true;$("bReset").textContent="Bấm lần nữa để xác nhận";setTimeout(()=>{resetArm=false;$("bReset").textContent="Chơi lại từ đầu"},3000);return}resetArm=false;$("bReset").textContent="Chơi lại từ đầu";stopAuto();stopRoll();S=newLife(0,1);render();save()};
 S=load();
 if(!S||!S.root||S.rolls===undefined){S=newLife(0,1)}
+if(typeof EventEngine!=='undefined')EventEngine.ensureState(S);
 // Bản lưu gần nhất (nếu hợp lệ) được đưa ra làm lựa chọn 'Tiếp tục'; mặc định vẫn là bắt đầu đời mới.
 let SAVED=(()=>{try{const v=load();return v&&typeof v.m==='number'&&v.root&&v.name&&v.rolls!==undefined&&v.heal!==undefined&&v.pill!==undefined&&v.herb!==undefined&&typeof v.life==='number'&&v.realm>=0&&v.realm<=TOP&&!v.rolling?v:null}catch(e){return null}})();
 if(SAVED)$("rCont").textContent='Tiếp tục: '+SAVED.name+' ('+REALMS[SAVED.realm]+', '+Math.floor(SAVED.m/12)+' tuổi'+(SAVED.dead?', đã hết kiếp':'')+')';
