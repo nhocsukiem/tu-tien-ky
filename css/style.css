@@ -150,6 +150,24 @@ button.seal:hover:not(:disabled){filter:brightness(1.06)}
   box-shadow:0 10px 30px var(--shadow);
 }
 .roll-title{font-size:24px;font-weight:700;letter-spacing:.08em;color:var(--jade-deep)}
+
+/* Save Slot — always visible on the initial/rebirth screen */
+.save-slot{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:20px 16px;margin:0 auto 12px;max-width:420px;width:100%;
+  background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+  text-align:center;cursor:pointer;transition:all .2s ease;
+}
+.save-slot:hover{border-color:var(--jade);background:var(--panel)}
+.save-slot-icon{font-size:44px;line-height:1}
+.save-slot-title{font-size:18px;font-weight:700;color:var(--ink)}
+.save-slot-sub{font-size:13px;color:var(--mute)}
+.save-slot-has-save{border-color:var(--jade)}
+.save-slot-has-save:hover{border-color:var(--jade-deep)}
+.save-slot-empty{border-color:rgba(168,129,46,.35);border-style:dashed}
+.save-slot-empty:hover{border-color:var(--gold);background:rgba(168,129,46,.06)}
+.save-slot-disabled{opacity:.55;pointer-events:none;cursor:not-allowed}
+.save-slot-disabled:hover{border-color:rgba(168,129,46,.35);background:var(--panel2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .roll-title{color:var(--gold)}}
 #roll .big{font-size:26px;font-weight:700;color:var(--ink)}
 #nameIn{

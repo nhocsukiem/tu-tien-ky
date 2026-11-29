@@ -166,7 +166,16 @@ function render(){
     }
   }
   $("roll").hidden=!S.rolling;
-  $("rCont").hidden=!SAVED||SAVED.dead;
+  $("rCont").hidden=!!(SAVED&&SAVED.dead);
+  if(SAVED&&!SAVED.dead){
+    $("rCont").className="save-slot save-slot-has-save";
+    $("rCont").disabled=false;
+    $("rCont").innerHTML='<div class="save-slot-title">Tiếp tục: '+SAVED.name+'</div><div class="save-slot-sub">'+REALMS[SAVED.realm]+', '+Math.floor(SAVED.m/12)+' tuổi'+(SAVED.dead?', đã hết kiếp':'')+'</div>';
+  }else{
+    $("rCont").className="save-slot save-slot-empty save-slot-disabled";
+    $("rCont").disabled=true;
+    $("rCont").innerHTML='<div class="save-slot-icon">📜</div><div class="save-slot-title">Trống</div><div class="save-slot-sub">Chưa có lưu game</div>';
+  }
   $("rGen").textContent=S.gen;$("rN").textContent=S.rolls;
   $("rRoot").textContent=S.rolled?S.root:"Linh căn chưa xác định";$("rTal").textContent=S.rolled?"Thể chất: "+S.tname:"Thể chất chưa xác định";
   $("rMult").textContent=S.rolled?"Tốc độ tu luyện x"+S.mult+(NOTE[S.tname]?". "+NOTE[S.tname]:"")+(S.tl?" Kết Đan không có bình cảnh.":""):"Hãy chọn linh căn và thể chất của ngươi.";
@@ -251,7 +260,26 @@ $("bExp").onclick=()=>thamhiem();
 $("bPlant").onclick=()=>{plant();render();save()};
 $("rAuto").onclick=toggleRoll;
 $("rGo").onclick=startLife;
-$("rCont").onclick=()=>{if(!SAVED)return;S=SAVED;SAVED=null;S.rolling=false;S.deathShown=false;stopRoll();fxBusy=false;render();save();startAuto();if(S.dead)deathCard()};
+$("rCont").onclick=()=>{
+  if($("rCont").disabled)return;
+  if(SAVED&&!SAVED.dead){
+    // Merge SAVED with defaults (như load() làm)
+    const loaded=Object.assign(newLife(SAVED.legacy||0,SAVED.gen||1),SAVED);
+    if(!loaded.bdp||typeof loaded.bdp!=='object')loaded.bdp={};
+    if(loaded.realm<TOP)loaded.qi=Math.min(loaded.qi,24*Math.pow(3,loaded.realm)*NEEDT[loaded.realm]);
+    if(loaded.ev!=null&&!(loaded.ev>=0&&loaded.ev<EV.length))loaded.ev=null;
+    if(typeof EventEngine!=='undefined')EventEngine.ensureState(loaded);
+    S=loaded;
+    SAVED=null;
+    S.rolling=false;S.deathShown=false;stopRoll();fxBusy=false;
+    render();save();startAuto();
+    if(S.dead)deathCard()
+  }else{
+    // Không có lưu game: roll linh căn/ thể chất và focus vào ô nhập tên
+    if(!S.rolled)toggleRoll();
+    $("nameIn").focus()
+  }
+};
 $("fxok").onclick=fxClose;
 $("nameIn").oninput=render;
 $("bHealS").onclick=()=>{healStone();render();save()};
@@ -262,14 +290,16 @@ $("bStone").onclick=()=>{useStone();render();save()};
 $("bBreak").onclick=()=>{if(S.dead)reborn();else if(!tribuOn&&canBreak()){tribuOn=true;stopAuto();tribulation()}};
 $("bReset").onclick=()=>{if(!resetArm){resetArm=true;$("bReset").textContent="Bấm lần nữa để xác nhận";setTimeout(()=>{resetArm=false;$("bReset").textContent="Chơi lại từ đầu"},3000);return}resetArm=false;$("bReset").textContent="Chơi lại từ đầu";stopAuto();stopRoll();localStorage.removeItem(KEY);SAVED=null;S=newLife(0,1);render();};
 S=load();
-if(!S||!S.root||S.rolls===undefined){S=newLife(0,1)}
+if(!S||!S.root||S.rolls===undefined){
+  // Save bị hỏng / không hợp lệ: xóa khỏi bộ nhớ lưu để không giữ lại dữ liệu xấu
+  try{localStorage.removeItem(KEY)}catch(e){}
+  S=newLife(0,1)
+}
 if(typeof EventEngine!=='undefined')EventEngine.ensureState(S);
 // Bản lưu gần nhất (nếu hợp lệ) được đưa ra làm lựa chọn 'Tiếp tục'; mặc định vẫn là bắt đầu đời mới.
 let SAVED=(()=>{try{const v=load();return v&&typeof v.m==='number'&&v.root&&v.name&&v.rolls!==undefined&&v.heal!==undefined&&v.pill!==undefined&&v.herb!==undefined&&typeof v.life==='number'&&v.realm>=0&&v.realm<=TOP&&!v.rolling?v:null}catch(e){return null}})();
-if(SAVED)$("rCont").textContent='Tiếp tục: '+SAVED.name+' ('+REALMS[SAVED.realm]+', '+Math.floor(SAVED.m/12)+' tuổi'+(SAVED.dead?', đã hết kiếp':'')+')';
 if(S.name)$("nameIn").value=S.name;
 if($("verBadge"))$("verBadge").textContent=APP_VERSION;
 addEventListener("pagehide",save);document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
-save();
-if(!(typeof EventEngine!=='undefined'&&EventEngine.isEnabled()&&EventEngine.hasPending(S)))setTimeout(startAuto,0);
+if(!S.rolling&&!(typeof EventEngine!=='undefined'&&EventEngine.isEnabled()&&EventEngine.hasPending(S)))setTimeout(startAuto,0);
 render();
