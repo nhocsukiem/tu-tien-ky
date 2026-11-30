@@ -2,6 +2,9 @@
 // Muốn đổi ảnh: thay file trong thư mục img/ (giữ nguyên tên) hoặc sửa đường dẫn ở đây.
 // Ảnh có chữ đã in sẵn trên thẻ (card) thì game không hiện thêm tiêu đề.
 const IMG={
+  mysterySeed:'img/mysterySeed.png',
+  violetFlower:'img/violetFlower.png',
+  scrollFragment:'img/scrollFragment.png',
   herb:'img/linh-thao.jpg',               // linh thảo cực phẩm / biến dị
   ltTruong:'img/linh-thao-truong-thanh.jpg', // thu hoạch linh thảo thường
   ok:'img/dan-thanh-cong.jpg',            // đan cực phẩm / dị tượng

@@ -27,7 +27,7 @@ function newLife(legacy,gen){
 // Số năm cần để tu hết một cảnh giới với tốc độ x1 (tương ứng thọ nguyên: cảnh giới càng cao càng lâu).
 // Linh căn/thể chất tốt (hệ số > 1) rút ngắn thời gian này; càng lên cao thiên phú càng quyết định (số mũ tăng theo cảnh giới).
 const NEEDT=[50,120,250,500,1000,2000,4000,8000,14000,1];
-const need=()=>24*Math.pow(3,S.realm)*NEEDT[Math.min(S.realm,9)];
+const need=(state=S)=>24*Math.pow(3,state.realm)*NEEDT[Math.min(state.realm,9)];
 const gain=()=>Math.max(.5,2*Math.pow(3,S.realm)*Math.pow(S.mult,1+.12*S.realm)*Math.min(1+.05*S.legacy,10)*[1,.6,.3][S.hurt||0]);
 // Mỗi lần tu luyện (nút và tự chạy) trôi bao nhiêu tháng: Luyện Khí 1 tháng, Trúc Cơ 1 năm, Hóa Thần 5 năm, Luyện Hư trở lên 10 năm.
 const STEP=()=>S.realm<1?1:S.realm<4?12:S.realm<6?60:120;
@@ -68,4 +68,5 @@ const ptCost=()=>PTCOST[Math.min(S.realm,8)];
 const needPT=()=>S.realm>=1;                       // từ Trúc Cơ pháp trận là bắt buộc
 const bdHerbs=()=>3+2*S.realm;                     // linh thảo cho mỗi lần luyện đan đột phá
 const bdHave=()=>(S.bdp&&S.bdp[S.realm])||0;       // số đan đột phá đang có cho cảnh giới kế tiếp
-function canBreak(){return S.realm<TOP&&S.qi>=need()&&bdHave()>=1&&(!needPT()||S.boost>=1)}
+function needsInsight(s){return s.realm>=3&&s.realm<TOP&&s.insightRealm!==s.realm}
+function canBreak(){return S.realm<TOP&&!needsInsight(S)&&S.qi>=need()&&bdHave()>=1&&(!needPT()||S.boost>=1)}

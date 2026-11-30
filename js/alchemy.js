@@ -39,6 +39,7 @@ function plant(){
   S.herb+=2;S.hqs=(S.hqs||0)+q[0]+q[1];
   say('Thu hoạch '+name+' ('+QN[q[0]]+', '+QN[q[1]]+'), '+yrs.toLocaleString('vi-VN')+' năm tuổi, sau '+fmtT(t)+' thúc bằng bình nhỏ.',best>=3?'y':'g');
   advance(t);
+  finishActivity('plant');
   fxShow(plantArt(QC[best]),['Gieo hạt xuống đất...','Dịch trong bình nhỏ thấm xuống, hạt nảy mầm...','Cây vươn lên, linh khí cuồn cuộn quanh bình...','Linh thảo trưởng thành, ánh sáng lan tỏa...','Thu hoạch linh thảo!'],
     {img:best>=3?'herb':'ltTruong',card:best<3,glow:QC[best],filter:'hue-rotate('+(S.realm*35)+'deg) saturate('+(1+best*.12)+')',title:best===4?'Linh thảo biến dị xuất hiện!':'Thu hoạch thành công!',
      lines:['Linh thảo: '+name,'Tuổi cây: '+yrs.toLocaleString('vi-VN')+' năm','Phẩm chất: '+QN[q[0]]+' và '+QN[q[1]],'Số lượng nhận được: 2 gốc','Thời gian thúc: '+fmtT(t)].concat(best===4?['Dị biến: linh thảo tỏa ánh bảy sắc, dược lực khác thường.']:[])});
@@ -63,10 +64,12 @@ function alchemy(kind){
   }else{
     const boom=Math.random()<.25;
     if(boom)hurtUp(1);
+    S.alch+=1;
     say(boom?'Lò đan nổ tung, mất '+H+' linh thảo và bị thương nhẹ.':'Lửa tắt, đan không thành, mất '+H+' linh thảo.','b');
     res={img:boom?'ldFail':'fail',card:boom,glow:boom?'255,70,60':'150,110,200',filter:boom?'saturate(1.4) hue-rotate(-15deg)':'',bad:true,boom:boom,title:boom?'Lò đan nổ tung!':'Lửa tắt, đan không thành',
-      lines:['Đan dược: '+D.n,'Phẩm cấp: '+D.rank,use+' (mất trắng)',rate].concat(boom?['Hậu quả: bị thương nhẹ.']:['Linh thảo đã bị cháy hỏng.'])};
+      lines:['Đan dược: '+D.n,'Phẩm cấp: '+D.rank,'Kinh nghiệm luyện đan: +1',use+' (mất trắng)',rate].concat(boom?['Hậu quả: bị thương nhẹ.']:['Linh thảo đã bị cháy hỏng.'])};
   }
   advance(2);
+  finishActivity('alchemy');
   fxShow(furnaceArt,caps,res);
 }

@@ -1,10 +1,13 @@
 // ===== EVENT ENGINE (PHASE 1) =====
 // Modular event registry, condition evaluator, cooldowns, branching chains, and save/load state.
-// Default feature flag is OFF so legacy EV / EVENTS / PASS remain untouched unless enabled.
+// Use ?events=legacy to select the original event pool.
 (function(global){
   'use strict';
 
   const MAX_CHAIN_STEPS=20;
+  const activities=new Set(['cultivation','quan','explore','plant','alchemy','general']);
+  // Ordinary draws use catalogue weights. Chain appointments take precedence.
+  const selection={recentWindow:4,activityWeight:1,generalWeight:0.7,groupDecay:0.15};
   const DEFAULT_ENABLED=(()=>{
     try{
       if(typeof location!=='undefined'&&location&&typeof location.search==='string'){
@@ -12,11 +15,45 @@
         if(/[?&]events=legacy(?:&|$)/.test(location.search))return false;
       }
     }catch(e){}
-    return false;
+    return true;
   })();
 
   let enabled=DEFAULT_ENABLED;
   const registry=new Map();
+  // One fixed magnitude per ID. Reapplication refreshes its expiry without stacking.
+  const statusDefs=new Map([
+    ['clear_flow',{name:'Công pháp thông suốt',description:'Tu vi nhận được khi bế quan tăng 10%.',kind:'buff',activity:'quan',percent:10,duration:6}],
+    ['restless_mind',{name:'Tâm thần bất định',description:'Tu vi nhận được khi tu luyện thường giảm 10%.',kind:'debuff',activity:'cultivation',percent:-10,duration:6}]
+  ]);
+
+  function pruneStatuses(s){
+    const st=ensureState(s);
+    if(!isRecord(st.statuses))st.statuses={};
+    for(const [id,entry] of Object.entries(st.statuses)){
+      const def=statusDefs.get(id);
+      if(!def||!isRecord(entry)||!Number.isFinite(entry.until)||entry.until<=s.m||
+        entry.until>s.m+def.duration||!registry.has(entry.source)){
+        delete st.statuses[id];
+      }
+    }
+    return st.statuses;
+  }
+
+  function statusRows(s){
+    return Object.entries(pruneStatuses(s)).map(([id,entry])=>{
+      const def=statusDefs.get(id);
+      return {...def,id,remaining:entry.until-s.m,source:entry.source};
+    });
+  }
+
+  function effectiveMonths(s,activity,months){
+    if(!enabled)return months;
+    let effective=months;
+    for(const row of statusRows(s)){
+      if(row.activity===activity)effective+=Math.min(months,row.remaining)*row.percent/100;
+    }
+    return effective;
+  }
 
   function isEnabled(){return !!enabled}
   function setEnabled(v){enabled=!!v;return enabled}
@@ -29,9 +66,25 @@
     return out;
   }
 
+  const eventItems={
+    mysterySeed:{n:'Hạt giống bí ẩn',d:'Có thể gieo vào đất linh khí hoặc bán khi đến lúc gieo trồng.',max:1},
+    violetFlower:{n:'Hoa tím',d:'Dược liệu từ hạt giống bí ẩn, dùng để luyện đan hoặc bán.',max:1},
+    scrollFragment:{n:'Mảnh tàn quyển',d:'Một mảnh công pháp cổ tìm thấy trong di tích.',max:Number.MAX_SAFE_INTEGER}
+  };
+
+  function itemRows(s){
+    const inventory=ensureState(s).items;
+    return Object.entries(eventItems).filter(([id])=>inventory[id]>0)
+      .map(([id,{n,d}])=>({id,n,d,c:inventory[id]}));
+  }
+
   function createEmptyState(){
     return {
+      items:{},
+      flags:{},
       pending:null,
+      pendingActivity:null,
+      recent:[],
       turns:0,
       history:{},
       choices:{},
@@ -48,12 +101,75 @@
     st.pending=(typeof st.pending==='string'&&st.pending.trim())?st.pending:null;
     st.turns=(Number.isFinite(st.turns)&&st.turns>=0)?Math.floor(st.turns):0;
     if(!st.history||typeof st.history!=='object'||Array.isArray(st.history))st.history={};
+    if(!Array.isArray(st.recent)){
+      // Older saves retain the last resolution of each ID. Only infer known visits.
+      st.recent=Object.keys(st.history).filter(id=>registry.has(id)&&st.history[id]?.count>0)
+        .sort((a,b)=>st.history[a].lastTurn-st.history[b].lastTurn).slice(-selection.recentWindow);
+    }
+    if(!st.pending||!activities.has(st.pendingActivity))st.pendingActivity=null;
     if(!st.choices||typeof st.choices!=='object'||Array.isArray(st.choices))st.choices={};
     if(!st.cooldowns||typeof st.cooldowns!=='object'||Array.isArray(st.cooldowns))st.cooldowns={};
     if(!st.chains||typeof st.chains!=='object'||Array.isArray(st.chains))st.chains={};
+    if(!isRecord(st.items))st.items={};
+    if(!isRecord(st.flags))st.flags={};
     if(!Array.isArray(st.queue))st.queue=[];
     else st.queue=st.queue.filter(x=>typeof x==='string'&&x.trim());
     return st;
+  }
+
+  // Older builds recorded these choices and their rewards but missed chain transitions.
+  // Repair only progression on load. Never run a choice or its effects here.
+  function restoreState(s){
+    const legacyItems=s?.ee?.items===undefined;
+    const ee=ensureState(s);
+    for(const [id,qty] of Object.entries(ee.items)){
+      if(!Object.hasOwn(eventItems,id)||!Number.isSafeInteger(qty)||qty<=0)delete ee.items[id];
+      else ee.items[id]=Math.min(qty,eventItems[id].max);
+    }
+    for(const [id,value] of Object.entries(ee.flags)){
+      if(!validFlagEntry(id,value))delete ee.flags[id];
+    }
+    pruneStatuses(s);
+    for(const [id,chain] of Object.entries(ee.chains)){
+      if(!chain||typeof chain!=='object'||Array.isArray(chain)){
+        delete ee.chains[id];
+        continue;
+      }
+      if(!Array.isArray(chain.visited))chain.visited=[];
+    }
+    const rescue='ee_explore_rogue_cultivator',friend='ee_rescue_friend';
+    const wasRescued=ee.choices[rescue+'.rescue']>0||ee.history[rescue]?.lastChoice==='rescue';
+    if(wasRescued&&!ee.chains.rescue_chain){
+      ee.chains.rescue_chain={step:1,branch:'rescued',visited:[rescue],ended:false};
+      if(ee.pending!==friend&&!ee.queue.includes(friend))ee.queue.push(friend);
+    }
+    for(const [eventId,record] of Object.entries(ee.history)){
+      const ev=registry.get(eventId);
+      const choice=ev?.choices.find(c=>c.id===record?.lastChoice);
+      const transition=choice?.chain;
+      if(transition?.end&&ee.chains[transition.id]?.step===transition.step){
+        ee.chains[transition.id].ended=true;
+      }
+    }
+    if(legacyItems){
+      const fragments=ee.choices['ee_explore_opportunity.keep'];
+      if(Number.isSafeInteger(fragments)&&fragments>0)ee.items.scrollFragment=fragments;
+      const chain=ee.chains.secret_seed;
+      if(chain&&!chain.ended){
+        if(chain.step===1&&chain.branch==='take')ee.items.mysterySeed=1;
+        if(chain.step===3&&chain.branch==='waiting')ee.items.violetFlower=1;
+      }
+    }
+    ee.recent=ee.recent.filter(id=>registry.has(id)).slice(-selection.recentWindow);
+    function canRestore(id){
+      const ev=registry.get(id);
+      if(!ev||(id===friend&&!wasRescued))return false;
+      const chain=ev.chain&&ee.chains[ev.chain.id];
+      return !chain||!chain.ended&&(ev.chain.allowRepeat||!chain.visited.includes(id));
+    }
+    if(!canRestore(ee.pending)||!isEventEligible(registry.get(ee.pending),s,ee.pendingActivity||undefined))clearPending(s);
+    ee.queue=[...new Set(ee.queue.filter(id=>id!==ee.pending&&canRestore(id)))];
+    return ee;
   }
 
   function hasPending(s){
@@ -62,8 +178,92 @@
   }
 
   function clearPending(s){
-    if(s&&s.ee)s.ee.pending=null;
+    if(s&&s.ee){s.ee.pending=null;s.ee.pendingActivity=null}
   }
+
+  const isText=v=>typeof v==='string'&&!!v.trim();
+  const isFlag=v=>typeof v==='boolean';
+  const isCount=v=>Number.isInteger(v)&&v>=0;
+  const isFraction=v=>Number.isFinite(v)&&v>=0&&v<=1;
+  const isRecord=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+  const listOf=check=>v=>Array.isArray(v)&&v.length>0&&v.every(check);
+  const oneOrList=check=>v=>check(v)||listOf(check)(v);
+  const fields=rules=>v=>isRecord(v)&&Object.keys(v).every(k=>
+    Object.prototype.hasOwnProperty.call(rules,k)&&rules[k](v[k]));
+  const rangeOf=check=>v=>check(v)||(fields({min:check,max:check,eq:check})(v)&&
+    Object.keys(v).length>0&&!(v.min>v.max));
+  const numericRange=rangeOf(Number.isFinite);
+  const countRange=rangeOf(isCount);
+  const realm=v=>normalizeRealm(v)!==null&&(typeof v==='string'||isCount(v)&&v<=9);
+  const stage=v=>normalizeStage(v)!==null;
+  const rankPoint=v=>fields({realm,stage,layer:isCount})(v)&&realm(v.realm);
+  const resources=['stone','herb','pill','heal'];
+  const items=fields(Object.fromEntries([...resources,'bdp',...Object.keys(eventItems)].map(id=>[id,countRange])));
+  const inventoryChanges=v=>isRecord(v)&&Object.entries(v).every(([id,delta])=>
+    Object.hasOwn(eventItems,id)&&Number.isSafeInteger(delta)&&delta!==0&&Math.abs(delta)<=eventItems[id].max);
+  // Store only facts that history, choice counts and chain state cannot express.
+  const flagRules={masterGuidance:isFlag};
+  const validFlagEntry=(id,value)=>Object.hasOwn(flagRules,id)&&flagRules[id](value);
+  const flagChanges=v=>isRecord(v)&&Object.entries(v).every(([id,value])=>validFlagEntry(id,value));
+  const derivedFlags={
+    markedVeins:ee=>ee.choices['ee_explore_spirit_vein.mark_vein']||0,
+    metMerchant:ee=>ee.history.ee_explore_merchant?.count>0,
+    rescuedCultivator:ee=>ee.choices['ee_explore_rogue_cultivator.rescue']>0||
+      ee.history.ee_explore_rogue_cultivator?.lastChoice==='rescue'
+  };
+  function flagValue(ee,id){
+    if(Object.hasOwn(derivedFlags,id))return derivedFlags[id](ee);
+    return ee.flags?.[id]??false;
+  }
+  const flagConditions=fields({...flagRules,markedVeins:countRange,metMerchant:isFlag,rescuedCultivator:isFlag});
+  const counts=v=>isRecord(v)&&Object.values(v).every(isCount);
+  const chainStep=v=>Number.isInteger(v)&&v>=1&&v<=MAX_CHAIN_STEPS;
+  const conditionFields={
+    timedStatuses:v=>isRecord(v)&&Object.keys(v).length>0&&
+      Object.entries(v).every(([id,active])=>statusDefs.has(id)&&isFlag(active)),
+    and:listOf(validCondition),or:listOf(validCondition),not:validCondition,
+    realm:v=>typeof v==='string'?realm(v):rangeOf(n=>isCount(n)&&n<=9)(v),
+    cultivation:fields({realm:rangeOf(realm),layer:countRange,stage:v=>rangeOf(stage)(v)||listOf(stage)(v),
+      qiPct:numericRange,min:rankPoint,max:rankPoint}),
+    aptitude:oneOrList(v=>['poor','normal','genius'].includes(v)),
+    age:numericRange,qiPct:numericRange,remainingLife:numericRange,
+    agePace:fields({aheadBy:numericRange,behindBy:numericRange,beyondLimit:isFlag,
+      status:oneOrList(v=>['ahead','behind','on_track','beyond_limit'].includes(v))}),
+    root:v=>isText(v)||v instanceof RegExp||fields({includes:isText,tl:isFlag,tname:isText})(v),
+    items,flags:flagConditions,status:fields({hurtEq:isCount,hurtMin:isCount,hurtMax:isCount,dead:isFlag}),
+    history:fields({seen:listOf(isText),notSeen:listOf(isText),minCount:counts,maxCount:counts}),
+    choices:fields({picked:listOf(isText),notPicked:listOf(isText)}),
+    chain:v=>fields({id:isText,started:isFlag,completed:isFlag,step:chainStep,branch:isText})(v)&&isText(v.id)
+  };
+  function validCondition(v){
+    return typeof v==='function'||listOf(validCondition)(v)||fields(conditionFields)(v);
+  }
+  const effectFields={
+    timedStatus:v=>statusDefs.has(v),removeTimedStatus:v=>statusDefs.has(v),
+    eventItems:inventoryChanges,flags:flagChanges,
+    stone:Number.isInteger,herb:Number.isInteger,pill:Number.isInteger,heal:Number.isInteger,
+    alch:Number.isInteger,herbQuality:isCount,hurt:isCount,healHurt:isCount,months:isCount,
+    qi:Number.isFinite,qiPct:Number.isFinite,qiScale:Number.isFinite,qiLoss:isFraction,
+    life:Number.isFinite,mult:Number.isFinite,multScale:Number.isFinite,noBonus:isFlag,
+    log:isText,logColor:v=>typeof v==='string'
+  };
+  const outcomeFields={
+    effects:v=>typeof v==='function'||fields(effectFields)(v),
+    unlock:oneOrList(isText),next:isText,card:isRecord,
+    chain:v=>fields({id:isText,step:chainStep,branch:isText,end:isFlag})(v)
+  };
+  const validChoiceFields=fields(Object.assign({},outcomeFields,{
+    id:isText,label:isText,conditions:validCondition,chance:isFraction,
+    success:fields(outcomeFields),failure:fields(outcomeFields)
+  }));
+  const validEventFields=fields({
+    id:isText,title:isText,description:isText,img:isText,choices:Array.isArray,
+    activity:v=>activities.has(v),group:isText,maxPerLife:v=>Number.isInteger(v)&&v>0,
+    category:v=>['general','chain','comprehension','resonance','cultivation','explore','alchemy','plant','quan'].includes(v),
+    conditions:validCondition,cooldown:fields({turns:isCount,months:isCount}),
+    priority:Number.isFinite,weight:v=>Number.isFinite(v)&&v>0,
+    chain:v=>fields({id:isText,step:chainStep,isStart:isFlag,isEnd:isFlag,allowRepeat:isFlag})(v)&&isText(v.id)
+  });
 
   function validateEventDef(def){
     if(!def||typeof def!=='object')throw new Error('EventEngine.register: event definition must be an object');
@@ -73,8 +273,12 @@
     if(typeof def.title!=='string'||!def.title.trim())throw new Error('EventEngine.register: event "'+id+'" must have a title');
     if(!Array.isArray(def.choices)||def.choices.length===0)throw new Error('EventEngine.register: event "'+id+'" must define at least one choice');
     const seenChoices=new Set();
+    if(!validEventFields(def))throw new Error('EventEngine.register: invalid event fields in "'+id+'"');
     for(const ch of def.choices){
       if(!ch||typeof ch!=='object')throw new Error('EventEngine.register: invalid choice in "'+id+'"');
+      if(!validChoiceFields(ch)||(ch.chance!==undefined)!==!!(ch.success||ch.failure)){
+        throw new Error('EventEngine.register: invalid fields or outcome in "'+id+'.'+ch.id+'"');
+      }
       if(typeof ch.id!=='string'||!ch.id.trim())throw new Error('EventEngine.register: choice in "'+id+'" must have a non-empty id');
       if(seenChoices.has(ch.id))throw new Error('EventEngine.register: duplicate choice id "'+ch.id+'" in "'+id+'"');
       seenChoices.add(ch.id);
@@ -88,6 +292,9 @@
     const normalized={
       id:id,
       category:typeof def.category==='string'&&def.category.trim()?def.category.trim():'general',
+      activity:def.activity||(activities.has(def.category)?def.category:'general'),
+      group:def.group||id,
+      maxPerLife:def.maxPerLife,
       title:def.title,
       description:typeof def.description==='string'?def.description:def.title,
       img:typeof def.img==='string'?def.img:null,
@@ -116,7 +323,7 @@
   function clear(){registry.clear()}
 
   function getNeed(s){
-    if(typeof need==='function')return need();
+    if(typeof need==='function')return need(s);
     if(typeof NEEDT!=='undefined'&&Array.isArray(NEEDT)){
       return 24*Math.pow(3,s.realm)*NEEDT[Math.min(s.realm,9)];
     }
@@ -331,7 +538,7 @@
     return true;
   }
 
-  function evalCondition(cond,s,ee){
+  function evalCondition(cond,s,ee=ensureState(s)){
     if(!cond)return true;
     if(typeof cond==='function'){
       try{return !!cond(s,ee)}catch(e){return false}
@@ -342,6 +549,12 @@
     if(Array.isArray(cond.and)&&!cond.and.every(c=>evalCondition(c,s,ee)))return false;
     if(Array.isArray(cond.or)&&!cond.or.some(c=>evalCondition(c,s,ee)))return false;
     if(cond.not&&evalCondition(cond.not,s,ee))return false;
+    if(cond.timedStatuses){
+      for(const [id,required] of Object.entries(cond.timedStatuses)){
+        const active=enabled&&(ee.statuses?.[id]?.until>s.m);
+        if(active!==required)return false;
+      }
+    }
 
     if(cond.realm!==undefined){
       if(typeof cond.realm==='string'){
@@ -391,12 +604,19 @@
         const req=cond.items[k];
         let have=0;
         if(k==='bdp')have=(s.bdp&&s.bdp[s.realm])||0;
+        else if(Object.hasOwn(eventItems,k))have=ee.items?.[k]||0;
         else have=s[k]||0;
         if(typeof req==='number'){if(have<req)return false}
         else if(!evalNumRange(have,req))return false;
       }
     }
 
+    if(cond.flags){
+      for(const [id,rule] of Object.entries(cond.flags)){
+        const value=flagValue(ee,id);
+        if(typeof rule==='boolean'?value!==rule:!evalNumRange(value,rule))return false;
+      }
+    }
     if(cond.status&&typeof cond.status==='object'){
       const hurt=s.hurt||0;
       if(cond.status.hurtEq!==undefined&&hurt!==cond.status.hurtEq)return false;
@@ -461,78 +681,117 @@
     return true;
   }
 
-  function isEventEligible(ev,s){
+  // Preflight every possible outcome before displaying a choice or rolling its chance.
+  function choiceAvailable(ch,s,ee){
+    if(!evalCondition(ch.conditions,s,ee))return false;
+    const outcomes=ch.chance===undefined?[ch]:[ch.success||ch,ch.failure||ch];
+    return outcomes.every(outcome=>{
+      const fx=outcome.effects??ch.effects;
+      if(!fx)return true;
+      if(resources.some(id=>fx[id]<0&&(s[id]||0)<-fx[id]))return false;
+      return Object.entries(fx.eventItems||{}).every(([id,delta])=>{
+        const next=(ee.items[id]||0)+delta;
+        return Number.isSafeInteger(next)&&next>=0&&next<=eventItems[id].max;
+      });
+    });
+  }
+
+  function isEventEligible(ev,s,activity){
     if(!ev||!s||s.dead)return false;
     const ee=ensureState(s);
+    if(activity!==undefined&&(!activities.has(activity)||(ev.activity!==activity&&ev.activity!=='general')))return false;
+    if(ev.maxPerLife&&(ee.history[ev.id]?.count||0)>=ev.maxPerLife)return false;
     if(isOnCooldown(ev,s,ee))return false;
     if(!canStartChainEvent(ev,ee))return false;
     if(!evalCondition(ev.conditions,s,ee))return false;
-    return ev.choices.some(ch=>evalCondition(ch.conditions,s,ee));
+    return ev.choices.some(ch=>choiceAvailable(ch,s,ee));
   }
 
-  function pickWeighted(candidates){
+  function pickWeighted(candidates,recent,activity){
     if(!candidates.length)return null;
-    let maxPrio=-Infinity;
-    for(const ev of candidates)if(ev.priority>maxPrio)maxPrio=ev.priority;
-    const top=candidates.filter(ev=>ev.priority===maxPrio);
-    const total=top.reduce((sum,ev)=>sum+ev.weight,0);
-    if(total<=0)return top[0];
-    let r=Math.random()*total;
-    for(const ev of top){
-      r-=ev.weight;
-      if(r<=0)return ev;
+    const priority=Math.max(...candidates.map(ev=>ev.priority));
+    const top=candidates.filter(ev=>ev.priority===priority);
+    // Prefer unseen IDs. If all are recent, release the least recently seen.
+    const oldest=Math.min(...top.map(ev=>recent.lastIndexOf(ev.id)));
+    const pool=top.filter(ev=>recent.lastIndexOf(ev.id)===oldest);
+    const groups=recent.map(id=>registry.get(id)?.group);
+    const weights=pool.map(ev=>{
+      const repeats=groups.filter(group=>group===ev.group).length;
+      const sourceWeight=ev.activity===activity?selection.activityWeight:selection.generalWeight;
+      return ev.weight*sourceWeight*Math.pow(selection.groupDecay,repeats);
+    });
+    let draw=Math.random()*weights.reduce((a,b)=>a+b,0);
+    for(let i=0;i<pool.length;i++){
+      draw-=weights[i];
+      if(draw<=0)return pool[i];
     }
-    return top[top.length-1];
+    return pool[pool.length-1];
   }
 
-  function selectNextEvent(s){
+  // A preview is read-only with respect to scheduling and draw clocks.
+  function selectNextEvent(s,activity='general'){
+    if(!s||s.dead||!activities.has(activity))return null;
     const ee=ensureState(s);
-    const deferred=[];
-    let chosen=null;
-    while(ee.queue.length>0){
-      const qid=ee.queue.shift();
-      const qev=registry.get(qid);
-      if(!qev)continue;
-      if(qev.chain&&qev.chain.id){
-        const cst=ee.chains&&ee.chains[qev.chain.id];
-        if(cst&&(cst.ended||(!qev.chain.allowRepeat&&Array.isArray(cst.visited)&&cst.visited.indexOf(qev.id)>=0)))continue;
-      }
-      if(isEventEligible(qev,s)){chosen=qev;break}
-      if(deferred.indexOf(qid)<0)deferred.push(qid);
+    if(ee.pending)return get(ee.pending);
+    for(const id of ee.queue){
+      const ev=registry.get(id);
+      if(isEventEligible(ev,s,activity))return ev;
     }
-    if(deferred.length)ee.queue=deferred.concat(ee.queue);
-    if(chosen)return chosen;
     const candidates=[];
     for(const ev of registry.values()){
       if(ev.chain&&!ev.chain.isStart&&ev.chain.step>1)continue;
-      if(isEventEligible(ev,s))candidates.push(ev);
+      if(isEventEligible(ev,s,activity))candidates.push(ev);
     }
-    return pickWeighted(candidates);
+    return pickWeighted(candidates,ee.recent,activity);
   }
 
-  function trigger(s){
+  function trigger(s,activity='general'){
     if(!enabled||!s||s.dead)return null;
     const ee=ensureState(s);
     if(ee.pending)return get(ee.pending);
-    const ev=selectNextEvent(s);
-    if(!ev)return null;
+    if(!activities.has(activity))return null;
+    const ev=selectNextEvent(s,activity);
+    // Empty opportunities also move the draw clock so small pools can recover.
     ee.turns++;
+    if(!ev)return null;
+    ee.queue=ee.queue.filter(id=>id!==ev.id);
     ee.pending=ev.id;
+    ee.pendingActivity=activity;
     if(typeof stopAuto==='function')stopAuto();
     return ev;
   }
 
-  function applyEffects(s,effects){
+  function applyEffects(s,effects,source){
     if(!effects)return;
     if(typeof effects==='function'){effects(s,ensureState(s));return}
     if(typeof effects!=='object')return;
+
+    if(effects.eventItems){
+      const inventory=s.ee.items;
+      for(const [id,delta] of Object.entries(effects.eventItems)){
+        const qty=(inventory[id]||0)+delta;
+        if(qty)inventory[id]=qty;
+        else delete inventory[id];
+      }
+    }
+    if(effects.flags)Object.assign(s.ee.flags,effects.flags);
+    if(effects.flags?.masterGuidance===true&&typeof needsInsight==='function'&&needsInsight(s)){
+      s.insightRealm=s.realm;
+      say('Nhờ cao nhân chỉ điểm, ngươi đã ngộ đạo ở cảnh giới '+REALMS[s.realm]+'.','g');
+    }
 
     const stone0=s.stone||0;
 
     if(Number.isFinite(effects.stone))s.stone=Math.max(0,(s.stone||0)+effects.stone);
     if(Number.isFinite(effects.herb)&&effects.herb!==0){
-      if(effects.herb>0&&typeof addHerb==='function')addHerb(effects.herb,Number.isFinite(effects.herbQuality)?effects.herbQuality:1);
-      else s.herb=Math.max(0,(s.herb||0)+effects.herb);
+      const before=s.herb||0;
+      s.herb=Math.max(0,before+effects.herb);
+      if(effects.herb>0){
+        const quality=Number.isFinite(effects.herbQuality)?effects.herbQuality:1;
+        s.hqs=(s.hqs||0)+effects.herb*quality;
+      }else{
+        s.hqs=before?Math.round((s.hqs||0)*s.herb/before):0;
+      }
     }
     if(Number.isFinite(effects.pill))s.pill=Math.max(0,(s.pill||0)+effects.pill);
     if(Number.isFinite(effects.heal))s.heal=Math.max(0,(s.heal||0)+effects.heal);
@@ -547,6 +806,12 @@
       const delta=effects.qiPct>=0?Math.floor(max*effects.qiPct):Math.floor((s.qi||0)*effects.qiPct);
       s.qi=Math.max(0,typeof TOP!=='undefined'&&s.realm>=TOP?(s.qi||0)+delta:Math.min(max,(s.qi||0)+delta));
     }
+    let loss;
+    if(Number.isFinite(effects.qiLoss)){
+      const before=Math.max(0,s.qi||0);
+      s.qi=Math.max(0,before+Math.floor(-before*effects.qiLoss));
+      loss=before-s.qi;
+    }
     if(Number.isFinite(effects.qiScale)){
       const max=getNeed(s);
       const add=typeof kyngo==='function'?kyngo(effects.qiScale):Math.floor(max*effects.qiScale*0.0015*(1+.4*(s.realm||0)));
@@ -556,7 +821,15 @@
     if(Number.isFinite(effects.life))s.life=Math.max(1,(s.life||1)+effects.life);
     if(Number.isFinite(effects.mult))s.mult=Math.max(0.1,Math.round(((s.mult||1)+effects.mult)*100)/100);
     if(Number.isFinite(effects.multScale))s.mult=Math.max(0.1,Math.round((s.mult||1)*effects.multScale*100)/100);
-    if(Number.isFinite(effects.months)&&effects.months>0)s.m=(s.m||0)+effects.months;
+    if(Number.isFinite(effects.months)&&effects.months>0){
+      s.m=(s.m||0)+effects.months;
+      pruneStatuses(s);
+    }
+    if(statusDefs.has(effects.removeTimedStatus))delete pruneStatuses(s)[effects.removeTimedStatus];
+    if(statusDefs.has(effects.timedStatus)){
+      const def=statusDefs.get(effects.timedStatus);
+      pruneStatuses(s)[effects.timedStatus]={until:s.m+def.duration,source};
+    }
 
     if(Number.isFinite(effects.hurt)&&effects.hurt>0){
       if(typeof hurtUp==='function')hurtUp(effects.hurt);
@@ -572,6 +845,7 @@
     if(typeof effects.log==='string'&&effects.log){
       if(typeof say==='function')say(effects.log,effects.logColor||'');
     }
+    if(loss!==undefined&&typeof say==='function')say('Mất '+loss+' tu vi.',effects.logColor||'b');
   }
 
   function recordCooldown(ev,s,ee){
@@ -624,10 +898,11 @@
 
   function getChoicesFor(ev,s){
     const ee=ensureState(s);
+    const eligible=isEventEligible(ev,s,ee.pendingActivity||undefined);
     return ev.choices.map(ch=>({
       id:ch.id,
       label:ch.label,
-      enabled:evalCondition(ch.conditions,s,ee),
+      enabled:eligible&&choiceAvailable(ch,s,ee),
       def:ch
     }));
   }
@@ -637,13 +912,13 @@
     const ee=ensureState(s);
     if(!ee.pending)return {ok:false,reason:'no-pending-event'};
     const ev=registry.get(ee.pending);
-    if(!ev){ee.pending=null;return {ok:false,reason:'unknown-event'}}
+    if(!ev){clearPending(s);return {ok:false,reason:'unknown-event'}}
 
     const ch=ev.choices.find(c=>c.id===choiceId);
     if(!ch)return {ok:false,reason:'unknown-choice'};
-    if(!evalCondition(ch.conditions,s,ee))return {ok:false,reason:'condition-failed'};
+    if(!isEventEligible(ev,s,ee.pendingActivity||undefined)||!choiceAvailable(ch,s,ee))return {ok:false,reason:'condition-failed'};
 
-    ee.pending=null;
+    clearPending(s);
 
     let outcome=ch;
     let succeeded=null;
@@ -653,7 +928,7 @@
     }
 
     const eff=outcome.effects!==undefined?outcome.effects:ch.effects;
-    applyEffects(s,eff);
+    applyEffects(s,eff,ev.id);
 
     const prev=ee.history[ev.id]||{count:0,lastTurn:0,lastMonth:0,lastChoice:null};
     ee.history[ev.id]={
@@ -664,6 +939,7 @@
     };
     ee.choices[ev.id+'.'+ch.id]=(ee.choices[ev.id+'.'+ch.id]||0)+1;
 
+    ee.recent=ee.recent.concat(ev.id).slice(-selection.recentWindow);
     recordCooldown(ev,s,ee);
     updateChainState(ev,outcome,ee);
     queueFollowUp(ev,outcome,ee);
@@ -677,6 +953,7 @@
   }
 
   global.EventEngine={
+    statusRows,effectiveMonths,pruneStatuses,
     isEnabled,
     setEnabled,
     register,
@@ -684,6 +961,7 @@
     list,
     clear,
     ensureState,
+    restoreState,
     hasPending,
     clearPending,
     evalCondition,
@@ -694,6 +972,7 @@
     isEventEligible,
     selectNextEvent,
     trigger,
+    itemRows,
     getChoicesFor,
     choose
   };

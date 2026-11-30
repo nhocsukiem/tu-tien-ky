@@ -1,0 +1,49 @@
+// Keep keyboard navigation inside the uppermost visible overlay.
+const overlays=["cf","bag","fx","tribu","ev","roll"].map($);
+const mainPanel=document.querySelector("main");
+let activeOverlay=null,returnFocus=null;
+function controls(panel){
+  return [...panel.querySelectorAll("button:enabled,input:enabled")].filter(el=>el.getClientRects().length);
+}
+function syncDialogs(){
+  const top=overlays.find(panel=>!panel.hidden);
+  if(top&&!activeOverlay)returnFocus=document.activeElement;
+  mainPanel.inert=!!top;
+  overlays.forEach(panel=>panel.inert=panel!==top);
+  if(top){
+    if(!top.contains(document.activeElement)||document.activeElement===top)
+      (controls(top)[0]||top).focus();
+  }else if(activeOverlay){
+    const target=returnFocus?.getClientRects().length&&!returnFocus.disabled?returnFocus:$("bBag");
+    target.focus();
+  }
+  activeOverlay=top;
+}
+const dialogObserver=new MutationObserver(syncDialogs);
+overlays.forEach(panel=>dialogObserver.observe(panel,{subtree:true,attributes:true,attributeFilter:["hidden"],childList:true}));
+document.addEventListener("keydown",e=>{
+  if(!activeOverlay)return;
+  if(e.key==="Escape"){
+    if(activeOverlay===$("bag"))closeBag();
+    if(activeOverlay===$("cf"))$("cfn").click();
+    if(activeOverlay===$("fx")&&!$("fxres").hidden&&!fxOnClose)fxClose();
+  }
+  if(e.key!=="Tab")return;
+  const items=controls(activeOverlay);
+  const index=items.indexOf(document.activeElement);
+  if(!items.length||index<0||(e.shiftKey?index===0:index===items.length-1)){
+    e.preventDefault();
+    (items[e.shiftKey?items.length-1:0]||activeOverlay).focus();
+  }
+});
+const motionSetting=$("reduceFx");
+function applyMotionSetting(){
+  document.documentElement.classList.toggle("reduced-motion",motionSetting.checked);
+}
+try{motionSetting.checked=localStorage.getItem("tutien_reduce_fx")==="1"}catch(e){}
+motionSetting.onchange=()=>{
+  applyMotionSetting();
+  try{localStorage.setItem("tutien_reduce_fx",motionSetting.checked?"1":"0")}catch(e){}
+};
+applyMotionSetting();
+syncDialogs();

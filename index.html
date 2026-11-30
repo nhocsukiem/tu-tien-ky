@@ -8,31 +8,45 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/effects.css">
 <link rel="stylesheet" href="css/bag.css">
+<meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Tu Tiên Ký.">
+<meta property="og:image" content="https://nhocsukiem.github.io/tu-tien-ky/img/bi-canh.jpg">
+<link rel="icon" href="img/bi-canh.jpg"><link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
-<div class="ver-badge" id="verBadge" aria-label="Phiên bản">v2.0.0</div>
-<div id="bag" hidden><div class="card"><div class="bagh">🎒 Túi Trữ Vật</div><div id="bagl"></div><button class="close main" onclick="closeBag()">Đóng túi</button></div></div>
-<div id="cf" hidden><div class="card"><div id="cft"></div><div class="acts"><button class="seal" id="cfy">Đồng ý</button><button id="cfn">Hủy</button></div></div></div>
-<div id="fx" hidden><div class="fxbox"><div id="fxart"></div><div id="fxcap"></div><div id="fxres" hidden><img id="fxim" alt="Kết quả"><div id="fxt"></div><div id="fxl"></div><button class="main" id="fxok">Thu nhận</button></div></div></div>
-<div id="tribu" hidden><canvas id="tcv"></canvas><div id="ttxt"></div></div>
-<div id="ev" hidden><div class="card">
+
+<div id="bag" role="dialog" aria-modal="true" aria-label="Túi trữ vật" tabindex="-1" hidden><div class="card"><div class="bagh">🎒 Túi Trữ Vật</div><div id="bagl"></div><button class="close main" onclick="closeBag()">Đóng túi</button></div></div>
+<div id="cf" role="dialog" aria-modal="true" aria-label="Xác nhận" tabindex="-1" hidden><div class="card"><div id="cft"></div><div class="acts"><button class="seal" id="cfy">Đồng ý</button><button id="cfn">Hủy</button></div></div></div>
+<div id="fx" role="dialog" aria-modal="true" aria-label="Kết quả" tabindex="-1" hidden><div class="fxbox"><div id="fxart"></div><div id="fxcap"></div><div id="fxres" hidden><img id="fxim" alt="Kết quả"><div id="fxt"></div><div id="fxl"></div><button class="main" id="fxok">Thu nhận</button></div></div></div>
+<div id="tribu" role="dialog" aria-modal="true" aria-label="Lôi kiếp" tabindex="-1" hidden><canvas id="tcv"></canvas><div id="ttxt"></div></div>
+<div id="ev" role="dialog" aria-modal="true" aria-label="Sự kiện" tabindex="-1" hidden><div class="card">
 <img id="evim" alt="Sự kiện" hidden>
 <div class="evh">Cơ duyên ngẫu nhiên</div>
 <div class="evt" id="evT"></div>
+<p id="evDesc" hidden></p>
 <div class="acts" id="evO"></div></div>
 </div>
-<div id="roll" hidden>
+<div id="roll" role="dialog" aria-modal="true" aria-label="Chọn nhân vật" tabindex="-1" hidden>
 <div class="roll-card">
 <div class="roll-title">Tu Tiên Ký</div>
 <div class="sub">Kiếp thứ <span id="rGen"></span><span id="rN" hidden></span></div>
-<button id="rCont" class="save-slot"></button>
-<input id="nameIn" maxlength="20" placeholder="Đặt tên nhân vật (bắt buộc)" autocomplete="off">
+<div id="rCont" class="sub"></div>
+<input aria-label="Tên nhân vật" id="nameIn" maxlength="20" placeholder="Đặt tên nhân vật (bắt buộc)" autocomplete="off">
 <div class="big" id="rRoot"></div>
 <div class="root" id="rTal"></div>
 <div class="sub" id="rMult"></div>
 <div class="acts">
 <button id="rAuto">Tự động roll</button>
 <button class="main" id="rGo">Bắt đầu tu tiên</button>
+<div id="emptySlot" class="save-slot save-slot-empty save-slot-disabled" hidden>
+  <span class="save-slot-icon" aria-hidden="true">📜</span>
+  <strong class="save-slot-title">Trống</strong>
+  <span class="save-slot-sub">Chưa có lưu game</span>
+</div>
+<button id="continueGame" class="save-slot save-slot-has-save" hidden disabled>
+  <span class="save-slot-icon" aria-hidden="true">📜</span>
+  <strong id="slotTitle" class="save-slot-title">Tiếp tục</strong>
+  <span id="saveInfo" class="save-slot-sub"></span>
+</button>
 </div>
 <div class="sub">Mỗi kiếp chỉ được chọn một lần. Muốn chọn lại, ngươi phải chết và chuyển thế.</div>
 <div class="sub" style="margin-top:10px">Tác giả: nhocsukiem. Góp ý: Trinh Dat.</div>
@@ -58,30 +72,53 @@
 </div>
 <div class="life-wrap"><div class="life-label"><span>Thọ nguyên</span></div><div class="life" title="Thọ nguyên"><i id="lifebar"></i></div></div>
 <div class="inv-bar" id="inv"></div>
+<section id="eventStatuses" aria-labelledby="eventStatusHeading" hidden>
+<h2 id="eventStatusHeading" class="section-cap">Trạng thái tu hành</h2>
+<ul id="eventStatusList"></ul>
+</section>
 <button id="bBag" class="bag-btn" onclick="openBag()">🎒 Túi trữ vật</button>
-<div class="section-cap">Nhật ký tu hành</div>
-<div id="log"></div>
+<div class="journal"><div class="section-cap">Nhật ký tu hành</div>
+<div id="log" aria-live="polite"></div></div>
 </div>
 <div class="col-right">
-<div class="section-cap">Hành động &amp; Tu luyện</div>
+<div class="section-cap" id="actionTitle">Tu luyện</div>
 <div class="acts">
+<button id="bAuto"></button>
 <button class="main" id="bCult">Tu luyện (1 tháng)</button>
 <button id="bYear">Bế quan (1 năm)</button>
 <button id="bYear10" hidden>Bế quan (10 năm)</button>
+<div class="section-cap">Ngoại du</div>
 <button id="bExp">Thám hiểm (3 tháng)</button>
-<button id="bStone">Dùng linh thạch hộ pháp</button>
 <button id="bPlant">Thúc linh thảo bằng bình</button>
+<div class="section-cap">Luyện đan</div>
+<div class="recipes">
 <button id="bAlch">Luyện Tụ Linh Đan (3 linh thảo, tăng tu vi)</button>
 <button id="bAlchH">Luyện Hồi Thương Đan (3 linh thảo, chữa thương)</button>
 <button id="bAlchB">Luyện đan đột phá</button>
+</div>
+<div class="section-cap">Đột phá</div>
+<button id="bInsight" hidden>Bế quan tự ngộ (3 năm)</button>
+<button id="bStudy" hidden>Tham ngộ tàn quyển (1 năm)</button>
+<button id="bStone">Dùng linh thạch hộ pháp</button>
 <button id="bHealS">Chữa thương bằng 2 linh thạch (giảm một bậc)</button>
 <button class="seal" id="bBreak" style="grid-column:1/-1">Đột phá</button>
 <div class="sub" id="brkHint" style="grid-column:1/-1;margin:-2px 0 4px"></div>
 </div>
-<div class="foot"><span>Mỗi điểm đạo duyên tăng 5% tốc độ tu luyện ở kiếp sau.</span><button id="bReset">Chơi lại từ đầu</button></div>
+<div class="foot">
+  <span>Mỗi điểm đạo duyên tăng 5% tốc độ tu luyện ở kiếp sau.</span>
+  <details>
+    <summary>Cài đặt</summary>
+    <div class="settings-options">
+      <label><input type="checkbox" id="reduceFx" aria-describedby="reduceFxHint"> Giảm hiệu ứng</label>
+      <span class="action-help"><button type="button" aria-label="Giải thích giảm hiệu ứng" aria-describedby="reduceFxHint">ⓘ</button><span role="tooltip" id="reduceFxHint">Rút ngắn hoạt cảnh trồng linh thảo và luyện đan. Khi vượt lôi kiếp, màn hình bớt rung và chớp sáng.</span></span>
+    </div>
+  </details>
+  <div class="menu-action"><button id="backToMenu">Lưu và về menu chính</button></div>
+</div>
 <div class="sub" style="margin-top:10px;text-align:center">Tác giả: nhocsukiem. Góp ý: Trinh Dat.</div>
 </div>
 </div>
+<div class="ver-badge" id="verBadge" aria-label="Phiên bản">v2.1.0</div>
 </main>
 <script src="js/character.js"></script>
 <script src="js/events.js"></script>
@@ -96,5 +133,6 @@
 <script src="js/event-engine.js"></script>
 <script src="js/events-v2.js"></script>
 <script src="js/game.js"></script>
+<script src="js/dialogs.js"></script>
 </body>
 </html>

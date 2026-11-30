@@ -6,11 +6,17 @@
 .bags{font-size:13px;color:var(--mute);margin-bottom:8px}
 .bagr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .bagr b{font-size:16px}
+.bagr b img{vertical-align:middle;margin-right:8px;object-fit:contain}
 .bagr .c{font-size:18px;font-weight:700;color:var(--gold);text-align:right}
 .bagr .d{font-size:13px;color:var(--mute)}
 .bagr button{width:auto;padding:8px 18px;grid-column:2;grid-row:2}
 #bag .close{margin-top:12px}
 #brkHint{white-space:pre-line}
+#eventStatusList{list-style:none;margin:0 0 12px;padding:0}
+#eventStatusList li{margin:6px 0;padding:4px 10px;border-left:2px solid var(--jade);font-size:14px}
+#eventStatusList .debuff{border-color:var(--seal)}
+#eventStatusList strong{color:var(--jade)}
+#eventStatusList .debuff strong{color:var(--seal)}
 .bag-btn{font:inherit;font-size:14px;padding:8px 16px;width:100%;margin-bottom:12px;border-radius:6px;border:1px solid var(--gold);background:var(--panel);color:var(--gold);cursor:pointer;font-weight:700;text-align:center}
 .bag-btn:hover:not(:disabled){border-color:var(--jade);color:var(--jade)}
 .bag-btn:disabled{opacity:.45;cursor:default}

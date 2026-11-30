@@ -1,4 +1,7 @@
-dev/
+dev/*
+!dev/*.test.js
+!dev/browser-qa.py
+!dev/eligibility.js
 dev/results/local/
 debug.log
 *.log

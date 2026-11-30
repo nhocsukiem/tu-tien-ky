@@ -11,7 +11,7 @@ const KIEP=[
 let tribuOn=false;
 function tribulation(){
   const ov=$('tribu'),cv=$('tcv'),tx=$('ttxt'),g=cv.getContext('2d');
-  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce=$("reduceFx").checked||window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   const W=cv.width=innerWidth,H=cv.height=innerHeight;
   const r=S.realm,K=KIEP[Math.min(r,KIEP.length-1)],n=K.d,multi=1+Math.floor(r/3),thick=2.5+r*.5;
   let flash=0,i=0,col=K.c,run=true;const live=[];
@@ -26,7 +26,7 @@ function tribulation(){
     for(let b=0;b<3;b++){const s=pts[1+rnd(pts.length-2)],br=[s];let bx=s[0],by=s[1];for(let k=0;k<4;k++){bx+=(Math.random()-.5)*W*.14;by+=H*.05;br.push([bx,by])}o.l.push([br,thick*.45])}
     bolts.push(o);
   }
-  function strike(){for(let k=0;k<multi;k++)bolt();flash=Math.min(.7,(reduce?.3:.4)+r*.03)}
+  function strike(){for(let k=0;k<multi;k++)bolt();flash=reduce?0:.12}
   // Mỗi khung hình: nền tối, mây, ánh chớp, rồi mới vẽ tia sét lên trên (sét mờ dần theo thời gian).
   function frame(){
     g.fillStyle='#05080e';g.fillRect(0,0,W,H);
@@ -44,13 +44,13 @@ function tribulation(){
     const before=S.realm;breakthrough();const ok=S.realm>before;
     // Ghi kết quả ngay (tuổi, tu vi, số lần thất bại) để màn hình và dữ liệu luôn khớp, kể cả khi tải lại trang lúc thẻ đang mở.
     render();save();
-    col=ok?'255,215,120':'255,70,60';flash=ok?.5:.45;
+    col=ok?'255,215,120':'255,70,60';flash=reduce?0:.15;
     tx.textContent=ok?'Vượt qua '+K.n+'!':'Không vượt qua được '+K.n+'...';
     setTimeout(()=>{
       run=false;ov.hidden=true;tribuOn=false;
       const lines=S.log.slice(0,S.dead&&!ok?2:1).map(l=>l.t).reverse();
       if(S.dead)deathCard();
-      else if(ok)fxCard({img:'dpOk',card:true,glow:'255,215,120',lines:[S.realm>=TOP?'Ngươi đã phi thăng tiên giới!':'Cảnh giới mới: '+REALMS[S.realm],'Thọ nguyên: '+(S.life>=99999?'vô hạn':S.life+' năm'),K.n+': vượt qua '+n+' đạo kiếp']});
+      else if(ok)fxCard({img:'dpOk',filter:'hue-rotate('+before*16+'deg)',card:true,glow:'255,215,120',lines:[S.realm>=TOP?'Ngươi đã phi thăng tiên giới!':'Cảnh giới mới: '+REALMS[S.realm],'Thọ nguyên: '+(S.life>=99999?'vô hạn':S.life+' năm'),K.n+': vượt qua '+n+' đạo kiếp']});
       else fxCard({img:'dpFail',card:true,bad:true,glow:'255,70,60',lines:lines});
     },1500);
   }

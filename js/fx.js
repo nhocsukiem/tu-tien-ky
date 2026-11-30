@@ -4,7 +4,7 @@
 // res = {img:'khóa trong IMG', card:true nếu ảnh đã có chữ, glow:'r,g,b', filter, title, lines:[...], bad, boom}
 let fxBusy=false,fxOnClose=null;
 function fxShow(art,caps,res){
-  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce=$("reduceFx").checked||window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   fxBusy=true;stopAuto();
   $('fx').hidden=false;$('fx').className='';$('fxres').hidden=true;$('fxcap').hidden=false;
   $('fxart').innerHTML=art(0);$('fxcap').textContent=caps[0];
@@ -25,12 +25,15 @@ function fxResult(r){
   $('fxcap').hidden=true;$('fxart').innerHTML='';$('fxres').hidden=false;
   const noTextImg=r.img in FX_TITLES;
   const title=r.title||(noTextImg?FX_TITLES[r.img]:'');
-  const useCard=!!r.card&&!noTextImg;
-  const im=$('fxim');im.src=IMG[r.img];im.className=useCard?'card':'';im.style.filter=r.filter||'';im.style.setProperty('--g',r.glow||'255,200,70');
-  $('fxt').hidden=!title||useCard;$('fxt').textContent=title;$('fxt').className=r.bad?'bad':'';
+  const im=$('fxim');
+  im.hidden=false;im.onerror=()=>{im.hidden=true};im.src=IMG[r.img];im.className='';im.style.filter='none';
+  im.style.setProperty('--g',r.glow||'168,129,46');
+  const caption=title||(r.img==='kyngo'?'Thu hoạch kỳ ngộ':'');
+  $('fxt').hidden=!caption;$('fxt').textContent=caption;$('fxt').className=r.bad?'bad':'';
   $('fxl').textContent=(r.lines||[]).join('\n');
-  $('fxok').textContent=r.okText||'Thu nhận';fxOnClose=r.onClose||null;
+  $('fxok').textContent=r.okText||'Tiếp tục';fxOnClose=r.onClose||null;
   if(r.boom)$('fx').classList.add('shake');
+  render();
 }
 function fxClose(){
   const cb=fxOnClose;fxOnClose=null;
@@ -45,6 +48,6 @@ function deathCard(){
   S.deathShown=true;
   const asc=S.realm>=TOP;
   const isTmDeath=!!(S.dmsg&&S.dmsg.indexOf('tâm ma')>=0);
-  fxCard({img:asc?'dpOk':(isTmDeath?'dpFail':'dpOk'),card:false,bad:!asc,glow:asc?'255,215,120':'255,70,60',title:asc?'Phi Thăng Tiên Giới':'Đạo Lộ Kết Thúc',okText:'Chuyển thế luân hồi',onClose:reborn,
-    lines:[S.dmsg||'',asc?'':'Cảnh giới đạt được: '+REALMS[S.realm],'Tuổi: '+age(),'Đạo Duyên nhận được: +'+(S.pts||0)+' (tổng: '+S.legacy+')','Mỗi điểm Đạo Duyên tăng 5% tốc độ tu luyện ở kiếp sau.'].filter(Boolean)});
+  fxCard({img:asc?'thamhiem':(isTmDeath?'dpFail':'bequan'),card:false,bad:!asc,glow:asc?'255,215,120':'255,70,60',title:asc?'Phi Thăng Tiên Giới':'Đạo Lộ Kết Thúc',okText:asc?'Xem lại hành trình':'Chuyển thế luân hồi',onClose:asc?null:reborn,
+    lines:[S.dmsg||'',asc?'':'Cảnh giới đạt được: '+REALMS[S.realm],'Kiếp thứ '+S.gen+' · '+age()+' tuổi',asc?'Thời gian tu hành đã ghi nhận: '+fmtT((S.previousMonths||0)+S.m-192):'',asc?'Đột phá thất bại đã ghi nhận: '+(S.totalFailures||0)+' · Phi thăng: '+(S.ascensions||1):'','Đạo Duyên nhận được: +'+(S.pts||0)+' (tổng: '+S.legacy+')','Mỗi điểm Đạo Duyên tăng 5% tốc độ tu luyện ở kiếp sau.'].filter(Boolean)});
 }
