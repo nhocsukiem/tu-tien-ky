@@ -24,6 +24,11 @@ function load(){
     const v=localStorage.getItem(KEY);if(!v)return null;
     const o=JSON.parse(v);if(!sane(o))return null;
     const s={...newLife(o.legacy||0,o.gen||1),...o};
+    if(s.gender!=="male"&&s.gender!=="female")s.gender=null;
+    const oldIntro=s.name+" là thiếu niên 16 tuổi, sinh ra với ";
+    s.log=s.log.map(entry=>entry.t.startsWith(oldIntro)
+      ?{...entry,t:"Năm 16 tuổi, "+s.name+" đã mang "+entry.t.slice(oldIntro.length)}
+      :entry);
     // Lưu game cũ có thể không có trường rolling (newLife mặc định true) -> coi là đã qua màn hình roll.
     if(!('rolling'in o))s.rolling=false;
     if(!s.bdp||typeof s.bdp!=='object')s.bdp={};
@@ -36,8 +41,15 @@ function load(){
 }
 // While previewing a new character, the existing journey owns the save slot.
 let previewingNewLife=false;
-function save(){if(previewingNewLife)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function say(t,c){S.log.unshift({t:t,c:c||""});S.log=S.log.slice(0,120)}
+function save(){
+  if(previewingNewLife)return false;
+  try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}
+}
+function say(t,c){
+  S.log.unshift({t:t,c:c||""});
+  S.log=S.log.slice(0,120);
+  $("journalAnnouncement").textContent=t;
+}
 function advance(months, idle=false){
   S.m+=months;
   if(typeof EventEngine!=='undefined')EventEngine.pruneStatuses(S);
@@ -76,7 +88,7 @@ function die(msg){if(S.dead)return;S.ev=null;
 function reborn(){
   const L=S.legacy,G=S.gen+1;
   const previous=S;
-  S=newLife(L,G);S.name=previous.name;
+  S=newLife(L,G);S.name=previous.name;S.gender=previous.gender;
   $("nameIn").value=S.name;
   S.previousMonths=(previous.previousMonths||0)+previous.m-192;
   S.totalFailures=previous.totalFailures||0;
@@ -182,7 +194,7 @@ function toggleRoll(){
 }
 function startLife(){
   S.name=$("nameIn").value.trim().slice(0,20);if(!S.name)return;stopRoll();S.rolling=false;setTimeout(startAuto,0);
-  say(S.name+" là thiếu niên 16 tuổi, sinh ra với "+S.root+", thể chất "+S.tname+" (x"+S.mult+"). Trong tay có chiếc bình nhỏ màu xanh kỳ lạ, có thể thúc linh thảo mau lớn. Hãy sống sót và tu tiên.","y");
+  say("Năm 16 tuổi, "+S.name+" mang "+S.root+", thể chất "+S.tname+" (x"+S.mult+"), bước lên đường tu hành. Trong tay có chiếc bình xanh kỳ lạ, có thể thúc linh thảo mau lớn.","y");
   render();save();
 }
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}
@@ -202,6 +214,22 @@ function toggleAuto(){
   startAuto();
   save();
   render();
+}
+let journalFilter="all",lastJournalFilter;
+function renderJournal(){
+  const log=$("log");
+  if(log._last===S.log[0]&&lastJournalFilter===journalFilter)return;
+  log._last=S.log[0];
+  lastJournalFilter=journalFilter;
+  const entries=journalFilter==="all"?S.log:S.log.filter(entry=>entry.c===journalFilter);
+  log.innerHTML=entries.map(l=>'<p class="'+(['g','b','y'].includes(l.c)?l.c:'')+'">'+l.t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</p>').join("")
+    ||'<p class="journal-empty">'+(journalFilter==="all"?"Chưa có ghi chép.":"Chưa có ghi chép thuộc mục này.")+'</p>';
+}
+
+function showRequirement(id,text,ready){
+  const item=$(id);
+  item.textContent=text;
+  item.dataset.state=ready?"ready":"missing";
 }
 function render(){
   const dead=S.dead,max=S.realm<TOP?need():1;
@@ -259,6 +287,10 @@ function render(){
     }
   }
   $("roll").hidden=!S.rolling;
+  if(S.rolling){
+    $("genderMale").checked=S.gender==="male";
+    $("genderFemale").checked=S.gender==="female";
+  }
   $("continueGame").hidden=!previewingNewLife;
   $("emptySlot").hidden=previewingNewLife||S.gen>1||!S.rolling;
   $("rCont").hidden=!S.legacy;
@@ -288,9 +320,21 @@ function render(){
     $("stage").hidden=!stTxt;
   }
   $("qi").textContent=S.realm<TOP?"Tu vi "+Math.floor(S.qi).toLocaleString("vi-VN")+" / "+max.toLocaleString("vi-VN"):"Đã phi thăng";
-  $("ring").style.setProperty("--p",S.realm<TOP?Math.min(100,S.qi/max*100):100);
+  const progress=S.realm<TOP?Math.min(100,S.qi/max*100):100;
+  $("ring").style.setProperty("--p",progress);
+  $("qiPercent").textContent=Math.floor(progress)+"%";
   $("pname").textContent=S.name||"";
-  $("root").textContent=S.root+", thể chất "+S.tname+" · Tu luyện thường: "+cultivationGain(1,'cultivation').toLocaleString("vi-VN",{maximumFractionDigits:2})+" tu vi/tháng";
+  if(!S.rolling){
+    const portrait=$("profilePortrait");
+    const src=S.gender==="female"?"img/cultivator-portrait-female.webp"
+      :S.gender==="male"?"img/cultivator-portrait.webp":"img/mountain-retreat.webp";
+    if(portrait.dataset.asset!==src){
+      portrait.src=src;
+      portrait.dataset.asset=src;
+    }
+  }
+  $("root").textContent=S.root+" · "+S.tname;
+  $("cultRate").textContent="+"+cultivationGain(1,'cultivation').toLocaleString("vi-VN",{maximumFractionDigits:2})+" tu vi/tháng";
   $("age").textContent=age()+" / "+(S.life>=99999?"∞":S.life);
   $("stone").textContent=S.stone;
   if(typeof renderEventStatuses==='function')renderEventStatuses();
@@ -302,12 +346,14 @@ function render(){
   const full=S.qi>=max&&S.realm<TOP;
   $("bCult").disabled=dead||full||S.realm>=TOP;
   $("bYear").disabled=dead||full||S.realm>=TOP;
-  $("bCult").textContent="Tu luyện ("+fmtT(STEP())+")";
+  $("cultTime").textContent=fmtT(STEP());
   $("bAuto").disabled=dead||full;
-  $("bAuto").textContent=full?"Tu vi viên mãn · chờ đột phá":S.paused?"Bật lại tự tu luyện · tuổi vẫn tăng":"Tạm dừng tự tu luyện";
+  $("autoLabel").textContent=dead||full?"Tự tu luyện":S.paused?"Bật tự tu luyện":"Tạm dừng tự tu luyện";
+  $("bAuto").dataset.active=!dead&&!full&&!S.paused?"true":"false";
+  $("autoDetail").textContent=dead?"Đã dừng":full?"Chờ đột phá":S.paused?"Đang tạm dừng · tuổi vẫn tăng":"Đang bật";
   $("ring").classList.toggle("active",!!auto);
-  $("bYear10").textContent="Bế quan ("+fmtT(retreatMonths()*2)+")";
-  $("bYear").textContent="Bế quan ("+fmtT(retreatMonths())+")";
+  $("longRetreatTime").textContent=fmtT(retreatMonths()*2);
+  $("retreatTime").textContent=fmtT(retreatMonths());
   $("bYear10").hidden=S.realm<1;
   $("bYear10").disabled=dead||full||S.realm>=TOP;
   $("bExp").disabled=dead;
@@ -320,6 +366,7 @@ function render(){
     '<span class="inv-chip">'+name+' <b>'+quantity+'</b>'+(quality?' <em>('+quality+')</em>':'')+'</span>'
   ).join('')+(S.hurt?'<span class="inv-chip hurt">Thương thế <b>'+["","nhẹ","nặng"][S.hurt]+'</b></span>':'');
   $("inv").hidden=!visibleStock.length&&!S.hurt;
+  $("emptyInventory").hidden=!$("inv").hidden;
   $("bAlchB").hidden=S.realm>=TOP;
   const recipes=[["bAlch","qi","Tăng tu vi"],["bAlchH","heal","Chữa thương"]];
   if(S.realm<TOP){
@@ -338,7 +385,9 @@ function render(){
     :S.herb<3?"Cần thêm "+(3-S.herb)+" linh thảo để luyện đan."
     :missingBreakthrough>0?"Thiếu "+missingBreakthrough+" linh thảo để luyện đan đột phá.":"";
   recipeHint.hidden=dead||!recipeHint.textContent;
-  $("bPlant").textContent="Thúc linh thảo bằng bình ("+fmtT(plantT())+")";
+  $("plantTime").textContent=fmtT(plantT());
+  $("nurtureHerb").textContent=plantHerbName();
+  $("nurtureYield").textContent="Thu "+PLANT_YIELD+" gốc · "+herbAge().toLocaleString("vi-VN")+" năm tuổi";
   $("bHealS").disabled=dead||!S.hurt||S.stone<2;
   $("bBag").disabled=S.rolling||S.dead;
   
@@ -347,27 +396,38 @@ function render(){
   $("bStone").disabled=dead||S.realm>=TOP||S.stone<ptCost()||S.boost>=3;
   $("bStone").textContent=S.realm>=TOP?"Pháp trận":"Bày "+PT[Math.min(S.realm,8)]+" · "+ptCost()+" linh thạch · "+S.boost+"/3";
   const p=S.realm<TOP?(S.tl&&S.realm===1?100:Math.max(5,Math.min(95,Math.round((CHANCE[S.realm]+.1*S.boost+Math.min(.01*S.legacy,.3)-.15*(S.hurt||0))*100)))):0;
-  $("bBreak").textContent=dead?"Chuyển thế luân hồi":"Đột phá"+(S.realm<TOP?" ("+p+"%)":"")+(S.fails?" - thất bại "+S.fails+"/3"+(S.fails>=2?", nguy hiểm!":""):"");
-  $("bBreak").disabled=!dead&&!canBreak();
+  const readyToBreak=!dead&&canBreak();
+  $("bBreak").textContent=dead?"Chuyển thế luân hồi":readyToBreak?"Đột phá":"Chưa thể đột phá";
+  $("bBreak").disabled=!dead&&!readyToBreak;
   const hint=$("brkHint");
   const seeking=!dead&&needsInsight(S);
+  const trialActive=!dead&&S.realm<TOP;
+  $("trialHeading").textContent=dead?"Chuyển thế": "Đột phá cảnh giới";
+  $("trialRequirements").hidden=$("trialOdds").hidden=$("trialTools").hidden=!trialActive;
+  if(trialActive){
+    $("trialPath").textContent=REALMS[S.realm]+" → "+REALMS[S.realm+1];
+    $("trialOddsLabel").textContent=readyToBreak?"Tỉ lệ thành công":"Tỉ lệ dự kiến";
+    $("trialPercent").textContent=p+"%";
+    showRequirement("trialQi",full?"Tu vi đã viên mãn":"Tu vi chưa viên mãn",full);
+    showRequirement("trialPill",BDAN[S.realm]+" · "+bdHave()+"/1",bdHave()>=1);
+    $("trialFormation").hidden=!needPT();
+    showRequirement("trialFormation",PT[S.realm]+(S.boost>=1?" · đủ "+S.boost+" tầng":" · cần 1 tầng"),S.boost>=1);
+    $("trialInsight").hidden=S.realm<3;
+    showRequirement("trialInsight",seeking?"Chưa ngộ đạo":"Đã ngộ đạo",!seeking);
+  }
   $("bInsight").hidden=!seeking;
   $("bStudy").hidden=!seeking||!EventEngine.isEnabled();
   $("bStudy").disabled=!(S.ee?.items?.scrollFragment>0);
-  if(dead||S.realm>=TOP)hint.textContent="";
-  else{const okp=bdHave()>=1,okt=!needPT()||S.boost>=1;
-    hint.textContent="Điều kiện đột phá: tu vi "+(full?"đủ":"chưa đủ")+"; "+BDAN[S.realm]+" "+bdHave()+"/1"+(needPT()?"; "+PT[S.realm]+(S.boost>=1?" đã đủ":" tầng "+S.boost+"/1"):"");
-    if(S.realm>=3)hint.textContent+=seeking?" · Chưa ngộ đạo. Bế quan tự ngộ, dùng 1 mảnh tàn quyển hoặc tìm cao nhân chỉ điểm.":" · Đã ngộ đạo.";
-    hint.style.color=(full&&okp&&okt&&!seeking)?"var(--jade)":"var(--seal)"}
-  if(!dead&&fatalRisk())hint.textContent+=". Nếu thất bại, nguy cơ tử vong vì tâm ma: "+Number((fatalRisk()*100).toFixed(1))+"%.";
-  if(!dead&&S.fails>=2)hint.textContent+=" Thất bại lần nữa sẽ tử vong.";
+  const warnings=[];
+  if(trialActive&&S.fails)warnings.push("Đã thất bại "+S.fails+"/3 lần.");
+  if(trialActive&&fatalRisk())warnings.push("Nếu thất bại, nguy cơ tử vong vì tâm ma: "+Number((fatalRisk()*100).toFixed(1))+"%.");
+  if(trialActive&&S.fails>=2)warnings.push("Thất bại lần nữa sẽ tử vong.");
+  hint.hidden=!warnings.length;
+  hint.textContent=warnings.join(" ");
   document.querySelector(".col-right").classList.toggle("ascended",S.realm===TOP);
-  $("actionTitle").textContent=S.realm===TOP?"Đắc đạo · Kiếp thứ "+S.gen:"Tu luyện";
   $("bHealS").textContent=!S.hurt?"Chữa thương · Không có thương thế":S.stone<2?"Chữa thương · Thiếu "+(2-S.stone)+" linh thạch":"Chữa thương · 2 linh thạch";
   if(fxBusy&&$("fxres").hidden)return;
-  if($("log")._last===S.log[0])return;
-  $("log")._last=S.log[0];
-  $("log").innerHTML=S.log.map(l=>'<p class="'+(['g','b','y'].includes(l.c)?l.c:'')+'">'+l.t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</p>').join("");
+  renderJournal();
 }
 $("bCult").onclick=()=>{cult(STEP());render();save()};
 function retreatMonths(){return Math.max(12,STEP()*5)}
@@ -404,6 +464,7 @@ $("rGo").onclick=requestStart;
 $("fxok").onclick=fxClose;
 $("nameIn").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing&&!$("rGo").disabled)requestStart()};
 $("nameIn").oninput=render;
+$("genderMale").onchange=$("genderFemale").onchange=e=>{S.gender=e.target.value};
 $("bHealS").onclick=()=>{healStone();render();save()};
 function requestAlchemy(kind){
   const cost=alchCost(kind);
@@ -451,10 +512,22 @@ $("continueGame").onclick=()=>{
   render();startAuto();
 };
 $("backToMenu").onclick=()=>{
-  save();
+  if(!save()){
+    $("saveStatus").textContent="Chưa thể lưu";
+    return;
+  }
   $("reduceFx").closest("details").open=false;
+  $("saveStatus").textContent="";
   showMenu();
 };
+$("saveNow").onclick=()=>{$("saveStatus").textContent=save()?"Đã lưu":"Chưa thể lưu"};
+for(const [id,kind] of [["journalAll","all"],["journalProgress","g"],["journalNotes","y"],["journalRisks","b"]]){
+  $(id).onchange=()=>{
+    if(!$(id).checked)return;
+    journalFilter=kind;
+    renderJournal();
+  };
+}
 $("verBadge").textContent=APP_VERSION;
 addEventListener("pagehide",save);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});

@@ -7,6 +7,8 @@ const QC=['154,170,160','90,200,140','90,170,255','255,200,70','230,90,255'];
 // Quy luật thời gian thúc linh thảo (giữ nguyên): 1 tuần ở Luyện Khí, gấp đôi mỗi cảnh giới.
 const herbAge=()=>9000*Math.pow(2,S.realm);
 const plantT=()=>0.25*Math.pow(2,S.realm);
+const plantHerbName=()=>HERBN[Math.min(S.realm,HERBN.length-1)];
+const PLANT_YIELD=2;
 function fmtT(m){if(m<1)return Math.max(1,Math.round(m*4))+' tuần';if(m<12)return (Math.round(m*10)/10)+' tháng';return (Math.round(m/12*10)/10)+' năm'}
 // Kho linh thảo: S.herb là số lượng, S.hqs là tổng điểm phẩm chất (0 Hạ ... 4 Biến dị) để tính phẩm chất trung bình.
 function addHerb(n,q){S.herb+=n;S.hqs=(S.hqs||0)+n*q}
@@ -76,16 +78,16 @@ function furnaceArt(i){
 // ---------- thúc linh thảo bằng bình nhỏ ----------
 function plant(){
   if(S.dead||fxBusy)return;
-  const t=plantT(),yrs=herbAge(),name=HERBN[Math.min(S.realm,HERBN.length-1)];
+  const t=plantT(),yrs=herbAge(),name=plantHerbName();
   const rq=()=>{const r=Math.random();return r<.03?4:r<.10?3:r<.30?2:r<.65?1:0};
-  const q=[rq(),rq()],best=Math.max(q[0],q[1]);
-  S.herb+=2;S.hqs=(S.hqs||0)+q[0]+q[1];
+  const q=Array.from({length:PLANT_YIELD},rq),best=Math.max(...q);
+  S.herb+=PLANT_YIELD;S.hqs=(S.hqs||0)+q.reduce((total,grade)=>total+grade,0);
   say('Thu hoạch '+name+' ('+QN[q[0]]+', '+QN[q[1]]+'), '+yrs.toLocaleString('vi-VN')+' năm tuổi, sau '+fmtT(t)+' thúc bằng bình nhỏ.',best>=3?'y':'g');
   advance(t);
   finishActivity('plant');
   fxShow(plantArt(QC[best]),['Gieo hạt xuống đất...','Dịch trong bình nhỏ thấm xuống, hạt nảy mầm...','Cây vươn lên, linh khí cuồn cuộn quanh bình...','Linh thảo trưởng thành, ánh sáng lan tỏa...','Thu hoạch linh thảo!'],
     {img:best>=3?'herb':'ltTruong',card:best<3,glow:QC[best],filter:'hue-rotate('+(S.realm*35)+'deg) saturate('+(1+best*.12)+')',title:best===4?'Linh thảo biến dị xuất hiện!':'Thu hoạch thành công!',
-     lines:['Linh thảo: '+name,'Tuổi cây: '+yrs.toLocaleString('vi-VN')+' năm','Phẩm chất: '+QN[q[0]]+' và '+QN[q[1]],'Số lượng nhận được: 2 gốc','Thời gian thúc: '+fmtT(t)].concat(best===4?['Dị biến: linh thảo tỏa ánh bảy sắc, dược lực khác thường.']:[])});
+     lines:['Linh thảo: '+name,'Tuổi cây: '+yrs.toLocaleString('vi-VN')+' năm','Phẩm chất: '+q.map(grade=>QN[grade]).join(' và '),'Số lượng nhận được: '+PLANT_YIELD+' gốc','Thời gian thúc: '+fmtT(t)].concat(best===4?['Dị biến: linh thảo tỏa ánh bảy sắc, dược lực khác thường.']:[])});
 }
 
 // ---------- luyện đan ----------

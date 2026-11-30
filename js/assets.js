@@ -13,12 +13,12 @@ const IMG={
   ltTruong:'img/linh-thao-truong-thanh.jpg', // thu hoạch linh thảo thường
   ok:'img/dan-thanh-cong.jpg',            // đan cực phẩm / dị tượng
   ldOk:'img/luyen-dan-thanh-cong.jpg',    // luyện đan thành công
-  fail:'img/dan-that-bai.jpg',            // lửa tắt, đan không thành
+  fail:'img/alchemy-embers.webp',          // lửa tắt, đan không thành
   ldFail:'img/luyen-dan-that-bai.jpg',    // lò đan nổ
   dpOk:'img/dot-pha-thanh-cong.jpg',      // đột phá thành công
   dpFail:'img/dot-pha-that-bai.jpg',      // đột phá thất bại
   bicanh:'img/bi-canh.jpg',               // phát hiện bí cảnh (ảnh đầu sự kiện bí cảnh)
-  bequan:'img/be-quan-tu-luyen.jpg',      // bế quan
+  bequan:'img/retreat-cave.webp',          // bế quan
   thamhiem:'img/tham-hiem-bi-canh.jpg',   // thám hiểm
-  kyngo:'img/thu-hoach-ky-ngo.jpg'        // thu hoạch kỳ ngộ (kết quả tốt khi vào bí cảnh)
+  kyngo:'img/hidden-relic.webp'            // thu hoạch kỳ ngộ
 };

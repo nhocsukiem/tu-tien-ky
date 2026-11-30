@@ -473,7 +473,7 @@
     activity:'general',
     group:'encounter',
     title:'Được người khác chỉ điểm',
-    description:'Một lão tu sĩ ngang qua chỉ cho ngươi một vài chi tiết về công pháp, nhưng cần có lễ vật cảm tạ.',
+    description:'Từ bà bà nghe nhịp thổ nạp, nhận ra chỗ công pháp của ngươi chưa thông. Bà muốn một vò linh tửu đổi lấy lời chỉ điểm.',
     conditions:{items:{stone:1}},
     cooldown:{turns:5,months:30},
     weight:2,
@@ -483,8 +483,8 @@
         label:'Mời uống rượu cầu chỉ điểm (tốn 1 linh thạch)',
         conditions:{items:{stone:1}},
         chance:0.6,
-        success:{effects:{flags:{masterGuidance:true},stone:-1,mult:0.02,qiScale:6,log:'Lão tu sĩ chỉ điểm chi tiết, hệ số tu luyện của kiếp này tăng thêm 0,02.',logColor:'y'}},
-        failure:{effects:{stone:-1,log:'Ngươi mời uống rượu nhưng lão tu sĩ chỉ nói chung chung, không có ích lợi gì.'}}
+        success:{effects:{flags:{masterGuidance:true},stone:-1,mult:0.02,qiScale:6,log:'Từ bà bà chỉ cách điều tức qua đoạn kinh mạch bị nghẽn. Hệ số tu luyện của kiếp này tăng thêm 0,02.',logColor:'y'}},
+        failure:{effects:{stone:-1,log:'Từ bà bà uống cạn chén, đọc vài câu khẩu quyết. Ngươi vẫn chưa hiểu được ý trong lời chỉ điểm.'}}
       },
       {
         id:'self_study',
@@ -877,7 +877,7 @@
     category:'explore',
     group:'rescue',
     title:'Một tu sĩ bị thương bên đường',
-    description:'Ngươi bắt gặp một tu sĩ áo xám nằm bên cạnh gốc cổ thụ. Hơi thở yếu ớt, bên cạnh có một chiếc túi trữ vật.',
+    description:'Dưới gốc cổ thụ, một nữ tán tu áo xám đang cố điều tức. Hơi thở đứt quãng, chiếc túi trữ vật rơi ngay bên cạnh.',
     conditions:{realm:{min:0}},
     cooldown:{turns:4,months:24},
     weight:4,
@@ -886,7 +886,7 @@
         id:'rescue',
         label:'Cứu giúp (tốn 1 Hồi Thương Đan)',
         conditions:{items:{heal:1},chain:{id:'rescue_chain',started:false}},
-        effects:{heal:-1,stone:+2,log:'Ngươi cứu giúp tu sĩ, hắn cảm ơn và tặng ngươi 2 linh thạch.',logColor:'g'},unlock:'ee_rescue_friend',chain:{id:'rescue_chain',step:1,branch:'rescued'}
+        effects:{heal:-1,stone:+2,log:'Vị tán tu uống đan, tự xưng là Tống Vân và tặng ngươi 2 linh thạch để tạ ơn.',logColor:'g'},unlock:'ee_rescue_friend',chain:{id:'rescue_chain',step:1,branch:'rescued'}
       },
       {
         id:'ask',
@@ -903,7 +903,7 @@
         label:'Kiểm tra túi trữ vật',
         chance:0.6,
         success:{effects:{stone:+1,log:'Ngươi tìm được 1 linh thạch trong túi trữ vật.'}},
-        failure:{effects:{log:'Ngươi bị tu sĩ phát hiện, hắn giận dữ nhưng cuối cùng cũng bỏ đi.'}}
+        failure:{effects:{log:'Vị tán tu bắt gặp ngươi đang lục túi, giận dữ giật lại rồi bỏ đi.'}}
       }
     ]
   });
@@ -1168,7 +1168,7 @@
       {
         id:'save',
         label:'Cứu người (tốn 3 tháng, được tặng 1 linh thạch)',
-        effects:{months:3,stone:+1,log:'Ngươi cứu được người, hắn tặng ngươi 1 linh thạch làm cảm ơn.',logColor:'g'}
+        effects:{months:3,stone:+1,log:'Người gặp nạn được cứu lên, gửi ngươi 1 linh thạch để tạ ơn.',logColor:'g'}
       },
       {
         id:'ignore_karma',
@@ -1813,7 +1813,7 @@
     category:'general',
     group:'encounter',
     title:'Tán tu tìm bạn đạo',
-    description:'Tu sĩ mà ngươi từng cứu đã hồi phục, hắn muốn nhận ngươi là bạn đạo.',
+    description:'Tống Vân đã hồi phục. Vị tán tu áo xám tìm đến tạ ơn và ngỏ ý kết bạn luận đạo.',
     conditions:{chain:{id:'rescue_chain',step:1,branch:'rescued',completed:false},flags:{rescuedCultivator:true}},
     cooldown:{turns:6,months:48},
     weight:2,
@@ -1822,7 +1822,7 @@
       {
         id:'accept_friend',
         label:'Chấp nhận làm bạn đạo',
-        effects:{stone:+1,log:'Tán tu tặng ngươi 1 linh thạch.',logColor:'g'},unlock:'ee_rescue_secret',chain:{id:'rescue_chain',step:2,branch:'friend'}},
+        effects:{stone:+1,log:'Tống Vân tặng ngươi 1 linh thạch làm quà kết giao.',logColor:'g'},unlock:'ee_rescue_secret',chain:{id:'rescue_chain',step:2,branch:'friend'}},
       {
         id:'decline_friend',
         label:'Từ chối',
@@ -1835,7 +1835,7 @@
     category:'explore',
     group:'ancient_site',
     title:'Tin tức bí cảnh',
-    description:'Bạn đạo tán tu kể cho ngươi về một bí cảnh nhỏ gần đây.',
+    description:'Tống Vân kể cho ngươi về một bí cảnh nhỏ vừa hé mở sau vách núi.',
     conditions:{chain:{id:'rescue_chain',step:2,branch:'friend',completed:false}},
     chain:{id:'rescue_chain',step:3},
     choices:[

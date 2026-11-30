@@ -38,36 +38,14 @@ body{
 /* Khi màn hình khởi đầu (#roll) hiện: ẩn scroll và ẩn main khỏi flow */
 body:has(#roll:not([hidden])){overflow:hidden;height:100vh}
 body:has(#roll:not([hidden])) main{visibility:hidden;pointer-events:none}
-.ver-badge{
-  position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));right:calc(14px + env(safe-area-inset-right,0px));
-  z-index:35;pointer-events:none;font-size:11px;font-weight:700;letter-spacing:.06em;
-  padding:3px 10px;border-radius:999px;background:var(--panel);color:var(--mute);
-  border:1px solid var(--line);box-shadow:0 2px 8px var(--shadow);
-}
-main{width:100%;max-width:600px;margin:0 auto;padding:16px 14px 44px;box-sizing:border-box}
-.layout-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+main{width:100%;margin:0 auto}
+.layout-grid{display:grid;align-items:start}
 .col-left,.col-right{min-width:0}
 
-.journal-head{position:relative;text-align:center;margin-bottom:12px}
 .seal-mark{
   display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--seal);border:1px solid var(--seal);border-radius:3px;padding:1px 7px;margin-bottom:4px;
 }
-.journal-head h1{margin:0;font-size:22px;letter-spacing:.06em;color:var(--jade-deep)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .journal-head h1{color:var(--gold)}}
-.divider{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
-.divider::before,.divider::after{content:"";height:1px;width:72px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.divider span{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold);background:var(--panel)}
-
-.card-surface{
-  position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;
-  box-shadow:0 4px 16px var(--shadow);
-}
-.card-surface::before{
-  content:"";position:absolute;inset:4px;border:1px solid rgba(168,129,46,.22);border-radius:7px;pointer-events:none;
-}
-
-.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 14px;margin-bottom:12px}
 .pname{font-size:18px;font-weight:700;letter-spacing:.03em;margin-bottom:10px;color:var(--ink)}
 .ring{
   --p:0;width:196px;height:196px;border-radius:50%;display:grid;place-items:center;padding:6px;
@@ -88,8 +66,6 @@ main{width:100%;max-width:600px;margin:0 auto;padding:16px 14px 44px;box-sizing:
 .stat b{display:block;font-size:17px;color:var(--ink)}
 .stat span{font-size:12px;color:var(--mute)}
 
-.life-wrap{margin-bottom:12px}
-.life-label{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-bottom:3px;letter-spacing:.04em}
 .life{height:7px;background:var(--line);border-radius:4px;overflow:hidden}
 .life i{display:block;height:100%;background:linear-gradient(90deg,var(--jade-deep),var(--jade));width:0;transition:width .25s ease}
 .life i.warn{background:var(--seal)}
@@ -209,8 +185,6 @@ button.seal:hover:not(:disabled){filter:brightness(1.06)}
 #ev .event-choice-detail{display:block;margin-top:3px;font-size:13px;font-weight:400;color:var(--mute);overflow-wrap:anywhere}
 #ev .event-choice:disabled{opacity:.78;color:var(--mute);cursor:not-allowed}
 
-.foot{margin-top:14px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.foot button{font-size:12px;padding:5px 12px;width:auto;min-height:32px}
 @media (prefers-reduced-motion:no-preference){.ring{transition:background .25s}}
 
 #fx{position:fixed;inset:0;z-index:25;background:rgba(8,14,13,.84);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
@@ -235,64 +209,12 @@ button.seal:hover:not(:disabled){filter:brightness(1.06)}
 @keyframes flick{from{filter:brightness(1)}to{filter:brightness(1.35)}}
 @media (prefers-reduced-motion:reduce){.pulse,.pt,.lf,.flame,#fx.shake .fxbox{animation:none}}
 
-@media (min-width:720px){
-  main{max-width:1160px;padding:10px 28px 14px}
-  .journal-head{margin-bottom:8px}
-  .journal-head h1{font-size:20px}
-  /* 2-cột đều nhau: trái (nhân vật + log) | phải (hành động) */
-  .layout-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
-  .hero{padding:14px 16px;margin-bottom:8px}
-  .pname{margin-bottom:6px;font-size:17px}
-  .ring{width:168px;height:168px}
-  .ring>div{width:146px;height:146px}
-  .realm{font-size:22px}
-  .root{margin-top:6px;font-size:13px}
-  .stats{margin-bottom:8px}
-  .stat{padding:7px 8px}
-  .life-wrap,.inv-bar,.bag-btn{margin-bottom:8px}
-  /* Cột phải có khung card */
-  .col-right{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 4px 16px var(--shadow)}
-  #log{height:130px;min-height:100px;max-height:150px;margin-bottom:0}
-  /* Nút hành động: 2 cột trên desktop — font nhỏ hơn, căn trái cho dễ đọc */
-  main .acts{grid-template-columns:1fr 1fr;gap:7px 10px}
-  main .acts button{font-size:13px;padding:9px 10px;text-align:left;justify-content:flex-start;min-height:42px}
-  main .acts button.main{text-align:center;justify-content:center;font-size:14px}
-  main .acts button.seal{text-align:center;justify-content:center}
-  /* Nút seal (đột phá) và bHealS luôn full width */
-  main .acts #bBreak{grid-column:1/-1}
-  main .acts #bHealS{grid-column:auto}
-  /* Hint đột phá cũng full width */
-  main .acts #brkHint{grid-column:1/-1}
-}
-
 [hidden]{display:none!important}
-.ver-badge{position:static;width:fit-content;margin:12px auto}
-.realm{white-space:nowrap}
-.acts>.section-cap{grid-column:1/-1}
-.recipes{display:grid;grid-column:1/-1;gap:8px}
-main .acts .recipes button{
-  display:grid;align-content:center;justify-content:stretch;gap:3px;min-width:0;
-  min-height:54px;text-align:center;background:var(--panel2);overflow-wrap:anywhere;
-}
-main .acts .recipes button:hover:not(:disabled){border-color:var(--jade)}
-main .acts .recipes button:disabled{background:var(--bg2);color:var(--mute);opacity:1}
+.recipes{display:grid}
 .recipe-meta{color:var(--mute);font-size:12px;font-weight:400}
 #recipeHint{grid-column:1/-1;margin:0;color:var(--mute);font-size:13px}
-@media(min-width:720px){.recipes{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.action-help{position:relative;display:inline-flex}
-.foot .action-help button{width:26px;height:26px;min-height:0;padding:0;border:0;background:transparent;color:var(--jade);box-shadow:none;font-size:17px;text-align:center}
-.action-help [role=tooltip]{display:none;position:absolute;z-index:5;bottom:100%;left:-110px;width:min(270px,72vw);box-sizing:border-box;padding:12px;border-radius:6px;background:var(--ink);color:var(--panel);font:normal 14px/1.45 Georgia,serif;letter-spacing:normal;text-transform:none;white-space:pre-line;box-shadow:0 4px 14px var(--shadow)}
-.action-help:focus-within [role=tooltip]{display:block}
-@media(hover:hover){.action-help:hover [role=tooltip]{display:block}}
-main .acts button:disabled{background:var(--bg2);color:var(--ink);opacity:.72;box-shadow:none}
 .ring.active{box-shadow:0 0 16px rgba(68,151,117,.45)}
-.stat span,.inv-chip,.sub,.ver-badge{font-size:13px}
-#log{height:260px;max-height:60vh;resize:vertical}
-.ascended .acts>:not(#bBreak){display:none}
-@media(max-width:719px){
-  .layout-grid>.col-left{display:contents}
-  .layout-grid .journal{order:2}
-}
+.stat span,.inv-chip,.sub{font-size:13px}
 #rRoot[data-rarity="1"]{color:var(--jade)}
 #rRoot[data-rarity="2"]{color:#9869bc}
 #rRoot[data-rarity="3"]{color:var(--gold)}
@@ -301,13 +223,6 @@ main .acts button:disabled{background:var(--bg2);color:var(--ink);opacity:.72;bo
   @keyframes reveal-root{from{transform:rotateX(75deg);opacity:.2}}
 }
 html.reduced-motion *,html.reduced-motion *::after{animation:none!important;transition:none!important}
-
-.foot details{width:100%}
-.foot summary{width:fit-content;cursor:pointer;padding:8px 0;font-size:14px}
-.settings-options{display:flex;align-items:center;gap:4px;padding:10px 0}
-.settings-options label{display:flex;align-items:center;gap:8px;font-size:14px}
-.settings-options input{width:18px;height:18px;margin:0}
-.menu-action{width:100%;padding-top:10px;border-top:1px solid var(--line)}
 
 #roll{justify-content:safe center}
 #continueGame{margin:0;justify-content:center}

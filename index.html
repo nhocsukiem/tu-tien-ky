@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tu Tiên Ký</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/effects.css">
 <link rel="stylesheet" href="css/bag.css">
+<link rel="stylesheet" href="css/field-guide.css">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Tu Tiên Ký.">
 <meta property="og:image" content="https://nhocsukiem.github.io/tu-tien-ky/img/bi-canh.jpg">
 <link rel="icon" href="img/bi-canh.jpg"><link rel="manifest" href="manifest.webmanifest">
@@ -31,6 +31,13 @@
 <div class="sub">Kiếp thứ <span id="rGen"></span><span id="rN" hidden></span></div>
 <div id="rCont" class="sub"></div>
 <input aria-label="Tên nhân vật" id="nameIn" maxlength="20" placeholder="Đặt tên nhân vật (bắt buộc)" autocomplete="off">
+<fieldset class="character-gender">
+  <legend>Giới tính nhân vật <span>(tùy chọn)</span></legend>
+  <div class="character-gender-options">
+    <label><input type="radio" name="characterGender" id="genderMale" value="male"> Nam</label>
+    <label><input type="radio" name="characterGender" id="genderFemale" value="female"> Nữ</label>
+  </div>
+</fieldset>
 <div class="big" id="rRoot"></div>
 <div class="root" id="rTal"></div>
 <div class="sub" id="rMult"></div>
@@ -53,73 +60,129 @@
 </div>
 </div>
 <main>
-<header class="journal-head">
-  <span class="seal-mark">Đạo Ký</span>
-  <h1>Tu Tiên Ký</h1>
-  <div class="divider"><span></span></div>
+<header class="masthead">
+  <img class="masthead-art" src="img/mountain-retreat.webp" alt="" width="1280" height="400" decoding="async">
+  <div class="masthead-copy">
+    <span class="seal-mark">Đạo ký · Kiếp <span id="gen"></span></span>
+    <h1>Tu Tiên Ký</h1>
+  </div>
+  <div class="utility" role="group" aria-label="Tiện ích">
+    <button id="saveNow">Lưu</button>
+    <details id="gameSettings">
+      <summary>Cài đặt</summary>
+      <div class="settings-popover">
+        <label><input type="checkbox" id="reduceFx" aria-describedby="reduceFxHint"> Giảm hiệu ứng</label>
+        <p id="reduceFxHint">Rút ngắn hoạt cảnh trồng thảo và luyện đan, giảm rung và chớp trong lôi kiếp.</p>
+      </div>
+    </details>
+    <button id="backToMenu" title="Lưu và về menu chính">Menu</button>
+    <output class="save-status" id="saveStatus" aria-live="polite"></output>
+  </div>
 </header>
 <div class="layout-grid">
 <div class="col-left">
-<section class="hero card-surface">
-<div class="pname" id="pname"></div>
-<div class="ring" id="ring"><div><div class="realm" id="realm"></div><div class="stage" id="stage"></div><div class="sub" id="qi"></div></div></div>
-<div class="root" id="root"></div>
+<section class="field-panel profile" aria-labelledby="pname">
+  <div class="profile-hero">
+    <img class="profile-art" id="profilePortrait" src="img/mountain-retreat.webp" width="288" height="320" alt="" decoding="async">
+    <div class="profile-copy">
+      <h2 class="pname" id="pname"></h2>
+      <div class="realm-line"><strong id="realm"></strong><span id="stage"></span></div>
+      <p id="root"></p>
+      <p id="cultRate" class="sub"></p>
+    </div>
+    <div class="ring" id="ring"><div><strong id="qiPercent"></strong><span class="sub">Tu vi</span></div></div>
+  </div>
+  <div class="profile-progress" id="qi"></div>
+  <div class="stats">
+    <div class="stat stat-life"><span>Thọ nguyên</span><b id="age"></b><div class="life" aria-hidden="true"><i id="lifebar"></i></div></div>
+    <div class="stat"><span>Linh thạch</span><b id="stone"></b></div>
+    <div class="stat" title="Đạo duyên tăng tốc độ tu luyện ở kiếp sau"><span>Đạo duyên</span><b id="legacy"></b></div>
+  </div>
 </section>
-<div class="stats">
-<div class="stat"><b id="age"></b><span>Tuổi</span></div>
-<div class="stat"><b id="stone"></b><span>Linh thạch</span></div>
-<div class="stat"><b id="legacy"></b><span>Đạo duyên (kiếp <span id="gen"></span>)</span></div>
-</div>
-<div class="life-wrap"><div class="life-label"><span>Thọ nguyên</span></div><div class="life" title="Thọ nguyên"><i id="lifebar"></i></div></div>
-<div class="inv-bar" id="inv"></div>
-<section id="eventStatuses" aria-labelledby="eventStatusHeading" hidden>
-<h2 id="eventStatusHeading" class="section-cap">Trạng thái tu hành</h2>
-<ul id="eventStatusList"></ul>
+<section class="field-panel inventory-panel" aria-labelledby="inventoryHeading">
+  <div class="panel-heading">
+    <h2 id="inventoryHeading">Hành trang</h2>
+    <button id="bBag" class="bag-btn" onclick="openBag()">Túi trữ vật <span aria-hidden="true">›</span></button>
+  </div>
+  <div class="inv-bar" id="inv"></div>
+  <p id="emptyInventory" class="sub" hidden>Chưa có linh thảo hoặc đan dược.</p>
+  <section id="eventStatuses" aria-labelledby="eventStatusHeading" hidden>
+    <h3 id="eventStatusHeading" class="section-cap">Trạng thái tu hành</h3>
+    <ul id="eventStatusList"></ul>
+  </section>
 </section>
-<button id="bBag" class="bag-btn" onclick="openBag()">🎒 Túi trữ vật</button>
-<div class="journal"><div class="section-cap">Nhật ký tu hành</div>
-<div id="log" aria-live="polite"></div></div>
 </div>
 <div class="col-right">
-<div class="section-cap" id="actionTitle">Tu luyện</div>
-<div class="acts">
-<button id="bAuto"></button>
-<button class="main" id="bCult">Tu luyện (1 tháng)</button>
-<button id="bYear">Bế quan (1 năm)</button>
-<button id="bYear10" hidden>Bế quan (10 năm)</button>
-<div class="section-cap">Ngoại du</div>
-<button id="bExp">Thám hiểm (3 tháng)</button>
-<button id="bPlant">Thúc linh thảo bằng bình</button>
-<div class="section-cap">Luyện đan</div>
-<div class="recipes">
-<button id="bAlch" aria-describedby="recipeHint"><strong>Tụ Linh Đan</strong><span class="recipe-meta" id="bAlchMeta"></span></button>
-<button id="bAlchH" aria-describedby="recipeHint"><strong>Hồi Thương Đan</strong><span class="recipe-meta" id="bAlchHMeta"></span></button>
-<button id="bAlchB" aria-describedby="recipeHint"><strong id="bAlchBName">Đan đột phá</strong><span class="recipe-meta" id="bAlchBMeta"></span></button>
-</div>
-<p id="recipeHint" hidden></p>
-<div class="section-cap">Đột phá</div>
-<button id="bInsight" hidden>Bế quan tự ngộ (3 năm)</button>
-<button id="bStudy" hidden>Tham ngộ tàn quyển (1 năm)</button>
-<button id="bStone">Dùng linh thạch hộ pháp</button>
-<button id="bHealS">Chữa thương bằng 2 linh thạch (giảm một bậc)</button>
-<button class="seal" id="bBreak" style="grid-column:1/-1">Đột phá</button>
-<div class="sub" id="brkHint" style="grid-column:1/-1;margin:-2px 0 4px"></div>
-</div>
-<div class="foot">
-  <span>Mỗi điểm đạo duyên tăng 5% tốc độ tu luyện ở kiếp sau.</span>
-  <details>
-    <summary>Cài đặt</summary>
-    <div class="settings-options">
-      <label><input type="checkbox" id="reduceFx" aria-describedby="reduceFxHint"> Giảm hiệu ứng</label>
-      <span class="action-help"><button type="button" aria-label="Giải thích giảm hiệu ứng" aria-describedby="reduceFxHint">ⓘ</button><span role="tooltip" id="reduceFxHint">Rút ngắn hoạt cảnh trồng linh thảo và luyện đan. Khi vượt lôi kiếp, màn hình bớt rung và chớp sáng.</span></span>
+<section class="field-panel activity-panel" aria-labelledby="actionTitle">
+  <div class="panel-heading"><h2 id="actionTitle">Tu hành</h2></div>
+  <div class="cultivation-actions">
+    <button class="main" id="bCult"><strong>Tu luyện</strong><span id="cultTime" class="action-meta"></span></button>
+    <div class="retreat-actions">
+      <button id="bYear"><strong>Bế quan</strong><span id="retreatTime" class="action-meta"></span></button>
+      <button id="bYear10" hidden><strong>Bế quan dài</strong><span id="longRetreatTime" class="action-meta"></span></button>
     </div>
-  </details>
-  <div class="menu-action"><button id="backToMenu">Lưu và về menu chính</button></div>
+    <button id="bAuto"><strong id="autoLabel">Tự tu luyện</strong><span id="autoDetail" class="action-meta"></span></button>
+  </div>
+</section>
+<section class="field-panel activity-panel scenic-panel" aria-labelledby="exploreHeading">
+  <div class="panel-heading"><h2 id="exploreHeading">Ngoại du</h2></div>
+  <figure class="scenic-frame"><img src="img/tham-hiem-bi-canh.jpg" alt="" width="960" height="717" decoding="async"></figure>
+  <button id="bExp"><strong>Thám hiểm</strong><span class="action-meta">3 tháng</span></button>
+</section>
+<section class="field-panel activity-panel nurture-panel" aria-labelledby="nurtureHeading">
+  <div class="panel-heading"><h2 id="nurtureHeading">Dưỡng linh</h2></div>
+  <div class="nurture-body">
+    <img class="gourd-art" src="img/spirit-gourd.webp" width="168" height="168" alt="" decoding="async">
+    <div class="nurture-copy"><strong>Bình Dưỡng Linh</strong><span id="nurtureHerb"></span><span class="sub" id="nurtureYield"></span></div>
+    <button id="bPlant"><strong>Thúc linh thảo</strong><span class="action-meta" id="plantTime"></span></button>
+  </div>
+</section>
+<section class="field-panel activity-panel" aria-labelledby="alchemyHeading">
+  <div class="panel-heading"><h2 id="alchemyHeading">Luyện đan</h2></div>
+  <div class="recipes">
+    <button id="bAlch" aria-describedby="recipeHint"><img src="img/qi-pill.webp" alt="" width="128" height="128"><strong>Tụ Linh Đan</strong><span class="recipe-meta" id="bAlchMeta"></span></button>
+    <button id="bAlchH" aria-describedby="recipeHint"><img src="img/healing-pill.webp" alt="" width="128" height="128"><strong>Hồi Thương Đan</strong><span class="recipe-meta" id="bAlchHMeta"></span></button>
+    <button id="bAlchB" aria-describedby="recipeHint"><img src="img/qi-pill.webp" alt="" width="128" height="128"><strong id="bAlchBName">Đan đột phá</strong><span class="recipe-meta" id="bAlchBMeta"></span></button>
+  </div>
+  <p id="recipeHint" hidden></p>
+</section>
+<section class="field-panel trial-panel" aria-labelledby="trialHeading">
+  <div class="panel-heading"><h2 id="trialHeading">Đột phá cảnh giới</h2></div>
+  <div class="trial-body">
+    <div class="trial-requirements" id="trialRequirements">
+      <p id="trialPath" class="trial-path"></p>
+      <ul>
+        <li id="trialQi"></li><li id="trialPill"></li><li id="trialFormation"></li><li id="trialInsight"></li>
+      </ul>
+    </div>
+    <div class="trial-call">
+      <div id="trialOdds" class="trial-odds"><span id="trialOddsLabel">Tỉ lệ dự kiến</span><strong id="trialPercent"></strong></div>
+      <button class="seal" id="bBreak">Đột phá</button>
+    </div>
+  </div>
+  <p class="sub" id="brkHint" hidden></p>
+  <div class="trial-tools" id="trialTools">
+    <button id="bInsight" hidden>Bế quan tự ngộ (3 năm)</button>
+    <button id="bStudy" hidden>Tham ngộ tàn quyển (1 năm)</button>
+    <button id="bStone">Dùng linh thạch hộ pháp</button>
+    <button id="bHealS">Chữa thương bằng 2 linh thạch</button>
+  </div>
+</section>
 </div>
-<div class="sub" style="margin-top:10px;text-align:center">Tác giả: nhocsukiem. Góp ý: Trinh Dat.</div>
+<section class="field-panel journal" aria-labelledby="journalHeading">
+  <div class="panel-heading"><h2 id="journalHeading">Nhật ký tu hành</h2></div>
+  <fieldset class="journal-filters">
+    <legend class="visually-hidden">Lọc nhật ký</legend>
+    <label><input id="journalAll" type="radio" name="journal-filter" checked><span>Tất cả</span></label>
+    <label><input id="journalProgress" type="radio" name="journal-filter"><span>Tiến triển</span></label>
+    <label><input id="journalNotes" type="radio" name="journal-filter"><span>Đáng chú ý</span></label>
+    <label><input id="journalRisks" type="radio" name="journal-filter"><span>Bất lợi</span></label>
+  </fieldset>
+  <p class="visually-hidden" id="journalAnnouncement" role="status"></p>
+  <div id="log" tabindex="0" aria-label="Các ghi chép tu hành"></div>
+</section>
 </div>
-</div>
-<div class="ver-badge" id="verBadge" aria-label="Phiên bản">v2.1.0</div>
+<footer class="field-footer"><span>Tác giả: nhocsukiem · Góp ý: Trinh Dat</span><span id="verBadge" aria-label="Phiên bản">v2.1.0</span></footer>
 </main>
 <script src="js/character.js"></script>
 <script src="js/events.js"></script>
