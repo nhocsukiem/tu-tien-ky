@@ -22,8 +22,8 @@
   const registry=new Map();
   // One fixed magnitude per ID. Reapplication refreshes its expiry without stacking.
   const statusDefs=new Map([
-    ['clear_flow',{name:'Công pháp thông suốt',description:'Tu vi nhận được khi bế quan tăng 10%.',kind:'buff',activity:'quan',percent:10,duration:6}],
-    ['restless_mind',{name:'Tâm thần bất định',description:'Tu vi nhận được khi tu luyện thường giảm 10%.',kind:'debuff',activity:'cultivation',percent:-10,duration:6}]
+    ['clear_flow',{name:'Công pháp thông suốt',description:'Tu vi nhận được khi bế quan tăng 10%.',kind:'buff',activity:'quan',percent:10,duration:6,policy:'refresh'}],
+    ['restless_mind',{name:'Tâm thần bất định',description:'Tu vi nhận được khi tu luyện thường giảm 10%.',kind:'debuff',activity:'cultivation',percent:-10,duration:6,policy:'refresh'}]
   ]);
 
   function pruneStatuses(s){
@@ -67,15 +67,28 @@
   }
 
   const eventItems={
-    mysterySeed:{n:'Hạt giống bí ẩn',d:'Có thể gieo vào đất linh khí hoặc bán khi đến lúc gieo trồng.',max:1},
-    violetFlower:{n:'Hoa tím',d:'Dược liệu từ hạt giống bí ẩn, dùng để luyện đan hoặc bán.',max:1},
-    scrollFragment:{n:'Mảnh tàn quyển',d:'Một mảnh công pháp cổ tìm thấy trong di tích.',max:Number.MAX_SAFE_INTEGER}
+    mysterySeed:{n:'Hạt giống bí ẩn',d:'Gieo vào đất linh khí hoặc bán khi có cơ duyên gieo trồng.',category:'event',classification:'spiritual-treasure',art:'mysterySeed',max:1},
+    violetFlower:{n:'Hoa tím',d:'Dược liệu từ hạt giống bí ẩn, dùng để luyện đan hoặc bán trong chuỗi sự kiện.',category:'event',classification:'spiritual-treasure',art:'violetFlower',max:1},
+    scrollFragment:{n:'Mảnh tàn quyển',d:'Một mảnh công pháp cổ. Có thể dùng để ngộ đạo từ Nguyên Anh.',category:'event',classification:'scripture',art:'scrollFragment',max:Number.MAX_SAFE_INTEGER}
   };
+  const inventory={
+    stone:{n:'Linh thạch',d:'Dùng bày pháp trận, chữa thương hoặc trao đổi trong sự kiện.',category:'resource',art:'itemStone'},
+    herb:{n:'Linh thảo',d:'Nguyên liệu luyện đan. Thúc bằng bình nhỏ để có thêm.',category:'material',art:'itemHerb'},
+    pill:{n:'Tụ Linh Đan',d:'Bổ sung đến 15% thanh tu vi.',category:'pill',qualityModel:'pill-stock',art:'itemPill'},
+    heal:{n:'Hồi Thương Đan',d:'Chữa thương hoặc giảm một lần thất bại lôi kiếp khi đã lành thương.',category:'pill',qualityModel:'pill-stock',art:'itemHeal'},
+    bdp:{n:'Đan đột phá',d:'Tự tiêu hao khi đột phá ở cảnh giới tương ứng.',category:'pill',qualityModel:'pill-stock',art:'itemPill'},
+    ...eventItems
+  };
+  function itemDefinition(id){
+    if(!Object.hasOwn(inventory,id))return null;
+    const definition=inventory[id];
+    return {id,...definition,stackable:definition.max!==1};
+  }
 
   function itemRows(s){
     const inventory=ensureState(s).items;
     return Object.entries(eventItems).filter(([id])=>inventory[id]>0)
-      .map(([id,{n,d}])=>({id,n,d,c:inventory[id]}));
+      .map(([id])=>({...itemDefinition(id),c:inventory[id]}));
   }
 
   function createEmptyState(){
@@ -90,7 +103,8 @@
       choices:{},
       cooldowns:{},
       chains:{},
-      queue:[]
+      queue:[],
+      statuses:{}
     };
   }
 
@@ -122,6 +136,14 @@
   function restoreState(s){
     const legacyItems=s?.ee?.items===undefined;
     const ee=ensureState(s);
+    for(const [id,count] of Object.entries(ee.choices)){
+      if(!Number.isSafeInteger(count)||count<=0)delete ee.choices[id];
+    }
+    for(const [id,record] of Object.entries(ee.history)){
+      if(isRecord(record)&&Number.isSafeInteger(record.count)&&record.count>0)continue;
+      if(registry.get(id)?.choices.some(choice=>choice.id===record?.lastChoice))ee.history[id]={...record,count:1};
+      else delete ee.history[id];
+    }
     for(const [id,qty] of Object.entries(ee.items)){
       if(!Object.hasOwn(eventItems,id)||!Number.isSafeInteger(qty)||qty<=0)delete ee.items[id];
       else ee.items[id]=Math.min(qty,eventItems[id].max);
@@ -135,7 +157,10 @@
         delete ee.chains[id];
         continue;
       }
-      if(!Array.isArray(chain.visited))chain.visited=[];
+      chain.visited=Array.isArray(chain.visited)?[...new Set(chain.visited.filter(id=>typeof id==='string'&&id))]:[];
+      if(!Number.isInteger(chain.step)||chain.step<0||chain.step>MAX_CHAIN_STEPS)chain.step=0;
+      if(typeof chain.branch!=='string')chain.branch=null;
+      chain.ended=chain.ended===true||chain.visited.length>=MAX_CHAIN_STEPS;
     }
     const rescue='ee_explore_rogue_cultivator',friend='ee_rescue_friend';
     const wasRescued=ee.choices[rescue+'.rescue']>0||ee.history[rescue]?.lastChoice==='rescue';
@@ -241,14 +266,15 @@
   const effectFields={
     timedStatus:v=>statusDefs.has(v),removeTimedStatus:v=>statusDefs.has(v),
     eventItems:inventoryChanges,flags:flagChanges,
-    stone:Number.isInteger,herb:Number.isInteger,pill:Number.isInteger,heal:Number.isInteger,
+    stone:Number.isInteger,stoneCost:isCount,herb:Number.isInteger,pill:Number.isInteger,heal:Number.isInteger,
+    pillGrade:v=>Object.hasOwn(ITEM_QUALITY,v),
     alch:Number.isInteger,herbQuality:isCount,hurt:isCount,healHurt:isCount,months:isCount,
     qi:Number.isFinite,qiPct:Number.isFinite,qiScale:Number.isFinite,qiLoss:isFraction,
     life:Number.isFinite,mult:Number.isFinite,multScale:Number.isFinite,noBonus:isFlag,
     log:isText,logColor:v=>typeof v==='string'
   };
   const outcomeFields={
-    effects:v=>typeof v==='function'||fields(effectFields)(v),
+    effects:v=>typeof v==='function'||fields(effectFields)(v)&&(!Object.hasOwn(v,'pillGrade')||v.pill>0),
     unlock:oneOrList(isText),next:isText,card:isRecord,
     chain:v=>fields({id:isText,step:chainStep,branch:isText,end:isFlag})(v)
   };
@@ -682,13 +708,18 @@
   }
 
   // Preflight every possible outcome before displaying a choice or rolling its chance.
+  function outcomeEffects(choice,outcome){
+    return outcome.effects===undefined?choice.effects:outcome.effects;
+  }
+
   function choiceAvailable(ch,s,ee){
     if(!evalCondition(ch.conditions,s,ee))return false;
     const outcomes=ch.chance===undefined?[ch]:[ch.success||ch,ch.failure||ch];
     return outcomes.every(outcome=>{
-      const fx=outcome.effects??ch.effects;
+      const fx=outcomeEffects(ch,outcome);
       if(!fx)return true;
-      if(resources.some(id=>fx[id]<0&&(s[id]||0)<-fx[id]))return false;
+      if((s.stone||0)<(fx.stoneCost||0)+Math.max(0,-(fx.stone||0)))return false;
+      if(resources.some(id=>id!=='stone'&&fx[id]<0&&(s[id]||0)<-fx[id]))return false;
       return Object.entries(fx.eventItems||{}).every(([id,delta])=>{
         const next=(ee.items[id]||0)+delta;
         return Number.isSafeInteger(next)&&next>=0&&next<=eventItems[id].max;
@@ -763,7 +794,7 @@
 
   function applyEffects(s,effects,source){
     if(!effects)return;
-    if(typeof effects==='function'){effects(s,ensureState(s));return}
+    if(typeof effects==='function'){effects(s,ensureState(s));normalizePillGrades(s);return}
     if(typeof effects!=='object')return;
 
     if(effects.eventItems){
@@ -782,7 +813,7 @@
 
     const stone0=s.stone||0;
 
-    if(Number.isFinite(effects.stone))s.stone=Math.max(0,(s.stone||0)+effects.stone);
+    if(Number.isFinite(effects.stone)||effects.stoneCost)s.stone=stone0+(effects.stone||0)-(effects.stoneCost||0);
     if(Number.isFinite(effects.herb)&&effects.herb!==0){
       const before=s.herb||0;
       s.herb=Math.max(0,before+effects.herb);
@@ -795,6 +826,8 @@
     }
     if(Number.isFinite(effects.pill))s.pill=Math.max(0,(s.pill||0)+effects.pill);
     if(Number.isFinite(effects.heal))s.heal=Math.max(0,(s.heal||0)+effects.heal);
+    if(effects.pillGrade)recordPillGrade(s,'pill',effects.pillGrade,effects.pill);
+    if(effects.pill<0||effects.heal<0)normalizePillGrades(s);
     if(Number.isFinite(effects.alch))s.alch=Math.max(0,(s.alch||0)+effects.alch);
 
     if(Number.isFinite(effects.qi)){
@@ -896,15 +929,56 @@
     }
   }
 
+  function describeChoice(ch,s,ee,enabled){
+    const lines=[];
+    if(!enabled){
+      const missing=Object.entries(ch.conditions?.items||{}).filter(([id,rule])=>!evalCondition({items:{[id]:rule}},s,ee));
+      const quantity=rule=>typeof rule==='number'?rule:rule.eq??rule.min??null;
+      const names=missing.map(([id,rule])=>[quantity(rule),inventory[id].n].filter(x=>x!==null).join(' '));
+      lines.push(names.length?'Yêu cầu: '+names.join(', '):'Chưa đủ điều kiện');
+    }
+    const outcomes=ch.chance===undefined?[['',ch]]:[['Thành công',ch.success||ch],['Thất bại',ch.failure||ch]];
+    for(const [label,outcome] of outcomes){
+      const fx=outcomeEffects(ch,outcome)||{};
+      const costs=[],rewards=[],consequences=[];
+      for(const [id,qty] of [...resources.map(id=>[id,fx[id]]),...Object.entries(fx.eventItems||{})]){
+        const cost=(id==='stone'?(fx.stoneCost||0):0)+Math.max(0,-(qty||0));
+        const name=inventory[id].n.toLocaleLowerCase('vi-VN');
+        if(cost)costs.push(cost+' '+name);
+        if(qty>0)rewards.push(qty+' '+name+(id==='pill'&&fx.pillGrade?' '+ITEM_QUALITY[fx.pillGrade]:''));
+      }
+      const stoneGain=(fx.stone||0)-(fx.stoneCost||0);
+      const stoneBonus=!fx.noBonus&&stoneGain>0?stoneGain*Math.floor(s.realm/2):0;
+      if(stoneBonus)rewards.push(stoneBonus+' linh thạch cơ duyên');
+      if(fx.months)consequences.push('Qua '+fx.months+' tháng');
+      if(fx.qiScale>0||fx.qi>0||fx.qiPct>0){
+        consequences.push(s.realm<TOP&&s.qi>=getNeed(s)?'Tu vi đã viên mãn':'Tăng tu vi');
+      }
+      if(fx.qiLoss||fx.qi<0||fx.qiPct<0)consequences.push('Mất tu vi');
+      if(fx.alch>0)rewards.push(fx.alch+' kinh nghiệm luyện đan');
+      if(fx.life>0)rewards.push(fx.life+' năm thọ nguyên');
+      if(fx.mult>0||fx.multScale>1)consequences.push('Tăng tốc độ tu luyện');
+      if(fx.hurt)consequences.push('Bị thương');
+      if(fx.healHurt)consequences.push('Giảm thương thế');
+      if(fx.timedStatus){
+        const status=statusDefs.get(fx.timedStatus);
+        consequences.push(status.name+' ('+status.duration+' tháng)');
+      }
+      if(fx.removeTimedStatus)consequences.push('Hóa giải '+statusDefs.get(fx.removeTimedStatus).name+' nếu đang có');
+      const parts=[costs.length?'Tốn '+costs.join(', '):'',rewards.length?'Nhận '+rewards.join(', '):'',...consequences].filter(Boolean);
+      if(label)lines.push(label+' ('+Math.round((label==='Thành công'?ch.chance:1-ch.chance)*100)+'%): '+(parts.join(' · ')||'Không đổi chỉ số'));
+      else if(parts.length)lines.push(parts.join(' · '));
+    }
+    return lines;
+  }
+
   function getChoicesFor(ev,s){
     const ee=ensureState(s);
     const eligible=isEventEligible(ev,s,ee.pendingActivity||undefined);
-    return ev.choices.map(ch=>({
-      id:ch.id,
-      label:ch.label,
-      enabled:eligible&&choiceAvailable(ch,s,ee),
-      def:ch
-    }));
+    return ev.choices.map(ch=>{
+      const enabled=eligible&&choiceAvailable(ch,s,ee);
+      return {id:ch.id,label:ch.label,enabled,def:ch,details:describeChoice(ch,s,ee,enabled)};
+    });
   }
 
   function choose(s,choiceId){
@@ -927,8 +1001,7 @@
       outcome=succeeded?(ch.success||ch):(ch.failure||ch);
     }
 
-    const eff=outcome.effects!==undefined?outcome.effects:ch.effects;
-    applyEffects(s,eff,ev.id);
+    applyEffects(s,outcomeEffects(ch,outcome),ev.id);
 
     const prev=ee.history[ev.id]||{count:0,lastTurn:0,lastMonth:0,lastChoice:null};
     ee.history[ev.id]={
@@ -972,7 +1045,7 @@
     isEventEligible,
     selectNextEvent,
     trigger,
-    itemRows,
+    itemRows,itemDefinition,
     getChoicesFor,
     choose
   };

@@ -31,8 +31,8 @@
       },
       {
         id:'ignore',
-        label:'Cất vào túi, không phân tâm',
-        effects:{log:'Ngươi thu trúc giản lại, tiếp tục giữ vững đạo tâm.'}
+        label:'Gác trúc giản sang một bên',
+        effects:{log:'Ngươi gác trúc giản sang một bên để tiếp tục tu luyện.'}
       }
     ]
   });
@@ -1088,9 +1088,9 @@
     choices:[
       {
         id:'help_one',
-        label:'Giúp một bên (tốn 1 linh thạch, được tặng 2 linh thạch)',
+        label:'Giúp một bên hòa giải',
         conditions:{items:{stone:1}},
-        effects:{stone:+1,log:'Bên được giúp tặng ngươi 2 linh thạch.',logColor:'g'}}
+        effects:{stoneCost:1,stone:2,log:'Ngươi dùng 1 linh thạch để giúp họ và nhận lại 2 linh thạch.',logColor:'g'}}
       ,
       {
         id:'take_bag',
@@ -1180,6 +1180,7 @@
   // C15. Sự kiện hiếm - bí cảnh mở cửa
   EE.register({
     id:'ee_explore_rare',
+    img:'bicanh',
     category:'explore',
     group:'ancient_site',
     title:'Bí cảnh mở cửa',
@@ -1210,7 +1211,7 @@
     category:'plant',
     group:'plant_growth',
     title:'Linh thảo hấp thụ linh khí',
-    description:'Cây linh thảo đang được thúc đang hấp thụ linh khí từ 주변, phát triển tốt hơn dự kiến.',
+    description:'Cây linh thảo hấp thụ linh khí xung quanh và phát triển tốt hơn dự kiến.',
     conditions:{items:{herb:1}},
     cooldown:{turns:4,months:24},
     weight:3,
@@ -1388,7 +1389,7 @@
     category:'plant',
     group:'plant_variation',
     title:'Cây xuất hiện hoa lạ',
-    description:'Một ngả hoa lạ xuất hiện trên cây linh thảo, có mùi thơm đặc biệt.',
+    description:'Một nụ hoa lạ xuất hiện trên cây linh thảo, tỏa mùi thơm đặc biệt.',
     conditions:{items:{herb:1}},
     cooldown:{turns:5,months:36},
     weight:2,
@@ -1400,8 +1401,8 @@
       ,
       {
         id:'keep_seed',
-        label:'Giữ lại để lấy hạt',
-        effects:{months:1,log:'Ngươi giữ hoa để lấy hạt giống, có thể trồng lại sau.'}}
+        label:'Để hoa kết hạt tại vườn',
+        effects:{months:1,log:'Ngươi để hoa lại trong vườn thêm một tháng để kết hạt.'}}
     ]
   });
 
@@ -1441,8 +1442,8 @@
     choices:[
       {
         id:'harvest_seeds',
-        label:'Thu hoạch và giữ hạt',
-        effects:{herb:+1,log:'Ngươi thu hoạch được 1 gốc và giữ được hạt giống.',logColor:'g'}}
+        label:'Thu hoạch một gốc, giữ hạt lại trong vườn',
+        effects:{herb:+1,log:'Ngươi thu hoạch được 1 gốc linh thảo, còn hạt để lại trong vườn.',logColor:'g'}}
       ,
       {
         id:'sell_seeds',
@@ -1467,7 +1468,7 @@
       {
         id:'proceed',
         label:'Tiếp tục luyện đan',
-        effects:{alch:+1,qiScale:4,log:'Hỏa hầu ổn định giúp đan dược chất lượng tốt hơn.',logColor:'g'}}
+        effects:{alch:+1,qiScale:4,log:'Hỏa hầu ổn định giúp ngươi tích lũy kinh nghiệm và tăng thêm chút tu vi.',logColor:'g'}}
     ]
   });
 
@@ -1612,7 +1613,7 @@
       {
         id:'keep_pattern',
         label:'Giữ đan văn, không tiêu hủy',
-        effects:{pill:1,alch:+2,log:'Đan có hoa văn, chất lượng cực phẩm!',logColor:'y'}}
+        effects:{pill:1,pillGrade:'supreme',alch:+2,log:'Đan có hoa văn, chất lượng cực phẩm!',logColor:'y'}}
       ,
       {
         id:'break_pattern',

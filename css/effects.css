@@ -16,6 +16,9 @@ button:active:not(:disabled){transform:scale(.97)}
 #cf .card{width:100%;max-width:380px;background:var(--panel);color:var(--ink);border:2px solid var(--seal);border-radius:10px;padding:18px}
 #cft{font-size:18px;font-weight:700;line-height:1.5;margin-bottom:14px}
 #cf .acts{display:grid;grid-template-columns:1fr;gap:8px}
+#cf.intuition .card{border-color:var(--retreat-border)}
+#cfTitle{font-size:18px;font-weight:700;margin-bottom:8px;color:var(--retreat-ink)}
+#cf.intuition #cft{font-size:15px;font-weight:400;white-space:pre-line}
 @media (prefers-reduced-motion:reduce){.rip,#bBreak:not(:disabled),#age.warn,#lifebar.warn{animation:none}}
 #evim{width:100%;max-height:30vh;object-fit:cover;object-position:top;border-radius:8px;margin-bottom:10px;box-shadow:0 0 18px rgba(120,230,170,.45)}
 #rCont{max-width:420px;width:100%;border-color:var(--gold);margin-bottom:4px}

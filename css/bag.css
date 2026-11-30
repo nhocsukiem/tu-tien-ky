@@ -2,20 +2,27 @@
 #bag{position:fixed;inset:0;z-index:28;background:rgba(8,14,13,.78);display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px))}
 #bag[hidden]{display:none}
 #bag .card{width:100%;max-width:440px;max-height:92vh;overflow-y:auto;background:var(--panel);color:var(--ink);border:2px solid var(--gold);border-radius:12px;padding:16px}
-.bagh{font-size:20px;font-weight:700;color:var(--gold);margin-bottom:6px}
-.bags{font-size:13px;color:var(--mute);margin-bottom:8px}
-.bagr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.bagr b{font-size:16px}
-.bagr b img{vertical-align:middle;margin-right:8px;object-fit:contain}
-.bagr .c{font-size:18px;font-weight:700;color:var(--gold);text-align:right}
-.bagr .d{font-size:13px;color:var(--mute)}
-.bagr button{width:auto;padding:8px 18px;grid-column:2;grid-row:2}
+.bagh{font-size:21px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.bags{font-size:13px;color:var(--mute);margin:0 0 12px}
+.bag-category{font-size:13px;color:var(--jade-deep);margin:14px 0 3px}
+.bagr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 9px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.bagr img{grid-row:1/span 2;grid-column:1;object-fit:contain;border-radius:6px;border:1px solid var(--line)}
+.bagr b{font-size:15px;grid-row:1;grid-column:2;overflow-wrap:anywhere}
+.bagr .c{font-size:14px;font-weight:700;color:var(--ink);text-align:right;grid-column:3;grid-row:1;font-variant-numeric:tabular-nums}
+.bagr .d{font-size:13px;color:var(--mute);grid-column:2;grid-row:2;overflow-wrap:anywhere}
+.bag-grades{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.bag-grade{border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink);background:var(--panel2)}
+.bag-grade.grade-high{color:var(--journal-good)}
+.bag-grade.grade-supreme{color:var(--journal-gold)}
+.bag-grade.grade-ungraded{color:var(--mute)}
+.bagr button{width:auto;min-height:44px;padding:6px 10px;grid-column:3;grid-row:2}
 #bag .close{margin-top:12px}
 #brkHint{white-space:pre-line}
 #eventStatusList{list-style:none;margin:0 0 12px;padding:0}
 #eventStatusList li{margin:6px 0;padding:4px 10px;border-left:2px solid var(--jade);font-size:14px}
 #eventStatusList .debuff{border-color:var(--seal)}
 #eventStatusList strong{color:var(--jade)}
+#eventStatusList li div{color:var(--mute);font-size:13px}
 #eventStatusList .debuff strong{color:var(--seal)}
 .bag-btn{font:inherit;font-size:14px;padding:8px 16px;width:100%;margin-bottom:12px;border-radius:6px;border:1px solid var(--gold);background:var(--panel);color:var(--gold);cursor:pointer;font-weight:700;text-align:center}
 .bag-btn:hover:not(:disabled){border-color:var(--jade);color:var(--jade)}

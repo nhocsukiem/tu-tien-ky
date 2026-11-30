@@ -26,11 +26,15 @@ function fxResult(r){
   const noTextImg=r.img in FX_TITLES;
   const title=r.title||(noTextImg?FX_TITLES[r.img]:'');
   const im=$('fxim');
-  im.hidden=false;im.onerror=()=>{im.hidden=true};im.src=IMG[r.img];im.className='';im.style.filter='none';
+  im.hidden=false;im.onerror=()=>{im.hidden=true};im.src=IMG[r.img];im.className=r.card&&!noTextImg?'card':'';im.style.filter='none';
   im.style.setProperty('--g',r.glow||'168,129,46');
   const caption=title||(r.img==='kyngo'?'Thu hoạch kỳ ngộ':'');
   $('fxt').hidden=!caption;$('fxt').textContent=caption;$('fxt').className=r.bad?'bad':'';
-  $('fxl').textContent=(r.lines||[]).join('\n');
+  const lines=[...(r.lines||[])];
+  if(!S.dead&&(S.ev!=null||EventEngine.isEnabled()&&EventEngine.hasPending(S))){
+    lines.push('Đóng thẻ để xem cơ duyên đang chờ.');
+  }
+  $('fxl').textContent=lines.join('\n');
   $('fxok').textContent=r.okText||'Tiếp tục';fxOnClose=r.onClose||null;
   if(r.boom)$('fx').classList.add('shake');
   render();

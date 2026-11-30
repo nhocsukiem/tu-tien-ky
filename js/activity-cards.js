@@ -32,7 +32,6 @@ function thamhiem(){
   const lines=[];
   for(const l of S.log){if(l===first)break;lines.push(l.t)}
   lines.reverse();
-  if(S.ev!=null)lines.unshift('Ngươi đi tới một nơi lạ, có chuyện sắp xảy ra...');
   lines.push('Thời gian: '+fmtT(S.m-m0));
   fxCard({img:'thamhiem',card:false,glow:'120,230,170',title:'Thám Hiểm Bí Cảnh',lines:lines});
 }

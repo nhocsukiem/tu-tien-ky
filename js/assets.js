@@ -2,6 +2,10 @@
 // Muốn đổi ảnh: thay file trong thư mục img/ (giữ nguyên tên) hoặc sửa đường dẫn ở đây.
 // Ảnh có chữ đã in sẵn trên thẻ (card) thì game không hiện thêm tiêu đề.
 const IMG={
+  itemStone:'img/spirit-stone.webp',
+  itemHerb:'img/spirit-herb.webp',
+  itemPill:'img/qi-pill.webp',
+  itemHeal:'img/healing-pill.webp',
   mysterySeed:'img/mysterySeed.png',
   violetFlower:'img/violetFlower.png',
   scrollFragment:'img/scrollFragment.png',

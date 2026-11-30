@@ -1,6 +1,8 @@
 // ===== THÚC LINH THẢO & LUYỆN ĐAN: hiệu ứng, màn hình kết quả, tỉ lệ thành công =====
 const HERBN=['Thanh Nguyên Thảo','Tử Tâm Thảo','Hỏa Linh Chi','Băng Phách Liên','Cửu Diệp Linh Chi','Tinh Hà Thảo','Vạn Niên Chi','Hỗn Nguyên Thảo','Thiên Tâm Bảo Dược'];
-const QN=['Hạ phẩm','Trung phẩm','Thượng phẩm','Cực phẩm','Biến dị'];
+const ITEM_QUALITY=Object.freeze({low:'Hạ phẩm',medium:'Trung phẩm',high:'Thượng phẩm',supreme:'Cực phẩm'});
+const QUALITY_IDS=Object.keys(ITEM_QUALITY);
+const QN=[...Object.values(ITEM_QUALITY),'Biến dị'];
 const QC=['154,170,160','90,200,140','90,170,255','255,200,70','230,90,255'];
 // Quy luật thời gian thúc linh thảo (giữ nguyên): 1 tuần ở Luyện Khí, gấp đôi mỗi cảnh giới.
 const herbAge=()=>9000*Math.pow(2,S.realm);
@@ -11,7 +13,48 @@ function addHerb(n,q){S.herb+=n;S.hqs=(S.hqs||0)+n*q}
 function avgQ(){return S.herb>0?Math.max(0,Math.min(4,(S.hqs||0)/S.herb)):1}
 // Đan dược: g là độ khó (phẩm cấp càng cao càng khó luyện). Công dụng đan không đổi.
 const DAN={qi:{n:'Tụ Linh Đan',g:1,rank:'Nhất phẩm'},heal:{n:'Hồi Thương Đan',g:2,rank:'Nhị phẩm'}};
-const TQ=['Thường','Thượng phẩm','Cực phẩm','Dị tượng'];
+const alchCost=kind=>kind==='bd'?bdHerbs():3;
+const PILL_STOCK_IDS=['pill','heal',...BDAN.map((_,realm)=>'bdp:'+realm)];
+
+// The original counters remain authoritative. Only known pill grades are stored.
+function pillGradesFor(s,id,quantity){
+  let remaining=Math.max(0,Math.floor(quantity));
+  const recorded=s.pillGrades?.[id];
+  const kept={};
+  // When stock shrinks, ungraded pills are used first, then lower grades.
+  for(let i=QUALITY_IDS.length-1;i>=0;i--){
+    const grade=QUALITY_IDS[i],count=recorded?.[grade];
+    if(!Number.isSafeInteger(count)||count<=0||!remaining)continue;
+    kept[grade]=Math.min(count,remaining);
+    remaining-=kept[grade];
+  }
+  return kept;
+}
+function normalizePillGrades(s){
+  if(!Object.hasOwn(s,'pillGrades'))return;
+  const kept={};
+  for(const id of PILL_STOCK_IDS){
+    if(!s.pillGrades||!Object.hasOwn(s.pillGrades,id))continue;
+    const count=id.startsWith('bdp:')?s.bdp?.[id.slice(4)]:s[id];
+    const grades=pillGradesFor(s,id,count||0);
+    if(Object.keys(grades).length)kept[id]=grades;
+  }
+  if(Object.keys(kept).length)s.pillGrades=kept;
+  else delete s.pillGrades;
+}
+function pillQualityRows(s,id){
+  const quantity=(id.startsWith('bdp:')?s.bdp?.[id.slice(4)]:s[id])||0;
+  const grades=pillGradesFor(s,id,quantity);
+  const rows=QUALITY_IDS.filter(grade=>grades[grade])
+    .map(grade=>({id:grade,name:ITEM_QUALITY[grade],quantity:grades[grade]}));
+  const unknown=quantity-rows.reduce((sum,row)=>sum+row.quantity,0);
+  if(unknown>0)rows.push({id:'ungraded',name:'Chưa phân phẩm',quantity:unknown});
+  return rows;
+}
+function recordPillGrade(s,id,grade,count){
+  const grades=(s.pillGrades??={})[id]??={};
+  grades[grade]=(grades[grade]||0)+count;
+}
 // Đan đột phá (k='bd') là đan cấp cao nhất của cảnh giới nên khó nhất: độ khó tăng gấp đôi theo cảnh giới.
 function alchP(k){const G=k==='bd'?2+2*S.realm:DAN[k].g;return Math.max(.15,Math.min(.92,.45+.05*S.alch+.06*(avgQ()-1)-.04*(G-1)-.02*S.realm))}
 
@@ -48,7 +91,7 @@ function plant(){
 // ---------- luyện đan ----------
 function alchemy(kind){
   kind=kind||'qi';
-  const H=kind==='bd'?bdHerbs():3;
+  const H=alchCost(kind);
   if(S.dead||fxBusy||S.herb<H||(kind==='bd'&&S.realm>=TOP))return;
   const D=kind==='bd'?{n:BDAN[S.realm],g:2+2*S.realm,rank:'Đan đột phá'}:DAN[kind],p=alchP(kind),aq=avgQ();
   S.hqs=Math.max(0,Math.round((S.hqs||0)-H*aq));S.herb-=H;
@@ -57,17 +100,19 @@ function alchemy(kind){
   let res;
   if(ok){
     const x=Math.random(),tier=x<.02?3:x<.08?2:x<.30?1:0,n=1+[0,0,1,2][tier];
+    const grade=QUALITY_IDS[tier],stockId=kind==='bd'?'bdp:'+S.realm:kind==='heal'?'heal':'pill';
     if(kind==='heal')S.heal+=n;else if(kind==='bd'){S.bdp=S.bdp||{};S.bdp[S.realm]=(S.bdp[S.realm]||0)+n}else S.pill+=n;S.alch++;
-    say('Luyện thành công '+n+' viên '+D.n+' ('+TQ[tier]+').',tier>=2?'y':'g');
-    res={img:tier>=2?'ok':'ldOk',card:tier<2,glow:QC[tier+1],filter:'',title:tier===3?'Dị tượng xuất hiện! Đan thành cực phẩm!':tier===2?'Đan thành cực phẩm!':'Luyện đan thành công!',
-      lines:['Đan dược: '+D.n,'Phẩm cấp: '+D.rank,'Phẩm chất: '+TQ[tier],'Số lượng: +'+n+' viên',use,rate,'Kinh nghiệm luyện đan: +1']};
+    recordPillGrade(S,stockId,grade,n);
+    say('Luyện thành công '+n+' viên '+D.n+' ('+ITEM_QUALITY[grade]+').',tier>=2?'y':'g');
+    res={img:tier>=2?'ok':'ldOk',card:tier<2,glow:QC[tier+1],filter:'',title:tier===3?'Dị tượng xuất hiện!':tier===2?'Đan thành thượng phẩm!':'Luyện đan thành công!',
+      lines:['Đan dược: '+D.n,'Bậc công thức: '+D.rank,'Phẩm chất: '+ITEM_QUALITY[grade],'Số lượng: +'+n+' viên',use,rate,'Kinh nghiệm luyện đan: +1']};
   }else{
     const boom=Math.random()<.25;
     if(boom)hurtUp(1);
     S.alch+=1;
     say(boom?'Lò đan nổ tung, mất '+H+' linh thảo và bị thương nhẹ.':'Lửa tắt, đan không thành, mất '+H+' linh thảo.','b');
-    res={img:boom?'ldFail':'fail',card:boom,glow:boom?'255,70,60':'150,110,200',filter:boom?'saturate(1.4) hue-rotate(-15deg)':'',bad:true,boom:boom,title:boom?'Lò đan nổ tung!':'Lửa tắt, đan không thành',
-      lines:['Đan dược: '+D.n,'Phẩm cấp: '+D.rank,'Kinh nghiệm luyện đan: +1',use+' (mất trắng)',rate].concat(boom?['Hậu quả: bị thương nhẹ.']:['Linh thảo đã bị cháy hỏng.'])};
+    res={img:boom?'ldFail':'fail',card:boom,glow:boom?'255,70,60':'150,110,200',filter:boom?'saturate(1.4) hue-rotate(-15deg)':'',bad:true,boom:boom,title:boom?'Luyện đan thất bại · Lò đan nổ':'Luyện đan thất bại',
+      lines:['Đan dược: '+D.n,'Bậc công thức: '+D.rank,'Kinh nghiệm luyện đan: +1',use+' (mất trắng)',rate].concat(boom?['Hậu quả: bị thương nhẹ.']:['Linh thảo đã bị cháy hỏng.'])};
   }
   advance(2);
   finishActivity('alchemy');

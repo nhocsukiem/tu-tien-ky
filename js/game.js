@@ -27,6 +27,7 @@ function load(){
     // Lưu game cũ có thể không có trường rolling (newLife mặc định true) -> coi là đã qua màn hình roll.
     if(!('rolling'in o))s.rolling=false;
     if(!s.bdp||typeof s.bdp!=='object')s.bdp={};
+    normalizePillGrades(s);
     if(s.realm<TOP)s.qi=Math.min(s.qi,24*Math.pow(3,s.realm)*NEEDT[s.realm]);
     if(s.ev!=null&&!(Number.isInteger(s.ev)&&s.ev>=0&&s.ev<EV.length))s.ev=null;
     if(typeof EventEngine!=='undefined')EventEngine.restoreState(s);
@@ -117,6 +118,7 @@ const fatalRisk=()=>S.realm<=3?0:S.realm<=5?(.05+S.realm*.025):S.realm===6?.20:(
 function breakthrough(){
   if(S.dead||!canBreak())return;
   S.bdp[S.realm]--;
+  normalizePillGrades(S);
   const p=(S.tl&&S.realm===1)?1:Math.max(.05,Math.min(.95,CHANCE[S.realm]+.1*S.boost+Math.min(.01*S.legacy,.3)-.15*(S.hurt||0)));
   S.boost=0;
   if(Math.random()<p){
@@ -165,6 +167,7 @@ function breakthrough(){
 function eatPill(){
   if(S.dead||S.pill<1||S.realm>=TOP||S.qi>=need())return;
   S.pill--;
+  normalizePillGrades(S);
   const q=Math.min(Math.floor(need()*0.15),need()-S.qi); // 15% lượng tu vi tối đa của cảnh giới hiện tại
   S.qi+=q;
   say("Uống Tụ Linh Đan, tu vi tăng "+q.toLocaleString('vi-VN')+".","g");
@@ -233,7 +236,26 @@ function render(){
       box.innerHTML='';e.o.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o.l;b.disabled=!!(o.ok&&!o.ok());b.onclick=()=>pick(i);box.appendChild(b)});
     }else{
       $("evT").textContent=eeEv.title;
-      box.innerHTML='';EventEngine.getChoicesFor(eeEv,S).forEach(c=>{const b=document.createElement('button');b.textContent=c.label+(c.def.failure?.effects?.hurt?" · Có thể bị thương":"");b.disabled=!c.enabled;b.onclick=()=>{EventEngine.choose(S,c.id);if(!S.dead&&age()>=S.life)die();render();save();startAuto()};box.appendChild(b)});
+      box.innerHTML='';
+      for(const choice of EventEngine.getChoicesFor(eeEv,S)){
+        const button=document.createElement('button');
+        button.className='event-choice';
+        button.textContent=choice.label;
+        button.disabled=!choice.enabled;
+        for(const detail of choice.details){
+          const line=document.createElement('span');
+          line.className='event-choice-detail';
+          line.textContent=detail;
+          button.appendChild(line);
+        }
+        button.onclick=()=>{
+          if(S.ee?.pending!==eeEv.id)return;
+          const result=EventEngine.choose(S,choice.id);
+          if(result.ok&&!S.dead&&age()>=S.life)die();
+          render();save();startAuto();
+        };
+        box.appendChild(button);
+      }
     }
   }
   $("roll").hidden=!S.rolling;
@@ -290,20 +312,32 @@ function render(){
   $("bYear10").disabled=dead||full||S.realm>=TOP;
   $("bExp").disabled=dead;
   $("bPlant").disabled=dead;
-  $("bAlch").disabled=dead||S.herb<3;
-  $("inv").innerHTML='<span class="inv-chip">Linh thảo <b>'+S.herb+'</b>'+(S.herb?' <em>('+QN[Math.round(avgQ())]+')</em>':'')+'</span>'
-    +'<span class="inv-chip">Tụ Linh Đan <b>'+S.pill+'</b></span>'
-    +'<span class="inv-chip">Hồi Thương Đan <b>'+S.heal+'</b></span>'
-    +'<span class="inv-chip">Kinh nghiệm luyện đan <b>'+S.alch+'</b></span>'
-    +'<span class="inv-chip'+(S.hurt?' hurt':'')+'">Thương thế <b>'+["không","nhẹ","nặng"][S.hurt||0]+'</b></span>';
-  $("bAlchH").disabled=dead||S.herb<3;
+  const visibleStock=[
+    ["Linh thảo",S.herb,QN[Math.round(avgQ())]],["Tụ Linh Đan",S.pill],
+    ["Hồi Thương Đan",S.heal],["Kinh nghiệm luyện đan",S.alch]
+  ].filter(([,quantity])=>quantity>0);
+  $("inv").innerHTML=visibleStock.map(([name,quantity,quality])=>
+    '<span class="inv-chip">'+name+' <b>'+quantity+'</b>'+(quality?' <em>('+quality+')</em>':'')+'</span>'
+  ).join('')+(S.hurt?'<span class="inv-chip hurt">Thương thế <b>'+["","nhẹ","nặng"][S.hurt]+'</b></span>':'');
+  $("inv").hidden=!visibleStock.length&&!S.hurt;
   $("bAlchB").hidden=S.realm>=TOP;
-  $("bAlchB").disabled=dead||S.realm>=TOP||S.herb<bdHerbs();
-  const recipes=[["bAlch","Tụ Linh Đan","qi",3,"tăng tu vi"],["bAlchH","Hồi Thương Đan","heal",3,"chữa thương"]];
-  if(S.realm<TOP)recipes.push(["bAlchB",BDAN[S.realm],"bd",bdHerbs(),"dùng khi đột phá"]);
-  for(const [id,name,type,cost,effect] of recipes){
-    $(id).textContent=name+" ("+effect+"): "+cost+" linh thảo · "+Math.round(alchP(type)*100)+"% thành công"+(S.herb<cost?" · thiếu "+(cost-S.herb):"")+".";
+  const recipes=[["bAlch","qi","Tăng tu vi"],["bAlchH","heal","Chữa thương"]];
+  if(S.realm<TOP){
+    $("bAlchBName").textContent=BDAN[S.realm];
+    recipes.push(["bAlchB","bd","Dùng khi đột phá"]);
+  }else $("bAlchB").disabled=true;
+  for(const [id,type,purpose] of recipes){
+    const cost=alchCost(type);
+    $(id).disabled=dead||S.herb<cost;
+    $(id+"Meta").textContent=cost+" linh thảo";
+    $(id).title=purpose;
   }
+  const recipeHint=$("recipeHint");
+  const missingBreakthrough=S.realm<TOP?bdHerbs()-S.herb:0;
+  recipeHint.textContent=S.herb===0?"Chưa có linh thảo để luyện đan."
+    :S.herb<3?"Cần thêm "+(3-S.herb)+" linh thảo để luyện đan."
+    :missingBreakthrough>0?"Thiếu "+missingBreakthrough+" linh thảo để luyện đan đột phá.":"";
+  recipeHint.hidden=dead||!recipeHint.textContent;
   $("bPlant").textContent="Thúc linh thảo bằng bình ("+fmtT(plantT())+")";
   $("bHealS").disabled=dead||!S.hurt||S.stone<2;
   $("bBag").disabled=S.rolling||S.dead;
@@ -371,20 +405,32 @@ $("fxok").onclick=fxClose;
 $("nameIn").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing&&!$("rGo").disabled)requestStart()};
 $("nameIn").oninput=render;
 $("bHealS").onclick=()=>{healStone();render();save()};
-$("bAlch").onclick=()=>{alchemy("qi");render();save()};
-$("bAlchH").onclick=()=>{alchemy("heal");render();save()};
-$("bAlchB").onclick=()=>{alchemy("bd");render();save()};
+function requestAlchemy(kind){
+  const cost=alchCost(kind);
+  if(S.dead||fxBusy||S.herb<cost||kind==="bd"&&S.realm>=TOP||!$("cf").hidden)return;
+  const name=kind==="bd"?BDAN[S.realm]:DAN[kind].n;
+  const chance=Math.round(alchP(kind)*100);
+  const text=name+" có "+chance+"% thành công và "+(100-chance)+"% thất bại.\n"
+    +"Khai lò sẽ tốn "+cost+" linh thảo, kể cả khi luyện thất bại.";
+  askConfirm(text,()=>{alchemy(kind);render();save()},"Khai lò","Để sau",true);
+}
+$("bAlch").onclick=()=>requestAlchemy("qi");
+$("bAlchH").onclick=()=>requestAlchemy("heal");
+$("bAlchB").onclick=()=>requestAlchemy("bd");
 $("bStone").onclick=()=>{useStone();render();save()};
 $("bBreak").onclick=()=>{if(S.dead)reborn();else if(!tribuOn&&canBreak()){tribuOn=true;stopAuto();tribulation()}};
+function isResumableSave(saved){
+  return !!(saved&&!saved.rolling&&!saved.dead&&saved.name?.trim());
+}
 function showMenu(){
   stopAuto();
   const saved=load();
-  const playable=saved&&!saved.rolling&&!saved.dead;
+  const playable=isResumableSave(saved);
   const slot=$("continueGame");
   slot.disabled=!playable;
   $("saveInfo").textContent=playable?[saved.name,REALMS[saved.realm],"Kiếp "+saved.gen].join(" · "):"Chưa có lưu game";
   previewingNewLife=!!playable;
-  S=playable||!saved?newLife(0,1):saved;
+  S=saved&&(saved.rolling||saved.dead)?saved:newLife(0,1);
   $("nameIn").value=S.name||"";
   render();
   if(S.dead){S.deathShown=false;deathCard()}
@@ -398,7 +444,7 @@ function requestStart(){
 }
 $("continueGame").onclick=()=>{
   const saved=load();
-  if(!saved||saved.dead||saved.rolling){showMenu();return}
+  if(!isResumableSave(saved)){showMenu();return}
   previewingNewLife=false;
   S=saved;
   $("nameIn").value=S.name;

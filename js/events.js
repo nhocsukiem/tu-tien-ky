@@ -79,7 +79,7 @@ function giveDan(){if(Math.random()<.5){S.heal++;return 'Hồi Thương Đan'}S.
 // Cảnh giới càng cao, linh thạch kiếm được từ sự kiện càng nhiều: cộng thêm floor(cảnh giới/2) lần số nhận được.
 function stoneBonus(s0){const d=S.stone-s0,k=Math.floor(S.realm/2);if(d>0&&k>0){const x=d*k;S.stone+=x;say('Cơ duyên ở cảnh giới cao dày hơn: nhận thêm '+x+' linh thạch.','y')}}
 function raiseEvent(){const ok=[];EV.forEach((e,i)=>{if(!e.c||e.c())ok.push(i)});S.ev=ok[rnd(ok.length)];S.evT=nextEv();stopAuto()}
-function pick(i){const o=EV[S.ev].o[i];if(o.ok&&!o.ok())return;S.ev=null;const s0=S.stone;o.f();if(!o.nb)stoneBonus(s0);if(!S.dead&&age()>=S.life)die();render();save();startAuto()}
+function pick(i){const o=EV[S.ev].o[i];if(o.ok&&!o.ok())return;S.ev=null;const s0=S.stone;o.f();normalizePillGrades(S);if(!o.nb)stoneBonus(s0);if(!S.dead&&age()>=S.life)die();render();save();startAuto()}
 // Phần thưởng tu vi từ kỳ ngộ: tính theo % thanh tu vi, cảnh giới càng cao kỳ ngộ càng quan trọng.
 function kyngo(n){return Math.floor(need()*n*0.0015*(1+.4*S.realm))}
 const nextEv=()=>Math.max(6,Math.round(-Math.log(1-Math.random())*72*STEP()));

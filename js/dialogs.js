@@ -11,8 +11,10 @@ function syncDialogs(){
   mainPanel.inert=!!top;
   overlays.forEach(panel=>panel.inert=panel!==top);
   if(top){
-    if(!top.contains(document.activeElement)||document.activeElement===top)
-      (controls(top)[0]||top).focus();
+    if(!top.contains(document.activeElement)||document.activeElement===top){
+      const first=top===$("cf")&&top.classList.contains("intuition")?$("cfn"):controls(top)[0];
+      (first||top).focus();
+    }
   }else if(activeOverlay){
     const target=returnFocus?.getClientRects().length&&!returnFocus.disabled?returnFocus:$("bBag");
     target.focus();

@@ -52,8 +52,8 @@ function restTrack(months){
 }
 function healPill(){
   if(S.dead||S.heal<1)return;
-  if(S.hurt){S.heal--;S.hurt=0;S.hm=0;say('Uống Hồi Thương Đan, thương thế đã khỏi hẳn.','g');return}
-  if(S.fails>0){S.heal--;say('Uống Hồi Thương Đan lúc kinh mạch không bị thương, dược lực dưỡng mạch.','g');calmMind()}
+  if(S.hurt){S.heal--;normalizePillGrades(S);S.hurt=0;S.hm=0;say('Uống Hồi Thương Đan, thương thế đã khỏi hẳn.','g');return}
+  if(S.fails>0){S.heal--;normalizePillGrades(S);say('Uống Hồi Thương Đan lúc kinh mạch không bị thương, dược lực dưỡng mạch.','g');calmMind()}
 }
 function healStone(){if(S.dead||!S.hurt||S.stone<2)return;S.stone-=2;S.hurt--;S.hm=0;say('Dùng linh thạch hóa giải ám thương, thương thế giảm một bậc.','g')}
 

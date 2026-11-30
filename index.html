@@ -14,8 +14,8 @@
 </head>
 <body>
 
-<div id="bag" role="dialog" aria-modal="true" aria-label="Túi trữ vật" tabindex="-1" hidden><div class="card"><div class="bagh">🎒 Túi Trữ Vật</div><div id="bagl"></div><button class="close main" onclick="closeBag()">Đóng túi</button></div></div>
-<div id="cf" role="dialog" aria-modal="true" aria-label="Xác nhận" tabindex="-1" hidden><div class="card"><div id="cft"></div><div class="acts"><button class="seal" id="cfy">Đồng ý</button><button id="cfn">Hủy</button></div></div></div>
+<div id="bag" role="dialog" aria-modal="true" aria-label="Túi trữ vật" tabindex="-1" hidden><div class="card"><div class="bagh">Túi trữ vật</div><div id="bagl"></div><button id="bCloseBag" class="close main" onclick="closeBag()">Đóng túi</button></div></div>
+<div id="cf" role="dialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cft" tabindex="-1" hidden><div class="card"><div id="cfTitle" hidden>Xác nhận</div><div id="cft"></div><div class="acts"><button class="seal" id="cfy">Đồng ý</button><button id="cfn">Hủy</button></div></div></div>
 <div id="fx" role="dialog" aria-modal="true" aria-label="Kết quả" tabindex="-1" hidden><div class="fxbox"><div id="fxart"></div><div id="fxcap"></div><div id="fxres" hidden><img id="fxim" alt="Kết quả"><div id="fxt"></div><div id="fxl"></div><button class="main" id="fxok">Thu nhận</button></div></div></div>
 <div id="tribu" role="dialog" aria-modal="true" aria-label="Lôi kiếp" tabindex="-1" hidden><canvas id="tcv"></canvas><div id="ttxt"></div></div>
 <div id="ev" role="dialog" aria-modal="true" aria-label="Sự kiện" tabindex="-1" hidden><div class="card">
@@ -92,10 +92,11 @@
 <button id="bPlant">Thúc linh thảo bằng bình</button>
 <div class="section-cap">Luyện đan</div>
 <div class="recipes">
-<button id="bAlch">Luyện Tụ Linh Đan (3 linh thảo, tăng tu vi)</button>
-<button id="bAlchH">Luyện Hồi Thương Đan (3 linh thảo, chữa thương)</button>
-<button id="bAlchB">Luyện đan đột phá</button>
+<button id="bAlch" aria-describedby="recipeHint"><strong>Tụ Linh Đan</strong><span class="recipe-meta" id="bAlchMeta"></span></button>
+<button id="bAlchH" aria-describedby="recipeHint"><strong>Hồi Thương Đan</strong><span class="recipe-meta" id="bAlchHMeta"></span></button>
+<button id="bAlchB" aria-describedby="recipeHint"><strong id="bAlchBName">Đan đột phá</strong><span class="recipe-meta" id="bAlchBMeta"></span></button>
 </div>
+<p id="recipeHint" hidden></p>
 <div class="section-cap">Đột phá</div>
 <button id="bInsight" hidden>Bế quan tự ngộ (3 năm)</button>
 <button id="bStudy" hidden>Tham ngộ tàn quyển (1 năm)</button>
