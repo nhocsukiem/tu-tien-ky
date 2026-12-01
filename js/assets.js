@@ -1,11 +1,49 @@
 // ===== TÀI NGUYÊN HÌNH ẢNH =====
 // Muốn đổi ảnh: thay file trong thư mục img/ (giữ nguyên tên) hoặc sửa đường dẫn ở đây.
 // Ảnh có chữ đã in sẵn trên thẻ (card) thì game không hiện thêm tiêu đề.
+const JOURNAL_ICONS=new Set(['fortune','herb','treasure','cultivation','alchemy','injury','healing','encounter','tribulation','breakthrough','adverse','ordinary']);
+const JOURNAL_GROUPS={encounter:'encounter',rescue:'encounter',trade:'treasure',ancient_site:'treasure',discovery:'fortune',omen:'fortune',spirit_vein:'fortune',wilderness_hazard:'adverse'};
+const JOURNAL_CATEGORIES={alchemy:'alchemy',plant:'herb',quan:'cultivation',cultivation:'cultivation',comprehension:'cultivation',resonance:'fortune'};
+JOURNAL_ICONS.add('drought');
+// Old saves and legacy event callbacks have only the narrated outcome.
+// Specific outcomes precede generic references to ingredients or cultivation.
+const JOURNAL_TEXT_RULES=[
+  ['drought',/đại hạn|hạn hán/i],
+  ['healing',/thuyên giảm|thương thế giảm|khỏi hẳn|hồi phục thương|chữa khỏi/i],
+  ['injury',/bị thương|trọng thương|trúng độc|độc khí|tổn thương/i],
+  ['fortune',/sao băng|kỳ ngộ|cơ duyên|tình cờ phát hiện/i],
+  ['tribulation',/lôi kiếp|thiên kiếp/i],
+  ['breakthrough',/đột phá thành công|pháp trận|hộ pháp trận|phi thăng/i],
+  ['encounter',/nghe tin|đạo hữu|cao nhân|chỉ điểm|luận đạo|lời đồn/i],
+  ['alchemy',/luyện đan|lò đan|đan thành|luyện thành công/i],
+  ['herb',/hái được|thu hoạch|linh thảo|linh dược/i],
+  ['adverse',/bị cướp|bị truy sát|mất .*tu vi/i],
+  ['treasure',/linh thạch|bảo vật|tàn quyển|túi trữ vật/i],
+  ['cultivation',/tu vi|đường tu hành|ngộ đạo|linh khí/i]
+];
+function journalKind(source,color,text=''){
+  if(/đại hạn|hạn hán/i.test(text))return 'drought';
+  if(source!=='ordinary'&&JOURNAL_ICONS.has(source))return source;
+  if(source?.effects){
+    const fx=source.effects,ev=source.event;
+    if(fx.hurt>0)return 'injury';
+    if(fx.healHurt>0)return 'healing';
+    if(color==='b')return 'adverse';
+    if(ev?.group==='encounter'||ev?.group==='rescue')return 'encounter';
+    if(fx.herb>0)return 'herb';
+    if(fx.stone>0)return 'treasure';
+    const kind=JOURNAL_GROUPS[ev?.group]||JOURNAL_CATEGORIES[ev?.category];
+    if(kind)return kind;
+  }
+  return JOURNAL_TEXT_RULES.find(([,pattern])=>pattern.test(text))?.[0]||(color==='b'?'adverse':'ordinary');
+}
 const IMG={
-  itemStone:'img/spirit-stone.webp',
-  itemHerb:'img/spirit-herb.webp',
-  itemPill:'img/qi-pill.webp',
-  itemHeal:'img/healing-pill.webp',
+  itemBreak:"img/jade/break.jpg",
+  mentor:'img/chi-diem.jpg',
+  itemStone:'img/jade/stone.jpg',
+  itemHerb:'img/jade/herb.jpg',
+  itemPill:'img/jade/qi.jpg',
+  itemHeal:'img/jade/heal.jpg',
   mysterySeed:'img/mysterySeed.png',
   violetFlower:'img/violetFlower.png',
   scrollFragment:'img/scrollFragment.png',
@@ -22,3 +60,16 @@ const IMG={
   thamhiem:'img/tham-hiem-bi-canh.jpg',   // thám hiểm
   kyngo:'img/hidden-relic.webp'            // thu hoạch kỳ ngộ
 };
+
+
+// Display classification only. Scheduling weights and cooldowns belong to the event engine.
+const encounterArtwork={cultivation:'bequan',quan:'bequan',alchemy:'ldOk',plant:'ltTruong',explore:'thamhiem',chain:'bicanh',comprehension:'mentor',resonance:'kyngo'};
+function encounterPresentation(event){
+  const category=event.category||event.activity;
+  const tier=event.presentation||(event.chain||category==='chain'||event.img==='bicanh'?'major':
+    category==='comprehension'||category==='resonance'||event.img==='mentor'||event.maxPerLife===1?'significant':'standard');
+  const icon=JOURNAL_GROUPS[event.group]||JOURNAL_CATEGORIES[category]||journalKind(null,null,event.title||event.t||'');
+  const symbol='img/icons/journal/'+icon+'.svg';
+  const illustration=IMG[event.img]||(tier!=='standard'&&IMG[encounterArtwork[category]||encounterArtwork[event.activity]]);
+  return {tier,symbol,src:illustration||symbol};
+}

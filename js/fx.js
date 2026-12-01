@@ -19,9 +19,12 @@ function fxCard(res){
   fxBusy=true;stopAuto();
   $('fx').hidden=false;$('fx').className='';$('fxart').innerHTML='';$('fxcap').hidden=true;
   fxResult(res);
+  $('fx').classList.toggle('reincarnation',!!S.dead);
 }
 const FX_TITLES={dpOk:'Đột Phá Thành Công',dpFail:'Đột Phá Thất Bại',bequan:'Bế Quan Tu Luyện',thamhiem:'Thám Hiểm Bí Cảnh'};
+const resultTiers={dpOk:'major',dpFail:'major',kyngo:'significant',bicanh:'major',ok:'significant',herb:'significant'};
 function fxResult(r){
+  $('fx').dataset.tier=r.presentation||resultTiers[r.img]||'standard';
   $('fxcap').hidden=true;$('fxart').innerHTML='';$('fxres').hidden=false;
   const noTextImg=r.img in FX_TITLES;
   const title=r.title||(noTextImg?FX_TITLES[r.img]:'');

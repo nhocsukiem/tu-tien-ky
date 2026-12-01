@@ -3,7 +3,8 @@ const overlays=["cf","bag","fx","tribu","ev","roll"].map($);
 const mainPanel=document.querySelector("main");
 let activeOverlay=null,returnFocus=null;
 function controls(panel){
-  return [...panel.querySelectorAll("button:enabled,input:enabled")].filter(el=>el.getClientRects().length);
+  const selector=panel===$("bag")?"button:enabled,select:enabled,summary":"button:enabled,input:enabled";
+  return [...panel.querySelectorAll(selector)].filter(el=>el.getClientRects().length);
 }
 function syncDialogs(){
   const top=overlays.find(panel=>!panel.hidden);
@@ -48,4 +49,15 @@ motionSetting.onchange=()=>{
   try{localStorage.setItem("tutien_reduce_fx",motionSetting.checked?"1":"0")}catch(e){}
 };
 applyMotionSetting();
+const themeChoice=$("themeChoice");
+function applyTheme(choice){
+  if(choice==="dark"||choice==="light")document.documentElement.dataset.theme=choice;
+  else delete document.documentElement.dataset.theme;
+  themeChoice.value=document.documentElement.dataset.theme||"auto";
+}
+try{applyTheme(localStorage.getItem("tutien_theme")||"dark")}catch(e){applyTheme("dark")}
+themeChoice.onchange=()=>{
+  applyTheme(themeChoice.value);
+  try{localStorage.setItem("tutien_theme",themeChoice.value)}catch(e){}
+};
 syncDialogs();

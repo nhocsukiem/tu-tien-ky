@@ -40,7 +40,7 @@ function hurtUp(n){S.hurt=Math.max(S.hurt||0,n);S.hm=0}
 function calmMind(){
   if(!(S.fails>0))return false;
   S.fails--;
-  say('Kinh mạch vững vàng, tâm ma tan đi, giảm 1 lần tích lũy thất bại lôi kiếp.','g');
+  say('Kinh mạch vững vàng, tâm ma tan đi, giảm 1 lần tích lũy thất bại lôi kiếp.','g','healing');
   return true;
 }
 function restTrack(months){
@@ -52,10 +52,10 @@ function restTrack(months){
 }
 function healPill(){
   if(S.dead||S.heal<1)return;
-  if(S.hurt){S.heal--;normalizePillGrades(S);S.hurt=0;S.hm=0;say('Uống Hồi Thương Đan, thương thế đã khỏi hẳn.','g');return}
-  if(S.fails>0){S.heal--;normalizePillGrades(S);say('Uống Hồi Thương Đan lúc kinh mạch không bị thương, dược lực dưỡng mạch.','g');calmMind()}
+  if(S.hurt){S.heal--;normalizePillGrades(S);S.hurt=0;S.hm=0;say('Uống Hồi Thương Đan, thương thế đã khỏi hẳn.','g','healing');return}
+  if(S.fails>0){S.heal--;normalizePillGrades(S);say('Uống Hồi Thương Đan lúc kinh mạch không bị thương, dược lực dưỡng mạch.','g','healing');calmMind()}
 }
-function healStone(){if(S.dead||!S.hurt||S.stone<2)return;S.stone-=2;S.hurt--;S.hm=0;say('Dùng linh thạch hóa giải ám thương, thương thế giảm một bậc.','g')}
+function healStone(){if(S.dead||!S.hurt||S.stone<2)return;S.stone-=2;S.hurt--;S.hm=0;say('Dùng linh thạch hóa giải ám thương, thương thế giảm một bậc.','g','healing')}
 
 // ===== ĐAN ĐỘT PHÁ + PHÁP TRẬN =====
 // Muốn lên cảnh giới kế tiếp phải có đúng đan đột phá của cảnh giới đó (tự luyện, mỗi viên tốn linh thảo).

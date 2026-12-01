@@ -1,6 +1,6 @@
 ﻿// ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
 const KEY="tutien_save_v2";
-const APP_VERSION="v2.1.0";
+const APP_VERSION="v2.1.1";
 let S,auto=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -29,6 +29,7 @@ function load(){
     s.log=s.log.map(entry=>entry.t.startsWith(oldIntro)
       ?{...entry,t:"Năm 16 tuổi, "+s.name+" đã mang "+entry.t.slice(oldIntro.length)}
       :entry);
+    for(const entry of s.log)entry.kind=journalKind(entry.kind,entry.c,entry.t);
     // Lưu game cũ có thể không có trường rolling (newLife mặc định true) -> coi là đã qua màn hình roll.
     if(!('rolling'in o))s.rolling=false;
     if(!s.bdp||typeof s.bdp!=='object')s.bdp={};
@@ -45,8 +46,8 @@ function save(){
   if(previewingNewLife)return false;
   try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}
 }
-function say(t,c){
-  S.log.unshift({t:t,c:c||""});
+function say(t,c,source){
+  S.log.unshift({t:t,c:c||"",kind:journalKind(source,c,t)});
   S.log=S.log.slice(0,120);
   $("journalAnnouncement").textContent=t;
 }
@@ -55,7 +56,7 @@ function advance(months, idle=false){
   if(typeof EventEngine!=='undefined')EventEngine.pruneStatuses(S);
   if(S.hurt>0){
     S.hm=(S.hm||0)+months*(S.tname==='Tự Trị Chi Thể'?2:1);
-    if(S.hm>=(S.hurt==2?60:36)){S.hurt--;S.hm=0;say('Thương thế đã thuyên giảm theo thời gian.','g')}
+    if(S.hm>=(S.hurt==2?60:36)){S.hurt--;S.hm=0;say('Thương thế đã thuyên giảm theo thời gian.','g','healing')}
   }
   S.evT=(S.evT===undefined?nextEv():S.evT)-months;
   if(!idle){
@@ -81,7 +82,7 @@ function die(msg){if(S.dead)return;S.ev=null;
   S.dead=true;
   const pts=S.realm*3+1;
   S.pts=pts;S.dmsg=msg||('Thọ nguyên cạn kiệt, ngươi tọa hóa.');
-  say(S.dmsg+' Cảnh giới: '+REALMS[S.realm]+'. Nhận '+pts+' đạo duyên.','b');
+  say(S.dmsg+' Cảnh giới: '+REALMS[S.realm]+'. Nhận '+pts+' đạo duyên.','b','adverse');
   S.legacy+=pts;
   setTimeout(()=>deathCard(),0);
 }
@@ -93,7 +94,7 @@ function reborn(){
   S.previousMonths=(previous.previousMonths||0)+previous.m-192;
   S.totalFailures=previous.totalFailures||0;
   S.ascensions=previous.ascensions||0;
-  say("Chuyển thế luân hồi, kiếp thứ "+G+".","y");
+  say("Chuyển thế luân hồi, kiếp thứ "+G+".","y",'fortune');
   render();save();
 }
 function cultivationGain(months,activity){
@@ -103,10 +104,10 @@ function cult(months,activity='cultivation'){
   if(S.dead)return;
   const max=need();
   if(S.realm>=TOP)return;
-  if(S.qi>=max){say("Tu vi đã viên mãn, hãy thử đột phá.","y");stopAuto();return}
+  if(S.qi>=max){say("Tu vi đã viên mãn, hãy thử đột phá.","y",'cultivation');stopAuto();return}
   S.qi=Math.min(max,S.qi+cultivationGain(months,activity));
   advance(months);
-  if(!S.dead&&S.qi>=max)say("Linh khí đã đầy, có thể đột phá "+REALMS[S.realm+1]+".","g");
+  if(!S.dead&&S.qi>=max)say("Linh khí đã đầy, có thể đột phá "+REALMS[S.realm+1]+".","g",'cultivation');
   if(activity==='quan'&&!S.dead)restTrack(months);
   finishActivity(activity);
 }
@@ -124,7 +125,7 @@ function useStone(){
   const c=ptCost();
   if(S.dead||S.realm>=TOP||S.stone<c||S.boost>=3)return;
   S.stone-=c;S.boost++;
-  say("Bày "+PT[Math.min(S.realm,8)]+" (tầng "+S.boost+"/3), tốn "+c+" linh thạch, xác suất đột phá +10%.","g");
+  say("Bày "+PT[Math.min(S.realm,8)]+" (tầng "+S.boost+"/3), tốn "+c+" linh thạch, xác suất đột phá +10%.","g",'breakthrough');
 }
 const fatalRisk=()=>S.realm<=3?0:S.realm<=5?(.05+S.realm*.025):S.realm===6?.20:(.15+S.realm*.025);
 function breakthrough(){
@@ -139,9 +140,9 @@ function breakthrough(){
     if(S.realm===TOP){
       S.ascensions=(S.ascensions||0)+1;
       const pts=TOP*3+1+15;S.legacy+=pts;S.pts=pts;S.dmsg='Ngươi vượt qua thiên kiếp cuối cùng và phi thăng tiên giới!'; // = phần thưởng chết ở cảnh giới cao nhất + 15 thưởng phi thăng
-      say("Thiên kiếp giáng xuống, ngươi vượt qua tất cả và phi thăng tiên giới! Nhận "+pts+" đạo duyên. Bắt đầu kiếp mới để tiếp tục.","y");
+      say("Thiên kiếp giáng xuống, ngươi vượt qua tất cả và phi thăng tiên giới! Nhận "+pts+" đạo duyên. Bắt đầu kiếp mới để tiếp tục.","y",'tribulation');
       S.dead=true;stopAuto();
-    }else say("Đột phá thành công! Ngươi đã đạt cảnh giới "+REALMS[S.realm]+".","y");
+    }else say("Đột phá thành công! Ngươi đã đạt cảnh giới "+REALMS[S.realm]+".","y",'breakthrough');
   }else{
     // Thất bại: cảnh giới càng cao, hậu quả càng nặng.
     // Tổn thọ: 5 + realm*5 năm (Luyện Khí 5, Trúc Cơ 10, Kết Đan 15 ... Độ Kiếp 45).
@@ -170,7 +171,7 @@ function breakthrough(){
       if(S.realm>=4)msg+=' Tâm ma rung động, đạo tâm bất ổn!';
       msg+=' Mất '+Math.round((1-qiLoss)*100)+'% tu vi và 1 '+BDAN[S.realm]+'. Thương thế: '+['không','nhẹ','nặng'][S.hurt||0]+'. Lần thứ ba sẽ tử vong.';
       msg+=' (Thất bại lần '+S.fails+'/3)';
-      say(msg,'b');
+      say(msg,'b','tribulation');
       if(S.fails>=3)die('Lôi kiếp giáng thế, kinh mạch đan điền vỡ vụn, tâm ma thôn phệ, thân vẫn đạo tiêu!');
       else if(age()>=S.life)die();
     }
@@ -182,7 +183,7 @@ function eatPill(){
   normalizePillGrades(S);
   const q=Math.min(Math.floor(need()*0.15),need()-S.qi); // 15% lượng tu vi tối đa của cảnh giới hiện tại
   S.qi+=q;
-  say("Uống Tụ Linh Đan, tu vi tăng "+q.toLocaleString('vi-VN')+".","g");
+  say("Uống Tụ Linh Đan, tu vi tăng "+q.toLocaleString('vi-VN')+".","g",'cultivation');
 }
 let rt=null;
 function stopRoll(){if(rt){clearInterval(rt);rt=null}}
@@ -194,7 +195,7 @@ function toggleRoll(){
 }
 function startLife(){
   S.name=$("nameIn").value.trim().slice(0,20);if(!S.name)return;stopRoll();S.rolling=false;setTimeout(startAuto,0);
-  say("Năm 16 tuổi, "+S.name+" mang "+S.root+", thể chất "+S.tname+" (x"+S.mult+"), bước lên đường tu hành. Trong tay có chiếc bình xanh kỳ lạ, có thể thúc linh thảo mau lớn.","y");
+  say("Năm 16 tuổi, "+S.name+" mang "+S.root+", thể chất "+S.tname+" (x"+S.mult+"), bước lên đường tu hành. Trong tay có chiếc bình xanh kỳ lạ, có thể thúc linh thảo mau lớn.","y",'cultivation');
   render();save();
 }
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}
@@ -222,7 +223,7 @@ function renderJournal(){
   log._last=S.log[0];
   lastJournalFilter=journalFilter;
   const entries=journalFilter==="all"?S.log:S.log.filter(entry=>entry.c===journalFilter);
-  log.innerHTML=entries.map(l=>'<p class="'+(['g','b','y'].includes(l.c)?l.c:'')+'">'+l.t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</p>').join("")
+  log.innerHTML=entries.map(l=>'<p class="'+(['g','b','y'].includes(l.c)?l.c:'')+'"><img class="journal-icon" alt="" width="24" height="24" src="img/icons/journal/'+journalKind(l.kind)+'.svg"><span>'+l.t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</span></p>').join("")
     ||'<p class="journal-empty">'+(journalFilter==="all"?"Chưa có ghi chép.":"Chưa có ghi chép thuộc mục này.")+'</p>';
 }
 
@@ -243,18 +244,19 @@ function render(){
   $("ev").hidden=!hasEv;
   if(hasEv){
     const im=$("evim"),box=$("evO");
-    const imageKey=hasLeg?EV[S.ev].img:eeEv.img;
-    const src=Object.hasOwn(IMG,imageKey)?IMG[imageKey]:null;
-    if(src!==im.dataset.k){
+    const visual=encounterPresentation(hasLeg?EV[S.ev]:eeEv);
+    $("ev").dataset.tier=visual.tier;
+    $("evHeading").textContent={standard:'Cơ duyên ngẫu nhiên',significant:'Kỳ ngộ',major:eeEv?.chain?'Chuỗi cơ duyên · Hồi '+eeEv.chain.step:'Đại cơ duyên'}[visual.tier];
+    if(im.dataset.k!==visual.src||im.dataset.symbol!==visual.symbol){
+      im.dataset.k=visual.src;
+      im.dataset.symbol=visual.symbol;
       im.hidden=true;
-      if(src){
-        im.dataset.k=src;
-        im.onload=()=>{im.hidden=false};
+      im.onload=()=>{im.hidden=false};
+      im.onerror=()=>{
         im.onerror=()=>{im.hidden=true};
-        im.src=src;
-      }else{
-        delete im.dataset.k;im.onload=null;im.onerror=null;im.removeAttribute('src');
-      }
+        im.src=visual.symbol;
+      };
+      im.src=visual.src;
     }
     const description=$("evDesc");
     description.textContent=hasLeg?'':eeEv.description;
@@ -273,7 +275,13 @@ function render(){
         for(const detail of choice.details){
           const line=document.createElement('span');
           line.className='event-choice-detail';
-          line.textContent=detail;
+          const lead=detail.match(/^(Thành công \([^)]*\)|Thất bại \([^)]*\)|Yêu cầu): (.*)$/);
+          if(lead){
+            const marker=document.createElement('strong');
+            marker.textContent=lead[1];
+            marker.className=lead[1].startsWith('Thành công')?'choice-benefit':'choice-risk';
+            line.append(marker,' '+lead[2]);
+          }else line.textContent=detail;
           button.appendChild(line);
         }
         button.onclick=()=>{
@@ -296,15 +304,21 @@ function render(){
   $("rCont").hidden=!S.legacy;
   $("rCont").textContent=S.legacy+" Đạo duyên mang theo · tốc độ ×"+Math.min(10,1+.05*S.legacy).toFixed(2);
   $("rGen").textContent=S.gen;$("rN").textContent=S.rolls;
-  $("rRoot").textContent=S.rolled?S.root:"Linh căn chưa xác định";$("rTal").textContent=S.rolled?"Thể chất: "+S.tname:"Thể chất chưa xác định";
-  $("rMult").textContent=S.rolled?"Tốc độ tu luyện x"+S.mult+(NOTE[S.tname]?". "+NOTE[S.tname]:"")+(S.tl?". Kết Đan không có bình cảnh.":""):"Hãy chọn linh căn và thể chất của ngươi.";
-  $("rAuto").textContent=S.rolled?"Đã chọn":"Chọn linh căn và thể chất";
+  $("entryHeading").textContent=S.gen>1?"Chuyển sinh":previewingNewLife?"Tạo nhân vật mới":"Nhập đạo";
+  const [rootName,elements]=S.root.split(" (");
+  $("rRoot").textContent=S.rolled?rootName:"Chưa thức tỉnh linh căn";
+  $("talentStats").hidden=!S.rolled;
+  $("rElements").textContent=elements?.replace(/\)$/,"")||"—";
+  $("rTal").textContent=S.tname;
+  $("rRate").textContent="×"+S.mult.toLocaleString("vi-VN");
+  $("rMult").textContent=S.rolled?[NOTE[S.tname],S.tl?"Kết Đan không có bình cảnh.":""].filter(Boolean).join(" "):"Mỗi kiếp chỉ được thức tỉnh linh căn và thể chất một lần.";
+  $("rAuto").textContent=S.rolled?"Đã thức tỉnh":"Thức tỉnh linh căn";
   $("rAuto").disabled=S.rolled;
   const roots=["Ngụy","Chân","Biến dị","Thiên"];
   const rarity=roots.findIndex(prefix=>S.root.startsWith(prefix));
   $("rRoot").dataset.rarity=S.rolled?rarity:"";
-  if(S.rolled)$("rMult").textContent+=" · Tỉ lệ linh căn "+[60,33,5,2][rarity]+"%.";
-  if(S.rolled&&rarity===0)$("rMult").textContent+=" Kiếp đầu khó vượt Trúc Cơ. Đạo duyên sẽ giúp kiếp sau tu luyện nhanh hơn.";
+  $("rChance").textContent=rarity>=0?[60,33,5,2][rarity]+"%":"—";
+  if(S.rolled&&rarity===0)$("rMult").textContent+=" Đạo duyên giúp kiếp sau tu luyện nhanh hơn.";
   $("rGo").disabled=!S.rolled||!$("nameIn").value.trim();
   $("realm").textContent=REALMS[S.realm];
   if($("stage")){
@@ -326,22 +340,25 @@ function render(){
   $("pname").textContent=S.name||"";
   if(!S.rolling){
     const portrait=$("profilePortrait");
-    const src=S.gender==="female"?"img/cultivator-portrait-female.webp"
-      :S.gender==="male"?"img/cultivator-portrait.webp":"img/mountain-retreat.webp";
+    const src=S.gender==="female"?"img/nu-dao-si.jpg"
+      :S.gender==="male"?"img/dao-si.jpg":"img/mountain-retreat.webp";
     if(portrait.dataset.asset!==src){
       portrait.src=src;
       portrait.dataset.asset=src;
     }
   }
-  $("root").textContent=S.root+" · "+S.tname;
+  $("root").textContent=S.root;
+  $("physique").textContent="Thể chất: "+S.tname;
   $("cultRate").textContent="+"+cultivationGain(1,'cultivation').toLocaleString("vi-VN",{maximumFractionDigits:2})+" tu vi/tháng";
   $("age").textContent=age()+" / "+(S.life>=99999?"∞":S.life);
   $("stone").textContent=S.stone;
   if(typeof renderEventStatuses==='function')renderEventStatuses();
   $("legacy").textContent=S.legacy;
   $("gen").textContent=S.gen;
-  $("lifebar").style.width=Math.min(100,age()/S.life*100)+"%";
+  $("lifebar").style.width=(S.life>=99999?100:Math.max(0,100-age()/S.life*100))+"%";
   const warn=!dead&&S.life<99999&&S.life-age()<=5;
+  $("lifeRemaining").textContent=S.life>=99999?"Vô hạn":"Còn "+Math.max(0,S.life-age())+" năm";
+  $("lifeRemaining").dataset.warning=warn?"yes":"no";
   $("lifebar").classList.toggle("warn",warn);$("age").classList.toggle("warn",warn);
   const full=S.qi>=max&&S.realm<TOP;
   $("bCult").disabled=dead||full||S.realm>=TOP;
@@ -358,15 +375,15 @@ function render(){
   $("bYear10").disabled=dead||full||S.realm>=TOP;
   $("bExp").disabled=dead;
   $("bPlant").disabled=dead;
-  const visibleStock=[
-    ["Linh thảo",S.herb,QN[Math.round(avgQ())]],["Tụ Linh Đan",S.pill],
-    ["Hồi Thương Đan",S.heal],["Kinh nghiệm luyện đan",S.alch]
-  ].filter(([,quantity])=>quantity>0);
-  $("inv").innerHTML=visibleStock.map(([name,quantity,quality])=>
-    '<span class="inv-chip">'+name+' <b>'+quantity+'</b>'+(quality?' <em>('+quality+')</em>':'')+'</span>'
-  ).join('')+(S.hurt?'<span class="inv-chip hurt">Thương thế <b>'+["","nhẹ","nặng"][S.hurt]+'</b></span>':'');
-  $("inv").hidden=!visibleStock.length&&!S.hurt;
-  $("emptyInventory").hidden=!$("inv").hidden;
+  const stock=inventoryRows();
+  const stockMarkup=stock.slice(0,4).map(itemCard).join("");
+  if($("inv")._markup!==stockMarkup){$("inv").innerHTML=stockMarkup;$("inv")._markup=stockMarkup}
+  $("inv").hidden=!stock.length;
+  $("emptyInventory").hidden=!!stock.length;
+  const notes=[stock.length>4?"Còn "+(stock.length-4)+" loại trong túi":"",S.hurt?"Thương thế: "+["","nhẹ","nặng"][S.hurt]:""].filter(Boolean);
+  $("alchemyXp").textContent="KN luyện đan: "+S.alch;
+  $("stockNotes").textContent=notes.join(" · ");
+  $("stockNotes").hidden=!notes.length;
   $("bAlchB").hidden=S.realm>=TOP;
   const recipes=[["bAlch","qi","Tăng tu vi"],["bAlchH","heal","Chữa thương"]];
   if(S.realm<TOP){
@@ -394,7 +411,8 @@ function render(){
   
   
   $("bStone").disabled=dead||S.realm>=TOP||S.stone<ptCost()||S.boost>=3;
-  $("bStone").textContent=S.realm>=TOP?"Pháp trận":"Bày "+PT[Math.min(S.realm,8)]+" · "+ptCost()+" linh thạch · "+S.boost+"/3";
+  $("prepName").textContent=S.realm>=TOP?"Pháp trận":"Bày "+PT[Math.min(S.realm,8)];
+  $("prepCost").textContent=S.boost>=3?"Đã đủ 3 tầng":ptCost()+" linh thạch · tầng "+S.boost+"/3";
   const p=S.realm<TOP?(S.tl&&S.realm===1?100:Math.max(5,Math.min(95,Math.round((CHANCE[S.realm]+.1*S.boost+Math.min(.01*S.legacy,.3)-.15*(S.hurt||0))*100)))):0;
   const readyToBreak=!dead&&canBreak();
   $("bBreak").textContent=dead?"Chuyển thế luân hồi":readyToBreak?"Đột phá":"Chưa thể đột phá";
@@ -405,13 +423,15 @@ function render(){
   $("trialHeading").textContent=dead?"Chuyển thế": "Đột phá cảnh giới";
   $("trialRequirements").hidden=$("trialOdds").hidden=$("trialTools").hidden=!trialActive;
   if(trialActive){
-    $("trialPath").textContent=REALMS[S.realm]+" → "+REALMS[S.realm+1];
+    $("trialFrom").textContent=REALMS[S.realm];
+    $("trialTo").textContent=REALMS[S.realm+1];
     $("trialOddsLabel").textContent=readyToBreak?"Tỉ lệ thành công":"Tỉ lệ dự kiến";
     $("trialPercent").textContent=p+"%";
-    showRequirement("trialQi",full?"Tu vi đã viên mãn":"Tu vi chưa viên mãn",full);
+    showRequirement("trialQi","Tu vi: "+Math.floor(S.qi).toLocaleString("vi-VN")+" / "+max.toLocaleString("vi-VN"),full);
     showRequirement("trialPill",BDAN[S.realm]+" · "+bdHave()+"/1",bdHave()>=1);
-    $("trialFormation").hidden=!needPT();
-    showRequirement("trialFormation",PT[S.realm]+(S.boost>=1?" · đủ "+S.boost+" tầng":" · cần 1 tầng"),S.boost>=1);
+    showRequirement("trialFormation",PT[S.realm]+(needPT()?" · cần 1 tầng":" · tùy chọn")+" ("+S.boost+"/3)",S.boost>=1);
+    if(!needPT())$("trialFormation").dataset.state="optional";
+    $("trialHealth").textContent="Thương thế: "+["không","nhẹ","nặng"][S.hurt||0];
     $("trialInsight").hidden=S.realm<3;
     showRequirement("trialInsight",seeking?"Chưa ngộ đạo":"Đã ngộ đạo",!seeking);
   }
@@ -425,7 +445,7 @@ function render(){
   hint.hidden=!warnings.length;
   hint.textContent=warnings.join(" ");
   document.querySelector(".col-right").classList.toggle("ascended",S.realm===TOP);
-  $("bHealS").textContent=!S.hurt?"Chữa thương · Không có thương thế":S.stone<2?"Chữa thương · Thiếu "+(2-S.stone)+" linh thạch":"Chữa thương · 2 linh thạch";
+  $("healCost").textContent=!S.hurt?"Không có thương thế":S.stone<2?"Thiếu "+(2-S.stone)+" linh thạch":"2 linh thạch · giảm một bậc";
   if(fxBusy&&$("fxres").hidden)return;
   renderJournal();
 }
@@ -489,6 +509,7 @@ function showMenu(){
   const playable=isResumableSave(saved);
   const slot=$("continueGame");
   slot.disabled=!playable;
+  if(playable)$("savedPortrait").src=saved.gender==="male"?"img/dao-si.jpg":saved.gender==="female"?"img/nu-dao-si.jpg":"img/mountain-retreat.webp";
   $("saveInfo").textContent=playable?[saved.name,REALMS[saved.realm],"Kiếp "+saved.gen].join(" · "):"Chưa có lưu game";
   previewingNewLife=!!playable;
   S=saved&&(saved.rolling||saved.dead)?saved:newLife(0,1);

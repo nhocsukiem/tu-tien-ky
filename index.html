@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,54 +14,73 @@
 </head>
 <body>
 
-<div id="bag" role="dialog" aria-modal="true" aria-label="Túi trữ vật" tabindex="-1" hidden><div class="card"><div class="bagh">Túi trữ vật</div><div id="bagl"></div><button id="bCloseBag" class="close main" onclick="closeBag()">Đóng túi</button></div></div>
+<div id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" tabindex="-1" hidden>
+  <div class="card">
+    <header class="bag-title"><h2 id="bagTitle">Túi trữ vật</h2><button onclick="closeBag()" aria-label="Đóng túi">×</button></header>
+    <div class="bag-tools">
+      <div id="bagFilter" role="group" aria-label="Loại vật phẩm"></div>
+      <label class="bag-sort" title="Sắp xếp vật phẩm"><span aria-hidden="true">⇅</span><select id="bagSort" aria-label="Sắp xếp vật phẩm"><option value="default">Mặc định</option><option value="name">Tên A–Z</option><option value="count">Số lượng giảm dần</option></select></label>
+    </div>
+    <div id="bagl"></div>
+    <small id="bagTotal" aria-live="polite"></small>
+    <button id="bCloseBag" class="close main" onclick="closeBag()">Đóng túi</button>
+  </div>
+</div>
 <div id="cf" role="dialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cft" tabindex="-1" hidden><div class="card"><div id="cfTitle" hidden>Xác nhận</div><div id="cft"></div><div class="acts"><button class="seal" id="cfy">Đồng ý</button><button id="cfn">Hủy</button></div></div></div>
-<div id="fx" role="dialog" aria-modal="true" aria-label="Kết quả" tabindex="-1" hidden><div class="fxbox"><div id="fxart"></div><div id="fxcap"></div><div id="fxres" hidden><img id="fxim" alt="Kết quả"><div id="fxt"></div><div id="fxl"></div><button class="main" id="fxok">Thu nhận</button></div></div></div>
+<div id="fx" role="dialog" aria-modal="true" aria-label="Kết quả" tabindex="-1" hidden><div class="fxbox"><div id="fxart"></div><div id="fxcap"></div><div id="fxres" class="story-panel" hidden><img id="fxim" alt="Kết quả"><div id="fxt"></div><div id="fxl"></div><button class="main" id="fxok">Thu nhận</button></div></div></div>
 <div id="tribu" role="dialog" aria-modal="true" aria-label="Lôi kiếp" tabindex="-1" hidden><canvas id="tcv"></canvas><div id="ttxt"></div></div>
-<div id="ev" role="dialog" aria-modal="true" aria-label="Sự kiện" tabindex="-1" hidden><div class="card">
-<img id="evim" alt="Sự kiện" hidden>
-<div class="evh">Cơ duyên ngẫu nhiên</div>
+<div id="ev" role="dialog" aria-modal="true" aria-labelledby="evT" tabindex="-1" hidden><div class="card story-panel">
+<img id="evim" alt="" hidden>
+<div class="evh" id="evHeading">Cơ duyên ngẫu nhiên</div>
 <div class="evt" id="evT"></div>
 <p id="evDesc" hidden></p>
 <div class="acts" id="evO"></div></div>
 </div>
 <div id="roll" role="dialog" aria-modal="true" aria-label="Chọn nhân vật" tabindex="-1" hidden>
 <div class="roll-card">
-<div class="roll-title">Tu Tiên Ký</div>
-<div class="sub">Kiếp thứ <span id="rGen"></span><span id="rN" hidden></span></div>
+<div class="entry-cover">
+  <div class="entry-inscription"><span class="entry-seal">Kiếp <span id="rGen"></span></span><h1>Tu Tiên Ký</h1></div>
+  <span id="rN" hidden></span>
+</div>
+<div class="entry-page">
+<button id="continueGame" class="entry-save" hidden disabled>
+  <img id="savedPortrait" src="img/mountain-retreat.webp" width="52" height="52" alt="">
+  <span><strong id="slotTitle">Tiếp tục tu hành</strong><small id="saveInfo"></small></span><span aria-hidden="true">›</span>
+</button>
+<h2 id="entryHeading">Nhập đạo</h2>
 <div id="rCont" class="sub"></div>
-<input aria-label="Tên nhân vật" id="nameIn" maxlength="20" placeholder="Đặt tên nhân vật (bắt buộc)" autocomplete="off">
+<label class="entry-label" for="nameIn">Danh xưng</label>
+<input id="nameIn" maxlength="20" placeholder="Nhập tên nhân vật" required autocomplete="off">
 <fieldset class="character-gender">
   <legend>Giới tính nhân vật <span>(tùy chọn)</span></legend>
   <div class="character-gender-options">
-    <label><input type="radio" name="characterGender" id="genderMale" value="male"> Nam</label>
-    <label><input type="radio" name="characterGender" id="genderFemale" value="female"> Nữ</label>
+    <label><input type="radio" name="characterGender" id="genderMale" value="male"><img src="img/dao-si.jpg" alt=""><span>Nam</span></label>
+    <label><input type="radio" name="characterGender" id="genderFemale" value="female"><img src="img/nu-dao-si.jpg" alt=""><span>Nữ</span></label>
   </div>
 </fieldset>
+<div class="entry-talents" aria-live="polite">
 <div class="big" id="rRoot"></div>
-<div class="root" id="rTal"></div>
+<dl id="talentStats" class="talent-stats" hidden>
+<div><dt>Ngũ hành</dt><dd id="rElements"></dd></div>
+<div><dt>Thể chất</dt><dd id="rTal"></dd></div>
+<div><dt>Hệ số tu luyện</dt><dd id="rRate"></dd></div>
+<div><dt>Tỉ lệ thức tỉnh linh căn này</dt><dd id="rChance"></dd></div>
+</dl>
 <div class="sub" id="rMult"></div>
+</div>
 <div class="acts">
 <button id="rAuto">Tự động roll</button>
 <button class="main" id="rGo">Bắt đầu tu tiên</button>
 <div id="emptySlot" class="save-slot save-slot-empty save-slot-disabled" hidden>
-  <span class="save-slot-icon" aria-hidden="true">📜</span>
-  <strong class="save-slot-title">Trống</strong>
   <span class="save-slot-sub">Chưa có lưu game</span>
 </div>
-<button id="continueGame" class="save-slot save-slot-has-save" hidden disabled>
-  <span class="save-slot-icon" aria-hidden="true">📜</span>
-  <strong id="slotTitle" class="save-slot-title">Tiếp tục</strong>
-  <span id="saveInfo" class="save-slot-sub"></span>
-</button>
 </div>
-<div class="sub">Mỗi kiếp chỉ được chọn một lần. Muốn chọn lại, ngươi phải chết và chuyển thế.</div>
-<div class="sub" style="margin-top:10px">Tác giả: nhocsukiem. Góp ý: Trinh Dat.</div>
+</div>
 </div>
 </div>
 <main>
 <header class="masthead">
-  <img class="masthead-art" src="img/mountain-retreat.webp" alt="" width="1280" height="400" decoding="async">
+  <img class="masthead-art" src="img/jade/moon.jpg" alt="" width="1280" height="400" decoding="async">
   <div class="masthead-copy">
     <span class="seal-mark">Đạo ký · Kiếp <span id="gen"></span></span>
     <h1>Tu Tiên Ký</h1>
@@ -71,6 +90,13 @@
     <details id="gameSettings">
       <summary>Cài đặt</summary>
       <div class="settings-popover">
+        <label class="theme-choice" for="themeChoice">Giao diện
+          <select id="themeChoice">
+            <option value="auto">Theo thiết bị</option>
+            <option value="light">Thanh Mặc</option>
+            <option value="dark">Huyền Mặc</option>
+          </select>
+        </label>
         <label><input type="checkbox" id="reduceFx" aria-describedby="reduceFxHint"> Giảm hiệu ứng</label>
         <p id="reduceFxHint">Rút ngắn hoạt cảnh trồng thảo và luyện đan, giảm rung và chớp trong lôi kiếp.</p>
       </div>
@@ -87,25 +113,27 @@
     <div class="profile-copy">
       <h2 class="pname" id="pname"></h2>
       <div class="realm-line"><strong id="realm"></strong><span id="stage"></span></div>
-      <p id="root"></p>
+      <p id="qi"></p>
       <p id="cultRate" class="sub"></p>
     </div>
     <div class="ring" id="ring"><div><strong id="qiPercent"></strong><span class="sub">Tu vi</span></div></div>
   </div>
-  <div class="profile-progress" id="qi"></div>
+  <div class="profile-progress traits-strip"><span id="root"></span><span id="physique"></span></div>
   <div class="stats">
-    <div class="stat stat-life"><span>Thọ nguyên</span><b id="age"></b><div class="life" aria-hidden="true"><i id="lifebar"></i></div></div>
-    <div class="stat"><span>Linh thạch</span><b id="stone"></b></div>
+    <div class="stat stat-life"><span>Thọ nguyên</span><b id="age"></b><small id="lifeRemaining"></small><div class="life" aria-hidden="true"><i id="lifebar"></i></div></div>
+    <div class="stat stone-stat"><span>Linh thạch</span><b id="stone"></b></div>
     <div class="stat" title="Đạo duyên tăng tốc độ tu luyện ở kiếp sau"><span>Đạo duyên</span><b id="legacy"></b></div>
   </div>
 </section>
 <section class="field-panel inventory-panel" aria-labelledby="inventoryHeading">
   <div class="panel-heading">
     <h2 id="inventoryHeading">Hành trang</h2>
-    <button id="bBag" class="bag-btn" onclick="openBag()">Túi trữ vật <span aria-hidden="true">›</span></button>
+    <small id="alchemyXp"></small>
   </div>
   <div class="inv-bar" id="inv"></div>
-  <p id="emptyInventory" class="sub" hidden>Chưa có linh thảo hoặc đan dược.</p>
+  <p id="emptyInventory" class="sub" hidden>Chưa có vật phẩm.</p>
+  <button id="bBag" class="bag-btn" onclick="openBag()">Túi trữ vật <span aria-hidden="true">›</span></button>
+  <small id="stockNotes" hidden></small>
   <section id="eventStatuses" aria-labelledby="eventStatusHeading" hidden>
     <h3 id="eventStatusHeading" class="section-cap">Trạng thái tu hành</h3>
     <ul id="eventStatusList"></ul>
@@ -132,7 +160,7 @@
 <section class="field-panel activity-panel nurture-panel" aria-labelledby="nurtureHeading">
   <div class="panel-heading"><h2 id="nurtureHeading">Dưỡng linh</h2></div>
   <div class="nurture-body">
-    <img class="gourd-art" src="img/spirit-gourd.webp" width="168" height="168" alt="" decoding="async">
+    <img class="gourd-art" src="img/jade/bottle.jpg" width="168" height="168" alt="" decoding="async">
     <div class="nurture-copy"><strong>Bình Dưỡng Linh</strong><span id="nurtureHerb"></span><span class="sub" id="nurtureYield"></span></div>
     <button id="bPlant"><strong>Thúc linh thảo</strong><span class="action-meta" id="plantTime"></span></button>
   </div>
@@ -140,20 +168,22 @@
 <section class="field-panel activity-panel" aria-labelledby="alchemyHeading">
   <div class="panel-heading"><h2 id="alchemyHeading">Luyện đan</h2></div>
   <div class="recipes">
-    <button id="bAlch" aria-describedby="recipeHint"><img src="img/qi-pill.webp" alt="" width="128" height="128"><strong>Tụ Linh Đan</strong><span class="recipe-meta" id="bAlchMeta"></span></button>
-    <button id="bAlchH" aria-describedby="recipeHint"><img src="img/healing-pill.webp" alt="" width="128" height="128"><strong>Hồi Thương Đan</strong><span class="recipe-meta" id="bAlchHMeta"></span></button>
-    <button id="bAlchB" aria-describedby="recipeHint"><img src="img/qi-pill.webp" alt="" width="128" height="128"><strong id="bAlchBName">Đan đột phá</strong><span class="recipe-meta" id="bAlchBMeta"></span></button>
+    <button id="bAlch" aria-describedby="recipeHint"><img src="img/jade/qi.jpg" alt="" width="128" height="128"><strong>Tụ Linh Đan</strong><span class="recipe-meta" id="bAlchMeta"></span></button>
+    <button id="bAlchH" aria-describedby="recipeHint"><img src="img/jade/heal.jpg" alt="" width="128" height="128"><strong>Hồi Thương Đan</strong><span class="recipe-meta" id="bAlchHMeta"></span></button>
+    <button id="bAlchB" aria-describedby="recipeHint"><img src="img/jade/break.jpg" alt="" width="128" height="128"><strong id="bAlchBName">Đan đột phá</strong><span class="recipe-meta" id="bAlchBMeta"></span></button>
   </div>
   <p id="recipeHint" hidden></p>
 </section>
 <section class="field-panel trial-panel" aria-labelledby="trialHeading">
   <div class="panel-heading"><h2 id="trialHeading">Đột phá cảnh giới</h2></div>
-  <div class="trial-body">
+  <div class="trial-body"><div class="formation-frame"><img class="formation-art" src="img/jade/formation.jpg" alt="Tu sĩ tĩnh tọa giữa trận pháp đột phá"></div>
     <div class="trial-requirements" id="trialRequirements">
-      <p id="trialPath" class="trial-path"></p>
+      <p id="trialPath" class="trial-path"><span id="trialFrom"></span><img src="img/jade/mark-swords.svg" width="20" height="20" alt=" đến "><span id="trialTo"></span></p>
+      <small>Điều kiện đột phá</small>
       <ul>
         <li id="trialQi"></li><li id="trialPill"></li><li id="trialFormation"></li><li id="trialInsight"></li>
       </ul>
+      <small id="trialHealth"></small>
     </div>
     <div class="trial-call">
       <div id="trialOdds" class="trial-odds"><span id="trialOddsLabel">Tỉ lệ dự kiến</span><strong id="trialPercent"></strong></div>
@@ -164,8 +194,8 @@
   <div class="trial-tools" id="trialTools">
     <button id="bInsight" hidden>Bế quan tự ngộ (3 năm)</button>
     <button id="bStudy" hidden>Tham ngộ tàn quyển (1 năm)</button>
-    <button id="bStone">Dùng linh thạch hộ pháp</button>
-    <button id="bHealS">Chữa thương bằng 2 linh thạch</button>
+    <button id="bStone" class="prep-card"><img src="img/jade/stone.jpg" alt=""><strong id="prepName">Bày pháp trận</strong><small id="prepCost"></small></button>
+    <button id="bHealS" class="prep-card"><img src="img/jade/herb.jpg" alt=""><strong>Chữa thương</strong><small id="healCost"></small></button>
   </div>
 </section>
 </div>
@@ -182,7 +212,7 @@
   <div id="log" tabindex="0" aria-label="Các ghi chép tu hành"></div>
 </section>
 </div>
-<footer class="field-footer"><span>Tác giả: nhocsukiem · Góp ý: Trinh Dat</span><span id="verBadge" aria-label="Phiên bản">v2.1.0</span></footer>
+<footer class="field-footer"><span>Tác giả: nhocsukiem · Góp ý: Trinh Dat</span><span id="verBadge" title="Thanh Mặc &amp; Huyền Mặc UI Update" aria-label="Phiên bản v2.1.1">v2.1.1</span></footer>
 </main>
 <script src="js/character.js"></script>
 <script src="js/events.js"></script>
@@ -190,6 +220,7 @@
 <script src="js/fx.js"></script>
 <script src="js/alchemy.js"></script>
 <script src="js/tribulation.js"></script>
+<script src="js/inventory.js"></script>
 <script src="js/bag.js"></script>
 <script src="js/ui-effects.js"></script>
 <script src="js/confirm.js"></script>

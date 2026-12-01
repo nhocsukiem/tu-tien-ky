@@ -469,6 +469,7 @@
   // A8. Được người khác chỉ điểm
   EE.register({
     id:'ee_cult_master_advice',
+    img:'mentor',
     category:'cultivation',
     activity:'general',
     group:'encounter',

@@ -67,16 +67,16 @@
   }
 
   const eventItems={
-    mysterySeed:{n:'Hạt giống bí ẩn',d:'Gieo vào đất linh khí hoặc bán khi có cơ duyên gieo trồng.',category:'event',classification:'spiritual-treasure',art:'mysterySeed',max:1},
-    violetFlower:{n:'Hoa tím',d:'Dược liệu từ hạt giống bí ẩn, dùng để luyện đan hoặc bán trong chuỗi sự kiện.',category:'event',classification:'spiritual-treasure',art:'violetFlower',max:1},
-    scrollFragment:{n:'Mảnh tàn quyển',d:'Một mảnh công pháp cổ. Có thể dùng để ngộ đạo từ Nguyên Anh.',category:'event',classification:'scripture',art:'scrollFragment',max:Number.MAX_SAFE_INTEGER}
+    mysterySeed:{n:'Hạt giống bí ẩn',d:'Gieo vào đất linh khí hoặc bán khi có cơ duyên gieo trồng.',category:'seed',source:'Cơ duyên hạt giống bí ẩn',classification:'spiritual-treasure',art:'mysterySeed',max:1},
+    violetFlower:{n:'Hoa tím',d:'Dược liệu từ hạt giống bí ẩn, dùng để luyện đan hoặc bán trong chuỗi sự kiện.',category:'herb',source:'Thu hoạch từ hạt giống bí ẩn',classification:'spiritual-treasure',art:'violetFlower',max:1},
+    scrollFragment:{n:'Mảnh tàn quyển',d:'Một mảnh công pháp cổ. Có thể dùng để ngộ đạo từ Nguyên Anh.',category:'manual',source:'Khám phá di tích',classification:'scripture',art:'scrollFragment',max:Number.MAX_SAFE_INTEGER}
   };
   const inventory={
-    stone:{n:'Linh thạch',d:'Dùng bày pháp trận, chữa thương hoặc trao đổi trong sự kiện.',category:'resource',art:'itemStone'},
-    herb:{n:'Linh thảo',d:'Nguyên liệu luyện đan. Thúc bằng bình nhỏ để có thêm.',category:'material',art:'itemHerb'},
-    pill:{n:'Tụ Linh Đan',d:'Bổ sung đến 15% thanh tu vi.',category:'pill',qualityModel:'pill-stock',art:'itemPill'},
-    heal:{n:'Hồi Thương Đan',d:'Chữa thương hoặc giảm một lần thất bại lôi kiếp khi đã lành thương.',category:'pill',qualityModel:'pill-stock',art:'itemHeal'},
-    bdp:{n:'Đan đột phá',d:'Tự tiêu hao khi đột phá ở cảnh giới tương ứng.',category:'pill',qualityModel:'pill-stock',art:'itemPill'},
+    stone:{n:'Linh thạch',d:'Dùng bày pháp trận, chữa thương hoặc trao đổi trong sự kiện.',category:'resource',source:'Thám hiểm và cơ duyên',art:'itemStone'},
+    herb:{n:'Linh thảo',d:'Nguyên liệu luyện đan. Thúc bằng bình nhỏ để có thêm.',category:'herb',source:'Bình Dưỡng Linh và cơ duyên',art:'itemHerb'},
+    pill:{n:'Tụ Linh Đan',d:'Bổ sung đến 15% thanh tu vi.',category:'pill',source:'Luyện đan và cơ duyên',qualityModel:'pill-stock',art:'itemPill'},
+    heal:{n:'Hồi Thương Đan',d:'Chữa thương hoặc giảm một lần thất bại lôi kiếp khi đã lành thương.',category:'pill',source:'Luyện đan và cơ duyên',qualityModel:'pill-stock',art:'itemHeal'},
+    bdp:{n:'Đan đột phá',d:'Tự tiêu hao khi đột phá ở cảnh giới tương ứng.',category:'pill',source:'Luyện đan theo cảnh giới và cơ duyên',qualityModel:'pill-stock',art:'itemBreak'},
     ...eventItems
   };
   function itemDefinition(id){
@@ -284,6 +284,7 @@
   }));
   const validEventFields=fields({
     id:isText,title:isText,description:isText,img:isText,choices:Array.isArray,
+    presentation:v=>['standard','significant','major'].includes(v),
     activity:v=>activities.has(v),group:isText,maxPerLife:v=>Number.isInteger(v)&&v>0,
     category:v=>['general','chain','comprehension','resonance','cultivation','explore','alchemy','plant','quan'].includes(v),
     conditions:validCondition,cooldown:fields({turns:isCount,months:isCount}),
@@ -321,6 +322,7 @@
       activity:def.activity||(activities.has(def.category)?def.category:'general'),
       group:def.group||id,
       maxPerLife:def.maxPerLife,
+      presentation:def.presentation,
       title:def.title,
       description:typeof def.description==='string'?def.description:def.title,
       img:typeof def.img==='string'?def.img:null,
@@ -876,9 +878,9 @@
     if(!effects.noBonus&&typeof stoneBonus==='function')stoneBonus(stone0);
 
     if(typeof effects.log==='string'&&effects.log){
-      if(typeof say==='function')say(effects.log,effects.logColor||'');
+      if(typeof say==='function')say(effects.log,effects.logColor||'',{event:get(source),effects});
     }
-    if(loss!==undefined&&typeof say==='function')say('Mất '+loss+' tu vi.',effects.logColor||'b');
+    if(loss!==undefined&&typeof say==='function')say('Mất '+loss+' tu vi.',effects.logColor||'b','adverse');
   }
 
   function recordCooldown(ev,s,ee){

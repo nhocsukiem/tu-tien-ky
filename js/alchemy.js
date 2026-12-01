@@ -82,7 +82,7 @@ function plant(){
   const rq=()=>{const r=Math.random();return r<.03?4:r<.10?3:r<.30?2:r<.65?1:0};
   const q=Array.from({length:PLANT_YIELD},rq),best=Math.max(...q);
   S.herb+=PLANT_YIELD;S.hqs=(S.hqs||0)+q.reduce((total,grade)=>total+grade,0);
-  say('Thu hoạch '+name+' ('+QN[q[0]]+', '+QN[q[1]]+'), '+yrs.toLocaleString('vi-VN')+' năm tuổi, sau '+fmtT(t)+' thúc bằng bình nhỏ.',best>=3?'y':'g');
+  say('Thu hoạch '+name+' ('+QN[q[0]]+', '+QN[q[1]]+'), '+yrs.toLocaleString('vi-VN')+' năm tuổi, sau '+fmtT(t)+' thúc bằng bình nhỏ.',best>=3?'y':'g','herb');
   advance(t);
   finishActivity('plant');
   fxShow(plantArt(QC[best]),['Gieo hạt xuống đất...','Dịch trong bình nhỏ thấm xuống, hạt nảy mầm...','Cây vươn lên, linh khí cuồn cuộn quanh bình...','Linh thảo trưởng thành, ánh sáng lan tỏa...','Thu hoạch linh thảo!'],
@@ -105,14 +105,14 @@ function alchemy(kind){
     const grade=QUALITY_IDS[tier],stockId=kind==='bd'?'bdp:'+S.realm:kind==='heal'?'heal':'pill';
     if(kind==='heal')S.heal+=n;else if(kind==='bd'){S.bdp=S.bdp||{};S.bdp[S.realm]=(S.bdp[S.realm]||0)+n}else S.pill+=n;S.alch++;
     recordPillGrade(S,stockId,grade,n);
-    say('Luyện thành công '+n+' viên '+D.n+' ('+ITEM_QUALITY[grade]+').',tier>=2?'y':'g');
+    say('Luyện thành công '+n+' viên '+D.n+' ('+ITEM_QUALITY[grade]+').',tier>=2?'y':'g','alchemy');
     res={img:tier>=2?'ok':'ldOk',card:tier<2,glow:QC[tier+1],filter:'',title:tier===3?'Dị tượng xuất hiện!':tier===2?'Đan thành thượng phẩm!':'Luyện đan thành công!',
       lines:['Đan dược: '+D.n,'Bậc công thức: '+D.rank,'Phẩm chất: '+ITEM_QUALITY[grade],'Số lượng: +'+n+' viên',use,rate,'Kinh nghiệm luyện đan: +1']};
   }else{
     const boom=Math.random()<.25;
     if(boom)hurtUp(1);
     S.alch+=1;
-    say(boom?'Lò đan nổ tung, mất '+H+' linh thảo và bị thương nhẹ.':'Lửa tắt, đan không thành, mất '+H+' linh thảo.','b');
+    say(boom?'Lò đan nổ tung, mất '+H+' linh thảo và bị thương nhẹ.':'Lửa tắt, đan không thành, mất '+H+' linh thảo.','b',boom?'injury':'alchemy');
     res={img:boom?'ldFail':'fail',card:boom,glow:boom?'255,70,60':'150,110,200',filter:boom?'saturate(1.4) hue-rotate(-15deg)':'',bad:true,boom:boom,title:boom?'Luyện đan thất bại · Lò đan nổ':'Luyện đan thất bại',
       lines:['Đan dược: '+D.n,'Bậc công thức: '+D.rank,'Kinh nghiệm luyện đan: +1',use+' (mất trắng)',rate].concat(boom?['Hậu quả: bị thương nhẹ.']:['Linh thảo đã bị cháy hỏng.'])};
   }

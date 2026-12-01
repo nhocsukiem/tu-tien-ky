@@ -85,12 +85,12 @@ function kyngo(n){return Math.floor(need()*n*0.0015*(1+.4*S.realm))}
 const nextEv=()=>Math.max(6,Math.round(-Math.log(1-Math.random())*72*STEP()));
 const nextP=()=>Math.max(2,Math.round(-Math.log(1-Math.random())*30*STEP()));
 const PASS=[
- ()=>{const q=kyngo(3);S.qi=Math.min(need(),S.qi+q);say('Linh khí quanh núi bất chợt dồi dào, tu vi tăng '+q+'.','g')},
- ()=>{S.qi=Math.floor(S.qi*.97);say('Năm nay đại hạn, linh khí loãng đi, tu vi hao nhẹ.','b')},
- ()=>{S.stone++;say('Ngươi nhặt được 1 linh thạch bên đường.','g')},
- ()=>say('Nghe tin một tông môn nhỏ bị diệt môn, ngươi càng thêm cẩn trọng.'),
- ()=>{if(!S.hurt){hurtUp(1);say('Trúng phải độc khí nơi đầm lầy, ngươi bị thương nhẹ.','b')}else say('Trời đổ mưa suốt nửa tháng, thương thế của ngươi nhức nhối.')},
- ()=>{const q=kyngo(2);S.qi=Math.min(need(),S.qi+q);say('Nhìn sao băng vụt qua, tâm cảnh thông suốt, tu vi tăng '+q+'.','g')},
- ()=>say('Một đạo hữu quen biết năm xưa đã qua đời, ngươi lặng người nhìn trời.')
+ ()=>{const q=kyngo(3);S.qi=Math.min(need(),S.qi+q);say('Linh khí quanh núi bất chợt dồi dào, tu vi tăng '+q+'.','g','cultivation')},
+ ()=>{S.qi=Math.floor(S.qi*.97);say('Năm nay đại hạn, linh khí loãng đi, tu vi hao nhẹ.','b','adverse')},
+ ()=>{S.stone++;say('Ngươi nhặt được 1 linh thạch bên đường.','g','treasure')},
+ ()=>say('Nghe tin một tông môn nhỏ bị diệt môn, ngươi càng thêm cẩn trọng.','','encounter'),
+ ()=>{if(!S.hurt){hurtUp(1);say('Trúng phải độc khí nơi đầm lầy, ngươi bị thương nhẹ.','b','injury')}else say('Trời đổ mưa suốt nửa tháng, thương thế của ngươi nhức nhối.','','injury')},
+ ()=>{const q=kyngo(2);S.qi=Math.min(need(),S.qi+q);say('Nhìn sao băng vụt qua, tâm cảnh thông suốt, tu vi tăng '+q+'.','g','fortune')},
+ ()=>say('Một đạo hữu quen biết năm xưa đã qua đời, ngươi lặng người nhìn trời.','','encounter')
 ];
 function passive(){const s0=S.stone;PASS[rnd(PASS.length)]();stoneBonus(s0)}
