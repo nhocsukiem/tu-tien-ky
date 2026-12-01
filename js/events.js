@@ -6,91 +6,96 @@
 // PASS: biến cố nhỏ tự xảy ra, không cần chọn.
 // nextEv/nextP: thời gian chờ ngẫu nhiên giữa các sự kiện (tính theo tháng).
 const EVENTS=[
- ()=>{const q=kyngo(6);S.qi=Math.min(need(),S.qi+q);say("Hái được một gốc linh thảo trăm năm, tu vi tăng "+q+".","g")},
+ ()=>{const q=grantLegacyQi(6);say("Hái được một gốc linh thảo trăm năm, tu vi tăng "+fmtQiAmount(q)+".","g")},
  ()=>{const n=1+rnd(3);S.stone+=n;say("Nhặt được "+n+" khối linh thạch bên khe suối.","g")},
  ()=>{if(Math.random()<.5+S.realm*.05){S.stone+=2;say("Chém giết yêu thú, thu được 2 linh thạch.","g")}else{S.qi=Math.floor(S.qi*.8);hurtUp(1);say("Bị yêu thú đánh trọng thương, hao tổn 20% tu vi và bị thương nhẹ.","b")}},
  ()=>{S.life+=10;say("Gặp một vị cao nhân chỉ điểm, thọ nguyên tăng thêm 10 năm.","y")},
- ()=>{const q=kyngo(20);S.qi=Math.min(need(),S.qi+q);say("Tình cờ phát hiện một bí cảnh, thu hoạch rất lớn: tu vi tăng "+q+".","y")},
+ ()=>{const q=grantLegacyQi(20);say("Tình cờ phát hiện một bí cảnh, thu hoạch rất lớn: tu vi tăng "+fmtQiAmount(q)+".","y")},
  ()=>{if(S.stone>0){S.stone--;say("Bị tu sĩ cướp đường, mất 1 linh thạch.","b")}else{S.m+=12;say("Bị truy sát, phải ẩn náu suốt một năm.","b")}},
  ()=>say("Đi cả tháng trời, chỉ thấy núi non trùng điệp."),
  ()=>{const n=1+rnd(2);addHerb(n,1);say("Phát hiện linh thảo mọc trên vách núi, hái được "+n+" gốc.","g")},
  ()=>{if(Math.random()<.75){S.stone+=3;say("Bắt gặp một tu sĩ lạc đơn, ra tay đoạt túi trữ vật: 3 linh thạch và 1 viên "+giveDan()+".","y")}else{S.qi=Math.floor(S.qi*.7);S.m+=12;say("Tưởng là con mồi, hóa ra là kẻ có chống lưng. Ngươi trốn chạy suốt một năm, mất 30% tu vi.","b")}}
 ];
 const EV=[
- {t:'Ngươi phát hiện một gốc linh dược trăm năm mọc bên vách đá, nhưng có yêu thú canh giữ gần đó.',o:[
+ {title:'Linh dược vách đá',t:'Ngươi phát hiện một gốc linh dược trăm năm mọc bên vách đá, nhưng có yêu thú canh giữ gần đó.',o:[
   {l:'Liều mạng đoạt lấy',f:()=>{if(Math.random()<.55){addHerb(4,1);say('Ngươi liều mạng hạ yêu thú, hái được 4 gốc linh thảo quý.','g')}else{S.qi=Math.floor(S.qi*.6);S.m+=12;hurtUp(2);say('Yêu thú quá mạnh, ngươi trọng thương, mất 40% tu vi và nằm dưỡng thương một năm.','b')}}},
-  {l:'Dùng 1 linh thạch bày trận dụ yêu thú đi (thành công 85%)',ok:()=>S.stone>=1,f:()=>{S.stone--;if(Math.random()<.85){addHerb(4,1);say('Trận pháp dụ được yêu thú đi, ngươi hái được 4 gốc linh thảo quý.','g')}else say('Kế hoạch bại lộ, ngươi bỏ chạy và mất trắng 1 linh thạch.','b')}},
+  {l:'Dùng 1 linh thạch bày trận dụ yêu thú đi (thành công 85%)',requirement:'1 linh thạch',ok:()=>S.stone>=1,f:()=>{S.stone--;if(Math.random()<.85){addHerb(4,1);say('Trận pháp dụ được yêu thú đi, ngươi hái được 4 gốc linh thảo quý.','g')}else say('Kế hoạch bại lộ, ngươi bỏ chạy và mất trắng 1 linh thạch.','b')}},
   {l:'Bỏ qua, giữ mạng quan trọng hơn',f:()=>say('Ngươi lặng lẽ rời đi. Sống sót mới là trên hết.')}]},
- {t:'Một tu sĩ đi một mình ngang qua, túi trữ vật căng phồng, chưa nhận ra ngươi.',o:[
+ {title:'Tu sĩ qua đường',t:'Một tu sĩ đi một mình ngang qua, túi trữ vật căng phồng, chưa nhận ra ngươi.',o:[
   {l:'Ra tay giết người đoạt bảo',f:()=>{if(Math.random()<.75){S.stone+=3;say('Ngươi ra tay dứt khoát, thu được 3 linh thạch và 1 viên '+giveDan()+'.','y')}else{S.qi=Math.floor(S.qi*.7);S.m+=12;hurtUp(1);say('Đối phương có người chống lưng. Ngươi trốn chạy một năm, mất 30% tu vi và bị thương nhẹ.','b')}}},
   {l:'Kết giao làm quen',f:()=>{if(Math.random()<.5){S.stone+=2;say('Vị tu sĩ vui vẻ tặng ngươi 2 linh thạch làm quà gặp mặt.','g')}else say('Vị tu sĩ lạnh nhạt rời đi.')}},
   {l:'Lẳng lặng tránh đi',f:()=>say('Ngươi đi đường vòng, tránh rước họa vào thân.')}]},
- {img:'bicanh',t:'Một bí cảnh cổ xưa hé mở, linh khí cuồn cuộn, nhưng nghe nói nhiều người vào không có ra.',o:[
-  {l:'Tiến vào thám hiểm',f:()=>{const x=Math.random();setTimeout(()=>{if(x<.7&&!S.dead)fxCard({img:'kyngo',card:true,glow:'255,200,70',lines:[S.log[0].t]})},0);if(x<.5){const q=kyngo(30);S.qi=Math.min(need(),S.qi+q);say('Ngươi thu hoạch lớn trong bí cảnh, tu vi tăng '+q+'.','y')}else if(x<.7){S.life+=10;say('Trong bí cảnh có di tích cổ, thọ nguyên của ngươi tăng thêm 10 năm.','y')}else{S.qi=Math.floor(S.qi*.75);S.m+=36;say('Ngươi lạc trong bí cảnh ba năm, thoát ra được nhưng mất 25% tu vi.','b')}}},
+ {title:'Bí cảnh hé mở',img:'bicanh',t:'Một bí cảnh cổ xưa hé mở, linh khí cuồn cuộn, nhưng nghe nói nhiều người vào không có ra.',o:[
+  {l:'Tiến vào thám hiểm',f:()=>{const x=Math.random();setTimeout(()=>{if(x<.7&&!S.dead)fxCard({img:'kyngo',card:true,glow:'255,200,70',lines:[S.log[0].t]})},0);if(x<.5){const q=grantLegacyQi(30);say('Ngươi thu hoạch lớn trong bí cảnh, tu vi tăng '+fmtQiAmount(q)+'.','y')}else if(x<.7){S.life+=10;say('Trong bí cảnh có di tích cổ, thọ nguyên của ngươi tăng thêm 10 năm.','y')}else{S.qi=Math.floor(S.qi*.75);S.m+=36;say('Ngươi lạc trong bí cảnh ba năm, thoát ra được nhưng mất 25% tu vi.','b')}}},
   {l:'Không vào, ở lại tĩnh tu',f:()=>{S.qi=Math.min(need(),S.qi+kyngo(2));say('Ngươi từ bỏ cơ duyên, ở lại tĩnh tu, tu vi tăng nhẹ.')}}]},
- {t:'Một lão giả bày quán ven đường, rao bán một bộ công pháp cổ.',o:[
-  {l:'Bỏ 2 linh thạch mua công pháp (thật 70%)',ok:()=>S.stone>=2,f:()=>{S.stone-=2;if(Math.random()<.7){S.mult=Math.round(S.mult*115)/100;say('Công pháp là thật, tốc độ tu luyện vĩnh viễn tăng 15% (x'+S.mult+').','y')}else say('Công pháp là đồ giả, ngươi mất 2 linh thạch.','b')}},
+ {title:'Công pháp ven đường',t:'Một lão giả bày quán ven đường, rao bán một bộ công pháp cổ.',o:[
+  {l:'Bỏ 2 linh thạch mua công pháp (thật 70%)',requirement:'2 linh thạch',ok:()=>S.stone>=2,f:()=>{S.stone-=2;if(Math.random()<.7){S.mult=Math.round(S.mult*115)/100;say('Công pháp là thật, tốc độ tu luyện vĩnh viễn tăng 15% (x'+S.mult+').','y')}else say('Công pháp là đồ giả, ngươi mất 2 linh thạch.','b')}},
   {l:'Không mua',f:()=>say('Ngươi lắc đầu bỏ đi.')}]},
- {t:'Ngươi ghé phường thị, có người rao mua bán đan dược.',o:[
-  {l:'Mua 1 Tụ Linh Đan (2 linh thạch)',ok:()=>S.stone>=2,f:()=>{S.stone-=2;S.pill++;say('Ngươi mua được 1 viên Tụ Linh Đan.','g')}},
-  {l:'Mua 1 Hồi Thương Đan (2 linh thạch)',ok:()=>S.stone>=2,f:()=>{S.stone-=2;S.heal++;say('Ngươi mua được 1 viên Hồi Thương Đan.','g')}},
-  {l:'Bán 1 Tụ Linh Đan (được 2 linh thạch)',nb:1,ok:()=>S.pill>=1,f:()=>{S.pill--;S.stone+=2;say('Ngươi bán Tụ Linh Đan, được 2 linh thạch.','g')}},
+ {title:'Phường thị đan dược',t:'Ngươi ghé phường thị, có người rao mua bán đan dược.',o:[
+  {l:'Mua 1 Tụ Linh Đan (2 linh thạch)',requirement:'2 linh thạch',ok:()=>S.stone>=2,f:()=>{S.stone-=2;S.pill++;say('Ngươi mua được 1 viên Tụ Linh Đan.','g')}},
+  {l:'Mua 1 Hồi Thương Đan (2 linh thạch)',requirement:'2 linh thạch',ok:()=>S.stone>=2,f:()=>{S.stone-=2;S.heal++;say('Ngươi mua được 1 viên Hồi Thương Đan.','g')}},
+  {l:'Bán 1 Tụ Linh Đan (được 2 linh thạch)',nb:1,requirement:'1 Tụ Linh Đan',ok:()=>S.pill>=1,f:()=>{S.pill--;S.stone+=2;say('Ngươi bán Tụ Linh Đan, được 2 linh thạch.','g')}},
   {l:'Chỉ xem rồi đi',f:()=>say('Ngươi dạo một vòng rồi rời phường thị.')}]},
- {c:()=>S.heal>=1,t:'Ngươi gặp một lão giả bị thương nặng bên đường, thều thào xin một viên đan chữa thương.',o:[
-  {l:'Cho ông ta 1 Hồi Thương Đan',ok:()=>S.heal>=1,f:()=>{S.heal--;if(Math.random()<.5){S.life+=15;say('Lão giả hóa ra là cao nhân ẩn mình, chỉ điểm giúp thọ nguyên của ngươi tăng thêm 15 năm.','y')}else say('Ông ta uống đan rồi lặng lẽ đi mất, ngươi chẳng nhận được gì.')}},
+ {title:'Cao nhân gặp nạn',c:()=>S.heal>=1,t:'Ngươi gặp một lão giả bị thương nặng bên đường, thều thào xin một viên đan chữa thương.',o:[
+  {l:'Cho ông ta 1 Hồi Thương Đan',requirement:'1 Hồi Thương Đan',ok:()=>S.heal>=1,f:()=>{S.heal--;if(Math.random()<.5){S.life+=15;say('Lão giả hóa ra là cao nhân ẩn mình, chỉ điểm giúp thọ nguyên của ngươi tăng thêm 15 năm.','y')}else say('Ông ta uống đan rồi lặng lẽ đi mất, ngươi chẳng nhận được gì.')}},
   {l:'Làm ngơ',f:()=>say('Ngươi bước qua, không ngoảnh lại.')}]},
- {t:'Ngươi tình cờ phát hiện một hang động bí ẩn, từ bên trong tỏa ra linh khí nhàn nhạt. Có vào khám phá hay không?',o:[
-  {l:'Vào khám phá',f:()=>{const x=Math.random();if(x<.4){const q=kyngo(12);S.qi=Math.min(need(),S.qi+q);S.stone+=2;say('Trong hang có di vật của một vị tiền bối, ngươi thu được '+q+' tu vi và 2 linh thạch.','y')}else if(x<.7){addHerb(3,1);say('Cuối hang mọc đầy linh thảo, ngươi hái được 3 gốc.','g')}else{S.qi=Math.floor(S.qi*.7);S.m+=24;say('Hang động có độc trùng và cấm chế, ngươi thoát ra sau hai năm, mất 30% tu vi.','b')}}},
+ {title:'Hang động bí ẩn',t:'Ngươi tình cờ phát hiện một hang động bí ẩn, từ bên trong tỏa ra linh khí nhàn nhạt. Có vào khám phá hay không?',o:[
+  {l:'Vào khám phá',f:()=>{const x=Math.random();if(x<.4){const q=grantLegacyQi(12);S.stone+=2;say('Trong hang có di vật của một vị tiền bối, ngươi thu được '+fmtQiAmount(q)+' tu vi và 2 linh thạch.','y')}else if(x<.7){addHerb(3,1);say('Cuối hang mọc đầy linh thảo, ngươi hái được 3 gốc.','g')}else{S.qi=Math.floor(S.qi*.7);S.m+=24;say('Hang động có độc trùng và cấm chế, ngươi thoát ra sau hai năm, mất 30% tu vi.','b')}}},
   {l:'Không vào',f:()=>say('Ngươi nhìn hang động một lúc rồi quay đi. Cẩn thận mới sống lâu.')}]},
- {t:'Ngươi thấy một ngôi miếu cổ đổ nát, bên trong có bức tượng đá tỏa ánh sáng lạ. Có vào bái lạy không?',o:[
-  {l:'Vào bái lạy',f:()=>{const x=Math.random();if(x<.5){S.life+=8;say('Tuợng đá phát sáng, ban cho ngươi thọ nguyên tăng thêm 8 năm.','y')}else if(x<.8){S.stone+=1;say('Ngươi nhặt được 1 linh thạch dưới chân tượng.','g')}else{S.qi=Math.floor(S.qi*.85);S.m+=12;say('Miếu có tà khí, ngươi bị ám và phải dưỡng thương một năm, mất 15% tu vi.','b')}}},
+ {title:'Ngôi miếu hoang',t:'Ngươi thấy một ngôi miếu cổ đổ nát, bên trong có bức tượng đá tỏa ánh sáng lạ. Có vào bái lạy không?',o:[
+  {l:'Vào bái lạy',f:()=>{const x=Math.random();if(x<.5){S.life+=8;say('Tượng đá phát sáng, ban cho ngươi thọ nguyên tăng thêm 8 năm.','y')}else if(x<.8){S.stone+=1;say('Ngươi nhặt được 1 linh thạch dưới chân tượng.','g')}else{S.qi=Math.floor(S.qi*.85);S.m+=12;say('Miếu có tà khí, ngươi bị ám và phải dưỡng thương một năm, mất 15% tu vi.','b')}}},
   {l:'Không vào',f:()=>say('Ngươi chắp tay vái một cái rồi đi tiếp.')}]},
- {t:'Một đoàn thương nhân mời ngươi đi cùng một chuyến buôn đường xa, hứa chia lợi. Có tham gia không?',o:[
+ {title:'Chuyến buôn đường xa',t:'Một đoàn thương nhân mời ngươi đi cùng một chuyến buôn đường xa, hứa chia lợi. Có tham gia không?',o:[
   {l:'Tham gia',f:()=>{if(Math.random()<.6){S.stone+=4;say('Chuyến đi suôn sẻ, ngươi chia được 4 linh thạch.','g')}else{const lostS=S.stone>0;if(lostS){S.stone--;}S.m+=12;say(lostS?'Đoàn bị cướp giữa đường, ngươi mất 1 linh thạch và mất một năm.':'Đoàn bị cướp giữa đường, ngươi trốn chạy mất một năm.','b')}}},
   {l:'Không tham gia',f:()=>say('Ngươi từ chối, ở lại tu luyện.')}]},
- {c:()=>S.realm>=1,t:'Một nữ kiếm tu có cảnh giới cao hơn chặn đường, đòi ngươi nộp linh thạch mua mạng.',o:[
-  {l:'Nộp 2 linh thạch',ok:()=>S.stone>=2,f:()=>{S.stone-=2;say('Ngươi nuốt giận nộp 2 linh thạch. Kiếm tu thu kiếm, nhường đường.','b')}},
+ {title:'Kiếm tu chặn đường',c:()=>S.realm>=1,t:'Một nữ kiếm tu có cảnh giới cao hơn chặn đường, đòi ngươi nộp linh thạch mua mạng.',o:[
+  {l:'Nộp 2 linh thạch',requirement:'2 linh thạch',ok:()=>S.stone>=2,f:()=>{S.stone-=2;say('Ngươi nuốt giận nộp 2 linh thạch. Kiếm tu thu kiếm, nhường đường.','b')}},
   {l:'Liều chiến (thắng 40%)',f:()=>{if(Math.random()<.4){S.stone+=4;say('Ngươi liều mạng phản kích, đánh bại kiếm tu và thu 4 linh thạch cùng 1 viên '+giveDan()+'.','y')}else{S.qi=Math.floor(S.qi*.5);hurtUp(2);say('Ngươi bại trận, mất 50% tu vi và bị trọng thương.','b')}}},
   {l:'Bỏ chạy (thoát 60%)',f:()=>{if(Math.random()<.6)say('Ngươi dùng thân pháp thoát được.');else{S.qi=Math.floor(S.qi*.8);hurtUp(1);say('Ngươi bị đuổi kịp, bị thương nhẹ và mất 20% tu vi.','b')}}}]},
- {c:()=>S.realm>=1,t:'Một tông môn nhỏ mời ngươi làm khách khanh, bù lại ngươi phải làm việc cho họ hai năm.',o:[
+ {title:'Lời mời khách khanh',c:()=>S.realm>=1,t:'Một tông môn nhỏ mời ngươi làm khách khanh, bù lại ngươi phải làm việc cho họ hai năm.',o:[
   {l:'Nhận lời',f:()=>{S.stone+=3;S.m+=24;say('Ngươi làm việc cho tông môn hai năm, nhận 3 linh thạch và 1 viên '+giveDan()+'.','g')}},
   {l:'Từ chối',f:()=>say('Ngươi khéo léo từ chối, vẫn một mình tu hành.')}]},
- {c:()=>S.realm>=2,t:'Một tu sĩ cùng cảnh giới mời ngươi luận đạo, hẹn chỉ điểm lẫn nhau.',o:[
-  {l:'Nhận lời luận đạo',f:()=>{if(Math.random()<.6){const q=kyngo(10);S.qi=Math.min(need(),S.qi+q);say('Luận đạo ba ngày, ngươi ngộ ra nhiều điều, tu vi tăng '+q+'.','y')}else{S.qi=Math.floor(S.qi*.9);hurtUp(1);say('Đối phương thử sức quá nặng, ngươi bị thương nhẹ và mất 10% tu vi.','b')}}},
+ {title:'Đạo hữu luận pháp',c:()=>S.realm>=2,t:'Một tu sĩ cùng cảnh giới mời ngươi luận đạo, hẹn chỉ điểm lẫn nhau.',o:[
+  {l:'Nhận lời luận đạo',f:()=>{if(Math.random()<.6){const q=grantLegacyQi(10);say('Luận đạo ba ngày, ngươi ngộ ra nhiều điều, tu vi tăng '+fmtQiAmount(q)+'.','y')}else{S.qi=Math.floor(S.qi*.9);hurtUp(1);say('Đối phương thử sức quá nặng, ngươi bị thương nhẹ và mất 10% tu vi.','b')}}},
   {l:'Từ chối khéo',f:()=>say('Ngươi viện cớ bế quan, khéo léo từ chối.')}]},
- {c:()=>S.realm>=3,t:'Ngươi tìm thấy một ngọc giản cổ ghi công pháp thất truyền, nhưng cần ba năm tham ngộ mới hiểu hết.',o:[
+ {title:'Ngọc giản cổ',c:()=>S.realm>=3,t:'Ngươi tìm thấy một ngọc giản cổ ghi công pháp thất truyền, nhưng cần ba năm tham ngộ mới hiểu hết.',o:[
   {l:'Dành ba năm tham ngộ (thành công 70%)',f:()=>{S.m+=36;if(Math.random()<.7){S.mult=Math.round(S.mult*110)/100;say('Tham ngộ thành công, tốc độ tu luyện vĩnh viễn tăng 10% (x'+S.mult+').','y')}else say('Ba năm trôi qua, ngươi chẳng ngộ ra được gì.','b')}},
   {l:'Cất đi, để dành lúc khác',f:()=>say('Ngươi cất ngọc giản vào túi trữ vật.')}]},
- {c:()=>S.realm>=5,t:'Thiên địa dị tượng: linh khí trời đất bỗng bạo động, cuồn cuộn đổ về quanh ngươi.',o:[
-  {l:'Nhân cơ hội hấp thụ linh khí',f:()=>{const q=kyngo(40);S.qi=Math.min(need(),S.qi+q);if(Math.random()<.25){hurtUp(2);say('Linh khí quá bạo liệt, kinh mạch ngươi tổn thương dù tu vi tăng '+q+'.','b')}else say('Ngươi hấp thụ trọn linh khí, tu vi tăng '+q+'.','y')}},
+ {title:'Thiên địa dị tượng',c:()=>S.realm>=5,t:'Thiên địa dị tượng: linh khí trời đất bỗng bạo động, cuồn cuộn đổ về quanh ngươi.',o:[
+  {l:'Nhân cơ hội hấp thụ linh khí',f:()=>{const q=grantLegacyQi(40);if(Math.random()<.25){hurtUp(2);say('Linh khí quá bạo liệt, kinh mạch ngươi tổn thương dù tu vi tăng '+fmtQiAmount(q)+'.','b')}else say('Ngươi hấp thụ trọn linh khí, tu vi tăng '+fmtQiAmount(q)+'.','y')}},
   {l:'Tránh xa, chờ yên',f:()=>say('Ngươi lùi ra xa, đợi dị tượng tan đi.')}]},
- {c:()=>S.realm>=6,t:'Một tu sĩ cường đại phát hiện ngươi mang bảo vật quý và đuổi theo.',o:[
+ {title:'Truy đuổi bảo vật',c:()=>S.realm>=6,t:'Một tu sĩ cường đại phát hiện ngươi mang bảo vật quý và đuổi theo.',o:[
   {l:'Dốc toàn lực chống trả (thắng 50%)',f:()=>{if(Math.random()<.5){addHerb(3,3);S.stone+=5;say('Ngươi đánh lui kẻ địch, thu được 3 linh thảo thượng phẩm và 5 linh thạch.','y')}else{S.qi=Math.floor(S.qi*.6);hurtUp(2);say('Ngươi bại trận, mất 40% tu vi và bị trọng thương.','b')}}},
   {l:'Bỏ chạy (thoát 70%)',f:()=>{if(Math.random()<.7)say('Ngươi thi triển độn thuật, thoát khỏi truy sát.');else{S.qi=Math.floor(S.qi*.85);hurtUp(1);say('Bị đuổi kịp, ngươi bị thương nhẹ và mất 15% tu vi.','b')}}}]},
- {t:'Phường thị mở hội đấu giá, vé vào cửa 3 linh thạch.',o:[
-  {l:'Mua vé vào xem (3 linh thạch)',ok:()=>S.stone>=3,nb:1,f:()=>{S.stone-=3;const x=Math.random();if(x<.5){S.heal++;S.pill++;say('Ngươi đấu giá thành công, mua được 1 Hồi Thương Đan và 1 Tụ Linh Đan giá hời.','g')}else if(x<.8){addHerb(2,2);say('Ngươi mua được 2 linh thảo thượng phẩm.','g')}else say('Món đồ ưng ý bị người khác mua mất, ngươi ra về tay không.')}},
+ {title:'Hội đấu giá',t:'Phường thị mở hội đấu giá, vé vào cửa 3 linh thạch.',o:[
+  {l:'Mua vé vào xem (3 linh thạch)',requirement:'3 linh thạch',ok:()=>S.stone>=3,nb:1,f:()=>{S.stone-=3;const x=Math.random();if(x<.5){S.heal++;S.pill++;say('Ngươi đấu giá thành công, mua được 1 Hồi Thương Đan và 1 Tụ Linh Đan giá hời.','g')}else if(x<.8){addHerb(2,2);say('Ngươi mua được 2 linh thảo thượng phẩm.','g')}else say('Món đồ ưng ý bị người khác mua mất, ngươi ra về tay không.')}},
   {l:'Không đi',f:()=>say('Ngươi tiết kiệm linh thạch, không tham gia.')}]},
- {c:()=>S.hurt>0,t:'Ngươi nghe đồn gần đây có một dòng suối linh giúp lành thương thế.',o:[
+ {title:'Suối linh chữa thương',c:()=>S.hurt>0,t:'Ngươi nghe đồn gần đây có một dòng suối linh giúp lành thương thế.',o:[
   {l:'Tìm đến ngâm mình (mất 3 tháng)',f:()=>{S.m+=3;if(S.hurt>0){S.hurt--;S.hm=0;}say('Ngươi ngâm mình trong suối linh, thương thế giảm một bậc.','g')}},
   {l:'Mặc kệ, tự dưỡng thương',f:()=>say('Ngươi bỏ qua lời đồn, tự dưỡng thương.')}]}
 ];
 // Phần thưởng đan dược ngẫu nhiên: 50% Tụ Linh Đan (tăng tu vi), 50% Hồi Thương Đan (chữa thương). Trả về tên đan.
 function giveDan(){if(Math.random()<.5){S.heal++;return 'Hồi Thương Đan'}S.pill++;return 'Tụ Linh Đan'}
 // Cảnh giới càng cao, linh thạch kiếm được từ sự kiện càng nhiều: cộng thêm floor(cảnh giới/2) lần số nhận được.
-function stoneBonus(s0){const d=S.stone-s0,k=Math.floor(S.realm/2);if(d>0&&k>0){const x=d*k;S.stone+=x;say('Cơ duyên ở cảnh giới cao dày hơn: nhận thêm '+x+' linh thạch.','y')}}
+function stoneBonus(s0){const d=S.stone-s0,k=Math.floor(S.realm/2);if(d>0&&k>0){const x=d*k;S.stone+=x;say('Cơ duyên ở cảnh giới cao dày hơn: nhận thêm '+fmtNum(x)+' linh thạch.','y')}}
 function raiseEvent(){const ok=[];EV.forEach((e,i)=>{if(!e.c||e.c())ok.push(i)});S.ev=ok[rnd(ok.length)];S.evT=nextEv();stopAuto()}
 function pick(i){const o=EV[S.ev].o[i];if(o.ok&&!o.ok())return;S.ev=null;const s0=S.stone;o.f();normalizePillGrades(S);if(!o.nb)stoneBonus(s0);if(!S.dead&&age()>=S.life)die();render();save();startAuto()}
 // Phần thưởng tu vi từ kỳ ngộ: tính theo % thanh tu vi, cảnh giới càng cao kỳ ngộ càng quan trọng.
 function kyngo(n){return Math.floor(need()*n*0.0015*(1+.4*S.realm))}
+function grantLegacyQi(scale){
+  const before=S.qi;
+  S.qi=Math.min(need(),before+kyngo(scale));
+  return Math.max(0,S.qi-before);
+}
 const nextEv=()=>Math.max(6,Math.round(-Math.log(1-Math.random())*72*STEP()));
 const nextP=()=>Math.max(2,Math.round(-Math.log(1-Math.random())*30*STEP()));
 const PASS=[
- ()=>{const q=kyngo(3);S.qi=Math.min(need(),S.qi+q);say('Linh khí quanh núi bất chợt dồi dào, tu vi tăng '+q+'.','g','cultivation')},
+ ()=>{const q=grantLegacyQi(3);say('Linh khí quanh núi bất chợt dồi dào, tu vi tăng '+fmtQiAmount(q)+'.','g','cultivation')},
  ()=>{S.qi=Math.floor(S.qi*.97);say('Năm nay đại hạn, linh khí loãng đi, tu vi hao nhẹ.','b','adverse')},
  ()=>{S.stone++;say('Ngươi nhặt được 1 linh thạch bên đường.','g','treasure')},
  ()=>say('Nghe tin một tông môn nhỏ bị diệt môn, ngươi càng thêm cẩn trọng.','','encounter'),
  ()=>{if(!S.hurt){hurtUp(1);say('Trúng phải độc khí nơi đầm lầy, ngươi bị thương nhẹ.','b','injury')}else say('Trời đổ mưa suốt nửa tháng, thương thế của ngươi nhức nhối.','','injury')},
- ()=>{const q=kyngo(2);S.qi=Math.min(need(),S.qi+q);say('Nhìn sao băng vụt qua, tâm cảnh thông suốt, tu vi tăng '+q+'.','g','fortune')},
+ ()=>{const q=grantLegacyQi(2);say('Nhìn sao băng vụt qua, tâm cảnh thông suốt, tu vi tăng '+fmtQiAmount(q)+'.','g','fortune')},
  ()=>say('Một đạo hữu quen biết năm xưa đã qua đời, ngươi lặng người nhìn trời.','','encounter')
 ];
 function passive(){const s0=S.stone;PASS[rnd(PASS.length)]();stoneBonus(s0)}

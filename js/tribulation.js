@@ -11,7 +11,7 @@ const KIEP=[
 let tribuOn=false;
 function tribulation(){
   const ov=$('tribu'),cv=$('tcv'),tx=$('ttxt'),g=cv.getContext('2d');
-  const reduce=$("reduceFx").checked||window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce=reducedEffects();
   const W=cv.width=innerWidth,H=cv.height=innerHeight;
   const r=S.realm,K=KIEP[Math.min(r,KIEP.length-1)],n=K.d,multi=1+Math.floor(r/3),thick=2.5+r*.5;
   let flash=0,i=0,col=K.c,run=true;const live=[];

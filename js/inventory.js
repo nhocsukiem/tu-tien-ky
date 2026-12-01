@@ -4,8 +4,8 @@ function inventoryRows(){
   const heal=S.hurt?'Đang bị thương: chữa khỏi hẳn.':(S.fails>0?'Xua tan tâm ma, giảm 1 lần thất bại lôi kiếp ('+S.fails+'/3).':'Chưa cần dùng (không bị thương, không có tâm ma).');
   const rows=[
     {...EventEngine.itemDefinition('stone'),c:S.stone,d:'Bày pháp trận ('+ptCost()+' mỗi tầng), chữa thương hoặc trao đổi.'},
-    {...EventEngine.itemDefinition('herb'),c:S.herb,d:S.herb?'Nguyên liệu luyện đan · '+QN[Math.round(avgQ())]+' trung bình.':'Nguyên liệu luyện đan. Thúc bằng bình nhỏ để có thêm.'},
-    {...EventEngine.itemDefinition('pill'),c:S.pill,d:full?'Tu vi đã đầy.':'Tăng đến 15% thanh tu vi'+(gain15?' (+'+gain15.toLocaleString('vi-VN')+' tu vi).':'.'),use:{ok:S.pill>0&&!full,f:eatPill}},
+    {...EventEngine.itemDefinition('herb'),c:S.herb,d:S.herb?'Nguyên liệu luyện đan · Phẩm trung bình: '+QN[Math.round(avgQ())]+'.':'Nguyên liệu luyện đan. Thúc bằng bình nhỏ để có thêm.'},
+    {...EventEngine.itemDefinition('pill'),c:S.pill,d:full?'Tu vi đã đầy.':'Tăng đến 15% thanh tu vi'+(gain15?' ('+fmtQiAmount(gain15)+' tu vi).':'.'),use:{ok:S.pill>0&&!full,f:eatPill}},
     {...EventEngine.itemDefinition('heal'),c:S.heal,d:heal,use:{ok:S.heal>0&&(S.hurt||S.fails>0),f:healPill}},
   ];
   BDAN.forEach((name,realm)=>{
@@ -24,5 +24,5 @@ function itemCard(row){
   const quality=row.id==='herb'?QN[Math.round(avgQ())]:grades.length===1?grades[0].name:grades.length>1?grades.length+' phẩm chất':'';
   const grade=QUALITY_IDS[QN.indexOf(quality)]||'';
   return '<span class="stock-card" data-grade="'+grade+'"><img alt="" src="'+IMG[row.art]+'"><span><strong>'+row.n+'</strong>'+
-    (quality?'<small>'+quality+'</small>':'')+'</span><b>×'+row.c.toLocaleString('vi-VN')+'</b></span>';
+    (quality?'<small>'+(row.id==='herb'?'Phẩm TB: ':'')+quality+'</small>':'')+'</span><b>×'+fmtNum(row.c)+'</b></span>';
 }

@@ -63,13 +63,11 @@ const IMG={
 
 
 // Display classification only. Scheduling weights and cooldowns belong to the event engine.
-const encounterArtwork={cultivation:'bequan',quan:'bequan',alchemy:'ldOk',plant:'ltTruong',explore:'thamhiem',chain:'bicanh',comprehension:'mentor',resonance:'kyngo'};
 function encounterPresentation(event){
   const category=event.category||event.activity;
   const tier=event.presentation||(event.chain||category==='chain'||event.img==='bicanh'?'major':
     category==='comprehension'||category==='resonance'||event.img==='mentor'||event.maxPerLife===1?'significant':'standard');
   const icon=JOURNAL_GROUPS[event.group]||JOURNAL_CATEGORIES[category]||journalKind(null,null,event.title||event.t||'');
   const symbol='img/icons/journal/'+icon+'.svg';
-  const illustration=IMG[event.img]||(tier!=='standard'&&IMG[encounterArtwork[category]||encounterArtwork[event.activity]]);
-  return {tier,symbol,src:illustration||symbol};
+  return {tier,symbol,src:IMG[event.img]||symbol};
 }

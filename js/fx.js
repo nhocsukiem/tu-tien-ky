@@ -3,17 +3,39 @@
 // fxCard(res): hiện thẳng một thẻ kết quả (đột phá, bí cảnh...).
 // res = {img:'khóa trong IMG', card:true nếu ảnh đã có chữ, glow:'r,g,b', filter, title, lines:[...], bad, boom}
 let fxBusy=false,fxOnClose=null;
-function fxShow(art,caps,res){
-  const reduce=$("reduceFx").checked||window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function reducedEffects(){
+  return $("reduceFx").checked||window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+let activityToastTimer;
+function announceActivity(message){
+  const toast=$('activityToast');
+  clearTimeout(activityToastTimer);
+  toast.textContent=message;
+  activityToastTimer=setTimeout(()=>{toast.textContent=''},4500);
+}
+function fxShow(ending,caps,res){
   fxBusy=true;stopAuto();
-  $('fx').hidden=false;$('fx').className='';$('fxres').hidden=true;$('fxcap').hidden=false;
-  $('fxart').innerHTML=art(0);$('fxcap').textContent=caps[0];
+  const overlay=$('fx'),skip=$('fxskip'),stage=$('fxart');
+  overlay.hidden=false;overlay.className='';$('fxres').hidden=true;
+  const garden=ending==='garden';
+  const layer=name=>'<img class="cin-'+name+'" src="img/cinema/'+name+'.webp" alt="">';
+  const particles=Array.from({length:14},(_,i)=>'<i class="cin-spark" style="--a:'+i*26+'deg;--n:'+i+'"></i>').join('');
+  stage.innerHTML='<div aria-hidden="true" class="cine '+(garden?'garden':'forge')+'" data-ending="'+ending+'"><div class="cin-camera">'+
+    (garden?layer('herb')+layer('gourd')+'<i class="cin-drop"></i>':'<div class="cin-fire"></div>'+layer('furnace')+layer('lid')+layer('herb')+'<i class="cin-pill"></i><i class="cin-smoke"></i>')+
+    particles+'</div></div>';
+  $('fxcap').hidden=false;$('fxcap').textContent=caps[0];
+  skip.hidden=false;skip.focus();
   let i=0;
-  const t=setInterval(()=>{
-    i++;
-    if(i<caps.length){$('fxart').innerHTML=art(i);$('fxcap').textContent=caps[i]}
-    else{clearInterval(t);fxResult(res)}
-  },reduce?500:750);
+  const timer=setInterval(()=>{
+    if(++i===caps.length)finish();
+    else $('fxcap').textContent=caps[i];
+  },4000/caps.length);
+  function finish(){
+    if(skip.hidden)return;
+    clearInterval(timer);skip.hidden=true;skip.onclick=null;
+    fxResult(res);$('fxok').focus();
+  }
+  skip.onclick=finish;
 }
 function fxCard(res){
   fxBusy=true;stopAuto();
@@ -29,13 +51,17 @@ function fxResult(r){
   const noTextImg=r.img in FX_TITLES;
   const title=r.title||(noTextImg?FX_TITLES[r.img]:'');
   const im=$('fxim');
-  im.hidden=false;im.onerror=()=>{im.hidden=true};im.src=IMG[r.img];im.className=r.card&&!noTextImg?'card':'';im.style.filter='none';
+  im.hidden=!IMG[r.img];
+  im.onerror=()=>{im.hidden=true};
+  if(IMG[r.img])im.src=IMG[r.img];
+  else im.removeAttribute('src');
+  im.className=r.card&&!noTextImg?'card':'';im.style.filter='none';
   im.style.setProperty('--g',r.glow||'168,129,46');
   const caption=title||(r.img==='kyngo'?'Thu hoạch kỳ ngộ':'');
   $('fxt').hidden=!caption;$('fxt').textContent=caption;$('fxt').className=r.bad?'bad':'';
   const lines=[...(r.lines||[])];
   if(!S.dead&&(S.ev!=null||EventEngine.isEnabled()&&EventEngine.hasPending(S))){
-    lines.push('Đóng thẻ để xem cơ duyên đang chờ.');
+    lines.push('Có cơ duyên đang chờ ngươi.');
   }
   $('fxl').textContent=lines.join('\n');
   $('fxok').textContent=r.okText||'Tiếp tục';fxOnClose=r.onClose||null;
@@ -55,6 +81,10 @@ function deathCard(){
   S.deathShown=true;
   const asc=S.realm>=TOP;
   const isTmDeath=!!(S.dmsg&&S.dmsg.indexOf('tâm ma')>=0);
-  fxCard({img:asc?'thamhiem':(isTmDeath?'dpFail':'bequan'),card:false,bad:!asc,glow:asc?'255,215,120':'255,70,60',title:asc?'Phi Thăng Tiên Giới':'Đạo Lộ Kết Thúc',okText:asc?'Xem lại hành trình':'Chuyển thế luân hồi',onClose:asc?null:reborn,
-    lines:[S.dmsg||'',asc?'':'Cảnh giới đạt được: '+REALMS[S.realm],'Kiếp thứ '+S.gen+' · '+age()+' tuổi',asc?'Thời gian tu hành đã ghi nhận: '+fmtT((S.previousMonths||0)+S.m-192):'',asc?'Đột phá thất bại đã ghi nhận: '+(S.totalFailures||0)+' · Phi thăng: '+(S.ascensions||1):'','Đạo Duyên nhận được: +'+(S.pts||0)+' (tổng: '+S.legacy+')','Mỗi điểm Đạo Duyên tăng 5% tốc độ tu luyện ở kiếp sau.'].filter(Boolean)});
+  fxCard({img:asc?null:(isTmDeath?'dpFail':'bequan'),card:false,bad:!asc,glow:asc?'255,215,120':'255,70,60',title:asc?'Phi Thăng Tiên Giới':'Đạo Lộ Kết Thúc',okText:asc?'Xem lại hành trình':'Chuyển thế luân hồi',onClose:asc?reviewAscension:reborn,
+    lines:[S.dmsg||'',asc?'':'Cảnh giới đạt được: '+REALMS[S.realm],'Kiếp thứ '+fmtNum(S.gen)+' · '+fmtNum(age())+' tuổi',asc?'Thời gian tu hành đã ghi nhận: '+fmtT((S.previousMonths||0)+S.m-192):'',asc?'Đột phá thất bại đã ghi nhận: '+fmtNum(S.totalFailures||0)+' · Phi thăng: '+fmtNum(S.ascensions||1):'','Đạo Duyên nhận được: +'+fmtNum(S.pts||0)+' (tổng: '+fmtNum(S.legacy)+')','Mỗi điểm Đạo Duyên tăng 5% tốc độ tu luyện ở kiếp sau.'].filter(Boolean)});
+}
+function reviewAscension(){
+  S.ascensionReviewed=true;
+  setTimeout(()=>$("journeySummary").focus(),0);
 }

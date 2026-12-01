@@ -220,7 +220,7 @@ button.seal:hover:not(:disabled){filter:brightness(1.06)}
 #rRoot[data-rarity="3"]{color:var(--gold)}
 @media(prefers-reduced-motion:no-preference){
   #rRoot[data-rarity]:not([data-rarity=""]){animation:reveal-root .45s ease-out}
-  @keyframes reveal-root{from{transform:rotateX(75deg);opacity:.2}}
+  @keyframes reveal-root{from{transform:translateY(3px)}}
 }
 html.reduced-motion *,html.reduced-motion *::after{animation:none!important;transition:none!important}
 

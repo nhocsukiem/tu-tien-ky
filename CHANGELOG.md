@@ -1,5 +1,18 @@
 # Lịch sử cập nhật Tu Tiên Ký
 
+## V2.1.2 · Dưỡng linh và luyện đan
+
+- Hai cảnh 2.5D dài bốn giây dùng bốn lớp WebP trong suốt nguyên bản tạo bằng ImageGen. Bình ngọc, linh thảo, thân lò và nắp lò chuyển động độc lập trên nền phong cảnh có sẵn.
+- Mỗi lô phát một cảnh. Nút Bỏ qua hiệu ứng hoặc phím Esc chuyển tới kết quả thực nhận. Giảm hiệu ứng hiển thị kết quả ngay.
+
+## Chưa phát hành · Ổn định P3
+
+- Dừng tiến thời gian tự động khi tạm dừng hoặc chờ đột phá. Dừng lượt tu luyện tự động tại tháng đầu tiên chạm ngưỡng viên mãn.
+- Thêm thúc linh thảo theo lô, chọn số mẻ luyện đan và kết quả tức thời khi bật Giảm hiệu ứng.
+- Căn lại số tiếng Việt, ghi rõ phẩm trung bình, xử lý lời mở đầu lặp và sửa lời sự kiện vách đá.
+- Thêm chỉ dẫn bổ sung tài nguyên khi đột phá, báo lý do khóa lựa chọn, đóng Cài đặt bằng Escape hoặc bấm ngoài, thanh đi nhanh trên mobile và chế độ mở rộng nhật ký.
+- Thêm tổng kết Phi thăng với các kiếp đã ghi nhận và số liệu tích lũy. Giữ tương thích bản lưu cũ.
+
 ## v2.1.1 — Thanh Mặc & Huyền Mặc UI Update
 
 Ngày 01/12/2026

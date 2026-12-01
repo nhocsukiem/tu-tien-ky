@@ -14,7 +14,7 @@ function renderEventStatuses(){
     title.textContent=(status.kind==='buff'?'Trợ lực':'Bất lợi')+' · '+status.name;
     const detail=document.createElement('div');
     const activity=activities[status.activity]||status.activity;
-    const magnitude=(status.percent>0?'+':'')+status.percent.toLocaleString('vi-VN')+'%';
+    const magnitude=(status.percent>0?'+':'')+fmtDecimal(status.percent)+'%';
     detail.textContent=activity+' '+magnitude+' tu vi · Còn '+fmtT(status.remaining);
     row.append(title,detail);
     const source=EventEngine.get(status.source);
@@ -54,7 +54,7 @@ function renderBag(focusId){
   const visible=rows.filter(r=>!selected||r.category===selected);
   if(sort.value==='count')visible.sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n,'vi'));
   else if(sort.value==='name')visible.sort((a,b)=>a.n.localeCompare(b.n,'vi'));
-  $('bagTotal').textContent=visible.length+' loại vật phẩm · Tổng số lượng: '+visible.reduce((sum,row)=>sum+row.c,0).toLocaleString('vi-VN');
+  $('bagTotal').textContent=fmtNum(visible.length)+' loại vật phẩm · Tổng số lượng: '+fmtNum(visible.reduce((sum,row)=>sum+row.c,0));
   box.replaceChildren();
   if(!rows.length)box.textContent='Túi trữ vật đang trống.';
   let focus;
@@ -70,7 +70,7 @@ function renderBag(focusId){
     detail.append(summary,description,metadata);
     if(r.quality?.length){
       const quality=document.createElement('p');
-      quality.textContent=r.quality.map(g=>g.name+' ×'+g.quantity).join(' · ');
+      quality.textContent=r.quality.map(g=>g.name+' ×'+fmtNum(g.quantity)).join(' · ');
       detail.append(quality);
     }
     if(r.use){

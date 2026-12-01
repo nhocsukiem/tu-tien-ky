@@ -132,6 +132,7 @@
 
   EE.register({
     id:'ee_linh_tuyen_2b',
+    img:'herb',
     category:'chain',
     activity:'plant',
     group:'plant_variation',
@@ -243,6 +244,7 @@
   // 6. Kim Đan alias + Trúc Cơ/Kim Đan stage + aptitude beyondLimit event
   EE.register({
     id:'ee_dan_dao_reflection',
+    img:'bequan',
     category:'comprehension',
     activity:'cultivation',
     group:'insight',
@@ -860,7 +862,7 @@
         label:'Đọc vách đá di tích',
         chance:0.4,
         success:{effects:{qiScale:6,log:'Ngươi đọc được một ít kinh nghiệm từ vách đá, tu vi tăng nhẹ.',logColor:'g'}},
-        failure:{effects:{months:2,log:'Tường tà đã mờ nhạt, chẳng đọc được gì.'}}
+        failure:{effects:{months:2,log:'Chữ khắc trên tường đá đã mờ, chẳng đọc được gì.'}}
       },
       {
         id:'search',
@@ -1705,6 +1707,7 @@
   // Chain 1: Hạt giống bí ẩn (Khám phá → Gieo trồng → Biến dị → Luyện đan → Tu luyện)
   EE.register({
     id:'ee_seed_found',
+    img:'mysterySeed',
     category:'explore',
     group:'discovery',
     title:'Hạt giống bí ẩn',
@@ -1727,6 +1730,7 @@
 
   EE.register({
     id:'ee_seed_plant',
+    img:'mysterySeed',
     category:'plant',
     group:'plant_growth',
     title:'Gieo hạt giống bí ẩn',
@@ -1747,6 +1751,7 @@
 
   EE.register({
     id:'ee_seed_mutate',
+    img:'violetFlower',
     category:'plant',
     group:'plant_variation',
     title:'Hạt giống biến dị',
@@ -1767,6 +1772,7 @@
 
   EE.register({
     id:'ee_seed_alch',
+    img:'violetFlower',
     category:'alchemy',
     group:'ingredients',
     title:'Khám phá dược tính hoa tím',
@@ -1788,6 +1794,7 @@
 
   EE.register({
     id:'ee_seed_cult',
+    img:'bequan',
     category:'cultivation',
     group:'pill_meditation',
     title:'Hiệu quả đặc biệt từ đan hoa tím',
@@ -1833,6 +1840,7 @@
 
   EE.register({
     id:'ee_rescue_secret',
+    img:'bicanh',
     category:'explore',
     group:'ancient_site',
     title:'Tin tức bí cảnh',
@@ -1853,6 +1861,7 @@
 
   EE.register({
     id:'ee_rescue_legacy',
+    img:'scrollFragment',
     category:'general',
     activity:'explore',
     group:'insight',

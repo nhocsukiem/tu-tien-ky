@@ -79,6 +79,11 @@
     bdp:{n:'Đan đột phá',d:'Tự tiêu hao khi đột phá ở cảnh giới tương ứng.',category:'pill',source:'Luyện đan theo cảnh giới và cơ duyên',qualityModel:'pill-stock',art:'itemBreak'},
     ...eventItems
   };
+  function getItemCount(s,id,ee){
+    if(id==='bdp')return s.bdp?.[s.realm]||0;
+    if(Object.hasOwn(eventItems,id))return ee.items?.[id]||0;
+    return s[id]||0;
+  }
   function itemDefinition(id){
     if(!Object.hasOwn(inventory,id))return null;
     const definition=inventory[id];
@@ -630,10 +635,7 @@
     if(cond.items&&typeof cond.items==='object'){
       for(const k of Object.keys(cond.items)){
         const req=cond.items[k];
-        let have=0;
-        if(k==='bdp')have=(s.bdp&&s.bdp[s.realm])||0;
-        else if(Object.hasOwn(eventItems,k))have=ee.items?.[k]||0;
-        else have=s[k]||0;
+        const have=getItemCount(s,k,ee);
         if(typeof req==='number'){if(have<req)return false}
         else if(!evalNumRange(have,req))return false;
       }
@@ -880,7 +882,7 @@
     if(typeof effects.log==='string'&&effects.log){
       if(typeof say==='function')say(effects.log,effects.logColor||'',{event:get(source),effects});
     }
-    if(loss!==undefined&&typeof say==='function')say('Mất '+loss+' tu vi.',effects.logColor||'b','adverse');
+    if(loss!==undefined&&typeof say==='function')say('Mất '+fmtQiAmount(loss)+' tu vi.',effects.logColor||'b','adverse');
   }
 
   function recordCooldown(ev,s,ee){
@@ -936,8 +938,12 @@
     if(!enabled){
       const missing=Object.entries(ch.conditions?.items||{}).filter(([id,rule])=>!evalCondition({items:{[id]:rule}},s,ee));
       const quantity=rule=>typeof rule==='number'?rule:rule.eq??rule.min??null;
-      const names=missing.map(([id,rule])=>[quantity(rule),inventory[id].n].filter(x=>x!==null).join(' '));
-      lines.push(names.length?'Yêu cầu: '+names.join(', '):'Chưa đủ điều kiện');
+      const names=missing.map(([id,rule])=>{
+        const required=quantity(rule),have=getItemCount(s,id,ee);
+        return required!==null&&have<required?fmtNum(required-have)+' '+inventory[id].n:
+          inventory[id].n+(required!==null?' (cần '+fmtNum(required)+')':'');
+      });
+      lines.push(names.length?'Thiếu: '+names.join(', '):'Chưa đủ điều kiện');
     }
     const outcomes=ch.chance===undefined?[['',ch]]:[['Thành công',ch.success||ch],['Thất bại',ch.failure||ch]];
     for(const [label,outcome] of outcomes){
@@ -952,7 +958,7 @@
       const stoneGain=(fx.stone||0)-(fx.stoneCost||0);
       const stoneBonus=!fx.noBonus&&stoneGain>0?stoneGain*Math.floor(s.realm/2):0;
       if(stoneBonus)rewards.push(stoneBonus+' linh thạch cơ duyên');
-      if(fx.months)consequences.push('Qua '+fx.months+' tháng');
+      if(fx.months)consequences.push('Qua '+fmtT(fx.months));
       if(fx.qiScale>0||fx.qi>0||fx.qiPct>0){
         consequences.push(s.realm<TOP&&s.qi>=getNeed(s)?'Tu vi đã viên mãn':'Tăng tu vi');
       }
@@ -969,7 +975,7 @@
       if(fx.removeTimedStatus)consequences.push('Hóa giải '+statusDefs.get(fx.removeTimedStatus).name+' nếu đang có');
       const parts=[costs.length?'Tốn '+costs.join(', '):'',rewards.length?'Nhận '+rewards.join(', '):'',...consequences].filter(Boolean);
       if(label)lines.push(label+' ('+Math.round((label==='Thành công'?ch.chance:1-ch.chance)*100)+'%): '+(parts.join(' · ')||'Không đổi chỉ số'));
-      else if(parts.length)lines.push(parts.join(' · '));
+      else lines.push(parts.join(' · ')||'Không đổi chỉ số');
     }
     return lines;
   }

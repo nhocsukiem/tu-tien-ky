@@ -1,9 +1,10 @@
 // Keep keyboard navigation inside the uppermost visible overlay.
 const overlays=["cf","bag","fx","tribu","ev","roll"].map($);
 const mainPanel=document.querySelector("main");
+const gameSettings=$("gameSettings");
 let activeOverlay=null,returnFocus=null;
 function controls(panel){
-  const selector=panel===$("bag")?"button:enabled,select:enabled,summary":"button:enabled,input:enabled";
+  const selector="button:enabled,input:enabled,select:enabled,summary,a[href]";
   return [...panel.querySelectorAll(selector)].filter(el=>el.getClientRects().length);
 }
 function syncDialogs(){
@@ -12,24 +13,39 @@ function syncDialogs(){
   mainPanel.inert=!!top;
   overlays.forEach(panel=>panel.inert=panel!==top);
   if(top){
+    gameSettings.open=false;
     if(!top.contains(document.activeElement)||document.activeElement===top){
       const first=top===$("cf")&&top.classList.contains("intuition")?$("cfn"):controls(top)[0];
       (first||top).focus();
     }
   }else if(activeOverlay){
-    const target=returnFocus?.getClientRects().length&&!returnFocus.disabled?returnFocus:$("bBag");
+    const target=returnFocus?.getClientRects().length&&!returnFocus.disabled?returnFocus:
+      !$("journeySummary").hidden?$("journeySummary"):!$("bBag").disabled?$("bBag"):$("backToMenu");
     target.focus();
   }
   activeOverlay=top;
 }
 const dialogObserver=new MutationObserver(syncDialogs);
 overlays.forEach(panel=>dialogObserver.observe(panel,{subtree:true,attributes:true,attributeFilter:["hidden"],childList:true}));
+document.addEventListener("pointerdown",e=>{
+  if(gameSettings.open&&!gameSettings.contains(e.target))gameSettings.open=false;
+});
 document.addEventListener("keydown",e=>{
-  if(!activeOverlay)return;
+  if(!activeOverlay){
+    if(e.key==="Escape"&&gameSettings.open){
+      e.preventDefault();
+      gameSettings.open=false;
+      $("settingsControl").focus();
+    }
+    return;
+  }
   if(e.key==="Escape"){
     if(activeOverlay===$("bag"))closeBag();
     if(activeOverlay===$("cf"))$("cfn").click();
-    if(activeOverlay===$("fx")&&!$("fxres").hidden&&!fxOnClose)fxClose();
+    if(activeOverlay===$("fx")){
+      if(!$("fxskip").hidden)$("fxskip").click();
+      else if(!$("fxres").hidden&&(!fxOnClose||fxOnClose===reviewAscension))fxClose();
+    }
   }
   if(e.key!=="Tab")return;
   const items=controls(activeOverlay);

@@ -28,6 +28,13 @@ function newLife(legacy,gen){
 // Linh căn/thể chất tốt (hệ số > 1) rút ngắn thời gian này; càng lên cao thiên phú càng quyết định (số mũ tăng theo cảnh giới).
 const NEEDT=[50,120,250,500,1000,2000,4000,8000,14000,1];
 const need=(state=S)=>24*Math.pow(3,state.realm)*NEEDT[Math.min(state.realm,9)];
+const integerFormat=new Intl.NumberFormat('vi-VN');
+const decimalFormat=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2});
+const compactFormat=new Intl.NumberFormat('vi-VN',{notation:'compact',maximumFractionDigits:2});
+const fmtNum=n=>integerFormat.format(Math.floor(n));
+const fmtDecimal=n=>decimalFormat.format(n);
+const fmtCompact=n=>n>=1e6?compactFormat.format(n):fmtNum(n);
+const fmtQiAmount=n=>n>0&&n<1?'dưới 1':fmtNum(n);
 const gain=()=>Math.max(.5,2*Math.pow(3,S.realm)*Math.pow(S.mult,1+.12*S.realm)*Math.min(1+.05*S.legacy,10)*[1,.6,.3][S.hurt||0]);
 // Mỗi lần tu luyện (nút và tự chạy) trôi bao nhiêu tháng: Luyện Khí 1 tháng, Trúc Cơ 1 năm, Hóa Thần 5 năm, Luyện Hư trở lên 10 năm.
 const STEP=()=>S.realm<1?1:S.realm<4?12:S.realm<6?60:120;

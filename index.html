@@ -27,7 +27,7 @@
   </div>
 </div>
 <div id="cf" role="dialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cft" tabindex="-1" hidden><div class="card"><div id="cfTitle" hidden>Xác nhận</div><div id="cft"></div><div class="acts"><button class="seal" id="cfy">Đồng ý</button><button id="cfn">Hủy</button></div></div></div>
-<div id="fx" role="dialog" aria-modal="true" aria-label="Kết quả" tabindex="-1" hidden><div class="fxbox"><div id="fxart"></div><div id="fxcap"></div><div id="fxres" class="story-panel" hidden><img id="fxim" alt="Kết quả"><div id="fxt"></div><div id="fxl"></div><button class="main" id="fxok">Thu nhận</button></div></div></div>
+<div id="fx" role="dialog" aria-modal="true" aria-label="Kết quả" tabindex="-1" hidden><div class="fxbox"><div id="fxart"></div><div id="fxcap"></div><button id="fxskip" hidden>Bỏ qua hiệu ứng</button><div id="fxres" class="story-panel" hidden><img id="fxim" alt="Kết quả"><div id="fxt"></div><div id="fxl"></div><button class="main" id="fxok">Thu nhận</button></div></div></div>
 <div id="tribu" role="dialog" aria-modal="true" aria-label="Lôi kiếp" tabindex="-1" hidden><canvas id="tcv"></canvas><div id="ttxt"></div></div>
 <div id="ev" role="dialog" aria-modal="true" aria-labelledby="evT" tabindex="-1" hidden><div class="card story-panel">
 <img id="evim" alt="" hidden>
@@ -88,7 +88,7 @@
   <div class="utility" role="group" aria-label="Tiện ích">
     <button id="saveNow">Lưu</button>
     <details id="gameSettings">
-      <summary>Cài đặt</summary>
+      <summary id="settingsControl">Cài đặt</summary>
       <div class="settings-popover">
         <label class="theme-choice" for="themeChoice">Giao diện
           <select id="themeChoice">
@@ -98,7 +98,7 @@
           </select>
         </label>
         <label><input type="checkbox" id="reduceFx" aria-describedby="reduceFxHint"> Giảm hiệu ứng</label>
-        <p id="reduceFxHint">Rút ngắn hoạt cảnh trồng thảo và luyện đan, giảm rung và chớp trong lôi kiếp.</p>
+        <p id="reduceFxHint">Hiện kết quả thúc thảo và luyện đan ngay, bỏ rung và chớp toàn màn hình trong lôi kiếp.</p>
       </div>
     </details>
     <button id="backToMenu" title="Lưu và về menu chính">Menu</button>
@@ -120,7 +120,7 @@
   </div>
   <div class="profile-progress traits-strip"><span id="root"></span><span id="physique"></span></div>
   <div class="stats">
-    <div class="stat stat-life"><span>Thọ nguyên</span><b id="age"></b><small id="lifeRemaining"></small><div class="life" aria-hidden="true"><i id="lifebar"></i></div></div>
+    <div id="lifeStat" class="stat stat-life"><span>Thọ nguyên</span><b id="age"></b><small id="lifeRemaining"></small><div class="life" aria-hidden="true"><i id="lifebar"></i></div></div>
     <div class="stat stone-stat"><span>Linh thạch</span><b id="stone"></b></div>
     <div class="stat" title="Đạo duyên tăng tốc độ tu luyện ở kiếp sau"><span>Đạo duyên</span><b id="legacy"></b></div>
   </div>
@@ -141,8 +141,8 @@
 </section>
 </div>
 <div class="col-right">
-<section class="field-panel activity-panel" aria-labelledby="actionTitle">
-  <div class="panel-heading"><h2 id="actionTitle">Tu hành</h2></div>
+<section id="cultivationPanel" class="field-panel activity-panel" aria-labelledby="actionTitle" tabindex="-1">
+  <div class="panel-heading"><h2 id="actionTitle">Tu hành</h2><a class="field-link" id="autoGuide" href="#trialPanel" hidden>Xem điều kiện đột phá</a></div>
   <div class="cultivation-actions">
     <button class="main" id="bCult"><strong>Tu luyện</strong><span id="cultTime" class="action-meta"></span></button>
     <div class="retreat-actions">
@@ -152,21 +152,22 @@
     <button id="bAuto"><strong id="autoLabel">Tự tu luyện</strong><span id="autoDetail" class="action-meta"></span></button>
   </div>
 </section>
-<section class="field-panel activity-panel scenic-panel" aria-labelledby="exploreHeading">
+<section id="explorePanel" class="field-panel activity-panel scenic-panel" aria-labelledby="exploreHeading" tabindex="-1">
   <div class="panel-heading"><h2 id="exploreHeading">Ngoại du</h2></div>
   <figure class="scenic-frame"><img src="img/tham-hiem-bi-canh.jpg" alt="" width="960" height="717" decoding="async"></figure>
   <button id="bExp"><strong>Thám hiểm</strong><span class="action-meta">3 tháng</span></button>
 </section>
-<section class="field-panel activity-panel nurture-panel" aria-labelledby="nurtureHeading">
+<section id="nurturePanel" class="field-panel activity-panel nurture-panel" aria-labelledby="nurtureHeading" tabindex="-1">
   <div class="panel-heading"><h2 id="nurtureHeading">Dưỡng linh</h2></div>
   <div class="nurture-body">
     <img class="gourd-art" src="img/jade/bottle.jpg" width="168" height="168" alt="" decoding="async">
     <div class="nurture-copy"><strong>Bình Dưỡng Linh</strong><span id="nurtureHerb"></span><span class="sub" id="nurtureYield"></span></div>
-    <button id="bPlant"><strong>Thúc linh thảo</strong><span class="action-meta" id="plantTime"></span></button>
+    <div class="plant-actions"><button id="bPlant"><strong>Thúc linh thảo</strong><span class="action-meta" id="plantTime"></span></button>
+    <button id="bPlantBatch"><strong>Thúc ×5</strong><span class="action-meta" id="plantBatchTime"></span></button></div>
   </div>
 </section>
-<section class="field-panel activity-panel" aria-labelledby="alchemyHeading">
-  <div class="panel-heading"><h2 id="alchemyHeading">Luyện đan</h2></div>
+<section id="alchemyPanel" class="field-panel activity-panel" aria-labelledby="alchemyHeading" tabindex="-1">
+  <div class="panel-heading"><h2 id="alchemyHeading">Luyện đan</h2><label class="batch-label" for="alchemyBatch">Số mẻ <select id="alchemyBatch"><option value="1">1</option><option value="5">5</option><option value="10">10</option></select></label></div>
   <div class="recipes">
     <button id="bAlch" aria-describedby="recipeHint"><img src="img/jade/qi.jpg" alt="" width="128" height="128"><strong>Tụ Linh Đan</strong><span class="recipe-meta" id="bAlchMeta"></span></button>
     <button id="bAlchH" aria-describedby="recipeHint"><img src="img/jade/heal.jpg" alt="" width="128" height="128"><strong>Hồi Thương Đan</strong><span class="recipe-meta" id="bAlchHMeta"></span></button>
@@ -174,8 +175,10 @@
   </div>
   <p id="recipeHint" hidden></p>
 </section>
-<section class="field-panel trial-panel" aria-labelledby="trialHeading">
-  <div class="panel-heading"><h2 id="trialHeading">Đột phá cảnh giới</h2></div>
+<section id="trialPanel" class="field-panel trial-panel" aria-labelledby="trialHeading" tabindex="-1">
+  <div class="panel-heading"><h2 id="trialHeading">Đột phá cảnh giới</h2>
+    <div id="trialGuide" class="trial-guide" hidden><span id="trialLife"></span><a class="field-link" id="trialExplore" href="#explorePanel" hidden>Thám hiểm kiếm linh thạch</a><a class="field-link" id="trialAlchemy" href="#alchemyPanel" hidden>Đến Luyện đan</a></div>
+  </div>
   <div class="trial-body"><div class="formation-frame"><img class="formation-art" src="img/jade/formation.jpg" alt="Tu sĩ tĩnh tọa giữa trận pháp đột phá"></div>
     <div class="trial-requirements" id="trialRequirements">
       <p id="trialPath" class="trial-path"><span id="trialFrom"></span><img src="img/jade/mark-swords.svg" width="20" height="20" alt=" đến "><span id="trialTo"></span></p>
@@ -197,10 +200,18 @@
     <button id="bStone" class="prep-card"><img src="img/jade/stone.jpg" alt=""><strong id="prepName">Bày pháp trận</strong><small id="prepCost"></small></button>
     <button id="bHealS" class="prep-card"><img src="img/jade/herb.jpg" alt=""><strong>Chữa thương</strong><small id="healCost"></small></button>
   </div>
+  <section id="journeySummary" aria-labelledby="journeyHeading" tabindex="-1" hidden>
+    <h3 id="journeyHeading">Hành trình phi thăng</h3>
+    <p id="journeyTotals"></p><p id="journeyCoverage" hidden></p>
+    <ol id="journeyLives"></ol>
+    <h4 id="journeyMilestoneTitle">Dấu mốc kiếp này</h4><ul id="journeyMilestones" aria-labelledby="journeyMilestoneTitle"></ul>
+    <button id="journeyRebirth">Chuyển thế luân hồi</button>
+  </section>
 </section>
 </div>
 <section class="field-panel journal" aria-labelledby="journalHeading">
-  <div class="panel-heading"><h2 id="journalHeading">Nhật ký tu hành</h2></div>
+  <div class="journal-toolbar">
+  <div class="panel-heading"><h2 id="journalHeading">Nhật ký tu hành</h2><button id="expandJournal" aria-expanded="false" aria-controls="log">Mở rộng</button></div>
   <fieldset class="journal-filters">
     <legend class="visually-hidden">Lọc nhật ký</legend>
     <label><input id="journalAll" type="radio" name="journal-filter" checked><span>Tất cả</span></label>
@@ -208,11 +219,16 @@
     <label><input id="journalNotes" type="radio" name="journal-filter"><span>Đáng chú ý</span></label>
     <label><input id="journalRisks" type="radio" name="journal-filter"><span>Bất lợi</span></label>
   </fieldset>
+  </div>
   <p class="visually-hidden" id="journalAnnouncement" role="status"></p>
   <div id="log" tabindex="0" aria-label="Các ghi chép tu hành"></div>
 </section>
 </div>
-<footer class="field-footer"><span>Tác giả: nhocsukiem · Góp ý: Trinh Dat</span><span id="verBadge" title="Thanh Mặc &amp; Huyền Mặc UI Update" aria-label="Phiên bản v2.1.1">v2.1.1</span></footer>
+<nav id="mobileActions" class="mobile-actions" aria-label="Đi nhanh trong đạo ký">
+  <a href="#cultivationPanel">Tu hành</a><a href="#explorePanel">Ngoại du</a><a href="#nurturePanel">Dưỡng linh</a><a id="mobileTrial" href="#trialPanel">Đột phá</a>
+</nav>
+<p id="activityToast" class="activity-toast" role="status"></p>
+<footer class="field-footer"><span>Tác giả: nhocsukiem · Góp ý: Trinh Dat</span><span id="verBadge" title="Dưỡng linh và luyện đan" aria-label="Phiên bản v2.1.2">v2.1.2</span></footer>
 </main>
 <script src="js/character.js"></script>
 <script src="js/events.js"></script>

@@ -23,11 +23,17 @@ Tu Tiên Ký là game tu tiên một người chơi trên trình duyệt. Mỗi 
 
 **Đọc thẻ Thọ nguyên:** `20 / 120` nghĩa là nhân vật 20 tuổi và có giới hạn 120 tuổi. Thời gian dùng cho hành động đã được tính khi sự kiện xuất hiện. Riêng thời gian bạn đọc hộp lựa chọn không làm nhân vật già đi.
 
+**Tạm dừng tự tu luyện** và **Chờ đột phá** dừng đồng hồ tự động. Những hành động bạn chủ động chọn vẫn tốn thời gian. Khi tu vi viên mãn, dùng liên kết **Xem điều kiện đột phá** để kiểm tra pháp trận, đan và ngộ đạo.
+
+**Thúc ×5** chạy tối đa năm lượt. Trong **Luyện đan**, chọn số mẻ rồi chọn công thức để xem nguyên liệu và thời gian tối đa trước khi khai lò. Mỗi mẻ dùng tỉ lệ hiện hành. Lô dừng khi gặp cơ duyên, cạn thọ nguyên hoặc nổ lò. Phẩm chất linh thảo trong Hành trang là phẩm trung bình của kho.
+
 ## Lưu tiến độ và giao diện
 
 Game lưu tiến độ vào `localStorage` của trình duyệt. Dùng nút **Lưu** trước khi thoát. Lần sau, mở game bằng cùng trình duyệt, hồ sơ và đường dẫn để tiếp tục. Xóa dữ liệu trang có thể làm mất bản lưu.
 
-Trong **Cài đặt**, chọn **Thanh Mặc** cho nền giấy sáng hoặc **Huyền Mặc** cho nền mực tối. Bật **Giảm hiệu ứng** nếu muốn rút ngắn hoạt cảnh. **Nhật ký tu hành** cho phép lọc lại các biến cố, còn **Túi trữ vật** cho phép lọc theo loại đang sở hữu và sắp xếp theo tên hoặc số lượng.
+Trong **Cài đặt**, chọn **Thanh Mặc** cho nền giấy sáng hoặc **Huyền Mặc** cho nền mực tối. **Giảm hiệu ứng** hiện kết quả thúc thảo và luyện đan ngay, đồng thời bỏ rung và chớp toàn màn hình trong lôi kiếp. Nhấn Escape hoặc bấm ra ngoài để đóng Cài đặt. **Nhật ký tu hành** có bộ lọc và nút mở rộng. Trên màn hình hẹp, thanh điều hướng ở đáy trang đưa bạn tới các khu vực chính.
+
+Sau Phi thăng, chọn **Xem lại hành trình** để đọc tổng thời gian tu hành, số lần đột phá thất bại, đạo duyên và các kiếp đã có bản ghi. Bạn có thể chuyển thế ngay từ bảng tổng kết.
 
 ## Dành cho người phát triển
 
