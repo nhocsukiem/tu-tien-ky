@@ -1,6 +1,6 @@
 // ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
 const KEY="tutien_save_v2";
-const APP_VERSION="v2.2.0";
+const APP_VERSION="v2.2.1";
 let S,auto=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -11,7 +11,7 @@ function sane(o){
     !Number.isInteger(o.realm)||o.realm<0||o.realm>TOP||!Array.isArray(o.log))return false;
   if(!o.log.every(entry=>entry&&typeof entry.t==='string'&&
     (entry.c==null||typeof entry.c==='string')))return false;
-  const numbers=['stone','herb','pill','heal','alch','boost','legacy','gen','mult','hurt','hqs','fails','hm','restM','rolls','ascensions','totalFailures','previousMonths'];
+  const numbers=['stone','herb','pill','heal','alch','boost','legacy','gen','mult','hurt','hqs','demon','explorationYears','fails','hm','restM','rolls','ascensions','totalFailures','previousMonths'];
   if(!numbers.every(k=>!(k in o)||(Number.isFinite(o[k])&&o[k]>=0)))return false;
   if(o.hurt!=null&&(!Number.isInteger(o.hurt)||o.hurt>2))return false;
   if(o.bdp!=null&&(typeof o.bdp!=='object'||Array.isArray(o.bdp)||
@@ -47,6 +47,10 @@ function load(){
       life&&Number.isInteger(life.gen)&&life.gen>0&&life.gen<s.gen&&Number.isInteger(life.realm)&&
       life.realm>=0&&life.realm<=TOP&&Number.isFinite(life.age)&&life.age>=0&&typeof life.ending==='string').slice(-30):[];
     s.ascensionReviewed=s.realm===TOP&&s.ascensionReviewed===true;
+    s.fails=Math.min(3,Math.floor(s.fails||0));
+    s.demon=Math.min(s.fails,Math.floor(s.demon??s.fails));
+    s.restM=s.demon?Math.min(119.99,s.restM||0):0;
+    s.explorationYears=Math.min(15,Math.floor(s.explorationYears||0));
     LinhDuoc.restore(s);
     normalizePillGrades(s);
     if(s.realm<TOP)s.qi=Math.min(s.qi,24*Math.pow(3,s.realm)*NEEDT[s.realm]);
@@ -70,10 +74,7 @@ function advance(months, idle=false){
   LinhDuoc.sync(S);
   S.m+=months;
   if(typeof EventEngine!=='undefined')EventEngine.pruneStatuses(S);
-  if(S.hurt>0){
-    S.hm=(S.hm||0)+months*(S.tname==='Tự Trị Chi Thể'?2:1);
-    if(S.hm>=(S.hurt==2?60:36)){S.hurt--;S.hm=0;say('Thương thế đã thuyên giảm theo thời gian.','g','healing')}
-  }
+  recoverWounds(months);
   S.evT=(S.evT===undefined?nextEv():S.evT)-months;
   if(!idle){
     S.pT=(S.pT===undefined?nextP():S.pT)-months;
@@ -169,15 +170,20 @@ function useStone(){
   S.stone-=c;S.boost++;
   say("Bày "+PT[Math.min(S.realm,8)]+" (tầng "+S.boost+"/3), tốn "+c+" linh thạch, xác suất đột phá +10%.","g",'breakthrough');
 }
-const fatalRisk=()=>S.realm<=3?0:S.realm<=5?(.05+S.realm*.025):S.realm===6?.20:(.15+S.realm*.025);
+function fatalRisk(){
+  if(S.realm<4)return 0;
+  const base=S.realm<=5?.05+S.realm*.025:S.realm===6?.20:.15+S.realm*.025;
+  return base+.025*(S.demon||0);
+}
 function breakthrough(){
   if(S.dead||!canBreak())return;
+  S.paused=true;stopAuto();
   S.bdp[S.realm]--;
   normalizePillGrades(S);
   const p=(S.tl&&S.realm===1)?1:Math.max(.05,Math.min(.95,CHANCE[S.realm]+.1*S.boost+Math.min(.01*S.legacy,.3)-.15*(S.hurt||0)));
   S.boost=0;
   if(Math.random()<p){
-    S.realm++;S.qi=0;S.fails=0;
+    S.realm++;S.qi=0;S.fails=0;S.demon=0;S.restM=0;S.explorationYears=0;
     S.life=S.life+LIFE[S.realm]-LIFE[S.realm-1];
     if(S.realm===TOP){
       S.ascensions=(S.ascensions||0)+1;
@@ -204,6 +210,7 @@ function breakthrough(){
     // realm 6 (Hợp Thể): 20% tâm ma.
     // realm 7-8 (Đại Thừa, Độ Kiếp): 25-35% tâm ma → chết ngay.
     const tmChance=fatalRisk();
+    S.demon=(S.demon||0)+1;
     const tmDeath=tmChance>0&&Math.random()<tmChance;
 
     if(tmDeath){
@@ -211,7 +218,7 @@ function breakthrough(){
     }else{
       let msg='💥 Đột phá thất bại! Lôi kiếp phản phệ, kinh mạch trọng thương, tổn hao '+lostYears+' năm thọ nguyên!';
       if(S.realm>=4)msg+=' Tâm ma rung động, đạo tâm bất ổn!';
-      msg+=' Mất '+Math.round((1-qiLoss)*100)+'% tu vi và 1 '+BDAN[S.realm]+'. Thương thế: '+['không','nhẹ','nặng'][S.hurt||0]+'. Lần thứ ba sẽ tử vong.';
+      msg+=' Mất '+Math.round((1-qiLoss)*100)+'% tu vi và 1 '+BDAN[S.realm]+'. Thương thế: '+['không','nhẹ','nặng'][S.hurt||0]+'. Lần thất bại thứ ba tại cùng cảnh giới sẽ tử vong.';
       msg+=' (Thất bại lần '+S.fails+'/3)';
       say(msg,'b','tribulation');
       if(S.fails>=3)die('Lôi kiếp giáng thế, kinh mạch đan điền vỡ vụn, tâm ma thôn phệ, thân vẫn đạo tiêu!');
@@ -247,7 +254,7 @@ function startLife(){
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}
 function pendingEncounter(){return S.ev!=null||EventEngine.isEnabled()&&EventEngine.hasPending(S)}
 function canAuto(){
-  return !S.paused&&!S.dead&&!S.rolling&&S.realm<TOP&&S.qi<need()&&!pendingEncounter()&&
+  return (typeof activeBatch==="undefined"||!activeBatch)&&!S.paused&&!S.dead&&!S.rolling&&S.realm<TOP&&S.qi<need()&&!pendingEncounter()&&
     !gardenOpen&&!journalOpen&&$("cf").hidden&&!fxBusy&&!bagOpen&&!tribuOn;
 }
 function startAuto(){
@@ -358,6 +365,7 @@ function render(){
         button.onclick=()=>{
           if(S.ee?.pending!==eeEv.id)return;
           const result=EventEngine.choose(S,choice.id);
+          if(result.ok&&result.summary)announceActivity(result.summary);
           if(result.ok&&!S.dead&&age()>=S.life)die();
           render();save();startAuto();
         };
@@ -381,7 +389,8 @@ function render(){
   $("talentStats").hidden=!S.rolled;
   $("rElements").textContent=elements?.replace(/\)$/,"")||"—";
   $("rTal").textContent=S.tname;
-  $("rRate").textContent="×"+fmtDecimal(S.mult);
+  const daoFactor=Math.min(10,1+.05*S.legacy);
+  $("rRate").textContent=S.legacy?"×"+fmtDecimal(S.mult*daoFactor)+" ("+fmtDecimal(S.mult)+" tư chất × "+fmtDecimal(daoFactor)+" đạo duyên)":"×"+fmtDecimal(S.mult);
   $("rMult").textContent=S.rolled?[NOTE[S.tname],S.tl?"Kết Đan không có bình cảnh.":""].filter(Boolean).join(" "):"Mỗi kiếp chỉ được thức tỉnh linh căn và thể chất một lần.";
   $("rAuto").textContent=S.rolled?"Đã thức tỉnh":"Thức tỉnh linh căn";
   $("rAuto").disabled=S.rolled;
@@ -471,7 +480,10 @@ function render(){
     const cost=alchCost(type);
     $(id).disabled=dead||S.herb<cost;
     $(id+"Meta").textContent=cost+" linh thảo";
-    $(id).title=purpose;
+    const missing=Math.max(0,cost-S.herb);
+    const pillName=type==='bd'?BDAN[S.realm]:DAN[type].n;
+    $(id).setAttribute('aria-label','Luyện '+pillName+' · '+purpose+' · '+(missing?'Thiếu '+missing+' linh thảo':cost+' linh thảo'));
+    $(id).title=missing?'Thiếu '+missing+' linh thảo':purpose;
   }
   const recipeHint=$("recipeHint");
   const missingBreakthrough=S.realm<TOP?bdHerbs()-S.herb:0;
@@ -481,8 +493,8 @@ function render(){
   recipeHint.hidden=dead||!recipeHint.textContent;
   $("plantTime").textContent=PLANT_YIELD+" gốc · "+fmtT(plantT());
   $("plantBatchTime").textContent=fmtT(5*plantT())+" · "+5*PLANT_YIELD+" gốc";
-  $("nurtureHerb").textContent=plantHerbName();
-  $("nurtureYield").textContent="Thu "+PLANT_YIELD+" gốc · "+fmtNum(herbAge())+" năm tuổi";
+  $("nurtureHerb").textContent="Linh thảo chung · Hạ phẩm";
+  $("nurtureYield").textContent="Thu "+PLANT_YIELD+" gốc · nguyên liệu luyện đan";
   $("bHealS").disabled=dead||!S.hurt||S.stone<2;
   $("bBag").disabled=S.rolling||S.dead;
   
@@ -532,14 +544,16 @@ function render(){
   $("bStudy").hidden=!seeking||!EventEngine.isEnabled();
   $("bStudy").disabled=!(S.ee?.items?.scrollFragment>0);
   const warnings=[];
-  if(trialActive&&S.fails)warnings.push("Đã thất bại "+S.fails+"/3 lần.");
-  if(trialActive&&fatalRisk())warnings.push("Nếu thất bại, nguy cơ tử vong vì tâm ma: "+fmtDecimal(fatalRisk()*100)+"%.");
-  if(trialActive&&S.fails>=2)warnings.push("Thất bại lần nữa sẽ tử vong.");
+  if(trialActive&&S.fails)warnings.push("Thất bại ở cảnh giới này: "+S.fails+"/3. Lần thứ ba sẽ tọa hóa.");
+  if(trialActive&&S.demon)warnings.push("Tâm ma: "+S.demon+" tầng. Bế quan 10 năm mỗi tầng để hóa giải; số lần thất bại vẫn được ghi nhận.");
+  if(trialActive&&(S.fails||0)<2&&fatalRisk())warnings.push("Nếu thất bại, nguy cơ tử vong vì tâm ma: "+fmtDecimal(fatalRisk()*100)+"%.");
+
   hint.hidden=!warnings.length;
   hint.textContent=warnings.join(" ");
   document.querySelector(".col-right").classList.toggle("ascended",ascended);
   document.querySelector(".profile").classList.toggle("ascended-profile",ascended);
   $("healCost").textContent=!S.hurt?"Không có thương thế":S.stone<2?"Thiếu "+(2-S.stone)+" linh thạch":"2 linh thạch · giảm một bậc";
+  if(typeof syncBatch==="function")syncBatch();
   if(fxBusy&&$("fxres").hidden)return;
   renderJournal();
 }
@@ -572,12 +586,12 @@ $("bInsight").onclick=()=>seekInsight(false);
 $("bStudy").onclick=()=>seekInsight(true);
 $("bYear").onclick=()=>requestRetreat(retreatMonths());
 $("bYear10").onclick=()=>requestRetreat(retreatMonths()*2);
-$("bExp").onclick=()=>thamhiem();
+$("bExp").onclick=()=>thamhiem(Number($("expeditionCount").value));
 function requestPlant(count){
   const act=()=>{plant(count);render();save();startAuto()};
   const time=count*plantT();
   if(count>1&&S.m+time>=S.life*12){
-    askConfirm("Thúc "+count+" lượt mất tối đa "+fmtT(time)+" và có thể làm cạn thọ nguyên. Tiếp tục?",act,"Vẫn thúc","Hủy");
+    askConfirm("Thu hái "+count+" lượt mất tối đa "+fmtT(time)+" và có thể làm cạn thọ nguyên. Tiếp tục?",act,"Vẫn thu hái","Hủy");
   }else act();
 }
 $("bPlant").onclick=()=>requestPlant(1);
@@ -586,7 +600,10 @@ $("rAuto").onclick=toggleRoll;
 $("rGo").onclick=requestStart;
 $("fxok").onclick=fxClose;
 $("nameIn").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing&&!$("rGo").disabled)requestStart()};
-$("nameIn").oninput=render;
+$("nameIn").oninput=()=>{
+  if(S.rolling)S.name=$("nameIn").value.slice(0,20);
+  render();
+};
 $("genderMale").onchange=$("genderFemale").onchange=e=>{S.gender=e.target.value};
 $("bHealS").onclick=()=>{healStone();render();save()};
 const recipeVisuals={
@@ -596,7 +613,7 @@ const recipeVisuals={
 };
 $("trialExplore").onclick=e=>{
   e.preventDefault();
-  $("bExp").click();
+  thamhiem(1);
 };
 $("trialAlchemy").onclick=e=>{
   e.preventDefault();
@@ -608,21 +625,22 @@ function requestAlchemy(kind){
   const cost=alchCost(kind);
   if(S.dead||fxBusy||S.herb<cost||kind==="bd"&&S.realm>=TOP||!$("cf").hidden)return;
   const name=kind==="bd"?BDAN[S.realm]:DAN[kind].n;
-  const chance=Math.round(alchP(kind)*100);
+  const chance=Math.round(alchP(kind)*100),potencyBonus=LinhDuoc.ingredientBonus(S,cost)*100;
   const requested=Number($("alchemyBatch").value)||1;
   const count=Math.min(requested,Math.floor(S.herb/cost));
   const text="Mẻ đầu · "+chance+"% thành công · "+(100-chance)+"% thất bại\n"
+    +(potencyBonus>0?"Dược lực mẻ đầu: +"+fmtDecimal(potencyBonus)+" điểm % thành công (tối đa 92%). Khi thành đan: "+fmtDecimal(2+potencyBonus/2)+"% Cực phẩm.\n":"")
     +"Số mẻ: "+count+" · "+fmtNum(cost)+" linh thảo/mẻ\n"
     +"Nguyên liệu: "+fmtNum(count*cost)+" linh thảo · Hiện có "+fmtNum(S.herb)+"\n"
     +"Thời gian: "+fmtT(count*2)+" cho "+count+" mẻ, kể cả khi thất bại."
-    +(count>1?" Tỉ lệ được tính lại từng mẻ. Dừng khi gặp cơ duyên, nổ lò hoặc cạn thọ nguyên.":"")
+    +(count>1?" Tỉ lệ được tính lại từng mẻ. Tạm dừng khi gặp cơ duyên. Nổ lò hoặc cạn thọ nguyên sẽ kết thúc lô.":"")
     +(count<requested?" Chỉ đủ nguyên liệu cho "+count+" mẻ.":"")
     +(S.m+count*2>=S.life*12?" Có nguy cơ cạn thọ nguyên.":"");
   const visual=recipeVisuals[kind];
   $("cf").style.setProperty("--recipe-art",'url("'+new URL(visual.art,document.baseURI).href+'")');
   $("cf").style.setProperty("--pill-aura",visual.aura);
   $("cf").dataset.motion=reducedEffects()?'reduced':'full';
-  askConfirm(text,()=>{alchemy(kind,count);render();save()},"Khai lò","Để sau","Luyện đan — "+name);
+  askConfirm(text,()=>{alchemy(kind,requested);render();save()},"Khai lò","Để sau","Luyện đan — "+name);
 }
 $("bAlch").onclick=()=>requestAlchemy("qi");
 $("bAlchH").onclick=()=>requestAlchemy("heal");

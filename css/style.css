@@ -105,7 +105,7 @@ button.main{
   grid-column:1/-1;background:linear-gradient(180deg,var(--primary-start),var(--jade-deep));
   color:#fff;border-color:var(--jade-deep);font-weight:700;
 }
-button.main:hover:not(:disabled){filter:brightness(1.06)}
+button.main:hover:not(:disabled){background:linear-gradient(180deg,var(--primary-start),var(--jade-deep));border-color:var(--jade-deep)}
 button.seal{
   background:linear-gradient(180deg,var(--seal),#872d26);
   color:#fff;border-color:#872d26;font-weight:700;

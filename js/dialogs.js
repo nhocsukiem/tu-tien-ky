@@ -1,5 +1,5 @@
 // Keep keyboard navigation inside the uppermost visible overlay.
-const overlays=["cf","bag","journalDialog","gardenDialog","fx","tribu","ev","roll"].map($);
+const overlays=["cf","bag","journalDialog","gardenDialog","fx","tribu","ev","batchDialog","roll"].map($);
 const mainPanel=document.querySelector("main");
 const gameSettings=$("gameSettings");
 let activeOverlay=null,returnFocus=null;
@@ -40,6 +40,7 @@ document.addEventListener("keydown",e=>{
     return;
   }
   if(e.key==="Escape"){
+    if(activeOverlay===$("batchDialog"))$("batchEnd").click();
     if(activeOverlay===$("bag"))closeBag();
     if(activeOverlay===$("journalDialog"))closeJournal();
     if(activeOverlay===$("gardenDialog"))closeGarden();

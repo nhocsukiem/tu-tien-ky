@@ -1116,7 +1116,7 @@
     group:'spirit_vein',
     title:'Phát hiện linh tuyền',
     description:'Ngươi tìm thấy một mạch nước linh khí trong lòng đất, dịu dàng và tinh khiết.',
-    conditions:{realm:{min:1}},
+    conditions:[{realm:{min:1}},(s,ee)=>ee.pending==='ee_explore_spirit_vein'||LinhDuoc.springRoom(s)>0],
     cooldown:{turns:5,months:36},
     weight:2,
     choices:[

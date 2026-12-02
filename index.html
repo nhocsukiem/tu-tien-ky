@@ -29,11 +29,18 @@
 </div>
 <div id="cf" role="dialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cft" tabindex="-1" hidden><div class="card"><div id="cfTitle" hidden>Xác nhận</div><div id="cft"></div><div class="acts"><button class="seal" id="cfy">Đồng ý</button><button id="cfn">Hủy</button></div></div></div>
 <div id="fx" role="dialog" aria-modal="true" aria-label="Kết quả" tabindex="-1" hidden><div class="fxbox"><div id="fxart"></div><div id="fxcap"></div><button id="fxskip" hidden>Bỏ qua hiệu ứng</button><div id="fxres" class="story-panel" hidden><img id="fxim" alt="Kết quả"><div id="fxt"></div><div id="fxl"></div><button class="main" id="fxok">Thu nhận</button></div></div></div>
+<div id="batchDialog" role="dialog" aria-modal="true" aria-labelledby="batchTitle" tabindex="-1" hidden>
+  <section class="batch-card"><header><h2 id="batchTitle"></h2></header>
+  <div class="batch-content"><strong id="batchProgress" aria-live="polite"></strong>
+  <progress id="batchMeter" aria-label="Tiến trình"></progress>
+  <p id="batchTotals"></p><ol id="batchLog"></ol><p id="batchStatus" role="status"></p>
+  <div class="batch-controls"><button id="batchEnd">Kết thúc</button><button class="main" id="batchNext"></button></div></div></section>
+</div>
 <div id="tribu" role="dialog" aria-modal="true" aria-label="Lôi kiếp" tabindex="-1" hidden><canvas id="tcv"></canvas><div id="ttxt"></div></div>
 <div id="ev" role="dialog" aria-modal="true" aria-labelledby="evT" tabindex="-1" hidden><div class="card story-panel">
 <img id="evim" alt="" hidden>
 <div class="evh" id="evHeading">Cơ duyên ngẫu nhiên</div>
-<div class="evt" id="evT"></div>
+<small id="evBatch" hidden></small><div class="evt" id="evT"></div>
 <p id="evDesc" hidden></p>
 <div class="acts" id="evO"></div></div>
 </div>
@@ -114,7 +121,7 @@
           </select>
         </label>
         <label><input type="checkbox" id="reduceFx" aria-describedby="reduceFxHint"> Giảm hiệu ứng</label>
-        <p id="reduceFxHint">Hiện kết quả thúc thảo và luyện đan ngay, bỏ rung và chớp toàn màn hình trong lôi kiếp.</p>
+        <p id="reduceFxHint">Thu nhanh, luyện đan, bế quan và thám hiểm báo kết quả ngay. Lôi kiếp đi thẳng đến kết quả; các cơ duyên vẫn chờ bạn lựa chọn.</p>
       </div>
     </details>
     <button id="backToMenu" title="Lưu và về menu chính">Menu</button>
@@ -173,13 +180,17 @@
 <section id="explorePanel" class="field-panel activity-panel scenic-panel" aria-labelledby="exploreHeading" tabindex="-1">
   <div class="panel-heading"><h2 id="exploreHeading">Ngoại du</h2></div>
   <figure class="scenic-frame"><img src="img/tham-hiem-bi-canh.jpg" alt="" width="960" height="717" decoding="async"></figure>
-  <button id="bExp"><strong>Thám hiểm</strong><span class="action-meta">3 tháng</span></button>
+  <div class="expedition-actions">
+    <label for="expeditionCount">Số lượt</label>
+    <select id="expeditionCount"><option value="1">1 lượt</option><option value="5">×5 lượt</option><option value="10">×10 lượt</option></select>
+    <button id="bExp" aria-describedby="expeditionTime"><strong>Thám hiểm</strong><span class="action-meta" id="expeditionTime">3 tháng/lượt</span></button>
+  </div>
 </section>
 <section id="nurturePanel" class="field-panel activity-panel nurture-panel" aria-labelledby="nurtureHeading" tabindex="-1">
   <div class="panel-heading"><h2 id="nurtureHeading">Dưỡng linh</h2><button id="openGarden" aria-haspopup="dialog" aria-controls="gardenDialog">Vào Linh Điền ›</button></div>
   <div class="nurture-body">
-    <img class="gourd-art" src="img/jade/bottle.jpg" width="168" height="168" alt="" decoding="async">
-    <div class="nurture-copy"><strong>Bình Dưỡng Linh</strong><span id="nurtureHerb"></span><span class="sub" id="nurtureYield"></span></div>
+    <img class="gourd-art" src="img/jade/herb.jpg" width="168" height="168" alt="" decoding="async">
+    <div class="nurture-copy"><strong>Thu hái ven núi</strong><span id="nurtureHerb"></span><span class="sub" id="nurtureYield"></span></div>
     <div class="plant-actions"><button id="bPlant"><strong>Thu nhanh linh thảo</strong><span class="action-meta" id="plantTime"></span></button>
     <button id="bPlantBatch"><strong>Thu nhanh ×5</strong><span class="action-meta" id="plantBatchTime"></span></button></div>
   </div>
@@ -246,7 +257,7 @@
   <a href="#cultivationPanel">Tu hành</a><a href="#explorePanel">Ngoại du</a><a href="#nurturePanel">Dưỡng linh</a><a id="mobileTrial" href="#trialPanel">Đột phá</a>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
-<footer class="field-footer"><span>Tác giả: nhocsukiem · Góp ý: Trinh Dat</span><span id="verBadge" title="Linh Dược" aria-label="Phiên bản v2.2.0">v2.2.0</span></footer>
+<footer class="field-footer"><span>Tác giả: nhocsukiem · Góp ý: Trinh Dat</span><span id="verBadge" title="Linh Dược" aria-label="Phiên bản v2.2.1">v2.2.1</span></footer>
 </main>
 <script src="js/linh-duoc.js"></script>
 <script src="js/character.js"></script>

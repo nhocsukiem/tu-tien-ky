@@ -79,6 +79,14 @@ function renderBag(focusId){
       use.onclick=()=>{r.use.f();render();save();renderBag(r.id)};
       detail.append(use);
     }
+    if(Number.isInteger(r.obsoleteRealm)){
+      const discard=document.createElement('button');
+      discard.textContent='Bỏ đan hết công dụng';
+      discard.onclick=()=>askConfirm('Bỏ toàn bộ '+fmtNum(r.c)+' '+r.n+' đã quá cảnh giới? Không thể lấy lại.',()=>{
+        if(discardObsoletePills(r.obsoleteRealm,r.c)){render();save();renderBag(r.id)}
+      },'Bỏ '+fmtNum(r.c)+' viên','Giữ lại','Bỏ đan hết công dụng');
+      detail.append(discard);
+    }
     box.append(detail);
     if(r.id===focusId){detail.open=true;focus=summary}
   }

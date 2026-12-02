@@ -2,7 +2,7 @@
 
 Tu Tiên Ký là game tu tiên một người chơi trên trình duyệt. Mỗi kiếp bắt đầu với một linh căn, một thể chất và thọ nguyên hữu hạn. Bế quan có thể giúp nhân vật tiến gần tới đột phá, nhưng một năm trong động phủ cũng là một năm tuổi đời. Khi thọ nguyên sắp cạn, tìm đan dược hay chuẩn bị cho kiếp sau đều là những lựa chọn đáng cân nhắc.
 
-**Phiên bản V2.2.0 · Linh Dược** · [Lịch sử cập nhật](CHANGELOG.md)
+**Phiên bản V2.2.1 · Linh Dược** · [Lịch sử cập nhật](CHANGELOG.md)
 
 ## Bắt đầu chơi
 
@@ -15,15 +15,15 @@ Tu Tiên Ký là game tu tiên một người chơi trên trình duyệt. Mỗi 
 
 Trong **Dưỡng linh**, chọn **Vào Linh Điền**, chọn ô trống và gieo một trong hai hạt Thanh Nguyên ban đầu. Cây lớn theo số tháng nhân vật trải qua. Bạn có thể tưới để thu sớm hoặc để cây lâu năm nhằm tăng dược lực. Mở **Kho Linh Dược** để xem từng lô và **Bình Dưỡng Linh** để xem lượng dịch còn lại.
 
-[Xem công thức, kết quả kiểm thử và lộ trình](LINH-DUOC.md).
+[Thiết kế Linh Dược V2.2.0](LINH-DUOC.md) · [Thay đổi cân bằng và kết quả playtest V2.2.1](V2.2.1-PLAYTEST.md).
 
 ## Một kiếp tu hành
 
 | Hoạt động | Khi nào nên dùng |
 | --- | --- |
 | **Tu luyện và bế quan** | Tích lũy tu vi để chuẩn bị đột phá. Theo dõi cả vòng tu vi và số năm thọ nguyên còn lại trước khi bế quan dài ngày. |
-| **Thám hiểm** | Dành ba tháng ngoại du để tìm tài nguyên hoặc gặp cơ duyên. Khi sự kiện chờ lựa chọn, bạn có thể đọc kỹ chi phí, phần thưởng và rủi ro trước khi quyết định. |
-| **Dưỡng linh và luyện đan** | Dùng Bình Dưỡng Linh thúc linh thảo, rồi dùng linh thảo làm nguyên liệu luyện đan. Mở **Túi trữ vật** để xem số lượng, phẩm chất và công dụng của từng món. |
+| **Thám hiểm** | Mỗi lượt tốn ba tháng. Chọn ×1, ×5 hoặc ×10; lô dừng khi gặp cơ duyên, nguy hiểm hoặc sắp cạn thọ. Khi sự kiện chờ lựa chọn, bạn có thể đọc kỹ chi phí, phần thưởng và rủi ro trước khi quyết định. |
+| **Dưỡng linh và luyện đan** | Thu nguyên liệu chung ven núi hoặc trồng linh dược và tưới bằng bình trong Linh Điền. Mở **Túi trữ vật** để xem số lượng, phẩm chất và công dụng của từng món. |
 | **Đột phá cảnh giới** | Xem điều kiện còn thiếu và tỉ lệ thành công trong bảng **Đột phá cảnh giới**. Cân nhắc chữa thương và bày Hộ Pháp Trận trước khi thử. |
 | **Chuyển sinh** | Khi một kiếp kết thúc, đạo duyên tích lũy giúp tăng tốc độ tu luyện cho kiếp sau. |
 
@@ -37,7 +37,7 @@ Trong **Dưỡng linh**, chọn **Vào Linh Điền**, chọn ô trống và gie
 
 Game lưu tiến độ vào `localStorage` của trình duyệt. Dùng nút **Lưu** trước khi thoát. Lần sau, mở game bằng cùng trình duyệt, hồ sơ và đường dẫn để tiếp tục. Xóa dữ liệu trang có thể làm mất bản lưu.
 
-Trong **Cài đặt**, chọn **Thanh Mặc** cho nền giấy sáng hoặc **Huyền Mặc** cho nền mực tối. **Giảm hiệu ứng** hiện kết quả thúc thảo và luyện đan ngay, đồng thời bỏ rung và chớp toàn màn hình trong lôi kiếp. Nhấn Escape hoặc bấm ra ngoài để đóng Cài đặt. **Nhật ký tu hành** có bộ lọc và nút mở rộng. Trên màn hình hẹp, thanh điều hướng ở đáy trang đưa bạn tới các khu vực chính.
+Trong **Cài đặt**, chọn **Thanh Mặc** cho nền giấy sáng hoặc **Huyền Mặc** cho nền mực tối. **Giảm hiệu ứng** rút gọn thu hái, luyện đan, thám hiểm và bế quan; lôi kiếp chuyển thẳng đến kết quả. Nhấn Escape hoặc bấm ra ngoài để đóng Cài đặt. **Nhật ký tu hành** có bộ lọc và nút mở rộng. Trên màn hình hẹp, thanh điều hướng ở đáy trang đưa bạn tới các khu vực chính.
 
 Sau Phi thăng, chọn **Xem lại hành trình** để đọc tổng thời gian tu hành, số lần đột phá thất bại, đạo duyên và các kiếp đã có bản ghi. Bạn có thể chuyển thế ngay từ bảng tổng kết.
 

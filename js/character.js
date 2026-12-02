@@ -42,25 +42,40 @@ const AUTOMS=()=>S.realm<1?300:450;
 const age=()=>Math.floor(S.m/12);
 function reroll(){const r=rollTraits();S.root=r.root;S.tname=r.tname;S.mult=r.mult;S.tl=r.tl;S.rolls++}
 function hurtUp(n,state=S){state.hurt=Math.max(state.hurt||0,n);state.hm=0}
-// Tâm ma tích lũy: mỗi lần đột phá thất bại tăng S.fails (đủ 3 lần thì tọa hóa).
-// Giảm 1 lần khi bế quan tĩnh dưỡng đủ 10 năm (restTrack) hoặc uống Hồi Thương Đan lúc không bị thương.
+// Thất bại thuộc cảnh giới hiện tại; tĩnh dưỡng chỉ giải tầng tâm ma.
 function calmMind(){
-  if(!(S.fails>0))return false;
-  S.fails--;
-  say('Kinh mạch vững vàng, tâm ma tan đi, giảm 1 lần tích lũy thất bại lôi kiếp.','g','healing');
+  if(!(S.demon>0))return false;
+  S.demon--;
+  if(!S.demon)S.restM=0;
+  say('Đạo tâm ổn định, hóa giải một tầng tâm ma.','g','healing');
   return true;
 }
 function restTrack(months){
+  if(!S.demon){S.restM=0;return}
   S.restM=(S.restM||0)+months;
-  while(S.restM>=120){
-    if(S.fails>0){S.restM-=120;calmMind()}
-    else{S.restM=120;break}
+  while(S.demon&&S.restM>=120){S.restM-=120;calmMind()}
+}
+function recoverWounds(months){
+  if(!S.hurt)return;
+  S.hm=(S.hm||0)+months*(S.tname==='Tự Trị Chi Thể'?2:1);
+  while(S.hurt){
+    const threshold=S.hurt===2?60:36;
+    if(S.hm<threshold)break;
+    S.hm-=threshold;S.hurt--;
+    say(S.hurt?'Trọng thương đã giảm còn thương nhẹ.':'Thương thế đã bình phục.','g','healing');
   }
+  if(!S.hurt)S.hm=0;
+}
+function explorationLongevity(years,source){
+  const cap=15,claimed=S.explorationYears||0;
+  const grant=Math.min(years,Math.max(0,cap-claimed));
+  S.explorationYears=claimed+grant;S.life+=grant;
+  say(source+' · '+(grant?'Thọ nguyên tăng '+grant+' năm.':'Đã nhận đủ '+cap+' năm gia thọ từ kỳ ngộ thường ở cảnh giới này.'),'y','fortune');
 }
 function healPill(){
   if(S.dead||S.heal<1)return;
   if(S.hurt){S.heal--;normalizePillGrades(S);S.hurt=0;S.hm=0;say('Uống Hồi Thương Đan, thương thế đã khỏi hẳn.','g','healing');return}
-  if(S.fails>0){S.heal--;normalizePillGrades(S);say('Uống Hồi Thương Đan lúc kinh mạch không bị thương, dược lực dưỡng mạch.','g','healing');calmMind()}
+  if(S.demon>0){S.heal--;normalizePillGrades(S);say('Uống Hồi Thương Đan lúc kinh mạch không bị thương, dược lực dưỡng mạch.','g','healing');calmMind()}
 }
 function healStone(){if(S.dead||!S.hurt||S.stone<2)return;S.stone-=2;S.hurt--;S.hm=0;say('Dùng linh thạch hóa giải ám thương, thương thế giảm một bậc.','g','healing')}
 

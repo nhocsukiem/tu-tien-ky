@@ -32,12 +32,13 @@ function drawField(body,d){
   body.append(grid,details);
   for(let i=0;i<6;i++){
     const locked=i>=LinhDuoc.slots(S),a=LinhDuoc.stage(S,i);
-    const b=gardenButton('',()=>{gardenSlot=i;drawGarden();$('gardenBody').querySelector('[aria-pressed="true"]')?.focus()},locked);
-    b.className='plot';b.setAttribute('aria-pressed',String(i===gardenSlot));b.setAttribute('aria-label','Ô '+(i+1)+' · '+(a?.sp.name|| (locked?'Chưa mở':'Trống')));
+    const requirement=locked?'Mở khi đạt '+REALMS[(i-1)*2]:'';
+    const b=gardenButton('',()=>{gardenSlot=i;$('gardenMessage').textContent='';drawGarden();$('gardenBody').querySelector('[aria-pressed="true"]')?.focus()},locked);
+    b.className='plot';b.setAttribute('aria-pressed',String(i===gardenSlot));b.setAttribute('aria-label','Ô '+(i+1)+' · '+(a?.sp.name|| (locked?requirement:'Trống')));
     if(a){
       b.append(gardenArt(a.ratio<.25?'img/mysterySeed.png':a.sp.art,'growth-art'));
       b.style.setProperty('--growth',Math.min(1,.48+a.ratio*.52));b.append(gardenNode('strong',a.sp.name),gardenNode('small',a.ready?'Có thể thu hoạch':a.label+' · còn '+fmtDecimal(a.sp.months-d.plots[i].g)+' tháng'));
-    }else b.append(gardenNode('b',locked?'◇':'+'),gardenNode('strong',locked?'Chưa mở':'Ô đất trống'),gardenNode('small',locked?REALMS[(i-1)*2]:'Gieo hạt'));
+    }else b.append(gardenNode('b',locked?'◇':'+'),gardenNode('strong',locked?'Chưa mở':'Ô đất trống'),gardenNode('small',locked?requirement:'Gieo hạt'));
     grid.append(b);
   }
   const a=LinhDuoc.stage(S,gardenSlot);
@@ -55,8 +56,12 @@ function drawField(body,d){
   details.append(gardenArt(a.sp.art,'specimen'),gardenNode('h3',a.sp.name),gardenNode('small',a.sp.element+' · '+a.sp.rarity),gardenNode('p',a.sp.description),
     gardenNode('p',a.label+' · '+fmtNum(a.age)+' năm dược tính'),
     gardenNode('p',a.ready?'Thu được 1 gốc. Dược lực tối thiểu '+fmtNum(LinhDuoc.potency(b))+'. '+(a.ratio>=3?'Đã đạt niên đại tối đa.':'Có thể chờ thêm để tăng tuổi thuốc.'):'Cần thêm '+fmtDecimal(a.sp.months-d.plots[gardenSlot].g)+' tháng trong game.'));
-  const boost=Math.min(a.boost,3*a.sp.months-d.plots[gardenSlot].g);
-  const nurtureLabel=boost===0?'Đã đạt niên đại tối đa':'Dưỡng · '+a.cost+' dịch (+'+fmtDecimal(boost)+' tháng)';
+  if(a.level<3){
+    const next=[100,500,1000][a.level]*(a.sp.realm+1),months=(a.level+1)*a.sp.months-d.plots[gardenSlot].g;
+    details.append(gardenNode('p','Mốc kế tiếp: '+fmtNum(next)+' năm sau '+fmtDecimal(months)+' tháng trong game.'));
+  }else details.append(gardenNode('p','Có thể giữ cây tại đây đến khi thu hoạch trong kiếp này.'));
+  const boost=a.boost;
+  const nurtureLabel=boost===0?'Đã đạt niên đại tối đa':d.liquid<a.cost?'Thiếu '+fmtDecimal(a.cost-d.liquid)+' linh dịch để tưới':'Dưỡng · '+a.cost+' dịch (+'+fmtDecimal(boost)+' tháng)';
   details.append(gardenButton(nurtureLabel,()=>{
     if(LinhDuoc.nurture(S,gardenSlot))gardenUpdate('Linh dịch đã thấm vào rễ.',a.sp.art,'nurturing');
   },a.ratio>=3||d.liquid<a.cost),gardenButton('Thu hoạch',()=>{
@@ -78,7 +83,7 @@ function gardenStore(body,d){
     const filtered=d.lots.filter(b=>{const sp=LinhDuoc.byId.get(b.id);return (!gardenElement||sp.element===gardenElement)&&sp.name.toLocaleLowerCase('vi').includes(gardenSearch.toLocaleLowerCase('vi'))}).sort((a,b)=>value(b)-value(a));
     const appendLot=b=>{
       const sp=LinhDuoc.byId.get(b.id),row=gardenNode('details'),head=gardenNode('summary');
-      head.append(gardenArt(sp.art),gardenNode('strong',sp.name+(b.mut?' · Biến dị':'')),gardenNode('span',QN[b.q]+' · ×'+b.n));row.append(head,gardenNode('p',sp.element+' · '+sp.rarity+' · '+fmtNum(b.age)+' năm · Dược lực '+fmtNum(LinhDuoc.potency(b))+'. '+sp.description));list.append(row);
+      head.append(gardenArt(sp.art),gardenNode('strong',sp.name+(b.mut?' · Biến dị':'')),gardenNode('span',QN[b.q]+' · ×'+b.n));row.append(head,gardenNode('p',sp.element+' · '+sp.rarity+' · '+fmtNum(b.age)+' năm · Dược lực '+fmtNum(LinhDuoc.potency(b))+'. Nếu cả mẻ dùng lô này: +'+fmtDecimal(100*LinhDuoc.lotBonus(b))+' điểm % thành công (tối đa 92%) và '+fmtDecimal(2+50*LinhDuoc.lotBonus(b))+'% Cực phẩm khi thành đan. '+sp.description));list.append(row);
     };
     let shown=0;
     const more=gardenButton('',()=>appendPage());
@@ -102,7 +107,7 @@ function gardenStore(body,d){
 }
 function drawGarden(){
   const d=LinhDuoc.sync(S),body=$('gardenBody'),tabs=$('gardenTabs');body.replaceChildren();tabs.replaceChildren();
-  gardenTabs.forEach((name,i)=>{const b=gardenButton(name,()=>{gardenTab=i;drawGarden();tabs.children[i].focus()});b.setAttribute('aria-pressed',String(i===gardenTab));tabs.append(b)});
+  gardenTabs.forEach((name,i)=>{const b=gardenButton(name,()=>{gardenTab=i;$('gardenMessage').textContent='';body.scrollTop=0;drawGarden();tabs.children[i].focus()});b.setAttribute('aria-pressed',String(i===gardenTab));tabs.append(b)});
   $('gardenTitle').textContent=gardenTabs[gardenTab];body.className=gardenTab===0?'garden-field':'';
   $('gardenStatus').textContent='Ô trồng '+d.plots.filter(Boolean).length+'/'+LinhDuoc.slots(S)+' · Linh dịch '+fmtDecimal(d.liquid)+'/'+LinhDuoc.capacity(S);
   if(gardenTab===0)drawField(body,d);
@@ -111,9 +116,10 @@ function drawGarden(){
     for(const k of Object.keys(d.seeds)){const sp=LinhDuoc.seedSpecies(k),row=gardenNode('article',undefined,'seed-row');
       row.append(gardenArt(sp.art),gardenNode('strong',seedLabel(k)+' ×'+d.seeds[k]),gardenNode('small',sp.element+' · '+sp.rarity+' · '+REALMS[sp.realm]));
       const i=d.plots.slice(0,LinhDuoc.slots(S)).indexOf(null);
-      row.append(gardenButton('Gieo hạt',()=>{if(LinhDuoc.sow(S,i,k)){gardenSlot=i;gardenTab=0;gardenUpdate('Đã gieo '+seedLabel(k)+'.')}},i<0||sp.realm>S.realm));body.append(row);
+      row.append(gardenButton(i<0?'Các ô đang có cây':sp.realm>S.realm?'Cần đạt '+REALMS[sp.realm]:'Gieo hạt',()=>{if(LinhDuoc.sow(S,i,k)){gardenSlot=i;gardenTab=0;gardenUpdate('Đã gieo '+seedLabel(k)+'.')}},i<0||sp.realm>S.realm));body.append(row);
     }
     if(!body.children.length)body.append(gardenNode('p','Chưa có hạt giống. Hãy thám hiểm hoặc tìm thương nhân.'));
+    if(S.ee?.items?.mysterySeed)body.append(gardenNode('p','Hạt giống bí ẩn nằm trong Túi trữ vật. Có thể gieo khi gặp cơ duyên của hạt.'));
   }
   if(gardenTab===3){
     const panel=gardenNode('section',undefined,'bottle-view'),meter=gardenNode('progress');meter.max=LinhDuoc.capacity(S);meter.value=d.liquid;meter.setAttribute('aria-label','Linh dịch hiện có');
@@ -122,7 +128,8 @@ function drawGarden(){
 }
 function closeGarden(){gardenOpen=false;$('gardenDialog').hidden=true;startAuto()}
 $('openGarden').onclick=()=>{
-  if(S.dead||S.rolling||fxBusy||pendingEncounter())return;
+  if(pendingEncounter()){announceActivity('Hãy giải quyết cơ duyên đang chờ trước khi vào Linh Điền.');return}
+  if(S.dead||S.rolling||fxBusy)return;
   stopAuto();gardenOpen=true;gardenSlot=0;gardenTab=0;gardenSearch='';gardenElement='';
   $('gardenMessage').textContent='';$('gardenDialog').hidden=false;drawGarden();
 };

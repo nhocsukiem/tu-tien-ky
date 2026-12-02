@@ -639,6 +639,9 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 
 .plant-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-self:stretch;gap:6px}
 .nurture-body .plant-actions>button{grid-column:auto;min-width:0;padding-inline:7px}
+.nurture-body #bPlant{background-image:none;padding-inline:7px}
+.nurture-body .plant-actions strong{overflow-wrap:normal;word-break:normal}
+@media(min-width:601px){.nurture-body{grid-template-columns:auto minmax(0,1fr) minmax(205px,1.45fr)}}
 .batch-label{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px}
 .batch-label select{min-height:34px;padding:3px 8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit}
 .field-link{display:inline-flex;align-items:center;width:max-content;max-width:100%;min-height:32px;color:var(--field-accent);text-underline-offset:3px;font-size:13px}
@@ -692,3 +695,24 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .journal-reader h2{margin:0;color:var(--field-heading)}
 #closeJournal{width:auto;min-height:44px}
 #readerLog{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--journal-scroll) var(--panel)}
+
+/* Ngoại du: giữ bộ chọn số lượt và thao tác bắt đầu trong cùng một nhóm. */
+.expedition-actions{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;gap:3px 5px;min-width:0}
+.expedition-actions label{font-size:.8rem}
+.expedition-actions select{min-width:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;font:inherit}
+.expedition-actions button{grid-column:1/-1;width:100%}
+/* Adapt the illustrated action to the width of its panel in either desktop column. */
+.cultivation-actions{container-type:inline-size}
+.cultivation-actions #bCult :is(strong,.action-meta){white-space:nowrap}
+@container (max-width:480px){
+  .cultivation-actions #bCult{grid-template-columns:1fr;justify-items:center;padding-inline:4px}
+  .cultivation-actions #bCult::before{grid-row:auto;width:30px;height:30px}
+}
+#batchDialog:not([hidden]){position:fixed;inset:0;z-index:28;display:grid;place-items:center;padding:12px;background:#04100dd9}
+.batch-card{width:min(100%,600px);max-height:90dvh;overflow:auto;background:var(--panel);border:1px solid var(--gold);border-radius:12px;color:var(--ink)}
+.batch-card header{padding:24px 18px;background:linear-gradient(90deg,#06251ff5,#09241c66),url('../img/tham-hiem-bi-canh.jpg') center/cover}
+#batchDialog[data-activity=alchemy] header{background-image:linear-gradient(90deg,#192820ee,#27221470),url('../img/alchemy-embers.webp')}
+.batch-card h2{margin:0;color:#ffe5a8}.batch-content{padding:14px 18px}
+.batch-content progress{display:block;width:100%;accent-color:var(--jade);margin:6px 0}
+#batchLog{max-height:31dvh;overflow:auto;padding-inline-start:2.3em}#batchLog li{padding:6px;border-bottom:1px solid var(--line)}
+.batch-controls{display:flex;gap:8px}.batch-controls button{flex:1}.batch-controls [hidden]{display:none}

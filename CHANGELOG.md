@@ -1,5 +1,12 @@
 # Lịch sử cập nhật Tu Tiên Ký
 
+## V2.2.1 · Phản hồi playtest Linh Dược
+
+- Thu nhanh cung cấp nguyên liệu chung Hạ phẩm; dược lực của lô trồng góp vào xác suất thành công và phẩm đan.
+- Thêm thám hiểm ×5/×10, dừng trước lựa chọn cơ duyên; mở rộng chế độ giảm hiệu ứng.
+- Tách thất bại đột phá khỏi tâm ma, sửa tính thời gian hồi thương, bổ sung biên nhận bế quan, giới hạn nguồn gia thọ lặp và cho bỏ đan quá cảnh giới sau xác nhận.
+- Cải thiện tương phản, bố cục Dưỡng linh, ổn định hộp Linh Điền và hiển thị phần thưởng thực nhận.
+
 ## V2.2.0 · Linh Dược · 02/12/2026
 
 - Thêm Linh Điền với tám loài, hạt thường và hạt cổ, chăm cây bằng linh dịch và thu hoạch theo niên đại.

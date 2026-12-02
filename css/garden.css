@@ -1,6 +1,6 @@
 #openGarden{width:auto;min-height:32px;color:var(--field-heading);padding:4px 12px}
 #gardenDialog:not([hidden]){position:fixed;inset:0;z-index:28;display:grid;place-items:center;padding:12px;background:#04100dd9}
-.garden-shell{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;width:min(100%,980px);max-height:min(92dvh,710px);background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 18px 60px #0006}
+.garden-shell{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;width:min(100%,980px);height:min(92dvh,710px);background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 18px 60px #0006}
 .garden-hero{display:flex;align-items:center;justify-content:space-between;min-height:100px;padding:12px clamp(15px,3vw,30px);color:#ffeac0;background:linear-gradient(90deg,#0a2726ed,#0a27265e 65%),url('../img/linh-duoc/garden.webp') center 48%/cover;border-bottom:2px solid var(--gold)}
 .garden-hero h2{margin:2px 0;font-size:clamp(24px,3vw,36px);color:inherit}
 .garden-hero button{width:auto;background:#102e29;color:#ffeac0;border-color:#ab8747}
@@ -33,7 +33,6 @@
 @keyframes garden-rise{from{transform:translateY(9px) scale(.62);opacity:.3}to{transform:none;opacity:1}}
 @media(max-width:650px){#gardenDialog:not([hidden]){padding:5px}.garden-shell{height:min(94dvh,820px)}.garden-field{grid-template-columns:1fr}.garden-hero{min-height:70px}#gardenTabs{gap:4px;padding:6px}#gardenTabs button{flex:1;min-height:44px;padding:3px;font-size:13px}.plot{min-height:95px}.plot img{height:48px}.garden-shell footer{font-size:12px}.garden-detail button,.seed-row button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.garden-animation img{animation:none}}
-@media(max-width:650px){.garden-shell{height:auto;max-height:94dvh}}
 .garden-animation.nurturing::before{content:"";position:absolute;top:20%;left:50%;width:8px;height:13px;background:#72ddda;border-radius:65% 35% 65% 35%;pointer-events:none;animation:garden-drop .7s ease-in both}
 @keyframes garden-drop{from{opacity:0;transform:translate(14px,-12px)}40%{opacity:1}to{opacity:0;transform:translate(0,28px)}}
 @media(prefers-reduced-motion:reduce){.garden-animation.nurturing::before{animation:none;display:none}}
