@@ -1,5 +1,13 @@
 # Lịch sử cập nhật Tu Tiên Ký
 
+## V2.2.0 · Linh Dược · 02/12/2026
+
+- Thêm Linh Điền với tám loài, hạt thường và hạt cổ, chăm cây bằng linh dịch và thu hoạch theo niên đại.
+- Kho ghi nhận phẩm chất, biến dị và dược lực theo lô. Bản lưu cũ giữ số lượng và tổng điểm phẩm chất.
+- Tích hợp hạt và linh dịch vào các cơ duyên sẵn có. Tám ảnh WebP trong suốt dùng chung ở ruộng, kho và danh sách hạt.
+
+- Bảo vệ bản lưu chưa đọc được, tính phẩm chất nguyên liệu theo mẻ, sửa đường nhận hạt cổ Băng Tâm và chia kho lớn thành từng lượt 24 lô.
+
 ## V2.1.2 · Dưỡng linh và luyện đan
 
 - Hai cảnh 2.5D dài bốn giây dùng bốn lớp WebP trong suốt nguyên bản tạo bằng ImageGen. Bình ngọc, linh thảo, thân lò và nắp lò chuyển động độc lập trên nền phong cảnh có sẵn.

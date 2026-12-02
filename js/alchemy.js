@@ -63,7 +63,8 @@ function recordPillGrade(s,id,grade,count){
   grades[grade]=(grades[grade]||0)+count;
 }
 // Đan đột phá (k='bd') là đan cấp cao nhất của cảnh giới nên khó nhất: độ khó tăng gấp đôi theo cảnh giới.
-function alchP(k){const G=k==='bd'?2+2*S.realm:DAN[k].g;return Math.max(.15,Math.min(.92,.45+.05*S.alch+.06*(avgQ()-1)-.04*(G-1)-.02*S.realm))}
+function ingredientGrade(k){return LinhDuoc.ingredientQuality(S,alchCost(k))??avgQ()}
+function alchP(k,grade=ingredientGrade(k)){const G=k==='bd'?2+2*S.realm:DAN[k].g;return Math.max(.15,Math.min(.92,.45+.05*S.alch+.06*(grade-1)-.04*(G-1)-.02*S.realm))}
 
 // ---------- hình vẽ từng giai đoạn ----------
 
@@ -112,8 +113,8 @@ function plant(count=1){
 // ---------- luyện đan ----------
 function alchemyOnce(kind){
   const H=alchCost(kind);
-  const D=kind==='bd'?{n:BDAN[S.realm],g:2+2*S.realm,rank:'Đan đột phá'}:DAN[kind],p=alchP(kind),aq=avgQ();
-  S.hqs=Math.max(0,Math.round((S.hqs||0)-H*aq));S.herb-=H;
+  const D=kind==='bd'?{n:BDAN[S.realm],g:2+2*S.realm,rank:'Đan đột phá'}:DAN[kind],aq=ingredientGrade(kind),p=alchP(kind,aq);
+  if(!LinhDuoc.consume(S,H))throw Error("Thiếu linh thảo");
   const ok=Math.random()<p,use='Tiêu hao: '+H+' linh thảo (phẩm chất trung bình: '+QN[Math.round(aq)]+')',rate='Tỉ lệ thành công: '+Math.round(p*100)+'%';
   let res,produced=0;
   if(ok){

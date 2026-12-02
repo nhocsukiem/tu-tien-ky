@@ -1,6 +1,6 @@
-﻿// ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
+// ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
 const KEY="tutien_save_v2";
-const APP_VERSION="v2.1.2";
+const APP_VERSION="v2.2.0";
 let S,auto=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -19,10 +19,12 @@ function sane(o){
   return ['name','tname','dmsg'].every(k=>!(k in o)||typeof o[k]==='string')&&
     ['rolling','rolled','paused','dead','tl'].every(k=>!(k in o)||typeof o[k]==='boolean');
 }
+let unreadableSlot=false;
 function load(){
+  unreadableSlot=false;
   try{
     const v=localStorage.getItem(KEY);if(!v)return null;
-    const o=JSON.parse(v);if(!sane(o))return null;
+    const o=JSON.parse(v);if(!sane(o)){unreadableSlot=true;return null}
     const s={...newLife(o.legacy||0,o.gen||1),...o};
     if(s.gender!=="male"&&s.gender!=="female")s.gender=null;
     const oldIntro=s.name+" là thiếu niên 16 tuổi, sinh ra với ";
@@ -45,17 +47,18 @@ function load(){
       life&&Number.isInteger(life.gen)&&life.gen>0&&life.gen<s.gen&&Number.isInteger(life.realm)&&
       life.realm>=0&&life.realm<=TOP&&Number.isFinite(life.age)&&life.age>=0&&typeof life.ending==='string').slice(-30):[];
     s.ascensionReviewed=s.realm===TOP&&s.ascensionReviewed===true;
+    LinhDuoc.restore(s);
     normalizePillGrades(s);
     if(s.realm<TOP)s.qi=Math.min(s.qi,24*Math.pow(3,s.realm)*NEEDT[s.realm]);
     if(s.ev!=null&&!(Number.isInteger(s.ev)&&s.ev>=0&&s.ev<EV.length))s.ev=null;
     if(typeof EventEngine!=='undefined')EventEngine.restoreState(s);
     return s;
-  }catch(e){return null}
+  }catch(e){unreadableSlot=true;return null}
 }
 // While previewing a new character, the existing journey owns the save slot.
 let previewingNewLife=false;
 function save(){
-  if(previewingNewLife)return false;
+  if(previewingNewLife||unreadableSlot)return false;
   try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}
 }
 function say(t,c,source){
@@ -64,6 +67,7 @@ function say(t,c,source){
   $("journalAnnouncement").textContent=t;
 }
 function advance(months, idle=false){
+  LinhDuoc.sync(S);
   S.m+=months;
   if(typeof EventEngine!=='undefined')EventEngine.pruneStatuses(S);
   if(S.hurt>0){
@@ -244,7 +248,7 @@ function stopAuto(){if(auto){clearInterval(auto);auto=null}}
 function pendingEncounter(){return S.ev!=null||EventEngine.isEnabled()&&EventEngine.hasPending(S)}
 function canAuto(){
   return !S.paused&&!S.dead&&!S.rolling&&S.realm<TOP&&S.qi<need()&&!pendingEncounter()&&
-    !journalOpen&&$("cf").hidden&&!fxBusy&&!bagOpen&&!tribuOn;
+    !gardenOpen&&!journalOpen&&$("cf").hidden&&!fxBusy&&!bagOpen&&!tribuOn;
 }
 function startAuto(){
   if(auto||!canAuto())return;
@@ -279,6 +283,7 @@ function showRequirement(id,text,ready){
   item.dataset.state=ready?"ready":"missing";
 }
 function render(){
+  LinhDuoc.sync(S);
   const dead=S.dead,max=S.realm<TOP?need():1;
   let eeEv=(typeof EventEngine!=='undefined'&&EventEngine.isEnabled()&&EventEngine.hasPending(S))?EventEngine.get(S.ee.pending):null;
   if(eeEv&&!EventEngine.isEventEligible(eeEv,S,S.ee.pendingActivity||undefined)){
@@ -474,7 +479,7 @@ function render(){
     :S.herb<3?"Cần thêm "+(3-S.herb)+" linh thảo để luyện đan."
     :missingBreakthrough>0?"Thiếu "+missingBreakthrough+" linh thảo để luyện đan đột phá.":"";
   recipeHint.hidden=dead||!recipeHint.textContent;
-  $("plantTime").textContent=fmtT(plantT());
+  $("plantTime").textContent=PLANT_YIELD+" gốc · "+fmtT(plantT());
   $("plantBatchTime").textContent=fmtT(5*plantT())+" · "+5*PLANT_YIELD+" gốc";
   $("nurtureHerb").textContent=plantHerbName();
   $("nurtureYield").textContent="Thu "+PLANT_YIELD+" gốc · "+fmtNum(herbAge())+" năm tuổi";
@@ -636,6 +641,7 @@ function showMenu(){
   slot.disabled=!playable;
   if(playable)$("savedPortrait").src=saved.gender==="male"?"img/dao-si.jpg":saved.gender==="female"?"img/nu-dao-si.jpg":"img/mountain-retreat.webp";
   $("saveInfo").textContent=playable?[saved.name,REALMS[saved.realm],"Kiếp "+saved.gen].join(" · "):"Chưa có lưu game";
+  $("emptySlotText").textContent=unreadableSlot?"Bản lưu hiện có chưa thể đọc bằng phiên bản này.":"Chưa có lưu game";
   previewingNewLife=!!playable;
   S=saved&&(saved.rolling||saved.dead)?saved:newLife(0,1);
   $("nameIn").value=S.name||"";
@@ -645,8 +651,9 @@ function showMenu(){
 function requestStart(){
   if(!S.rolling||$("rGo").disabled||!$("cf").hidden)return;
   const saved=previewingNewLife&&load();
-  const begin=()=>{previewingNewLife=false;startLife()};
+  const begin=()=>{unreadableSlot=false;previewingNewLife=false;startLife()};
   if(saved)askConfirm("Thay thế bản lưu của "+saved.name+" để bắt đầu từ kiếp 1?",begin,"Thay thế","Hủy");
+  else if(unreadableSlot)askConfirm("Bản lưu hiện có chưa thể đọc. Thay thế bản lưu này để bắt đầu từ kiếp 1?",begin,"Thay thế","Hủy");
   else begin();
 }
 $("continueGame").onclick=()=>{
@@ -667,7 +674,7 @@ $("backToMenu").onclick=()=>{
   showMenu();
 };
 $("saveNow").onclick=()=>{$("saveStatus").textContent=save()?"Đã lưu":"Chưa thể lưu"};
-let journalOpen=false;
+let gardenOpen=false,journalOpen=false;
 let readerFilter,readerOffset=0,inlineOffset=0;
 function syncReader(){
   const host=$("readerFilters");

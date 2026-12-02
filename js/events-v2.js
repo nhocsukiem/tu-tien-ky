@@ -809,9 +809,9 @@
     choices:[
       {
         id:'enter',
-        label:'Vào hang khám phá',
+        label:'Vào hang tìm hạt cổ và linh thạch',
         chance:0.5,
-        success:{effects:{stone:+2,qiScale:5,log:'Trong hang có một mạch linh thạch nhỏ, ngươi thu được 2 linh thạch.',logColor:'g'}},
+        success:{effects:{gardenReward:'ancient',stone:+2,qiScale:5,log:'Trong hang có một mạch linh thạch nhỏ, ngươi thu được 2 linh thạch.',logColor:'g'}},
         failure:{effects:{months:2,log:'Hang động rỗng rãng, ngươi chỉ bỏ lỡ thời gian.'}}
       },
       {
@@ -930,9 +930,9 @@
       ,
       {
         id:'buy_herb',
-        label:'Mua 2 gốc linh thảo (2 linh thạch)',
+        label:'Mua 2 linh thảo và một hạt giống (2 linh thạch)',
         conditions:{items:{stone:2}},
-        effects:{stone:-2,herb:2,log:'Ngươi mua được 2 gốc linh thảo.',logColor:'g'}}
+        effects:{gardenReward:'seed',stone:-2,herb:2,log:'Ngươi mua được 2 gốc linh thảo.',logColor:'g'}}
       ,
       {
         id:'just_look',
@@ -1122,8 +1122,8 @@
     choices:[
       {
         id:'absorb_vein',
-        label:'Hấp thụ từ linh tuyền',
-        effects:{months:2,qiScale:10,log:'Ngươi ngồi tĩnh tâm bên linh tuyền, tu vi tăng rõ rệt.',logColor:'g'}}
+        label:'Hấp thụ từ linh tuyền · thu tối đa 12 linh dịch',
+        effects:{gardenReward:'spring',months:2,qiScale:10,log:'Ngươi ngồi tĩnh tâm bên linh tuyền, tu vi tăng rõ rệt.',logColor:'g'}}
       ,
       {
         id:'mark_vein',
@@ -1446,7 +1446,7 @@
       {
         id:'harvest_seeds',
         label:'Thu hoạch một gốc, giữ hạt lại trong vườn',
-        effects:{herb:+1,log:'Ngươi thu hoạch được 1 gốc linh thảo, còn hạt để lại trong vườn.',logColor:'g'}}
+        effects:{gardenReward:'seed',herb:+1,log:'Ngươi thu hoạch được 1 gốc linh thảo, còn hạt để lại trong vườn.',logColor:'g'}}
       ,
       {
         id:'sell_seeds',

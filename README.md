@@ -2,7 +2,7 @@
 
 Tu Tiên Ký là game tu tiên một người chơi trên trình duyệt. Mỗi kiếp bắt đầu với một linh căn, một thể chất và thọ nguyên hữu hạn. Bế quan có thể giúp nhân vật tiến gần tới đột phá, nhưng một năm trong động phủ cũng là một năm tuổi đời. Khi thọ nguyên sắp cạn, tìm đan dược hay chuẩn bị cho kiếp sau đều là những lựa chọn đáng cân nhắc.
 
-**Phiên bản v2.1.1 · Thanh Mặc & Huyền Mặc UI Update** · [Lịch sử cập nhật](CHANGELOG.md)
+**Phiên bản V2.2.0 · Linh Dược** · [Lịch sử cập nhật](CHANGELOG.md)
 
 ## Bắt đầu chơi
 
@@ -10,6 +10,12 @@ Tu Tiên Ký là game tu tiên một người chơi trên trình duyệt. Mỗi 
 2. Mở `index.html` bằng trình duyệt. Game chạy trực tiếp, không cần cài gói phụ thuộc hay khởi động máy chủ.
 3. Nhập danh xưng, chọn chân dung nếu muốn, rồi nhấn **Thức tỉnh linh căn**. Xem linh căn, thể chất và tốc độ tu luyện trước khi chọn **Bắt đầu tu tiên**.
 4. Nếu đã có nhân vật, chọn **Tiếp tục** trên thẻ bản lưu để trở về kiếp đang chơi. Bắt đầu nhân vật mới sẽ yêu cầu xác nhận trước khi thay bản lưu hiện tại.
+
+## Linh Điền
+
+Trong **Dưỡng linh**, chọn **Vào Linh Điền**, chọn ô trống và gieo một trong hai hạt Thanh Nguyên ban đầu. Cây lớn theo số tháng nhân vật trải qua. Bạn có thể tưới để thu sớm hoặc để cây lâu năm nhằm tăng dược lực. Mở **Kho Linh Dược** để xem từng lô và **Bình Dưỡng Linh** để xem lượng dịch còn lại.
+
+[Xem công thức, kết quả kiểm thử và lộ trình](LINH-DUOC.md).
 
 ## Một kiếp tu hành
 
@@ -25,7 +31,7 @@ Tu Tiên Ký là game tu tiên một người chơi trên trình duyệt. Mỗi 
 
 **Tạm dừng tự tu luyện** và **Chờ đột phá** dừng đồng hồ tự động. Những hành động bạn chủ động chọn vẫn tốn thời gian. Khi tu vi viên mãn, dùng liên kết **Xem điều kiện đột phá** để kiểm tra pháp trận, đan và ngộ đạo.
 
-**Thúc ×5** chạy tối đa năm lượt. Trong **Luyện đan**, chọn số mẻ rồi chọn công thức để xem nguyên liệu và thời gian tối đa trước khi khai lò. Mỗi mẻ dùng tỉ lệ hiện hành. Lô dừng khi gặp cơ duyên, cạn thọ nguyên hoặc nổ lò. Phẩm chất linh thảo trong Hành trang là phẩm trung bình của kho.
+**Thu nhanh linh thảo** cho nguyên liệu chung và tiêu thời gian trong game. **Thu nhanh ×5** chạy tối đa năm lượt. Trong **Linh Điền**, tưới bằng linh dịch và thu hoạch theo từng loài. Trong **Luyện đan**, chọn số mẻ rồi chọn công thức để xem nguyên liệu và thời gian tối đa trước khi khai lò. Mỗi mẻ dùng tỉ lệ hiện hành. Lô dừng khi gặp cơ duyên, cạn thọ nguyên hoặc nổ lò. Phẩm chất linh thảo trong Hành trang là phẩm trung bình của kho.
 
 ## Lưu tiến độ và giao diện
 

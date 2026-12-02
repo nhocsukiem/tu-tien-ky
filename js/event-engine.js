@@ -269,6 +269,7 @@
     return typeof v==='function'||listOf(validCondition)(v)||fields(conditionFields)(v);
   }
   const effectFields={
+    gardenReward:v=>['seed','ancient','spring','wild'].includes(v),
     timedStatus:v=>statusDefs.has(v),removeTimedStatus:v=>statusDefs.has(v),
     eventItems:inventoryChanges,flags:flagChanges,
     stone:Number.isInteger,stoneCost:isCount,herb:Number.isInteger,pill:Number.isInteger,heal:Number.isInteger,
@@ -809,6 +810,10 @@
         else delete inventory[id];
       }
     }
+    if(effects.gardenReward){
+      const message=LinhDuoc.reward(s,effects.gardenReward);
+      if(typeof say==='function')say(message,'g','herb');
+    }
     if(effects.flags)Object.assign(s.ee.flags,effects.flags);
     if(effects.flags?.masterGuidance===true&&typeof needsInsight==='function'&&needsInsight(s)){
       s.insightRealm=s.realm;
@@ -820,12 +825,12 @@
     if(Number.isFinite(effects.stone)||effects.stoneCost)s.stone=stone0+(effects.stone||0)-(effects.stoneCost||0);
     if(Number.isFinite(effects.herb)&&effects.herb!==0){
       const before=s.herb||0;
-      s.herb=Math.max(0,before+effects.herb);
+      if(effects.herb>0)s.herb=before+effects.herb;
       if(effects.herb>0){
         const quality=Number.isFinite(effects.herbQuality)?effects.herbQuality:1;
         s.hqs=(s.hqs||0)+effects.herb*quality;
       }else{
-        s.hqs=before?Math.round((s.hqs||0)*s.herb/before):0;
+        LinhDuoc.consume(s,-effects.herb);
       }
     }
     if(Number.isFinite(effects.pill))s.pill=Math.max(0,(s.pill||0)+effects.pill);
@@ -851,7 +856,7 @@
     }
     if(Number.isFinite(effects.qiScale)){
       const max=getNeed(s);
-      const add=typeof kyngo==='function'?kyngo(effects.qiScale):Math.floor(max*effects.qiScale*0.0015*(1+.4*(s.realm||0)));
+      const add=typeof kyngo==='function'?kyngo(effects.qiScale,s):Math.floor(max*effects.qiScale*0.0015*(1+.4*(s.realm||0)));
       s.qi=Math.max(0,typeof TOP!=='undefined'&&s.realm>=TOP?(s.qi||0)+add:Math.min(max,(s.qi||0)+add));
     }
 
@@ -869,7 +874,7 @@
     }
 
     if(Number.isFinite(effects.hurt)&&effects.hurt>0){
-      if(typeof hurtUp==='function')hurtUp(effects.hurt);
+      if(typeof hurtUp==='function')hurtUp(effects.hurt,s);
       else{s.hurt=Math.max(s.hurt||0,effects.hurt);s.hm=0}
     }
     if(Number.isFinite(effects.healHurt)&&effects.healHurt>0&&(s.hurt||0)>0){
@@ -877,7 +882,7 @@
       s.hm=0;
     }
 
-    if(!effects.noBonus&&typeof stoneBonus==='function')stoneBonus(stone0);
+    if(!effects.noBonus&&typeof stoneBonus==='function')stoneBonus(stone0,s);
 
     if(typeof effects.log==='string'&&effects.log){
       if(typeof say==='function')say(effects.log,effects.logColor||'',{event:get(source),effects});

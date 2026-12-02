@@ -1,4 +1,4 @@
-﻿// ===== SỰ KIỆN =====
+// ===== SỰ KIỆN =====
 // EVENTS: sự kiện đơn giản khi bấm Thám hiểm (chỉ ra kết quả, không cho chọn).
 // EV: sự kiện cho người chơi chọn. Mỗi sự kiện có dạng:
 //   {c:()=>điều kiện (không bắt buộc), t:'nội dung', o:[ {l:'tên nút', ok:()=>điều kiện được bấm (không bắt buộc), f:()=>{kết quả}} ]}
@@ -13,7 +13,7 @@ const EVENTS=[
  ()=>{const q=grantLegacyQi(20);say("Tình cờ phát hiện một bí cảnh, thu hoạch rất lớn: tu vi tăng "+fmtQiAmount(q)+".","y")},
  ()=>{if(S.stone>0){S.stone--;say("Bị tu sĩ cướp đường, mất 1 linh thạch.","b")}else{S.m+=12;say("Bị truy sát, phải ẩn náu suốt một năm.","b")}},
  ()=>say("Đi cả tháng trời, chỉ thấy núi non trùng điệp."),
- ()=>{const n=1+rnd(2);addHerb(n,1);say("Phát hiện linh thảo mọc trên vách núi, hái được "+n+" gốc.","g")},
+ ()=>{const n=1+rnd(2);addHerb(n,1);say(LinhDuoc.reward(S,Math.random()<.5?'seed':'wild'),'g','herb');say("Phát hiện linh thảo mọc trên vách núi, hái được "+n+" gốc.","g")},
  ()=>{if(Math.random()<.75){S.stone+=3;say("Bắt gặp một tu sĩ lạc đơn, ra tay đoạt túi trữ vật: 3 linh thạch và 1 viên "+giveDan()+".","y")}else{S.qi=Math.floor(S.qi*.7);S.m+=12;say("Tưởng là con mồi, hóa ra là kẻ có chống lưng. Ngươi trốn chạy suốt một năm, mất 30% tu vi.","b")}}
 ];
 const EV=[
@@ -65,7 +65,7 @@ const EV=[
   {l:'Nhân cơ hội hấp thụ linh khí',f:()=>{const q=grantLegacyQi(40);if(Math.random()<.25){hurtUp(2);say('Linh khí quá bạo liệt, kinh mạch ngươi tổn thương dù tu vi tăng '+fmtQiAmount(q)+'.','b')}else say('Ngươi hấp thụ trọn linh khí, tu vi tăng '+fmtQiAmount(q)+'.','y')}},
   {l:'Tránh xa, chờ yên',f:()=>say('Ngươi lùi ra xa, đợi dị tượng tan đi.')}]},
  {title:'Truy đuổi bảo vật',c:()=>S.realm>=6,t:'Một tu sĩ cường đại phát hiện ngươi mang bảo vật quý và đuổi theo.',o:[
-  {l:'Dốc toàn lực chống trả (thắng 50%)',f:()=>{if(Math.random()<.5){addHerb(3,3);S.stone+=5;say('Ngươi đánh lui kẻ địch, thu được 3 linh thảo thượng phẩm và 5 linh thạch.','y')}else{S.qi=Math.floor(S.qi*.6);hurtUp(2);say('Ngươi bại trận, mất 40% tu vi và bị trọng thương.','b')}}},
+  {l:'Dốc toàn lực chống trả (thắng 50%)',f:()=>{if(Math.random()<.5){addHerb(3,3);S.stone+=5;say('Ngươi đánh lui kẻ địch, thu được 3 linh thảo cực phẩm và 5 linh thạch.','y')}else{S.qi=Math.floor(S.qi*.6);hurtUp(2);say('Ngươi bại trận, mất 40% tu vi và bị trọng thương.','b')}}},
   {l:'Bỏ chạy (thoát 70%)',f:()=>{if(Math.random()<.7)say('Ngươi thi triển độn thuật, thoát khỏi truy sát.');else{S.qi=Math.floor(S.qi*.85);hurtUp(1);say('Bị đuổi kịp, ngươi bị thương nhẹ và mất 15% tu vi.','b')}}}]},
  {title:'Hội đấu giá',t:'Phường thị mở hội đấu giá, vé vào cửa 3 linh thạch.',o:[
   {l:'Mua vé vào xem (3 linh thạch)',requirement:'3 linh thạch',ok:()=>S.stone>=3,nb:1,f:()=>{S.stone-=3;const x=Math.random();if(x<.5){S.heal++;S.pill++;say('Ngươi đấu giá thành công, mua được 1 Hồi Thương Đan và 1 Tụ Linh Đan giá hời.','g')}else if(x<.8){addHerb(2,2);say('Ngươi mua được 2 linh thảo thượng phẩm.','g')}else say('Món đồ ưng ý bị người khác mua mất, ngươi ra về tay không.')}},
@@ -77,11 +77,11 @@ const EV=[
 // Phần thưởng đan dược ngẫu nhiên: 50% Tụ Linh Đan (tăng tu vi), 50% Hồi Thương Đan (chữa thương). Trả về tên đan.
 function giveDan(){if(Math.random()<.5){S.heal++;return 'Hồi Thương Đan'}S.pill++;return 'Tụ Linh Đan'}
 // Cảnh giới càng cao, linh thạch kiếm được từ sự kiện càng nhiều: cộng thêm floor(cảnh giới/2) lần số nhận được.
-function stoneBonus(s0){const d=S.stone-s0,k=Math.floor(S.realm/2);if(d>0&&k>0){const x=d*k;S.stone+=x;say('Cơ duyên ở cảnh giới cao dày hơn: nhận thêm '+fmtNum(x)+' linh thạch.','y')}}
+function stoneBonus(s0,state=S){const d=state.stone-s0,k=Math.floor(state.realm/2);if(d>0&&k>0){const x=d*k;state.stone+=x;if(state===S)say('Cơ duyên ở cảnh giới cao dày hơn: nhận thêm '+fmtNum(x)+' linh thạch.','y')}}
 function raiseEvent(){const ok=[];EV.forEach((e,i)=>{if(!e.c||e.c())ok.push(i)});S.ev=ok[rnd(ok.length)];S.evT=nextEv();stopAuto()}
 function pick(i){const o=EV[S.ev].o[i];if(o.ok&&!o.ok())return;S.ev=null;const s0=S.stone;o.f();normalizePillGrades(S);if(!o.nb)stoneBonus(s0);if(!S.dead&&age()>=S.life)die();render();save();startAuto()}
 // Phần thưởng tu vi từ kỳ ngộ: tính theo % thanh tu vi, cảnh giới càng cao kỳ ngộ càng quan trọng.
-function kyngo(n){return Math.floor(need()*n*0.0015*(1+.4*S.realm))}
+function kyngo(n,state=S){return Math.floor(need(state)*n*0.0015*(1+.4*state.realm))}
 function grantLegacyQi(scale){
   const before=S.qi;
   S.qi=Math.min(need(),before+kyngo(scale));

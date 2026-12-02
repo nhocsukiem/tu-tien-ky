@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/effects.css">
 <link rel="stylesheet" href="css/bag.css">
 <link rel="stylesheet" href="css/field-guide.css">
+<link rel="stylesheet" href="css/garden.css">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Tu Tiên Ký.">
 <meta property="og:image" content="https://nhocsukiem.github.io/tu-tien-ky/img/bi-canh.jpg">
 <link rel="icon" href="img/bi-canh.jpg"><link rel="manifest" href="manifest.webmanifest">
@@ -72,7 +73,7 @@
 <button id="rAuto">Tự động roll</button>
 <button class="main" id="rGo">Bắt đầu tu tiên</button>
 <div id="emptySlot" class="save-slot save-slot-empty save-slot-disabled" hidden>
-  <span class="save-slot-sub">Chưa có lưu game</span>
+  <span id="emptySlotText" class="save-slot-sub">Chưa có lưu game</span>
 </div>
 </div>
 </div>
@@ -84,6 +85,14 @@
     <div id="readerFilters"></div>
     <div id="readerLog" tabindex="0" aria-label="Các ghi chép tu hành"></div>
   </section>
+</div>
+<div id="gardenDialog" role="dialog" aria-modal="true" aria-labelledby="gardenTitle" tabindex="-1" hidden>
+ <section class="garden-shell">
+  <header class="garden-hero"><div><small>Tu Tiên Ký · Linh Dược</small><h2 id="gardenTitle">Linh Điền</h2></div><button id="closeGarden" aria-label="Đóng Linh Điền">Đóng</button></header>
+  <nav id="gardenTabs" aria-label="Khu vực Linh Dược"></nav>
+  <div id="gardenBody"></div>
+  <footer><span id="gardenStatus"></span><span id="gardenMessage" role="status"></span></footer>
+ </section>
 </div>
 <main>
 <header class="masthead">
@@ -167,12 +176,12 @@
   <button id="bExp"><strong>Thám hiểm</strong><span class="action-meta">3 tháng</span></button>
 </section>
 <section id="nurturePanel" class="field-panel activity-panel nurture-panel" aria-labelledby="nurtureHeading" tabindex="-1">
-  <div class="panel-heading"><h2 id="nurtureHeading">Dưỡng linh</h2></div>
+  <div class="panel-heading"><h2 id="nurtureHeading">Dưỡng linh</h2><button id="openGarden" aria-haspopup="dialog" aria-controls="gardenDialog">Vào Linh Điền ›</button></div>
   <div class="nurture-body">
     <img class="gourd-art" src="img/jade/bottle.jpg" width="168" height="168" alt="" decoding="async">
     <div class="nurture-copy"><strong>Bình Dưỡng Linh</strong><span id="nurtureHerb"></span><span class="sub" id="nurtureYield"></span></div>
-    <div class="plant-actions"><button id="bPlant"><strong>Thúc linh thảo</strong><span class="action-meta" id="plantTime"></span></button>
-    <button id="bPlantBatch"><strong>Thúc ×5</strong><span class="action-meta" id="plantBatchTime"></span></button></div>
+    <div class="plant-actions"><button id="bPlant"><strong>Thu nhanh linh thảo</strong><span class="action-meta" id="plantTime"></span></button>
+    <button id="bPlantBatch"><strong>Thu nhanh ×5</strong><span class="action-meta" id="plantBatchTime"></span></button></div>
   </div>
 </section>
 <section id="alchemyPanel" class="field-panel activity-panel" aria-labelledby="alchemyHeading" tabindex="-1">
@@ -237,8 +246,9 @@
   <a href="#cultivationPanel">Tu hành</a><a href="#explorePanel">Ngoại du</a><a href="#nurturePanel">Dưỡng linh</a><a id="mobileTrial" href="#trialPanel">Đột phá</a>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
-<footer class="field-footer"><span>Tác giả: nhocsukiem · Góp ý: Trinh Dat</span><span id="verBadge" title="Dưỡng linh và luyện đan" aria-label="Phiên bản v2.1.2">v2.1.2</span></footer>
+<footer class="field-footer"><span>Tác giả: nhocsukiem · Góp ý: Trinh Dat</span><span id="verBadge" title="Linh Dược" aria-label="Phiên bản v2.2.0">v2.2.0</span></footer>
 </main>
+<script src="js/linh-duoc.js"></script>
 <script src="js/character.js"></script>
 <script src="js/events.js"></script>
 <script src="js/assets.js"></script>
@@ -253,6 +263,7 @@
 <script src="js/event-engine.js"></script>
 <script src="js/events-v2.js"></script>
 <script src="js/game.js"></script>
+<script src="js/garden-ui.js"></script>
 <script src="js/dialogs.js"></script>
 </body>
 </html>

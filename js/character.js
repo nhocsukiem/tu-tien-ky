@@ -41,7 +41,7 @@ const STEP=()=>S.realm<1?1:S.realm<4?12:S.realm<6?60:120;
 const AUTOMS=()=>S.realm<1?300:450;
 const age=()=>Math.floor(S.m/12);
 function reroll(){const r=rollTraits();S.root=r.root;S.tname=r.tname;S.mult=r.mult;S.tl=r.tl;S.rolls++}
-function hurtUp(n){S.hurt=Math.max(S.hurt||0,n);S.hm=0}
+function hurtUp(n,state=S){state.hurt=Math.max(state.hurt||0,n);state.hm=0}
 // Tâm ma tích lũy: mỗi lần đột phá thất bại tăng S.fails (đủ 3 lần thì tọa hóa).
 // Giảm 1 lần khi bế quan tĩnh dưỡng đủ 10 năm (restTrack) hoặc uống Hồi Thương Đan lúc không bị thương.
 function calmMind(){
