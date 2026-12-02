@@ -3,6 +3,7 @@ dev/*
 !dev/browser-qa.py
 !dev/batch221-browser.py
 !dev/responsive-v221.py
+!dev/garden-v221-browser.py
 !dev/harness.js
 !dev/eligibility.js
 dev/results/local/

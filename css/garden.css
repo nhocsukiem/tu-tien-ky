@@ -1,38 +1,146 @@
 #openGarden{width:auto;min-height:32px;color:var(--field-heading);padding:4px 12px}
-#gardenDialog:not([hidden]){position:fixed;inset:0;z-index:28;display:grid;place-items:center;padding:12px;background:#04100dd9}
-.garden-shell{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;width:min(100%,980px);height:min(92dvh,710px);background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:14px;overflow:hidden;box-shadow:0 18px 60px #0006}
-.garden-hero{display:flex;align-items:center;justify-content:space-between;min-height:100px;padding:12px clamp(15px,3vw,30px);color:#ffeac0;background:linear-gradient(90deg,#0a2726ed,#0a27265e 65%),url('../img/linh-duoc/garden.webp') center 48%/cover;border-bottom:2px solid var(--gold)}
-.garden-hero h2{margin:2px 0;font-size:clamp(24px,3vw,36px);color:inherit}
-.garden-hero button{width:auto;background:#102e29;color:#ffeac0;border-color:#ab8747}
-#gardenTabs,.garden-search{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
-#gardenTabs button,.seed-row button{width:auto;min-height:38px;padding:5px 12px}
-#gardenTabs button[aria-pressed=true],.plot[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 -2px var(--gold);background:var(--panel2)}
-#gardenBody{padding:14px;overflow:auto;overscroll-behavior:contain;min-width:0}
-.garden-field{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(210px,1fr);gap:12px;align-content:start}
-.garden-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-content:start}
-.plot{display:grid;justify-items:center;align-content:center;gap:3px;padding:7px 4px;min-height:118px;background:radial-gradient(ellipse at 50% 70%,var(--panel2),var(--panel));border:1px solid var(--line)}
-.plot b{font:normal 32px Georgia;color:var(--gold)}
-.plot:disabled{opacity:.65}
-.plot img{width:72px;height:68px;object-fit:contain;transform:scale(var(--growth,1));transform-origin:center bottom}
-.plot small,.garden-shell small,.garden-shell footer{font-size:13px}
-.garden-detail,.bottle-view{position:relative;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
-.garden-detail h3,.bottle-view h3{margin:0;color:var(--field-heading)}
-.garden-detail p,.bottle-view p{line-height:1.5;margin:7px 0}
-.garden-detail img.specimen{width:92px;height:92px;object-fit:contain;float:right}
-.garden-detail button,.garden-detail select{clear:both;display:block;width:100%;margin-top:7px}
-.garden-shell select,.garden-shell input{border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink);padding:7px;font:inherit;min-width:0}
-.garden-search{padding:0 0 10px}.garden-search input{flex:1 1 140px}
-.seed-row,.garden-list summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px;border-bottom:1px solid var(--line)}
-.seed-row img,.garden-list img{width:44px;height:44px;object-fit:contain}
-.garden-list summary{cursor:pointer}.garden-list span,.seed-row button{margin-left:auto}
-.garden-shell footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);color:var(--ink)}
-.bottle-view{display:flow-root}.bottle-view img{float:left;width:min(30%,130px);margin-right:14px}.bottle-view progress{max-width:60%;accent-color:var(--jade)}
-.garden-animation{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:var(--panel);text-align:center;padding:8px;z-index:1}
-.garden-animation img{width:82px;height:82px;object-fit:contain;animation:garden-rise 1s ease-out both}
-.garden-animation.nurturing{background:radial-gradient(ellipse at 50% 80%,var(--retreat-bg),var(--panel) 70%)}
-@keyframes garden-rise{from{transform:translateY(9px) scale(.62);opacity:.3}to{transform:none;opacity:1}}
-@media(max-width:650px){#gardenDialog:not([hidden]){padding:5px}.garden-shell{height:min(94dvh,820px)}.garden-field{grid-template-columns:1fr}.garden-hero{min-height:70px}#gardenTabs{gap:4px;padding:6px}#gardenTabs button{flex:1;min-height:44px;padding:3px;font-size:13px}.plot{min-height:95px}.plot img{height:48px}.garden-shell footer{font-size:12px}.garden-detail button,.seed-row button{min-height:44px}}
-@media(prefers-reduced-motion:reduce){.garden-animation img{animation:none}}
-.garden-animation.nurturing::before{content:"";position:absolute;top:20%;left:50%;width:8px;height:13px;background:#72ddda;border-radius:65% 35% 65% 35%;pointer-events:none;animation:garden-drop .7s ease-in both}
-@keyframes garden-drop{from{opacity:0;transform:translate(14px,-12px)}40%{opacity:1}to{opacity:0;transform:translate(0,28px)}}
-@media(prefers-reduced-motion:reduce){.garden-animation.nurturing::before{animation:none;display:none}}
+#gardenDialog:not([hidden]){
+  --garden-gutter:clamp(8px,2.4dvh,24px);
+  position:fixed;inset:0;z-index:28;display:grid;place-items:center;
+  padding:calc(var(--garden-gutter) + env(safe-area-inset-top)) 10px calc(var(--garden-gutter) + env(safe-area-inset-bottom));
+  background:#04100dd9
+}
+.garden-shell{
+  display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;
+  width:min(100%,1050px);max-height:100%;min-height:0;
+  background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:14px;
+  box-shadow:0 18px 60px #0006;overflow:hidden
+}
+.garden-hero{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:clamp(11px,2dvh,20px) clamp(14px,3vw,28px);color:#ffeac0;
+  background:linear-gradient(90deg,#0a2726fa,#0a27269e 62%,#0a272655),url('../img/linh-duoc/garden.webp') center 48%/cover;
+  border-bottom:1px solid var(--gold)
+}
+.garden-hero small{font:600 13px/1.35 var(--field-sans);color:#fae4ad}
+.garden-hero h2{margin:2px 0 0;font-size:clamp(23px,3vw,34px);line-height:1.22;color:inherit;text-shadow:0 2px 5px #051714}
+.garden-hero button{flex:none;width:auto;min-height:44px;padding:5px 14px;background:#102e29;color:#ffeac0;border-color:#ab8747}
+#gardenTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+#gardenTabs button{min-height:44px;padding:5px 8px;line-height:1.25}
+#gardenTabs button[aria-selected=true],.plot[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 -2px var(--gold);background:var(--retreat-bg);color:var(--retreat-ink)}
+.garden-shell :is(button,input,select,summary,[tabindex]):focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+#gardenBody{
+  padding:clamp(10px,2vw,18px);overflow:auto;overscroll-behavior:contain;min-width:0;min-height:0;
+  scrollbar-color:var(--journal-scroll) var(--panel);scroll-padding:8px
+}
+.garden-field{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(245px,1fr);gap:14px;align-items:start}
+.garden-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.plot{
+  display:grid;grid-template-rows:auto auto auto 1fr;justify-items:center;align-items:center;gap:4px;
+  padding:8px 6px;min-width:0;min-height:130px;line-height:1.25;
+  background:radial-gradient(ellipse at 50% 60%,var(--panel2),var(--panel));border:1px solid var(--line)
+}
+.plot-number{font-size:14px;color:var(--field-heading)}
+.plot-art{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:clamp(53px,8.5dvh,83px)}
+.plot-art::before{
+  content:"";position:absolute;z-index:-1;inset:auto 13% 4% 13%;height:25%;border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--retreat-border) 48%,var(--panel));
+  background:radial-gradient(ellipse at 50% 32%,var(--retreat-border),var(--panel2) 70%);
+  box-shadow:0 4px 8px var(--shadow)
+}
+.plot-art img{width:100%;height:100%;max-height:83px;object-fit:contain;transform:scale(var(--growth,1));transform-origin:center bottom}
+.plot-mark{color:var(--field-heading);font:600 31px/1 Georgia,serif}
+.plot-state{padding:2px 7px;border:1px solid var(--retreat-border);border-radius:20px;font:600 12px/1.3 var(--field-sans)}
+.plot-note{color:var(--mute);overflow-wrap:anywhere;align-self:start}
+.plot[data-state=locked]{opacity:1;background:var(--panel2);color:var(--mute)}
+.plot[data-state=locked] .plot-state{border-color:var(--line)}
+.plot[data-state=locked] .plot-mark{color:inherit}
+.plot[data-state=growing] .plot-state{background:var(--retreat-bg);color:var(--retreat-ink)}
+.plot[data-state=mature] .plot-state{border-color:var(--gold);color:var(--field-heading)}
+.garden-shell progress{display:block;width:100%;height:11px;accent-color:var(--jade)}
+.garden-shell .plot-progress{height:6px}
+.garden-detail,.bottle-view,.garden-empty{
+  padding:clamp(11px,2vw,20px);border:1px solid var(--line);border-radius:10px;background:var(--panel2)
+}
+.garden-shell :is(h3,h4){margin:0;color:var(--field-heading);line-height:1.25;overflow-wrap:anywhere}
+.garden-shell h3{font-size:clamp(17px,2vw,24px)}
+.garden-shell p{margin:0;line-height:1.45}
+.garden-shell small{font:500 12px/1.35 var(--field-sans)}
+.garden-detail{display:grid;gap:8px}
+.garden-shell :is(select,input){
+  min-width:0;min-height:42px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel);color:var(--ink);padding:6px 9px;font:500 14px/1.35 var(--field-sans)
+}
+.garden-shell button{touch-action:manipulation}
+.garden-detail button,.seed-row button,.garden-empty button,.garden-list>button{min-height:44px;padding:5px 8px}
+.garden-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.garden-actions button{flex-direction:column}
+.garden-actions .main{grid-column:auto}
+.garden-actions small{display:block;margin-top:2px}
+.plant-preview{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:9px;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.plant-preview img{width:70px;height:70px;object-fit:contain}
+.garden-facts{margin:0;font:500 13px/1.4 var(--field-sans)}
+.garden-facts div{display:grid;grid-template-columns:minmax(94px,1fr) minmax(0,2fr);gap:4px 10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.garden-facts div:last-child{border-bottom:0;padding-bottom:0}
+.garden-facts dt,.garden-progress-label{color:var(--mute)}
+.garden-facts dd{margin:0;overflow-wrap:anywhere}
+.plant-preview .garden-facts div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;padding-block:3px}
+.garden-search{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.garden-list,.seed-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:8px}
+.garden-lot,.seed-row{min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.garden-lot summary,.common-lot{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px;overflow-wrap:anywhere}
+.garden-lot summary{cursor:pointer;list-style:none}
+.garden-lot summary::-webkit-details-marker{display:none}
+.lot-description{display:grid;gap:2px}
+.lot-description small,.common-lot small,.seed-row small{color:var(--mute)}
+.lot-count{color:var(--field-heading);font-variant-numeric:tabular-nums}
+.garden-lot summary .lot-count::after{content:"▾";display:block;text-align:center;color:var(--mute)}
+.garden-lot[open] summary .lot-count::after{content:"▴"}
+.garden-lot img,.seed-row img{width:64px;height:64px;object-fit:contain;background:var(--panel);border-radius:6px}
+.garden-lot p{padding:8px;border-top:1px solid var(--line);font-size:14px}
+.common-lot small{grid-column:2/-1}.common-lot img{grid-row:span 2}
+.garden-empty,.garden-list>button{grid-column:1/-1}
+.garden-empty{display:grid;justify-items:center;text-align:center;gap:7px}
+.garden-empty img{width:clamp(74px,13dvh,114px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 4px 12px var(--shadow))}
+.garden-empty p{max-width:47ch;color:var(--mute)}
+.garden-empty button{width:auto;padding-inline:15px}
+.seed-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:6px 10px;align-items:center;padding:10px}
+.seed-row img{width:72px;height:72px}
+.seed-name{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.seed-name h3{font-size:17px}
+.seed-row p{font-size:14px;margin-top:4px}
+.seed-row button{grid-column:2}
+.garden-shell .garden-note{margin-top:10px;padding:7px 10px;border-inline-start:3px solid var(--gold);background:var(--panel2)}
+.bottle-view{display:grid;grid-template-columns:minmax(105px,.65fr) minmax(0,1.35fr);align-items:center;gap:clamp(10px,3vw,28px)}
+.bottle-view>img{width:100%;max-width:230px;max-height:30dvh;justify-self:center;object-fit:contain;filter:drop-shadow(0 5px 16px var(--shadow))}
+.bottle-value{font:bold clamp(29px,5vw,48px)/1.2 Georgia,serif;color:var(--field-heading);font-variant-numeric:tabular-nums}
+.bottle-view progress{
+  appearance:none;height:14px;margin:7px 0;border:1px solid var(--retreat-border);
+  border-radius:20px;overflow:hidden;background:var(--panel)
+}
+.bottle-view progress::-webkit-progress-bar{background:var(--panel)}
+.bottle-view progress::-webkit-progress-value{background:linear-gradient(90deg,#267254,#56b897)}
+.bottle-view progress::-moz-progress-bar{background:linear-gradient(90deg,#267254,#56b897)}
+.bottle-state{display:inline-block;margin-bottom:6px;padding:3px 8px;border-radius:16px;background:var(--panel);color:var(--mute);font:600 13px/1.4 var(--field-sans)}
+.bottle-view[data-state=full] .bottle-state{background:var(--retreat-bg);color:var(--retreat-ink)}
+.garden-shell footer{padding:7px 14px;border-top:1px solid var(--line);background:var(--panel2)}
+#gardenStatus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:4px;font:500 13px/1.4 var(--field-sans)}
+#gardenStatus div{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:2px 6px;padding:4px 2px}
+#gardenStatus div+div{border-inline-start:1px solid var(--line)}
+#gardenStatus dt{color:var(--mute)}
+#gardenStatus dd{margin:0;color:var(--field-heading);font-weight:700;font-variant-numeric:tabular-nums}
+.garden-shell #gardenMessage{margin:2px 0 0;text-align:center;font:500 13px/1.4 var(--field-sans);color:var(--retreat-ink)}
+#gardenMessage:empty{margin:0}
+@media(max-width:680px){
+ .garden-field,.garden-list,.seed-list{grid-template-columns:1fr}
+ .garden-field{gap:9px}
+ #gardenTabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px 8px}
+ #gardenTabs button{font-size:13px}
+ .plot{min-height:100px}
+ .garden-search{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bottle-view{grid-template-columns:1fr;text-align:center}
+ .bottle-view>img{height:clamp(96px,21dvh,160px)}
+ .bottle-view .garden-facts{text-align:left}
+ #gardenStatus div{display:grid;justify-items:center;text-align:center}
+}
+@media(max-width:355px){.garden-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:460px){
+ #gardenDialog:not([hidden]){place-items:start center;overflow:auto}
+ .garden-shell{max-height:none}
+ #gardenBody{overflow:visible}
+}

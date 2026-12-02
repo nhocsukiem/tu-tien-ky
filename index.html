@@ -102,10 +102,22 @@
 </div>
 <div id="gardenDialog" role="dialog" aria-modal="true" aria-labelledby="gardenTitle" tabindex="-1" hidden>
  <section class="garden-shell">
-  <header class="garden-hero"><div><small>Tu Tiên Ký · Linh Dược</small><h2 id="gardenTitle">Linh Điền</h2></div><button id="closeGarden" aria-label="Đóng Linh Điền">Đóng</button></header>
-  <nav id="gardenTabs" aria-label="Khu vực Linh Dược"></nav>
-  <div id="gardenBody"></div>
-  <footer><span id="gardenStatus"></span><span id="gardenMessage" role="status"></span></footer>
+  <header class="garden-hero"><div><small>Tu Tiên Ký · Linh Dược</small><h2 id="gardenTitle">Linh Điền</h2></div><button id="closeGarden" aria-label="Đóng Linh Dược">Đóng</button></header>
+  <div id="gardenTabs" role="tablist" aria-label="Khu vực Linh Dược">
+    <button id="gardenTab0" role="tab" aria-controls="gardenBody" aria-selected="true">Linh Điền</button>
+    <button id="gardenTab1" role="tab" aria-controls="gardenBody" aria-selected="false" tabindex="-1">Kho Linh Dược</button>
+    <button id="gardenTab2" role="tab" aria-controls="gardenBody" aria-selected="false" tabindex="-1">Hạt giống</button>
+    <button id="gardenTab3" role="tab" aria-controls="gardenBody" aria-selected="false" tabindex="-1">Bình Dưỡng Linh</button>
+  </div>
+  <div id="gardenBody" role="tabpanel" tabindex="0" aria-labelledby="gardenTab0"></div>
+  <footer>
+    <dl id="gardenStatus">
+      <div><dt>Ô đã gieo</dt><dd id="gardenOccupied"></dd></div>
+      <div><dt>Ô còn trống</dt><dd id="gardenAvailable"></dd></div>
+      <div><dt>Linh dịch</dt><dd id="gardenLiquid"></dd></div>
+    </dl>
+    <p id="gardenMessage" role="status"></p>
+  </footer>
  </section>
 </div>
 <main>

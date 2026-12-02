@@ -77,7 +77,7 @@ function plantOnce(){
   return PLANT_YIELD;
 }
 function plant(count=1){
-  if(count<1||S.dead||S.rolling||fxBusy||pendingEncounter())return;
+  if(count<1||S.dead||S.rolling||fxBusy||gardenOpen||activeBatch||pendingEncounter())return;
   const m0=S.m;
   let done=0;
   while(done<count&&!S.dead&&!pendingEncounter()){
@@ -87,7 +87,8 @@ function plant(count=1){
   const summary='Thu '+fmtNum(done*PLANT_YIELD)+' gốc linh thảo chung · Hạ phẩm · '+fmtT(S.m-m0)+'.';
   if(S.dead)return;
   if(reducedEffects()){announceActivity(summary);return}
-  fxCard({img:'itemHerb',glow:QC[0],title:'Thu gom dược liệu',lines:[summary,'Nguyên liệu chung dùng cho các công thức luyện đan.']});
+  fxShow('garden',['Tìm linh thảo ven núi…','Linh thảo hiện rõ giữa sương…','Thu gom dược liệu.'],
+    {img:'itemHerb',glow:QC[0],title:'Thu gom dược liệu',lines:[summary,'Nguyên liệu chung dùng cho các công thức luyện đan.']});
 }
 
 // ---------- luyện đan ----------

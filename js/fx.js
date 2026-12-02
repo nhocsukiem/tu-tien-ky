@@ -13,16 +13,21 @@ function announceActivity(message){
   toast.textContent=message;
   activityToastTimer=setTimeout(()=>{toast.textContent=''},4500);
 }
-function fxShow(ending,caps,res,pillArt){
+function fxShow(ending,caps,res,pillArt,gardenScene){
   fxBusy=true;stopAuto();
   const overlay=$('fx'),skip=$('fxskip'),stage=$('fxart');
-  overlay.hidden=false;overlay.className='';$('fxres').hidden=true;
+  overlay.hidden=false;overlay.className=gardenScene?'garden-cinematic':'';$('fxres').hidden=true;
   const garden=ending==='garden';
   const layer=name=>'<img class="cin-'+name+'" src="img/cinema/'+name+'.webp" alt="">';
   const pill=pillArt?'<span class="cin-pill"><img src="'+pillArt+'" alt=""></span>':'';
   const particles=Array.from({length:14},(_,i)=>'<i class="cin-spark" style="--a:'+i*26+'deg;--n:'+i+'"></i>').join('');
-  stage.innerHTML='<div aria-hidden="true" class="cine '+(garden?'garden':'forge')+'" data-ending="'+ending+'"><div class="cin-camera">'+
-    (garden?layer('herb')+layer('gourd')+'<i class="cin-drop"></i>':'<div class="cin-fire"></div>'+layer('furnace')+layer('lid')+layer('herb')+pill+'<i class="cin-smoke"></i>')+
+  const action=gardenScene?.action;
+  const herb=gardenScene?'<img class="cin-herb" src="'+gardenScene.art+'" alt="" style="--growth-from:'+gardenScene.from+';--growth-to:'+gardenScene.to+'">':layer('herb');
+  const gardenLayers=action==='sowing'?'<img class="cin-seed" src="img/mysterySeed.png" alt="">':
+    herb+(action==='harvesting'?'':layer('gourd')+'<i class="cin-drop"></i>');
+  stage.innerHTML='<div aria-hidden="true" class="cine '+(garden?'garden':'forge')+'" data-ending="'+ending+'"'+
+    (action?' data-action="'+action+'"':'')+'><div class="cin-camera">'+
+    (garden?gardenLayers:'<div class="cin-fire"></div>'+layer('furnace')+layer('lid')+layer('herb')+pill+'<i class="cin-smoke"></i>')+
     particles+'</div></div>';
   $('fxcap').hidden=false;$('fxcap').textContent=caps[0];
   skip.hidden=false;skip.focus();

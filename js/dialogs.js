@@ -1,10 +1,10 @@
 // Keep keyboard navigation inside the uppermost visible overlay.
-const overlays=["cf","bag","journalDialog","gardenDialog","fx","tribu","ev","batchDialog","roll"].map($);
+const overlays=["cf","bag","journalDialog","fx","gardenDialog","tribu","ev","batchDialog","roll"].map($);
 const mainPanel=document.querySelector("main");
 const gameSettings=$("gameSettings");
 let activeOverlay=null,returnFocus=null;
 function controls(panel){
-  const selector="button:enabled,input:enabled,select:enabled,summary,a[href],[tabindex='0']";
+  const selector="button:enabled:not([tabindex='-1']),input:enabled,select:enabled,summary,a[href],[tabindex='0']";
   return [...panel.querySelectorAll(selector)].filter(el=>el.getClientRects().length);
 }
 function syncDialogs(){
@@ -48,7 +48,7 @@ document.addEventListener("keydown",e=>{
     if(activeOverlay===$("cf"))$("cfn").click();
     if(activeOverlay===$("fx")){
       if(!$("fxskip").hidden)$("fxskip").click();
-      else if(!$("fxres").hidden&&(!fxOnClose||fxOnClose===reviewAscension))fxClose();
+      else if(!$("fxres").hidden&&(!fxOnClose||fxOnClose===reviewAscension||$("fx").classList.contains("garden-cinematic")))fxClose();
     }
   }
   if(e.key!=="Tab")return;

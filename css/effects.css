@@ -100,3 +100,31 @@ button:active:not(:disabled){transform:scale(.97)}
 .forge[data-ending=burst] .cin-spark{animation-delay:calc(3s + var(--n)*.01s)}
 .forge[data-ending=ash] .cin-spark{box-shadow:none;background:#908b80;animation-name:cin-ash}
 @keyframes cin-ash{from{opacity:0}25%{opacity:.8}to{opacity:0;transform:rotate(var(--a)) translateY(-22px) translateY(10px)}}
+
+/* The garden stays open below the shared cinematic, with one active dialog. */
+#fx.garden-cinematic{z-index:29}
+.garden[data-action] .cin-camera{
+  background-image:linear-gradient(0deg,#08100de8,transparent 58%,#12262144),url("../img/linh-duoc/garden.webp");
+  background-position:center 69%;background-size:cover
+}
+.cin-seed{
+  width:12%;left:44%;bottom:14%;height:auto;transform-origin:center bottom;
+  filter:drop-shadow(0 4px 4px #071712);animation:cin-sow 4s ease-in-out both
+}
+.garden[data-action=nurturing] .cin-herb{animation-name:cin-nurture}
+.garden[data-action=harvesting] .cin-herb{animation-name:cin-harvest}
+@keyframes cin-sow{
+  0%{opacity:0;transform:translate(-55%,-150%) rotate(-20deg)}
+  12%{opacity:1}
+  36%{transform:translate(0,-5%) rotate(0)}
+  56%,100%{opacity:1;transform:scale(.72)}
+}
+@keyframes cin-nurture{
+  0%,32%{transform:translateX(-50%) scale(var(--growth-from))}
+  78%,100%{transform:translateX(-50%) scale(var(--growth-to))}
+}
+@keyframes cin-harvest{
+  0%,32%{opacity:1;transform:translateX(-50%) scale(var(--growth-from))}
+  68%{opacity:1;transform:translate(-50%,-26%) scale(var(--growth-from))}
+  95%,100%{opacity:0;transform:translate(-8%,-50%) scale(.66)}
+}
