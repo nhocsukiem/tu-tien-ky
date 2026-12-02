@@ -16,7 +16,8 @@ function syncDialogs(){
     gameSettings.open=false;
     if(!top.contains(document.activeElement)||document.activeElement===top){
       const first=top===$("cf")&&top.classList.contains("intuition")?$("cfn"):controls(top)[0];
-      (first||top).focus();
+      const batchAction=top===$("batchDialog")&&($("batchNext").hidden?$("batchEnd"):$("batchNext"));
+      (batchAction||first||top).focus();
     }
   }else if(activeOverlay){
     const target=returnFocus?.getClientRects().length&&!returnFocus.disabled?returnFocus:
@@ -40,7 +41,7 @@ document.addEventListener("keydown",e=>{
     return;
   }
   if(e.key==="Escape"){
-    if(activeOverlay===$("batchDialog"))$("batchEnd").click();
+    if(activeOverlay===$("batchDialog")){e.preventDefault();if(!e.repeat)$("batchEnd").click()}
     if(activeOverlay===$("bag"))closeBag();
     if(activeOverlay===$("journalDialog"))closeJournal();
     if(activeOverlay===$("gardenDialog"))closeGarden();

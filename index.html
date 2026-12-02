@@ -31,13 +31,20 @@
 <div id="fx" role="dialog" aria-modal="true" aria-label="Kết quả" tabindex="-1" hidden><div class="fxbox"><div id="fxart"></div><div id="fxcap"></div><button id="fxskip" hidden>Bỏ qua hiệu ứng</button><div id="fxres" class="story-panel" hidden><img id="fxim" alt="Kết quả"><div id="fxt"></div><div id="fxl"></div><button class="main" id="fxok">Thu nhận</button></div></div></div>
 <div id="batchDialog" role="dialog" aria-modal="true" aria-labelledby="batchTitle" tabindex="-1" hidden>
   <section class="batch-card"><header><h2 id="batchTitle"></h2></header>
-  <div class="batch-content"><strong id="batchProgress" aria-live="polite"></strong>
+  <div class="batch-content">
+  <div class="batch-progress"><strong id="batchProgress" aria-live="polite"></strong><span id="batchPercent" aria-hidden="true"></span></div>
   <progress id="batchMeter" aria-label="Tiến trình"></progress>
-  <p id="batchTotals"></p><ol id="batchLog"></ol><p id="batchStatus" role="status"></p>
+  <div id="batchOutcomes" hidden>
+    <progress id="batchRatio" aria-label="Tỉ lệ mẻ thành công"></progress>
+    <div class="batch-outcome-cards"><div><span>Thành công</span><strong id="batchWin"></strong></div><div><span>Thất bại</span><strong id="batchLoss"></strong></div></div>
+  </div>
+  <dl id="batchTotals"></dl>
+  <ol id="batchLog" tabindex="0" aria-label="Nhật ký từng lượt hoặc mẻ"></ol>
+  <p id="batchStatus" role="status" hidden></p>
   <div class="batch-controls"><button id="batchEnd">Kết thúc</button><button class="main" id="batchNext"></button></div></div></section>
 </div>
 <div id="tribu" role="dialog" aria-modal="true" aria-label="Lôi kiếp" tabindex="-1" hidden><canvas id="tcv"></canvas><div id="ttxt"></div></div>
-<div id="ev" role="dialog" aria-modal="true" aria-labelledby="evT" tabindex="-1" hidden><div class="card story-panel">
+<div id="ev" role="dialog" aria-modal="true" aria-labelledby="evT" aria-describedby="evBatch" tabindex="-1" hidden><div class="card story-panel">
 <img id="evim" alt="" hidden>
 <div class="evh" id="evHeading">Cơ duyên ngẫu nhiên</div>
 <small id="evBatch" hidden></small><div class="evt" id="evT"></div>

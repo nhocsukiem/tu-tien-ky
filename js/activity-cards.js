@@ -39,108 +39,173 @@ function thamhiem(requested=1){
   const first=S.log[0],month=S.m;
   explore();save();
   if(S.dead){render();return}
-  const lines=[];
-  for(const entry of S.log){if(entry===first)break;lines.push(entry.t)}
-  lines.reverse();lines.unshift('Đã đi 1/1 lượt · '+fmtT(S.m-month));
+  const lines=journalSince(first).map(entry=>entry.t);
+  lines.unshift('Đã đi 1/1 lượt · '+fmtT(S.m-month));
   travelResult({img:'thamhiem',title:'Thám Hiểm Bí Cảnh',lines});
 }
 
-// Only completed actions are saved. Leaving the page abandons unspent turns.
+// Completed turns are saved individually. Reloading abandons the unspent turns.
 let activeBatch=null;
 
 function beginBatch(kind,total){
   if(activeBatch||fxBusy||S.rolling||S.dead||pendingEncounter())return;
-  const trip=kind==='explore';
+  const trip=kind==='explore',unit=trip?'lượt':'mẻ';
   stopAuto();
-  const b=activeBatch={kind,total,trip,done:0,wins:0,pills:0,spent:0,
-    month:S.m,stone:S.stone,herbs:S.herb,qi:S.qi,phase:'running',reason:'',timer:null,owner:S};
-  $('batchDialog').dataset.activity=trip?'travel':'alchemy';
-  $('batchDialog').dataset.motion=reducedEffects()?'reduced':'full';
-  $('batchTitle').textContent=trip?'Chuyến ngoại du':'Luyện '+(kind==='bd'?BDAN[S.realm]:DAN[kind].n);
+  const b=activeBatch={kind,total,trip,unit,done:0,wins:0,pills:0,spent:0,
+    month:S.m,stone:S.stone,herbs:S.herb,qi:S.qi,phase:'running',reason:'',
+    timer:null,owner:S,reduced:reducedEffects(),encounterRow:null,scrollLog:false};
+  const dialog=$('batchDialog');
+  dialog.dataset.activity=trip?'travel':'alchemy';
+  dialog.dataset.motion=b.reduced?'reduced':'full';
+  $('batchTitle').textContent=trip?'Ngoại du · '+total+' lượt':'Luyện '+(kind==='bd'?BDAN[S.realm]:DAN[kind].n);
   $('batchLog').replaceChildren();
   $('batchEnd').onclick=()=>{
     if(activeBatch!==b)return;
     if(b.phase==='finished'){closeBatch(b);startAuto();return}
-    finishBatch(b,'Đã kết thúc theo lựa chọn của ngươi.');syncBatch();
+    S.paused=true;
+    const saved=save();
+    finishBatch(b,'Đã kết thúc sớm. '+(saved?'Tiến độ đã được lưu.':'Không thể ghi bản lưu.'));
+    render();
   };
   $('batchNext').onclick=()=>{
     if(activeBatch!==b||b.phase!=='paused'||pendingEncounter()||fxBusy)return;
     b.phase='running';b.reason='';syncBatch();scheduleBatch(b);
   };
   syncBatch();
-  if(!reducedEffects())$('batchDialog').querySelector('header').animate(
-    [{opacity:.4,backgroundPosition:'center 45%'},{opacity:1,backgroundPosition:'center 50%'}],{duration:650});
+  if(!b.reduced)$('batchTitle').animate([{opacity:.65},{opacity:1}],{duration:450});
   scheduleBatch(b);
 }
 function closeBatch(b){
-  clearTimeout(b.timer);activeBatch=null;$('batchDialog').hidden=true;$('evBatch').hidden=true;
+  clearTimeout(b.timer);activeBatch=null;$('batchDialog').hidden=true;
+  $('evBatch').hidden=true;$('evBatch').textContent='';
 }
 function finishBatch(b,reason){
   clearTimeout(b.timer);b.timer=null;b.phase='finished';b.reason=reason;
 }
 function scheduleBatch(b){
+  if(b.reduced){
+    while(activeBatch===b&&b.phase==='running')stepBatch(b);
+    return;
+  }
   if(activeBatch!==b||b.timer!==null||b.phase!=='running')return;
-  b.timer=setTimeout(()=>{b.timer=null;stepBatch(b)},reducedEffects()?35:310);
+  b.timer=setTimeout(()=>{
+    b.timer=null;
+    stepBatch(b);
+    scheduleBatch(b);
+  },310);
+}
+function batchEncounterTitle(){
+  return S.ev!=null?EV[S.ev].title:EventEngine.get(S.ee?.pending)?.title||'Cơ duyên';
+}
+function recordBatchEncounter(choice,prior){
+  const b=activeBatch;
+  if(!b||S!==b.owner||!b.encounterRow)return;
+  const outcome=journalSince(prior).map(entry=>entry.t).join(' ');
+  const {text,time,start}=b.encounterRow;
+  const result=document.createElement('span');
+  result.className='batch-encounter-result';
+  result.textContent=choice+(outcome?' — '+outcome:'.');
+  text.append(result);
+  time.textContent='Tháng '+start+'–'+fmtDecimal(S.m-b.month);
+  b.encounterRow=null;
+  b.scrollLog=true;
+}
+function appendBatchRow(b,month,message,state){
+  const row=document.createElement('li'),time=document.createElement('small'),text=document.createElement('span');
+  const start=fmtDecimal(month-b.month),end=fmtDecimal(S.m-b.month);
+  time.textContent='Tháng '+start+'–'+end;
+  text.textContent=message;
+  row.dataset.state=state;
+  row.append(time,text);
+  $('batchLog').append(row);
+  b.scrollLog=true;
+  return {text,time,start};
 }
 function stepBatch(b){
   if(activeBatch!==b||b.phase!=='running')return;
   if(S!==b.owner||S.dead){closeBatch(b);return}
   if(pendingEncounter()){b.phase='encounter';render();return}
-  const duration=b.trip?3:2,cost=b.trip?0:alchCost(b.kind);
+  const duration=b.trip?3:2;
+  const cost=b.trip?0:alchCost(b.kind);
   if(S.m+duration>=S.life*12||S.herb<cost){
-    finishBatch(b,S.herb<cost?'Không đủ linh thảo cho mẻ tiếp theo.':'Không đủ thọ nguyên cho lượt tiếp theo.');
+    finishBatch(b,S.herb<cost?'Không đủ linh thảo cho mẻ tiếp theo.':'Không đủ thọ nguyên cho '+b.unit+' tiếp theo.');
     syncBatch();return;
   }
   const prior=S.log[0],month=S.m;
   let message,boom=false,danger=false;
   if(b.trip){
-    explore();
-    const notes=[];
-    for(const entry of S.log){
-      if(entry===prior)break;
-      notes.push(entry.t);
-      if(entry.c==='b'||entry.kind==='injury')danger=true;
-    }
-    danger=danger||S.m-month>3;
-    message=notes.reverse().join(' ')||(pendingEncounter()?'Gặp cơ duyên.':'Bình an trở về.');
+    const outcomes=explore();
+    danger=S.m-month>duration||journalSince(prior).some(entry=>entry.c==='b'||entry.kind==='injury');
+    message=outcomes.map(entry=>entry.t).join(' ');
   }else{
     const result=alchemyOnce(b.kind);
-    b.spent+=cost;b.pills+=result.produced;
+    b.spent+=result.cost;b.pills+=result.produced;
     if(result.produced)b.wins++;
     boom=!!result.res.boom;
-    message=result.produced?'Thành công · '+result.produced+' viên':boom?'Nổ lò':'Đan không thành';
+    message=result.produced?'Thành công · '+result.produced+' viên · '+ITEM_QUALITY[result.grade]:boom?'Nổ lò · Bị thương nhẹ':'Đan không thành';
   }
+  const pending=pendingEncounter();
+  if(pending)message=[message,'Cơ duyên · '+batchEncounterTitle()].filter(Boolean).join(' ');
   b.done++;
-  const row=document.createElement('li');row.textContent=message;$('batchLog').append(row);
+  const row=appendBatchRow(b,month,message||(danger?'Gặp nguy hiểm trên đường.':'Bình an trở về.'),pending||danger||boom?'interrupted':'');
+  if(pending)b.encounterRow=row;
   save();
   if(S.dead){closeBatch(b);render();return}
   if(boom)finishBatch(b,'Nổ lò. Đã dừng luyện đan.');
-  else if(pendingEncounter())b.phase='encounter';
+  else if(pending)b.phase='encounter';
   else if(b.done===b.total)finishBatch(b,'Đã hoàn thành.');
-  else if(danger){b.phase='paused';b.reason='Gặp nguy hiểm. Có thể trở về hoặc tiếp tục.'}
-  render();scheduleBatch(b);
+  else if(danger){b.phase='paused';b.reason='Gặp nguy hiểm. Chọn tiếp tục hoặc kết thúc chuyến đi.'}
+  render();
+}
+function renderBatchTotals(b){
+  const delta=n=>(n>0?'+':'')+fmtDecimal(n);
+  $('batchOutcomes').hidden=b.trip||b.done===0;
+  if(!b.trip&&b.done){
+    const wins=Math.round(b.wins/b.done*100);
+    $('batchWin').textContent=b.wins+' mẻ · '+wins+'%';
+    $('batchLoss').textContent=(b.done-b.wins)+' mẻ · '+(100-wins)+'%';
+    $('batchRatio').value=b.wins;
+    $('batchRatio').max=b.done;
+  }
+  const metrics=b.trip?
+    [['Linh thạch',delta(S.stone-b.stone)],['Linh thảo',delta(S.herb-b.herbs)],['Tu vi',delta(S.qi-b.qi)]]:
+    [['Đan thu được',fmtNum(b.pills)+' viên'],['Linh thảo tiêu hao',fmtNum(b.spent)+' gốc']];
+  metrics.push(['Thời gian',fmtDecimal(S.m-b.month)+' tháng']);
+  const items=metrics.map(([label,value])=>{
+    const item=document.createElement('div'),term=document.createElement('dt'),amount=document.createElement('dd');
+    term.textContent=label;amount.textContent=value;item.append(term,amount);
+    return item;
+  });
+  $('batchTotals').replaceChildren(...items);
 }
 function syncBatch(){
   const b=activeBatch;if(!b)return;
   if(S!==b.owner||S.dead){closeBatch(b);return}
   const pending=pendingEncounter(),dialog=$('batchDialog');
-  const unit=b.trip?'lượt':'mẻ',progress=b.done+'/'+b.total+' '+unit;
+  const progress=b.done+'/'+b.total+' '+b.unit;
   $('evBatch').hidden=!pending;
-  if(pending)$('evBatch').textContent='Tiến trình '+progress+' · Hãy giải quyết cơ duyên.';
+  $('evBatch').textContent=pending?(b.trip?'Ngoại du':'Luyện đan')+' · '+progress+' · Tạm dừng để xử lý cơ duyên':'';
   dialog.hidden=!!pending||fxBusy;
   if(dialog.hidden)return;
   if(b.phase==='encounter'){
+    b.encounterRow=null;
     if(b.done===b.total)finishBatch(b,'Đã hoàn thành.');
-    else{b.phase='paused';b.reason='Đã xử lý cơ duyên. Tiếp tục phần còn lại?'}
+    else{b.phase='paused';b.reason='Đã xử lý cơ duyên. Chọn tiếp tục hoặc kết thúc lô.'}
   }
-  $('batchProgress').textContent='Tiến trình · '+progress;
+  dialog.dataset.phase=b.phase;
+  $('batchProgress').textContent=(b.phase==='paused'?'Tạm dừng · ':b.phase==='finished'?'Đã thực hiện · ':'Tiến trình · ')+progress;
+  $('batchPercent').textContent=Math.round(b.done/b.total*100)+'%';
   $('batchMeter').max=b.total;$('batchMeter').value=b.done;
-  const delta=n=>(n>0?'+':'')+fmtDecimal(n);
-  $('batchTotals').textContent=(b.trip?
-    'Linh thạch '+delta(S.stone-b.stone)+' · Linh thảo '+delta(S.herb-b.herbs)+' · Tu vi '+delta(S.qi-b.qi):
-    'Thành công '+b.wins+' · Thất bại '+(b.done-b.wins)+' · Thu '+b.pills+' viên · Đã dùng '+b.spent+' linh thảo')+
-    ' · '+fmtT(S.m-b.month);
+  renderBatchTotals(b);
+  $('batchLog').hidden=b.done===0;
+  $('batchStatus').hidden=!b.reason;
   $('batchStatus').textContent=b.reason;
-  $('batchEnd').textContent=b.phase==='finished'?'Xác nhận':'Kết thúc';
-  $('batchNext').hidden=b.phase!=='paused';$('batchNext').textContent='Tiếp tục '+(b.total-b.done)+' '+unit;
+  $('batchEnd').textContent=b.phase==='finished'?'Xác nhận':b.phase==='running'?'Dừng sớm':'Kết thúc';
+  $('batchEnd').className=b.phase==='finished'?'main':'';
+  $('batchNext').hidden=b.phase!=='paused';$('batchNext').textContent='Tiếp tục '+(b.total-b.done)+' '+b.unit;
+  if(b.scrollLog){
+    const log=$('batchLog');
+    log.scrollTop=log.scrollHeight;
+    b.scrollLog=false;
+  }
 }

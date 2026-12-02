@@ -70,6 +70,10 @@ function say(t,c,source){
   S.log=S.log.slice(0,120);
   $("journalAnnouncement").textContent=t;
 }
+function journalSince(previous){
+  const index=S.log.indexOf(previous);
+  return S.log.slice(0,index<0?S.log.length:index).reverse();
+}
 function advance(months, idle=false){
   LinhDuoc.sync(S);
   S.m+=months;
@@ -156,13 +160,16 @@ function cult(months,activity='cultivation'){
 }
 function explore(){
   if(S.dead)return;
+  const prior=S.log[0];
   const noEv=S.ev==null&&!(typeof EventEngine!=='undefined'&&EventEngine.hasPending(S));
   const opportunity=noEv&&Math.random()<.5;
   if(opportunity){
     if(typeof EventEngine==='undefined'||!EventEngine.isEnabled())raiseEvent();
   }else{const s0=S.stone;EVENTS[rnd(EVENTS.length)]();stoneBonus(s0)}
+  const outcomes=journalSince(prior);
   advance(3);
   finishActivity('explore',opportunity);
+  return outcomes;
 }
 function useStone(){
   const c=ptCost();
@@ -364,7 +371,9 @@ function render(){
         }
         button.onclick=()=>{
           if(S.ee?.pending!==eeEv.id)return;
+          const prior=S.log[0];
           const result=EventEngine.choose(S,choice.id);
+          if(result.ok)recordBatchEncounter(choice.label,prior);
           if(result.ok&&result.summary)announceActivity(result.summary);
           if(result.ok&&!S.dead&&age()>=S.life)die();
           render();save();startAuto();
@@ -623,7 +632,7 @@ $("trialAlchemy").onclick=e=>{
 };
 function requestAlchemy(kind){
   const cost=alchCost(kind);
-  if(S.dead||fxBusy||S.herb<cost||kind==="bd"&&S.realm>=TOP||!$("cf").hidden)return;
+  if(activeBatch||S.rolling||S.dead||fxBusy||pendingEncounter()||S.herb<cost||kind==="bd"&&S.realm>=TOP||!$("cf").hidden)return;
   const name=kind==="bd"?BDAN[S.realm]:DAN[kind].n;
   const chance=Math.round(alchP(kind)*100),potencyBonus=LinhDuoc.ingredientBonus(S,cost)*100;
   const requested=Number($("alchemyBatch").value)||1;
@@ -633,14 +642,14 @@ function requestAlchemy(kind){
     +"Số mẻ: "+count+" · "+fmtNum(cost)+" linh thảo/mẻ\n"
     +"Nguyên liệu: "+fmtNum(count*cost)+" linh thảo · Hiện có "+fmtNum(S.herb)+"\n"
     +"Thời gian: "+fmtT(count*2)+" cho "+count+" mẻ, kể cả khi thất bại."
-    +(count>1?" Tỉ lệ được tính lại từng mẻ. Tạm dừng khi gặp cơ duyên. Nổ lò hoặc cạn thọ nguyên sẽ kết thúc lô.":"")
+    +(requested>1?" Tỉ lệ được tính lại từng mẻ. Tạm dừng khi gặp cơ duyên. Nổ lò hoặc cạn thọ nguyên sẽ kết thúc lô.":"")
     +(count<requested?" Chỉ đủ nguyên liệu cho "+count+" mẻ.":"")
     +(S.m+count*2>=S.life*12?" Có nguy cơ cạn thọ nguyên.":"");
   const visual=recipeVisuals[kind];
   $("cf").style.setProperty("--recipe-art",'url("'+new URL(visual.art,document.baseURI).href+'")');
   $("cf").style.setProperty("--pill-aura",visual.aura);
   $("cf").dataset.motion=reducedEffects()?'reduced':'full';
-  askConfirm(text,()=>{alchemy(kind,requested);render();save()},"Khai lò","Để sau","Luyện đan — "+name);
+  askConfirm(text,()=>{alchemy(kind,count,requested>1);render();save()},"Khai lò","Để sau","Luyện đan — "+name);
 }
 $("bAlch").onclick=()=>requestAlchemy("qi");
 $("bAlchH").onclick=()=>requestAlchemy("heal");

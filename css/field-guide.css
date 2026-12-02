@@ -699,7 +699,11 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 /* Ngoại du: giữ bộ chọn số lượt và thao tác bắt đầu trong cùng một nhóm. */
 .expedition-actions{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;gap:3px 5px;min-width:0}
 .expedition-actions label{font-size:.8rem}
-.expedition-actions select{min-width:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;font:inherit}
+.expedition-actions select{min-width:0;min-height:34px;padding:3px 8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit}
+@media(max-width:859px){
+  .expedition-actions{gap:8px}
+  .expedition-actions select{min-height:44px}
+}
 .expedition-actions button{grid-column:1/-1;width:100%}
 /* Adapt the illustrated action to the width of its panel in either desktop column. */
 .cultivation-actions{container-type:inline-size}
@@ -708,11 +712,76 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
   .cultivation-actions #bCult{grid-template-columns:1fr;justify-items:center;padding-inline:4px}
   .cultivation-actions #bCult::before{grid-row:auto;width:30px;height:30px}
 }
-#batchDialog:not([hidden]){position:fixed;inset:0;z-index:28;display:grid;place-items:center;padding:12px;background:#04100dd9}
-.batch-card{width:min(100%,600px);max-height:90dvh;overflow:auto;background:var(--panel);border:1px solid var(--gold);border-radius:12px;color:var(--ink)}
-.batch-card header{padding:24px 18px;background:linear-gradient(90deg,#06251ff5,#09241c66),url('../img/tham-hiem-bi-canh.jpg') center/cover}
-#batchDialog[data-activity=alchemy] header{background-image:linear-gradient(90deg,#192820ee,#27221470),url('../img/alchemy-embers.webp')}
-.batch-card h2{margin:0;color:#ffe5a8}.batch-content{padding:14px 18px}
-.batch-content progress{display:block;width:100%;accent-color:var(--jade);margin:6px 0}
-#batchLog{max-height:31dvh;overflow:auto;padding-inline-start:2.3em}#batchLog li{padding:6px;border-bottom:1px solid var(--line)}
-.batch-controls{display:flex;gap:8px}.batch-controls button{flex:1}.batch-controls [hidden]{display:none}
+/* Batch ledger and encounter interruption use the same jade and gold accents. */
+#evBatch:not([hidden]){
+  display:flow-root;margin:0 0 10px;padding:7px 10px;border-inline-start:3px solid var(--gold);
+  border-radius:4px;background:var(--retreat-bg);color:var(--retreat-ink);font:600 14px/1.45 var(--field-sans)
+}
+#batchDialog:not([hidden]){
+  position:fixed;inset:0;z-index:28;display:grid;place-items:center;
+  padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));
+  background:#04100dd9
+}
+.batch-card{
+  width:min(100%,640px);max-height:100%;overflow:auto;overscroll-behavior:contain;
+  background:var(--panel);border:3px double var(--gold);border-radius:12px;color:var(--ink);
+  box-shadow:0 14px 50px #0006
+}
+.batch-card header{
+  padding:clamp(18px,4dvh,38px) clamp(12px,3vw,24px);border-bottom:1px solid var(--gold);
+  background:linear-gradient(90deg,#061e18fa,#132f278c),url('../img/tham-hiem-bi-canh.jpg') center 55%/cover
+}
+#batchDialog[data-activity=alchemy] header{
+  background-image:linear-gradient(90deg,#1d160cf5,#291b147d),url('../img/alchemy-embers.webp')
+}
+.batch-card h2{margin:0;color:#fff0c9;font-size:clamp(21px,4vw,31px);text-shadow:0 2px 5px #000}
+.batch-content{padding:12px clamp(10px,3vw,22px);display:grid;gap:9px;min-width:0}
+.batch-progress{display:flex;justify-content:space-between;gap:8px;color:var(--field-heading);font-variant-numeric:tabular-nums}
+.batch-content progress{
+  appearance:none;display:block;width:100%;height:12px;border:1px solid var(--retreat-border);
+  border-radius:20px;overflow:hidden;background:var(--panel2)
+}
+.batch-content progress::-webkit-progress-bar{background:var(--panel2)}
+.batch-content progress::-webkit-progress-value{background:linear-gradient(90deg,#267254,#56b897)}
+.batch-content progress::-moz-progress-bar{background:linear-gradient(90deg,#267254,#56b897)}
+#batchRatio{height:9px;background:#a35143}
+#batchRatio::-webkit-progress-bar{background:#a35143}
+.batch-outcome-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.batch-outcome-cards div{
+  display:grid;gap:2px;padding:7px 9px;border-radius:7px;
+  background:var(--retreat-bg);color:var(--retreat-ink);border:1px solid var(--retreat-border)
+}
+.batch-outcome-cards div+div{background:color-mix(in srgb,#a35143 14%,var(--panel));color:var(--ink);border-color:#a35143}
+.batch-outcome-cards strong{font-size:clamp(16px,3vw,21px);font-variant-numeric:tabular-nums}
+#batchTotals{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));
+  gap:5px 12px;margin:0;padding:8px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:7px
+}
+#batchTotals div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+#batchTotals dt{font-size:13px;color:var(--mute)}
+#batchTotals dd{margin:0;font-weight:bold;overflow-wrap:anywhere}
+#batchLog{
+  max-height:30dvh;min-height:0;overflow:auto;overscroll-behavior:contain;
+  margin:0;padding:0;list-style:none;counter-reset:batch-row;border:1px solid var(--line);border-radius:7px
+}
+#batchLog li{
+  counter-increment:batch-row;display:grid;grid-template-columns:1.7rem minmax(0,1fr);
+  gap:1px 8px;padding:6px 8px;font-size:14px;line-height:1.45;overflow-wrap:anywhere
+}
+#batchLog li+li{border-top:1px solid var(--line)}
+#batchLog li::before{
+  content:counter(batch-row);display:grid;place-items:center;grid-row:span 2;
+  align-self:center;border:1px solid var(--retreat-border);border-radius:5px;color:var(--field-heading)
+}
+#batchLog li small{color:var(--mute)}
+.batch-encounter-result{display:block;margin-top:3px}
+#batchLog li[data-state=interrupted]{
+  background:color-mix(in srgb,var(--gold) 16%,var(--panel));box-shadow:inset 3px 0 var(--gold)
+}
+#batchStatus{
+  margin:0;padding:7px 9px;border-inline-start:2px solid var(--gold);
+  background:var(--panel2);font-size:14px;line-height:1.45
+}
+.batch-controls{display:flex;flex-wrap:wrap;gap:8px}
+.batch-controls button{flex:1 1 125px;min-height:44px}
+#batchDialog [hidden]{display:none}

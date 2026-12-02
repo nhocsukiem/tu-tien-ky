@@ -1,6 +1,8 @@
 dev/*
 !dev/*.test.js
 !dev/browser-qa.py
+!dev/batch221-browser.py
+!dev/harness.js
 !dev/eligibility.js
 dev/results/local/
 debug.log

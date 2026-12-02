@@ -75,7 +75,7 @@
     stone:{n:'Linh thạch',d:'Dùng bày pháp trận, chữa thương hoặc trao đổi trong sự kiện.',category:'resource',source:'Thám hiểm và cơ duyên',art:'itemStone'},
     herb:{n:'Linh thảo',d:'Nguyên liệu luyện đan. Thu nhanh ở ven núi hoặc trồng trong Linh Điền.',category:'herb',source:'Thu hái ven núi, Linh Điền và cơ duyên',art:'itemHerb'},
     pill:{n:'Tụ Linh Đan',d:'Bổ sung đến 15% thanh tu vi.',category:'pill',source:'Luyện đan và cơ duyên',qualityModel:'pill-stock',art:'itemPill'},
-    heal:{n:'Hồi Thương Đan',d:'Chữa thương hoặc giảm một lần thất bại lôi kiếp khi đã lành thương.',category:'pill',source:'Luyện đan và cơ duyên',qualityModel:'pill-stock',art:'itemHeal'},
+    heal:{n:'Hồi Thương Đan',d:'Chữa khỏi thương thế hoặc hóa giải một tầng tâm ma khi đã lành thương.',category:'pill',source:'Luyện đan và cơ duyên',qualityModel:'pill-stock',art:'itemHeal'},
     bdp:{n:'Đan đột phá',d:'Tự tiêu hao khi đột phá ở cảnh giới tương ứng.',category:'pill',source:'Luyện đan theo cảnh giới và cơ duyên',qualityModel:'pill-stock',art:'itemBreak'},
     ...eventItems
   };
@@ -804,6 +804,7 @@
 
     const statNames={stone:'linh thạch',herb:'linh thảo',pill:'Tụ Linh Đan',heal:'Hồi Thương Đan',qi:'tu vi',life:'năm thọ nguyên',alch:'kinh nghiệm luyện đan'};
     const before=Object.fromEntries(Object.keys(statNames).map(key=>[key,s[key]||0]));
+    const multiplierBefore=s.mult||1;
     const receipts=[];
     if(effects.eventItems){
       const inventory=s.ee.items;
@@ -892,8 +893,11 @@
       const delta=(s[key]||0)-before[key];
       if(delta)receipts.push((delta>0?'+':'')+fmtDecimal(delta)+' '+name);
     }
-    const summary=receipts.join(' · ');
     const cappedGain=(effects.qiScale>0||effects.qi>0||effects.qiPct>0)&&s.qi===before.qi;
+    // The fallback narrative omits the original description of any multiplier change.
+    const multiplierDelta=(s.mult||1)-multiplierBefore;
+    if(cappedGain&&multiplierDelta)receipts.push((multiplierDelta>0?'+':'')+fmtDecimal(multiplierDelta)+' hệ số tu luyện');
+    const summary=receipts.join(' · ');
     const narrative=cappedGain?'Ngươi kết thúc lần tham ngộ này.':effects.log;
     if(typeof say==='function'&&(narrative||summary)){
       say([narrative,summary].filter(Boolean).join(' '),effects.logColor||'',{event:get(source),effects});
