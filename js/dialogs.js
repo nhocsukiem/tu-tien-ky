@@ -1,10 +1,10 @@
 // Keep keyboard navigation inside the uppermost visible overlay.
-const overlays=["cf","bag","fx","tribu","ev","roll"].map($);
+const overlays=["cf","bag","journalDialog","fx","tribu","ev","roll"].map($);
 const mainPanel=document.querySelector("main");
 const gameSettings=$("gameSettings");
 let activeOverlay=null,returnFocus=null;
 function controls(panel){
-  const selector="button:enabled,input:enabled,select:enabled,summary,a[href]";
+  const selector="button:enabled,input:enabled,select:enabled,summary,a[href],[tabindex='0']";
   return [...panel.querySelectorAll(selector)].filter(el=>el.getClientRects().length);
 }
 function syncDialogs(){
@@ -41,6 +41,7 @@ document.addEventListener("keydown",e=>{
   }
   if(e.key==="Escape"){
     if(activeOverlay===$("bag"))closeBag();
+    if(activeOverlay===$("journalDialog"))closeJournal();
     if(activeOverlay===$("cf"))$("cfn").click();
     if(activeOverlay===$("fx")){
       if(!$("fxskip").hidden)$("fxskip").click();

@@ -13,15 +13,16 @@ function announceActivity(message){
   toast.textContent=message;
   activityToastTimer=setTimeout(()=>{toast.textContent=''},4500);
 }
-function fxShow(ending,caps,res){
+function fxShow(ending,caps,res,pillArt){
   fxBusy=true;stopAuto();
   const overlay=$('fx'),skip=$('fxskip'),stage=$('fxart');
   overlay.hidden=false;overlay.className='';$('fxres').hidden=true;
   const garden=ending==='garden';
   const layer=name=>'<img class="cin-'+name+'" src="img/cinema/'+name+'.webp" alt="">';
+  const pill=pillArt?'<span class="cin-pill"><img src="'+pillArt+'" alt=""></span>':'';
   const particles=Array.from({length:14},(_,i)=>'<i class="cin-spark" style="--a:'+i*26+'deg;--n:'+i+'"></i>').join('');
   stage.innerHTML='<div aria-hidden="true" class="cine '+(garden?'garden':'forge')+'" data-ending="'+ending+'"><div class="cin-camera">'+
-    (garden?layer('herb')+layer('gourd')+'<i class="cin-drop"></i>':'<div class="cin-fire"></div>'+layer('furnace')+layer('lid')+layer('herb')+'<i class="cin-pill"></i><i class="cin-smoke"></i>')+
+    (garden?layer('herb')+layer('gourd')+'<i class="cin-drop"></i>':'<div class="cin-fire"></div>'+layer('furnace')+layer('lid')+layer('herb')+pill+'<i class="cin-smoke"></i>')+
     particles+'</div></div>';
   $('fxcap').hidden=false;$('fxcap').textContent=caps[0];
   skip.hidden=false;skip.focus();
@@ -33,7 +34,7 @@ function fxShow(ending,caps,res){
   function finish(){
     if(skip.hidden)return;
     clearInterval(timer);skip.hidden=true;skip.onclick=null;
-    fxResult(res);$('fxok').focus();
+    fxResult(res,ending);$('fxok').focus();
   }
   skip.onclick=finish;
 }
@@ -45,7 +46,7 @@ function fxCard(res){
 }
 const FX_TITLES={dpOk:'Đột Phá Thành Công',dpFail:'Đột Phá Thất Bại',bequan:'Bế Quan Tu Luyện',thamhiem:'Thám Hiểm Bí Cảnh'};
 const resultTiers={dpOk:'major',dpFail:'major',kyngo:'significant',bicanh:'major',ok:'significant',herb:'significant'};
-function fxResult(r){
+function fxResult(r,endingPlayed){
   $('fx').dataset.tier=r.presentation||resultTiers[r.img]||'standard';
   $('fxcap').hidden=true;$('fxart').innerHTML='';$('fxres').hidden=false;
   const noTextImg=r.img in FX_TITLES;
@@ -65,7 +66,7 @@ function fxResult(r){
   }
   $('fxl').textContent=lines.join('\n');
   $('fxok').textContent=r.okText||'Tiếp tục';fxOnClose=r.onClose||null;
-  if(r.boom)$('fx').classList.add('shake');
+  if(r.boom&&!['burst','ash'].includes(endingPlayed)&&!reducedEffects())$('fx').classList.add('shake');
   render();
 }
 function fxClose(){

@@ -244,7 +244,7 @@ function stopAuto(){if(auto){clearInterval(auto);auto=null}}
 function pendingEncounter(){return S.ev!=null||EventEngine.isEnabled()&&EventEngine.hasPending(S)}
 function canAuto(){
   return !S.paused&&!S.dead&&!S.rolling&&S.realm<TOP&&S.qi<need()&&!pendingEncounter()&&
-    $("cf").hidden&&!fxBusy&&!bagOpen&&!tribuOn;
+    !journalOpen&&$("cf").hidden&&!fxBusy&&!bagOpen&&!tribuOn;
 }
 function startAuto(){
   if(auto||!canAuto())return;
@@ -452,10 +452,10 @@ function render(){
   if($("inv")._markup!==stockMarkup){$("inv").innerHTML=stockMarkup;$("inv")._markup=stockMarkup}
   $("inv").hidden=!stock.length;
   $("emptyInventory").hidden=!!stock.length;
-  const notes=[stock.length>4?"Còn "+(stock.length-4)+" loại trong túi":"",S.hurt?"Thương thế: "+["","nhẹ","nặng"][S.hurt]:""].filter(Boolean);
+  const notes=["Thương thế: "+["Không bị thương","Nhẹ","Nặng"][S.hurt||0]];
+  if(stock.length>4)notes.push("Còn "+(stock.length-4)+" loại trong túi");
   $("alchemyXp").textContent="KN luyện đan: "+fmtNum(S.alch);
   $("stockNotes").textContent=notes.join(" · ");
-  $("stockNotes").hidden=!notes.length;
   $("bAlchB").hidden=S.realm>=TOP;
   const recipes=[["bAlch","qi","Tăng tu vi"],["bAlchH","heal","Chữa thương"]];
   if(S.realm<TOP){
@@ -667,11 +667,45 @@ $("backToMenu").onclick=()=>{
   showMenu();
 };
 $("saveNow").onclick=()=>{$("saveStatus").textContent=save()?"Đã lưu":"Chưa thể lưu"};
+let journalOpen=false;
+let readerFilter,readerOffset=0,inlineOffset=0;
+function syncReader(){
+  const host=$("readerFilters");
+  if(!host.firstChild){
+    const filters=document.querySelector(".journal-toolbar fieldset").cloneNode(true);
+    for(const input of filters.querySelectorAll("input")){
+      const original=$(input.id);
+      input.name="reader-filter";
+      input.removeAttribute("id");
+      input.onchange=()=>{original.checked=true;original.onchange();syncReader()};
+    }
+    host.append(filters);
+  }
+  const originals=document.querySelectorAll(".journal-toolbar input");
+  host.querySelectorAll("input").forEach((input,i)=>{input.checked=originals[i].checked});
+  $("readerLog").innerHTML=$("log").innerHTML;
+  $("readerLog").scrollTop=readerFilter===journalFilter?readerOffset:0;
+  readerFilter=journalFilter;
+}
 $("expandJournal").onclick=()=>{
-  const expanded=$("log").classList.toggle("expanded");
-  $("expandJournal").setAttribute("aria-expanded",String(expanded));
-  $("expandJournal").textContent=expanded?"Thu gọn":"Mở rộng";
+  if(journalOpen)return;
+  journalOpen=true;stopAuto();
+  inlineOffset=$("log").scrollTop;
+  if(readerFilter===undefined){readerFilter=journalFilter;readerOffset=inlineOffset}
+  $("journalDialog").hidden=false;
+  syncReader();
+  $("expandJournal").setAttribute("aria-expanded","true");
 };
+function closeJournal(){
+  if(!journalOpen)return;
+  readerOffset=$("readerLog").scrollTop;
+  journalOpen=false;
+  $("journalDialog").hidden=true;
+  $("log").scrollTop=inlineOffset;
+  $("expandJournal").setAttribute("aria-expanded","false");
+  startAuto();
+}
+$("closeJournal").onclick=closeJournal;
 for(const [id,kind] of [["journalAll","all"],["journalProgress","g"],["journalNotes","y"],["journalRisks","b"]]){
   $(id).onchange=()=>{
     if(!$(id).checked)return;

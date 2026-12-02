@@ -78,6 +78,13 @@
 </div>
 </div>
 </div>
+<div id="journalDialog" role="dialog" aria-modal="true" aria-labelledby="journalDialogTitle" tabindex="-1" hidden>
+  <section class="journal journal-reader">
+    <header><h2 id="journalDialogTitle">Nhật ký tu hành</h2><button id="closeJournal">Đóng</button></header>
+    <div id="readerFilters"></div>
+    <div id="readerLog" tabindex="0" aria-label="Các ghi chép tu hành"></div>
+  </section>
+</div>
 <main>
 <header class="masthead">
   <img class="masthead-art" src="img/jade/moon.jpg" alt="" width="1280" height="400" decoding="async">
@@ -132,8 +139,10 @@
   </div>
   <div class="inv-bar" id="inv"></div>
   <p id="emptyInventory" class="sub" hidden>Chưa có vật phẩm.</p>
-  <button id="bBag" class="bag-btn" onclick="openBag()">Túi trữ vật <span aria-hidden="true">›</span></button>
-  <small id="stockNotes" hidden></small>
+  <div class="inventory-footer">
+    <span id="stockNotes"></span>
+    <button id="bBag" class="bag-btn" onclick="openBag()">Túi trữ vật <span aria-hidden="true">›</span></button>
+  </div>
   <section id="eventStatuses" aria-labelledby="eventStatusHeading" hidden>
     <h3 id="eventStatusHeading" class="section-cap">Trạng thái tu hành</h3>
     <ul id="eventStatusList"></ul>
@@ -211,7 +220,7 @@
 </div>
 <section class="field-panel journal" aria-labelledby="journalHeading">
   <div class="journal-toolbar">
-  <div class="panel-heading"><h2 id="journalHeading">Nhật ký tu hành</h2><button id="expandJournal" aria-expanded="false" aria-controls="log">Mở rộng</button></div>
+  <div class="panel-heading"><h2 id="journalHeading">Nhật ký tu hành</h2><button id="expandJournal" aria-expanded="false" aria-controls="journalDialog" aria-haspopup="dialog">Mở rộng</button></div>
   <fieldset class="journal-filters">
     <legend class="visually-hidden">Lọc nhật ký</legend>
     <label><input id="journalAll" type="radio" name="journal-filter" checked><span>Tất cả</span></label>

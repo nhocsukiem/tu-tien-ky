@@ -197,11 +197,11 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 .trial-panel{border-inline-start:3px solid var(--gold)}
 .trial-panel:has(#bBreak:enabled){border-color:var(--field-accent)}
 .trial-panel:has(#bBreak:enabled) .trial-odds{color:var(--retreat-ink);background:var(--retreat-bg)}
-.journal #log p:not(.journal-empty){position:relative;padding-inline-start:17px}
-.journal #log p:not(.journal-empty)::before{position:absolute;left:2px;top:.75em;content:"";width:5px;height:5px;border:1px solid currentColor;border-radius:50%}
-.journal #log p.g::before{background:currentColor}
-.journal #log p.y::before{transform:rotate(45deg);border-radius:0}
-.journal #log p.b::before{content:"!";top:.25em;width:auto;height:auto;border:0;font-weight:bold}
+.journal :is(#log,#readerLog) p:not(.journal-empty){position:relative;padding-inline-start:17px}
+.journal :is(#log,#readerLog) p:not(.journal-empty)::before{position:absolute;left:2px;top:.75em;content:"";width:5px;height:5px;border:1px solid currentColor;border-radius:50%}
+.journal :is(#log,#readerLog) p.g::before{background:currentColor}
+.journal :is(#log,#readerLog) p.y::before{transform:rotate(45deg);border-radius:0}
+.journal :is(#log,#readerLog) p.b::before{content:"!";top:.25em;width:auto;height:auto;border:0;font-weight:bold}
 /* Bìa ký sự và trang thức tỉnh dùng cùng màu giấy, mực và ngọc của màn chơi. */
 #roll{background:var(--bg2);padding:clamp(12px,3vw,42px)}
 #roll .roll-card{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch;gap:0;flex:none;width:min(100%,1010px);max-width:none;padding:0;border:1px solid var(--retreat-border);border-radius:6px;overflow:hidden;box-shadow:0 16px 55px var(--shadow)}
@@ -339,7 +339,7 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .trial-panel .trial-path{font-size:clamp(17px,1.45vw,25px)}
 .trial-requirements ul,.trial-tools button,.action-meta,.recipe-meta{font-size:clamp(12px,1vw,16px)}
 .recipes button strong{font-size:clamp(14px,1.12vw,19px)}
-.journal #log p{padding-block:7px;font-size:clamp(14px,1.05vw,17px);line-height:1.5}
+.journal :is(#log,#readerLog) p{padding-block:7px;font-size:clamp(14px,1.05vw,17px);line-height:1.5}
 #bAuto[data-active] .action-meta::before{width:22px;height:12px;border-radius:9px;background:radial-gradient(circle at 27% 50%,var(--ink) 0 4px,transparent 5px),var(--line)}
 #bAuto[data-active=true] .action-meta::before{background:radial-gradient(circle at 73% 50%,#fff 0 4px,transparent 5px),#238467}
 @media(min-width:1100px) and (min-height:820px){
@@ -470,10 +470,10 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .profile .stats{gap:0;padding:3px 8px}
 .profile .stat{background:transparent;border:0;border-radius:0}
 .profile .stat+.stat{border-inline-start:1px solid var(--line)}
-.journal #log p:not(.journal-empty){display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;padding-inline-start:0}
-.journal #log p:not(.journal-empty)::before{display:none}
+.journal :is(#log,#readerLog) p:not(.journal-empty){display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;padding-inline-start:0}
+.journal :is(#log,#readerLog) p:not(.journal-empty)::before{display:none}
 .journal-icon{width:24px;height:24px;object-fit:contain}
-@media(max-width:600px){.profile .realm-line{gap:2px;padding:2px 5px}.profile .realm-line strong{font-size:14px}.journal #log p:not(.journal-empty){gap:6px}}
+@media(max-width:600px){.profile .realm-line{gap:2px;padding:2px 5px}.profile .realm-line strong{font-size:14px}.journal :is(#log,#readerLog) p:not(.journal-empty){gap:6px}}
 /* Portrait, resources and carried items share one compact reading order. */
 .profile .profile-hero{grid-template-columns:minmax(0,max-content) auto;justify-content:center;column-gap:clamp(10px,2.2vw,38px);padding-inline-start:calc(var(--profile-inset) + 6px)}
 .profile .profile-art{width:calc(var(--profile-inset) + 30px);object-position:50% 33%;mask-image:linear-gradient(90deg,#000 52%,#000c 76%,transparent)}
@@ -498,8 +498,8 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .inventory-panel .panel-heading{margin-bottom:4px}
 #stockNotes{display:block;margin-top:3px}
 .journal #log{padding:0 10px;background:var(--panel);border:0}
-.journal #log p:not(.journal-empty){align-items:center;grid-template-columns:24px minmax(0,1fr);column-gap:10px;min-height:45px;margin:0;padding:9px 0;border-bottom:1px solid var(--line);font:500 clamp(13px,.96vw,16px)/1.55 var(--field-sans);color:var(--ink)}
-.journal #log p:last-child{border-bottom:0}
+.journal :is(#log,#readerLog) p:not(.journal-empty){align-items:center;grid-template-columns:24px minmax(0,1fr);column-gap:10px;min-height:45px;margin:0;padding:9px 0;border-bottom:1px solid var(--line);font:500 clamp(13px,.96vw,16px)/1.55 var(--field-sans);color:var(--ink)}
+.journal :is(#log,#readerLog) p:last-child{border-bottom:0}
 .journal .journal-filters input:checked+span{background:var(--retreat-bg);color:var(--retreat-ink)}
 @media(max-width:600px){.profile .profile-hero{justify-content:stretch;grid-template-columns:minmax(0,1fr) auto;gap:6px}.profile .stat{grid-template-columns:1fr;text-align:center}.profile .stat>span::before{grid-row:auto;grid-column:1;width:20px;height:20px;justify-self:center}.profile .stat>b,.profile .stat small,.profile .stat .life{grid-column:1}}
 .profile .traits-strip{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:600;letter-spacing:normal;line-height:1.5}
@@ -580,8 +580,13 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .inventory-panel [data-grade=medium] small{color:var(--jade)}
 .inventory-panel [data-grade=high] small{color:var(--field-heading)}
 .inventory-panel [data-grade=supreme] small{color:light-dark(#77348d,#e2a8fc)}
-.inventory-panel #bBag{grid-column:1/-1;grid-row:3;justify-self:end;align-self:center;min-height:46px;color:#ffe4a0;background:linear-gradient(145deg,#514125,#342815);border:1px solid #bb974d;box-shadow:inset 0 0 0 2px #79603755}
-/* Gameplay story surfaces share framing, type and media sizing. */
+.inventory-panel #bBag{grid-column:2;grid-row:3;justify-self:end;align-self:center;min-height:46px;color:#ffe4a0;background:linear-gradient(145deg,#514125,#342815);border:1px solid #bb974d;box-shadow:inset 0 0 0 2px #79603755}
+.inventory-footer{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
+.inventory-panel .inventory-footer #stockNotes{min-width:0;font-size:clamp(15px,1.2vw,18px);font-weight:700;color:var(--ink)}
+.inventory-panel .inventory-footer #bBag{margin-inline-start:auto;align-self:baseline;flex:none}
+@media(max-width:600px){
+ .inventory-footer:has(#stockNotes[hidden]) #bBag{width:100%}
+}
 #ev .story-panel,#fx:not(.reincarnation) .story-panel,#cf.intuition .card{
  width:100%;max-width:610px;box-sizing:border-box;max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain;
  padding:clamp(14px,2vw,24px);background:linear-gradient(145deg,var(--panel2),var(--panel) 42%);color:var(--ink);
@@ -654,11 +659,9 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 #journalHeading{white-space:nowrap}
 #journalHeading::after{display:none}
 #expandJournal{width:auto;flex:none;min-height:32px;padding:2px 8px;font-size:13px}
-.journal #log.expanded{flex:0 0 auto;height:auto;max-height:none;overflow:visible;resize:none}
 @media(min-width:1100px) and (min-height:620px){
-  .layout-grid:has(#log.expanded){grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
   .layout-grid>.col-left{overflow:auto;align-self:stretch;align-content:start}
-  .journal #log,.journal #log.expanded{flex:1 1 0;height:auto;min-height:0;overflow:auto}
+  .journal #log{flex:1 1 0;height:auto;min-height:0;overflow:auto}
 }
 #ev .event-choice:disabled{opacity:1;background:var(--bg2);border-inline-start-color:var(--line);color:var(--mute)}
 #ev .choice-locked{margin:0 0 4px;color:var(--field-warning);font-weight:700}
@@ -682,3 +685,10 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
  #ev:is([data-tier=significant],[data-tier=major]) #evim:not([hidden]){grid-area:1/1/5/2;align-self:center;max-height:min(52dvh,420px)}
  #ev:is([data-tier=significant],[data-tier=major]) .story-panel:has(#evim:not([hidden]))>:not(img){grid-column:2}
 }
+
+#journalDialog:not([hidden]){position:fixed;inset:0;z-index:28;display:grid;place-items:center;background:#071310bc;padding:12px}
+.journal-reader{display:flex;flex-direction:column;gap:12px;width:min(100%,780px);height:min(82dvh,740px);min-height:0;padding:clamp(12px,2vw,22px);background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:12px;box-shadow:0 12px 44px #0005}
+.journal-reader header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px}
+.journal-reader h2{margin:0;color:var(--field-heading)}
+#closeJournal{width:auto;min-height:44px}
+#readerLog{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--journal-scroll) var(--panel)}

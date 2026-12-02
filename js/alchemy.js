@@ -161,5 +161,7 @@ function alchemy(kind='qi',count=1){
     mixed:'Giữa lớp tro tàn vẫn còn đan thành.',pill:'Đan hương tỏa ra, linh đan xuất lò!'};
 
   const card=count>1?{...result.res,title:'Kết quả khai lò · '+name,lines:[summary]}:result.res;
-  fxShow(ending,['Nhóm linh hỏa dưới lò đan…','Đưa linh thảo vào lò…','Dược lực ngưng tụ…',captions[ending]],card);
+  const pillArt=kind==='bd'?IMG.itemBreak:kind==='heal'?IMG.itemHeal:IMG.itemPill;
+  fxShow(ending,['Đưa linh thảo vào lò…','Đậy nắp, dẫn linh hỏa…','Dược lực ngưng tụ…',captions[ending]],card,
+    ending==='pill'||ending==='mixed'?pillArt:null);
 }
