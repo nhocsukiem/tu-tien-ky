@@ -46,11 +46,11 @@
     });
   }
 
-  function effectiveMonths(s,activity,months){
-    if(!enabled)return months;
-    let effective=months;
+  function effectiveMonths(s,activity,months,adjust=duration=>duration){
+    let effective=adjust(months);
+    if(!enabled)return effective;
     for(const row of statusRows(s)){
-      if(row.activity===activity)effective+=Math.min(months,row.remaining)*row.percent/100;
+      if(row.activity===activity)effective+=adjust(Math.min(months,row.remaining))*row.percent/100;
     }
     return effective;
   }
@@ -269,6 +269,7 @@
     return typeof v==='function'||listOf(validCondition)(v)||fields(conditionFields)(v);
   }
   const effectFields={
+    recipe:v=>DanDao.advanced.includes(v),
     gardenReward:v=>['seed','ancient','spring','wild'].includes(v),
     timedStatus:v=>statusDefs.has(v),removeTimedStatus:v=>statusDefs.has(v),
     eventItems:inventoryChanges,flags:flagChanges,
@@ -819,6 +820,7 @@
       const message=LinhDuoc.reward(s,effects.gardenReward);
       receipts.push(message);
     }
+    if(effects.recipe&&DanDao.discover(s,effects.recipe))receipts.push("Khám phá đan phương "+DanDao.recipe(s,effects.recipe).name);
     if(effects.flags)Object.assign(s.ee.flags,effects.flags);
     if(effects.flags?.masterGuidance===true&&typeof needsInsight==='function'&&needsInsight(s)){
       s.insightRealm=s.realm;
@@ -991,6 +993,7 @@
         if(s.realm>=TOP||s.qi<getNeed(s))consequences.push('Tăng tu vi');
       }
       if(fx.qiLoss||fx.qi<0||fx.qiPct<0)consequences.push('Mất tu vi');
+      if(fx.recipe&&!DanDao.known(s,fx.recipe))rewards.push('đan phương '+DanDao.recipe(s,fx.recipe).name);
       if(fx.alch>0)rewards.push(fx.alch+' kinh nghiệm luyện đan');
       if(fx.life>0)rewards.push(fx.life+' năm thọ nguyên');
       if(fx.mult>0||fx.multScale>1)consequences.push('Tăng tốc độ tu luyện');

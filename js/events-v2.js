@@ -1640,7 +1640,7 @@
         id:'try_variant',
         label:'Thử biến thể mới',
         chance:0.5,
-        success:{effects:{pill:2,alch:+2,log:'Biến thể thành công, thu được 2 viên đan đặc biệt.',logColor:'y'}},
+        success:{effects:{pill:2,alch:+2,recipe:'essence',log:'Biến thể thành công, thu được 2 viên đan đặc biệt.',logColor:'y'}},
         failure:{effects:{herb:-3,log:'Biến thể thất bại, 3 linh thảo bị hỏng.',logColor:'b'}}
       },
       {
@@ -1664,7 +1664,7 @@
       {
         id:'record_exp',
         label:'Ghi lại kinh nghiệm',
-        effects:{alch:+2,qiScale:5,log:'Ngươi ghi lại kinh nghiệm khống chế hỏa, kinh nghiệm luyện đan tăng 2.',logColor:'g'}}
+        effects:{alch:+2,qiScale:5,recipe:'detox',log:'Ngươi ghi lại kinh nghiệm khống chế hỏa, kinh nghiệm luyện đan tăng 2.',logColor:'g'}}
       ,
       {
         id:'immediate_use',

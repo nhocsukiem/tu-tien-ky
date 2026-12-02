@@ -53,23 +53,45 @@ const LinhDuoc=(()=>{
     if(!byId.has(id)||!nat(n)||!nat(age)||!Number.isInteger(q)||q<0||q>3||typeof mut!=='boolean')return;
     merge(sync(s),{id,age,q,mut,n});s.herb+=n;s.hqs=(s.hqs||0)+n*q;
   }
-  function ingredientMix(s,n,spend=false){
-    const lots=s.garden?.lots||[];
-    const known=lots.reduce((a,b)=>a+b.n,0),points=lots.reduce((a,b)=>a+b.q*b.n,0);
-    const generic=s.herb-known,take=Math.min(generic,n);
-    let bonus=0,spent=generic?((s.hqs||0)-points)*take/generic:0,left=n-take;
-    for(const b of lots){
-      if(!left)break;
-      const k=Math.min(left,b.n);
-      if(spend)b.n-=k;
-      spent+=b.q*k;bonus+=k*lotBonus(b);left-=k;
-    }
-    return {points:spent,bonus:bonus/n};
-  }
   function consume(s,n){
-    if(!nat(n)||n>s.herb)return false;
-    const d=sync(s),spent=ingredientMix(s,n,true).points;
-    d.lots=d.lots.filter(b=>b.n);s.herb-=n;s.hqs=Math.max(0,(s.hqs||0)-Math.round(spent));return true;
+    return n===0||consumePlan(s,planIngredients(s,n));
+  }
+  function matches(b,rule){
+    return b.id===rule.id&&b.age>=rule.age&&potency(b)>=rule.potency;
+  }
+  function countIngredients(s,rule){
+    return (s.garden?.lots||[]).reduce((sum,b)=>sum+(matches(b,rule)?b.n:0),0);
+  }
+  function planIngredients(s,n,rule){
+    if(!nat(n)||!n||n>s.herb)return null;
+    const lots=s.garden?.lots||[],picks=new Map();
+    let left=n,points=0,bonus=0,power=0,due=rule?.n||0;
+    function take(b,limit){
+      const previous=picks.get(b)||0,k=Math.min(b.n-previous,left,limit);
+      if(!k)return 0;
+      picks.set(b,previous+k);
+      left-=k;points+=k*b.q;bonus+=k*lotBonus(b);power+=k*potency(b);
+      return k;
+    }
+    const eligible=rule?lots.filter(b=>matches(b,rule)).sort((a,b)=>potency(a)-potency(b)):[];
+    for(const b of eligible){if(!due)break;due-=take(b,due)}
+    if(due)return null;
+    const generic=Math.max(0,s.herb-lots.reduce((sum,b)=>sum+b.n,0));
+    const genericUsed=Math.min(generic,left);
+    const genericPoints=genericUsed?Math.max(0,(s.hqs||0)-lots.reduce((sum,b)=>sum+b.q*b.n,0))*genericUsed/generic:0;
+    left-=genericUsed;
+    for(const b of lots){if(!rule||!matches(b,rule))take(b,left)}
+    for(const b of eligible)take(b,left);
+    return left?null:{count:n,picks,genericUsed,points:points+Math.round(genericPoints),quality:(points+genericPoints)/n,bonus:bonus/n,potency:power/n};
+  }
+  function consumePlan(s,mix){
+    if(!mix||s.herb<mix.count)return false;
+    const d=sync(s);
+    if(s.herb-d.lots.reduce((sum,b)=>sum+b.n,0)<mix.genericUsed)return false;
+    for(const [b,n] of mix.picks)if(!d.lots.includes(b)||b.n<n)return false;
+    for(const [b,n] of mix.picks)b.n-=n;
+    d.lots=d.lots.filter(b=>b.n);s.herb-=mix.count;s.hqs=Math.max(0,(s.hqs||0)-mix.points);
+    return true;
   }
   function stage(s,i){
     const p=sync(s).plots[i];if(!p)return null;
@@ -105,11 +127,9 @@ const LinhDuoc=(()=>{
     const key=type==='ancient'?'ancient:'+sp.id:sp.id;
     d.seeds[key]=(d.seeds[key]||0)+1;return (type==='ancient'?'Nhận hạt cổ ':'Nhận hạt ')+sp.name+'.';
   }
-  function ingredientQuality(s,n){return n>0&&n<=s.herb?ingredientMix(s,n).points/n:null}
-  function ingredientBonus(s,n){return n>0&&n<=s.herb?ingredientMix(s,n).bonus:0}
   function springRoom(s){
     const liquid=s.garden?s.garden.liquid+Math.max(0,s.m-s.garden.month)*.5:6;
     return Math.max(0,capacity(s)-liquid);
   }
-  return {lotBonus,springRoom,ingredientBonus,species,byId,seedSpecies,restore,sync,slots,capacity,stage,sow,nurture,harvest,stock,consume,ingredientQuality,potency,reward};
+  return {lotBonus,springRoom,species,byId,seedSpecies,restore,sync,slots,capacity,stage,sow,nurture,harvest,stock,consume,planIngredients,countIngredients,consumePlan,potency,reward};
 })();

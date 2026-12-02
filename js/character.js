@@ -73,9 +73,16 @@ function explorationLongevity(years,source){
   say(source+' · '+(grant?'Thọ nguyên tăng '+grant+' năm.':'Đã nhận đủ '+cap+' năm gia thọ từ kỳ ngộ thường ở cảnh giới này.'),'y','fortune');
 }
 function healPill(){
-  if(S.dead||S.heal<1)return;
-  if(S.hurt){S.heal--;normalizePillGrades(S);S.hurt=0;S.hm=0;say('Uống Hồi Thương Đan, thương thế đã khỏi hẳn.','g','healing');return}
-  if(S.demon>0){S.heal--;normalizePillGrades(S);say('Uống Hồi Thương Đan lúc kinh mạch không bị thương, dược lực dưỡng mạch.','g','healing');calmMind()}
+  if(S.dead||(!S.hurt&&!(S.demon>0)))return;
+  const effect=DanDao.takeDose(S,'heal');
+  if(!effect)return;
+  if(S.hurt){
+    S.hurt=Math.max(0,S.hurt-DanDao.woundRelief(effect));S.hm=0;
+    say('Uống Hồi Thương Đan, '+(S.hurt?'thương thế giảm một bậc':'thương thế đã khỏi hẳn')+'. Đan độc +'+effect.toxin+'.','g','healing');
+  }else{
+    say('Uống Hồi Thương Đan, dược lực dưỡng mạch. Đan độc +'+effect.toxin+'.','g','healing');
+    calmMind();
+  }
 }
 function healStone(){if(S.dead||!S.hurt||S.stone<2)return;S.stone-=2;S.hurt--;S.hm=0;say('Dùng linh thạch hóa giải ám thương, thương thế giảm một bậc.','g','healing')}
 
@@ -88,7 +95,7 @@ const PT=['Hộ Pháp Trận','Tụ Linh Trận','Thanh Liên Trận','Ngũ Hàn
 const PTCOST=[1,4,6,9,13,18,25,34,45];            // linh thạch cho mỗi tầng pháp trận
 const ptCost=()=>PTCOST[Math.min(S.realm,8)];
 const needPT=()=>S.realm>=1;                       // từ Trúc Cơ pháp trận là bắt buộc
-const bdHerbs=()=>3+2*S.realm;                     // linh thảo cho mỗi lần luyện đan đột phá
+const bdHerbs=()=>DanDao.recipe(S,'bd')?.cost??0;                     // linh thảo cho mỗi lần luyện đan đột phá
 const bdHave=()=>(S.bdp&&S.bdp[S.realm])||0;       // số đan đột phá đang có cho cảnh giới kế tiếp
 function needsInsight(s){return s.realm>=3&&s.realm<TOP&&s.insightRealm!==s.realm}
 function canBreak(){return S.realm<TOP&&!needsInsight(S)&&S.qi>=need()&&bdHave()>=1&&(!needPT()||S.boost>=1)}

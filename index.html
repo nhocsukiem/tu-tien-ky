@@ -100,6 +100,24 @@
     <div id="readerLog" tabindex="0" aria-label="Các ghi chép tu hành"></div>
   </section>
 </div>
+<div id="ddPanel" role="dialog" aria-modal="true" aria-labelledby="ddTitle" tabindex="-1" hidden>
+  <section class="dd-shell">
+    <header><h2 id="ddTitle">Đan Đạo</h2><button id="ddClose" type="button">Đóng</button></header>
+    <div class="dd-content">
+      <p id="ddRank"></p>
+      <p id="ddToxicity"></p>
+      <p id="ddResistance"></p>
+      <p>Ngưỡng đan độc 20, 50 và 75 làm chậm tu luyện 8%, 16% và 25%. Đan độc và kháng tính giảm theo thời gian, nhanh hơn khi tu luyện, tĩnh tọa và bế quan.</p>
+      <div class="batch-picker">
+        <label for="ddCount">Số lần</label>
+        <select id="ddCount"><option value="1">×1 lần</option><option value="5">×5 lần</option><option value="10">×10 lần</option></select>
+      </div>
+      <button id="ddRest" type="button">Tĩnh tọa giải độc · 6 tháng</button>
+      <div class="dd-recipe"><button id="bAlchDetox" type="button" aria-describedby="bAlchDetoxHint"><strong>Thanh Độc Đan</strong><span id="bAlchDetoxMeta"></span></button><small id="bAlchDetoxHint"></small><small id="bAlchDetoxEffect"></small></div>
+      <div class="dd-recipe"><button id="bAlchEssence" type="button" aria-describedby="bAlchEssenceHint"><strong>Tinh Nguyên Đan</strong><span id="bAlchEssenceMeta"></span></button><small id="bAlchEssenceHint"></small><small id="bAlchEssenceEffect"></small></div>
+    </div>
+  </section>
+</div>
 <div id="gardenDialog" role="dialog" aria-modal="true" aria-labelledby="gardenTitle" tabindex="-1" hidden>
  <section class="garden-shell">
   <header class="garden-hero"><div><small>Tu Tiên Ký · Linh Dược</small><h2 id="gardenTitle">Linh Điền</h2></div><button id="closeGarden" aria-label="Đóng Linh Dược">Đóng</button></header>
@@ -220,6 +238,7 @@
     <div class="batch-picker">
       <label for="alchemyBatch">Số lần</label>
       <select id="alchemyBatch"><option value="1">×1 lần</option><option value="5">×5 lần</option><option value="10">×10 lần</option></select>
+      <button id="ddOpen" type="button" aria-haspopup="dialog" aria-controls="ddPanel">Đan Đạo</button>
     </div>
   </div>
   <div class="recipes">
@@ -282,13 +301,14 @@
   <a href="#cultivationPanel">Tu hành</a><a href="#explorePanel">Ngoại du</a><a href="#nurturePanel">Dưỡng linh</a><a id="mobileTrial" href="#trialPanel">Đột phá</a>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
-<footer class="field-footer"><span>Tác giả: nhocsukiem · Góp ý: Trinh Dat</span><span id="verBadge" title="Linh Dược" aria-label="Phiên bản v2.2.1">v2.2.1</span></footer>
+<footer class="field-footer"><span>Tác giả: nhocsukiem · Góp ý: Trinh Dat</span><span id="verBadge" title="Đan Đạo" aria-label="Phiên bản v2.3.0">v2.3.0</span></footer>
 </main>
 <script src="js/linh-duoc.js"></script>
 <script src="js/character.js"></script>
 <script src="js/events.js"></script>
 <script src="js/assets.js"></script>
 <script src="js/fx.js"></script>
+<script src="js/dan-dao.js"></script>
 <script src="js/alchemy.js"></script>
 <script src="js/tribulation.js"></script>
 <script src="js/inventory.js"></script>

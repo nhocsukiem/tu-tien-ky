@@ -817,3 +817,29 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .batch-controls{display:flex;flex-wrap:wrap;gap:8px}
 .batch-controls button{flex:1 1 125px;min-height:44px}
 #batchDialog [hidden]{display:none}
+
+#ddOpen{width:auto;min-height:34px;padding:3px 8px;color:var(--field-heading);white-space:nowrap}
+#ddPanel:not([hidden]){
+  position:fixed;inset:0;z-index:9;display:grid;place-items:center;
+  padding:clamp(8px,2.4dvh,24px) 10px;background:#04100dd9
+}
+.dd-shell{
+  width:min(100%,520px);max-height:100%;min-height:0;overflow:auto;
+  padding:12px 16px;background:var(--panel);color:var(--ink);
+  border:1px solid var(--gold);border-radius:12px
+}
+.dd-shell header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-block-end:8px}
+.dd-shell h2{margin:0;color:var(--field-heading)}
+.dd-shell header button{width:auto;min-height:44px}
+.dd-content{display:grid;gap:8px;padding-block:10px 4px;font:500 14px/1.45 var(--field-sans)}
+.dd-content p{margin:0}
+#ddRank{font-weight:700;color:var(--field-heading)}
+.dd-content .batch-picker{margin-inline-start:0}
+.dd-content .batch-picker select,.dd-content button{min-height:44px}
+.dd-recipe{display:grid;gap:4px}
+.dd-recipe button{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;text-align:start}
+.dd-recipe small{color:var(--mute)}
+@media(max-width:859px){
+  #alchemyPanel .batch-picker{flex-wrap:wrap;min-width:0}
+  #ddOpen{min-height:44px}
+}

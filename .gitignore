@@ -4,6 +4,8 @@ dev/*
 !dev/batch221-browser.py
 !dev/responsive-v221.py
 !dev/garden-v221-browser.py
+!dev/dan-dao-browser.py
+!dev/dan-dao-sim.js
 !dev/harness.js
 !dev/eligibility.js
 dev/results/local/

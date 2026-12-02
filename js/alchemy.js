@@ -15,10 +15,7 @@ function fmtT(m){
 // Kho linh thảo: S.herb là số lượng, S.hqs là tổng điểm phẩm chất (0 Hạ ... 4 Biến dị) để tính phẩm chất trung bình.
 function addHerb(n,q){S.herb+=n;S.hqs=(S.hqs||0)+n*q}
 function avgQ(){return S.herb>0?Math.max(0,Math.min(4,(S.hqs||0)/S.herb)):1}
-// Đan dược: g là độ khó (phẩm cấp càng cao càng khó luyện). Công dụng đan không đổi.
-const DAN={qi:{n:'Tụ Linh Đan',g:1,rank:'Nhất phẩm'},heal:{n:'Hồi Thương Đan',g:2,rank:'Nhị phẩm'}};
-const alchCost=kind=>kind==='bd'?bdHerbs():3;
-const PILL_STOCK_IDS=['pill','heal',...BDAN.map((_,realm)=>'bdp:'+realm)];
+const PILL_STOCK_IDS=['pill','heal',...BDAN.map((_,realm)=>'bdp:'+realm),...DanDao.advanced];
 
 // The original counters remain authoritative. Only known pill grades are stored.
 function pillGradesFor(s,id,quantity){
@@ -39,7 +36,7 @@ function normalizePillGrades(s){
   const kept={};
   for(const id of PILL_STOCK_IDS){
     if(!s.pillGrades||!Object.hasOwn(s.pillGrades,id))continue;
-    const count=id.startsWith('bdp:')?s.bdp?.[id.slice(4)]:s[id];
+    const count=DanDao.stock(s,id);
     const grades=pillGradesFor(s,id,count||0);
     if(Object.keys(grades).length)kept[id]=grades;
   }
@@ -47,7 +44,7 @@ function normalizePillGrades(s){
   else delete s.pillGrades;
 }
 function pillQualityRows(s,id){
-  const quantity=(id.startsWith('bdp:')?s.bdp?.[id.slice(4)]:s[id])||0;
+  const quantity=DanDao.stock(s,id);
   const grades=pillGradesFor(s,id,quantity);
   const rows=QUALITY_IDS.filter(grade=>grades[grade])
     .map(grade=>({id:grade,name:ITEM_QUALITY[grade],quantity:grades[grade]}));
@@ -59,14 +56,6 @@ function recordPillGrade(s,id,grade,count){
   const grades=(s.pillGrades??={})[id]??={};
   grades[grade]=(grades[grade]||0)+count;
 }
-// Đan đột phá (k='bd') là đan cấp cao nhất của cảnh giới nên khó nhất: độ khó tăng gấp đôi theo cảnh giới.
-function ingredientGrade(k){return LinhDuoc.ingredientQuality(S,alchCost(k))??avgQ()}
-function alchP(k,grade=ingredientGrade(k)){const G=k==='bd'?2+2*S.realm:DAN[k].g;return Math.max(.15,Math.min(.92,.45+.05*S.alch+.06*(grade-1)+LinhDuoc.ingredientBonus(S,alchCost(k))-.04*(G-1)-.02*S.realm))}
-
-// ---------- hình vẽ từng giai đoạn ----------
-
-
-
 // ---------- thu hái nguyên liệu chung ven núi ----------
 function plantOnce(){
   const t=plantT();
@@ -92,44 +81,44 @@ function plant(count=1){
 }
 
 // ---------- luyện đan ----------
-function alchemyOnce(kind){
-  const H=alchCost(kind);
-  const D=kind==='bd'?{n:BDAN[S.realm],g:2+2*S.realm,rank:'Đan đột phá'}:DAN[kind],aq=ingredientGrade(kind),p=alchP(kind,aq);
-  const gradeShift=LinhDuoc.ingredientBonus(S,H)/2;
-  if(!LinhDuoc.consume(S,H))throw Error("Thiếu linh thảo");
-  const ok=Math.random()<p,use='Tiêu hao: '+H+' linh thảo (phẩm chất trung bình: '+QN[Math.round(aq)]+')',rate='Tỉ lệ thành công: '+Math.round(p*100)+'%';
+function alchemyOnce(kind,quote=DanDao.quote(S,kind)){
+  const {r,mix,months,success,blast,odds}=quote;
+  if(!quote.max||!LinhDuoc.consumePlan(S,mix))return null;
+  const H=r.cost,ok=Math.random()<success;
+  const use='Tiêu hao: '+H+' linh thảo (phẩm chất trung bình: '+QN[Math.min(4,Math.round(mix.quality))]+')';
+  const rate='Tỉ lệ thành công: '+Math.round(success*100)+'%';
   let res,produced=0,grade=null;
+  S.alch=(S.alch||0)+1;
   if(ok){
-    const x=Math.random()-gradeShift,tier=x<.02?3:x<.08?2:x<.30?1:0,n=1+[0,0,1,2][tier];
+    const tier=DanDao.rollGrade(Math.random(),odds),n=1+[0,0,1,2][tier];
     produced=n;
     grade=QUALITY_IDS[tier];
-    const stockId=kind==='bd'?'bdp:'+S.realm:kind==='heal'?'heal':'pill';
-    if(kind==='heal')S.heal+=n;else if(kind==='bd'){S.bdp=S.bdp||{};S.bdp[S.realm]=(S.bdp[S.realm]||0)+n}else S.pill+=n;S.alch++;
-    recordPillGrade(S,stockId,grade,n);
-    say('Luyện thành công '+n+' viên '+D.n+' ('+ITEM_QUALITY[grade]+').',tier>=2?'y':'g','alchemy');
+    DanDao.setStock(S,r.stock,DanDao.stock(S,r.stock)+n);
+    recordPillGrade(S,r.stock,grade,n);
+    say('Luyện thành công '+n+' viên '+r.name+' ('+ITEM_QUALITY[grade]+').',tier>=2?'y':'g','alchemy');
     res={img:tier>=2?'ok':'ldOk',card:tier<2,glow:QC[tier+1],filter:'',title:tier===3?'Dị tượng xuất hiện!':tier===2?'Đan thành thượng phẩm!':'Luyện đan thành công!',
-      lines:['Đan dược: '+D.n,'Bậc công thức: '+D.rank,'Phẩm chất: '+ITEM_QUALITY[grade],'Số lượng: +'+n+' viên',use,rate,'Kinh nghiệm luyện đan: +1']};
+      lines:['Đan dược: '+r.name,'Phẩm chất: '+ITEM_QUALITY[grade],'Số lượng: +'+n+' viên',use,rate,'Kinh nghiệm luyện đan: +1']};
   }else{
-    const boom=Math.random()<.25;
+    const boom=Math.random()<blast;
     if(boom)hurtUp(1);
-    S.alch+=1;
     say(boom?'Lò đan nổ tung, mất '+H+' linh thảo và bị thương nhẹ.':'Lửa tắt, đan không thành, mất '+H+' linh thảo.','b',boom?'injury':'alchemy');
-    res={img:boom?'ldFail':'fail',card:boom,glow:boom?'255,70,60':'150,110,200',filter:boom?'saturate(1.4) hue-rotate(-15deg)':'',bad:true,boom:boom,title:boom?'Luyện đan thất bại · Lò đan nổ':'Luyện đan thất bại',
-      lines:['Đan dược: '+D.n,'Bậc công thức: '+D.rank,'Kinh nghiệm luyện đan: +1',use+' (mất trắng)',rate].concat(boom?['Hậu quả: bị thương nhẹ.']:['Linh thảo đã bị cháy hỏng.'])};
+    res={img:boom?'ldFail':'fail',card:boom,glow:boom?'255,70,60':'150,110,200',filter:boom?'saturate(1.4) hue-rotate(-15deg)':'',bad:true,boom,title:boom?'Luyện đan thất bại · Lò đan nổ':'Luyện đan thất bại',
+      lines:['Đan dược: '+r.name,'Kinh nghiệm luyện đan: +1',use+' (mất trắng)',rate].concat(boom?['Hậu quả: bị thương nhẹ.']:['Linh thảo đã bị cháy hỏng.'])};
   }
-  advance(2);
+  advance(months);
   finishActivity('alchemy');
-  return {res,produced,grade,cost:H};
+  return {res,produced,grade,cost:H,months};
 }
 function alchemy(kind='qi',count=1,batch=count>1){
-  const cost=alchCost(kind);
-  if(activeBatch||count<1||S.dead||S.rolling||fxBusy||pendingEncounter()||S.herb<cost||(kind==='bd'&&S.realm>=TOP))return;
-  if(batch){beginBatch(kind,Math.min(count,Math.floor(S.herb/cost)));return}
-  const {res,produced}=alchemyOnce(kind);
+  if(activeBatch||!Number.isInteger(count)||count<1||count>10||S.dead||S.rolling||fxBusy||pendingEncounter())return;
+  const quote=DanDao.quote(S,kind);
+  if(!quote.max||S.m+quote.months>=S.life*12)return;
+  if(batch){beginBatch(kind,Math.min(count,quote.max));return}
+  const {res,produced}=alchemyOnce(kind,quote);
   if(S.dead)return;
   if(reducedEffects()){
-    const name=kind==='bd'?BDAN[S.realm]:DAN[kind].n;
-    announceActivity(name+' · '+(produced?1:0)+'/1 mẻ thành công · '+produced+' viên · Tốn '+fmtNum(cost)+' linh thảo'+(res.boom?' · Lò nổ, bị thương nhẹ.':'.'));
+    const name=quote.r.name;
+    announceActivity(name+' · '+(produced?1:0)+'/1 mẻ thành công · '+produced+' viên · Tốn '+fmtNum(quote.r.cost)+' linh thảo'+(res.boom?' · Lò nổ, bị thương nhẹ.':'.'));
     return;
   }
   const ending=res.boom?'burst':produced?'pill':'ash';

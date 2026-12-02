@@ -57,7 +57,7 @@ function beginBatch(kind,total){
   const dialog=$('batchDialog');
   dialog.dataset.activity=trip?'travel':'alchemy';
   dialog.dataset.motion=b.reduced?'reduced':'full';
-  $('batchTitle').textContent=trip?'Ngoại du · '+total+' lượt':'Luyện '+(kind==='bd'?BDAN[S.realm]:DAN[kind].n);
+  $('batchTitle').textContent=trip?'Ngoại du · '+total+' lượt':'Luyện '+DanDao.recipe(S,kind).name;
   $('batchLog').replaceChildren();
   $('batchEnd').onclick=()=>{
     if(activeBatch!==b)return;
@@ -125,10 +125,10 @@ function stepBatch(b){
   if(activeBatch!==b||b.phase!=='running')return;
   if(S!==b.owner||S.dead){closeBatch(b);return}
   if(pendingEncounter()){b.phase='encounter';render();return}
-  const duration=b.trip?3:2;
-  const cost=b.trip?0:alchCost(b.kind);
-  if(S.m+duration>=S.life*12||S.herb<cost){
-    finishBatch(b,S.herb<cost?'Không đủ linh thảo cho mẻ tiếp theo.':'Không đủ thọ nguyên cho '+b.unit+' tiếp theo.');
+  const quote=b.trip?null:DanDao.quote(S,b.kind);
+  const duration=b.trip?3:quote.months;
+  if((quote&&!quote.max)||S.m+duration>=S.life*12){
+    finishBatch(b,quote&&!quote.max?'Không đủ linh thảo cho mẻ tiếp theo. '+quote.reason:'Không đủ thọ nguyên cho '+b.unit+' tiếp theo.');
     syncBatch();return;
   }
   const prior=S.log[0],month=S.m;
@@ -138,7 +138,7 @@ function stepBatch(b){
     danger=S.m-month>duration||journalSince(prior).some(entry=>entry.c==='b'||entry.kind==='injury');
     message=outcomes.map(entry=>entry.t).join(' ');
   }else{
-    const result=alchemyOnce(b.kind);
+    const result=alchemyOnce(b.kind,quote);
     b.spent+=result.cost;b.pills+=result.produced;
     if(result.produced)b.wins++;
     boom=!!result.res.boom;
