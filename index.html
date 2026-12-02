@@ -185,13 +185,14 @@
   </div>
 </section>
 <section id="explorePanel" class="field-panel activity-panel scenic-panel" aria-labelledby="exploreHeading" tabindex="-1">
-  <div class="panel-heading"><h2 id="exploreHeading">Ngoại du</h2></div>
-  <figure class="scenic-frame"><img src="img/tham-hiem-bi-canh.jpg" alt="" width="960" height="717" decoding="async"></figure>
-  <div class="expedition-actions">
-    <label for="expeditionCount">Số lượt</label>
-    <select id="expeditionCount"><option value="1">1 lượt</option><option value="5">×5 lượt</option><option value="10">×10 lượt</option></select>
-    <button id="bExp" aria-describedby="expeditionTime"><strong>Thám hiểm</strong><span class="action-meta" id="expeditionTime">3 tháng/lượt</span></button>
+  <div class="panel-heading batch-heading"><h2 id="exploreHeading">Ngoại du</h2>
+    <div class="batch-picker">
+      <label for="expeditionCount">Số lượt</label>
+      <select id="expeditionCount"><option value="1">1 lượt</option><option value="5">×5 lượt</option><option value="10">×10 lượt</option></select>
+    </div>
   </div>
+  <figure class="scenic-frame"><img src="img/tham-hiem-bi-canh.jpg" alt="" width="960" height="717" decoding="async"></figure>
+  <button id="bExp" aria-describedby="expeditionTime"><strong>Thám hiểm</strong><span class="action-meta" id="expeditionTime">3 tháng/lượt</span></button>
 </section>
 <section id="nurturePanel" class="field-panel activity-panel nurture-panel" aria-labelledby="nurtureHeading" tabindex="-1">
   <div class="panel-heading"><h2 id="nurtureHeading">Dưỡng linh</h2><button id="openGarden" aria-haspopup="dialog" aria-controls="gardenDialog">Vào Linh Điền ›</button></div>
@@ -203,7 +204,12 @@
   </div>
 </section>
 <section id="alchemyPanel" class="field-panel activity-panel" aria-labelledby="alchemyHeading" tabindex="-1">
-  <div class="panel-heading"><h2 id="alchemyHeading">Luyện đan</h2><label class="batch-label" for="alchemyBatch">Số mẻ <select id="alchemyBatch"><option value="1">1</option><option value="5">5</option><option value="10">10</option></select></label></div>
+  <div class="panel-heading batch-heading"><h2 id="alchemyHeading">Luyện đan</h2>
+    <div class="batch-picker">
+      <label for="alchemyBatch">Số lần</label>
+      <select id="alchemyBatch"><option value="1">×1 lần</option><option value="5">×5 lần</option><option value="10">×10 lần</option></select>
+    </div>
+  </div>
   <div class="recipes">
     <button id="bAlch" aria-describedby="recipeHint"><img src="img/jade/qi.jpg" alt="" width="128" height="128"><strong>Tụ Linh Đan</strong><span class="recipe-meta" id="bAlchMeta"></span></button>
     <button id="bAlchH" aria-describedby="recipeHint"><img src="img/jade/heal.jpg" alt="" width="128" height="128"><strong>Hồi Thương Đan</strong><span class="recipe-meta" id="bAlchHMeta"></span></button>

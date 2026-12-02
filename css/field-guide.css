@@ -138,10 +138,8 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 @media(min-width:860px){
   .layout-grid{align-items:stretch}
   .layout-grid>.col-left{align-self:start}
-  .layout-grid>.col-right{grid-template-rows:repeat(4,max-content) minmax(min-content,1fr)}
-  .layout-grid>.col-right.ascended{grid-template-rows:1fr}
-  .layout-grid>.journal{display:flex;flex-direction:column;min-height:0}
-  .journal #log{flex:1 1 auto;resize:none}
+  .layout-grid>.journal{display:flex;flex-direction:column}
+  .layout-grid>.journal #log{flex:1 1 0;height:0;min-height:96px;resize:none;overflow:auto}
 }
 @media (min-width:860px) and (max-width:1080px){
   :root{--field-gap:8px}
@@ -153,6 +151,7 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
   .layout-grid>.journal{grid-column:auto;grid-row:auto}
   .profile{order:1}.inventory-panel{order:2}.activity-panel{order:3}.trial-panel{order:4}.layout-grid .journal{order:5}
   .profile-hero{--profile-inset:clamp(100px,25vw,155px)}
+  .layout-grid>.journal #log{height:auto;min-height:0;resize:none;overflow:visible}
 }
 @media(max-width:460px){
   :root{--field-padding:11px;--field-gap:9px}
@@ -258,14 +257,11 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 .character-gender-options img{object-position:center 36%}
 .entry-save{border-inline-start:4px solid var(--jade)}
 #fx.reincarnation #fxres{background-color:var(--panel);border-top:5px double var(--gold)}
-@media(min-width:1100px) and (min-height:620px){
- main{height:100dvh;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:7px;padding-block:7px 0}
- .masthead{min-height:72px;margin:0;padding-block:5px}
+@media(min-width:860px){
+ /* Let either column grow the page when its content needs more than the viewport. */
+ main{min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;gap:7px;padding-block:7px 0}
+ .masthead{margin:0;padding-block:5px}
  .masthead h1{font-size:36px}
- .layout-grid{min-height:0;grid-template-rows:minmax(0,max-content) minmax(30%,1fr)}
- .layout-grid>.col-right{min-height:0;overflow:auto;scrollbar-width:thin;align-content:start;grid-template-rows:repeat(5,max-content)}
- .layout-grid>.col-left{min-height:0;max-height:100%;overflow:auto}
- .journal #log{min-height:0}
  .field-footer{position:static;margin:0;padding-bottom:3px}
  .field-panel{--field-padding:8px}
  .profile{padding:0}
@@ -343,14 +339,10 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 #bAuto[data-active] .action-meta::before{width:22px;height:12px;border-radius:9px;background:radial-gradient(circle at 27% 50%,var(--ink) 0 4px,transparent 5px),var(--line)}
 #bAuto[data-active=true] .action-meta::before{background:radial-gradient(circle at 73% 50%,#fff 0 4px,transparent 5px),#238467}
 @media(min-width:1100px) and (min-height:820px){
- .layout-grid>.col-right{grid-template-rows:repeat(4,max-content) minmax(max-content,1fr)}
- .trial-panel{display:flex;flex-direction:column}
- .trial-body{flex:1;align-items:center}
- .trial-call{margin-left:auto}
  .utility button,.utility summary{font:600 16px/1.2 Georgia,serif;padding:9px 16px}
  .activity-panel .recipes button{padding-block:9px}
 }
-@media(min-width:1100px) and (min-height:620px) and (max-height:990px){
+@media(min-width:860px) and (max-height:990px){
  .layout-grid>.col-right{gap:5px}
  .col-right .field-panel{padding:6px 9px}
  .col-right .panel-heading{margin-bottom:4px}
@@ -362,12 +354,10 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
  .col-right #recipeHint{margin:4px 0 0}
  .col-right .trial-tools{margin-top:4px}
 }
-@media(min-width:1100px) and (min-height:620px) and (max-height:819px){
+@media(min-width:860px) and (max-height:819px){
  .masthead{min-height:58px}
  .masthead h1{font-size:29px}
- .col-right .activity-panel:has(.cultivation-actions),.col-right .nurture-panel,.col-right .scenic-panel{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:6px}
- .col-right .scenic-panel{grid-template-columns:92px minmax(0,1fr) minmax(110px,.65fr)}
- .col-right .scenic-panel .panel-heading{grid-column:auto}
+ .col-right .activity-panel:has(.cultivation-actions){display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:6px}
  .col-right .panel-heading h2:after{display:none}
 }
 #qi{--stat-mark:url("../img/jade/mark-spark.svg")}
@@ -418,38 +408,62 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
  .trial-panel .trial-body{grid-template-columns:minmax(78px,.65fr) minmax(0,1.35fr)}
  .trial-panel .trial-call{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
 }
+@container(max-width:270px){
+ .trial-panel .trial-body{grid-template-columns:minmax(56px,.55fr) minmax(0,1.45fr)}
+ .trial-panel :is(.trial-call,.trial-tools){grid-template-columns:minmax(0,1fr)}
+}
 @media(min-width:860px){
  /* Start at each panel's content height, then share surplus space. */
  .layout-grid>.col-right{display:flex;flex-direction:column}
- .col-right>.field-panel{flex:1 0 auto;align-self:stretch}
- .col-right>.nurture-panel,.col-right>.trial-panel{flex-grow:1.3}
+ .col-right>.field-panel{flex:none;align-self:stretch}
+ .col-right>.trial-panel{flex:1 0 auto}
  .col-right>.trial-panel,.col-right>.activity-panel:not(.scenic-panel){display:flex;flex-direction:column}
  .col-right.ascended>.activity-panel{display:none}
- .col-right.ascended>.trial-panel{flex:1 1 auto;min-height:0;overflow:auto}
  .col-right :is(.cultivation-actions,.recipes,.nurture-body,.trial-body){flex:1 0 auto}
  .scenic-panel{grid-template-rows:auto minmax(54px,1fr)}
  .nurture-body button{align-self:stretch}
 }
-@media(min-width:1100px) and (min-height:620px) and (max-height:819px){
- .col-right>.activity-panel:has(.cultivation-actions),.col-right>.nurture-panel{display:grid;align-items:stretch}
- .scenic-panel{grid-template-rows:auto}
- .col-right .panel-heading{align-self:center}
+@media(min-width:860px) and (max-height:819px){
+ .col-right>.activity-panel:has(.cultivation-actions){display:grid;align-items:stretch}
+ #cultivationPanel>.panel-heading{align-self:center}
 }
 @media(min-width:1100px) and (min-height:991px){
  .col-right>.field-panel{padding:clamp(9px,1vh,14px) clamp(12px,1vw,18px)}
  .col-right .recipes img{width:clamp(52px,5.5vh,68px)}
  .col-right .nurture-body{padding-block:7px}
 }
-@media(min-width:1100px) and (min-height:620px){
- .col-right>.field-panel{padding-block:6px}
- .col-right .panel-heading{margin-block:0 4px}
- .col-right .trial-tools{padding-top:5px}
-}
-@media(min-width:1100px) and (max-height:819px){
- .col-right>.field-panel{padding-block:4px}
+@media(min-width:860px) and (max-height:990px){
+ .col-right :is(.cultivation-actions,.scenic-panel,.nurture-body) button{min-height:44px;padding-block:5px}
+ .col-right .scenic-panel{grid-template-rows:auto minmax(44px,1fr);row-gap:4px}
  .col-right .scenic-frame{min-height:44px}
- .col-right .trial-tools .prep-card{min-height:41px;padding-block:3px}
- .col-right .cultivation-actions button{min-height:40px;padding-block:4px}
+ .col-right .trial-panel>.panel-heading{margin-bottom:4px;padding-block:0 4px}
+ .col-right .trial-requirements{display:grid;gap:2px;line-height:1.25}
+ .col-right .trial-path,.col-right .trial-requirements ul{margin:0}
+ .col-right .trial-odds{padding-block:4px}
+ .col-right #bBreak{min-height:44px;padding-block:5px}
+ .col-right .trial-tools{padding-top:4px}
+ .col-right .trial-tools .prep-card{min-height:42px;padding-block:3px}
+}
+@media(min-width:860px) and (max-height:819px){
+ .layout-grid{padding:8px}
+ .col-right>.field-panel{padding-block:4px}
+ .col-right #bExp{padding-block:4px;line-height:1.2}
+ .col-right #recipeHint{margin-block-start:2px;line-height:1.25}
+ .nurture-copy{line-height:1.25}
+}
+
+@media(min-width:1000px) and (max-height:819px){
+ #nurturePanel{display:grid;grid-template-columns:minmax(120px,.25fr) minmax(0,1fr);align-items:center;gap:8px}
+ #nurturePanel>.panel-heading{flex-wrap:wrap;gap:2px;margin:0}
+ #openGarden{min-height:30px}
+}
+
+@media(min-width:860px) and (max-width:1100px) and (max-height:819px){
+ :root{--field-gap:6px}
+}
+@media(min-width:1000px) and (max-width:1199px) and (max-height:819px){
+ #nurturePanel .nurture-body{grid-template-columns:auto minmax(0,1fr) minmax(172px,1.4fr);gap:6px;padding-inline:6px}
+ #nurturePanel .gourd-art{height:36px}
 }
 
 .trial-body>.formation-frame{position:relative;align-self:stretch;min-height:clamp(80px,10vh,118px);overflow:hidden;border-radius:8px}
@@ -571,7 +585,7 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .profile .stat-life:has(#age.warn){border-color:var(--field-warning)}
 .profile #age.warn,.profile #lifebar.warn{animation:none}
 .profile #lifebar.warn{background:var(--field-warning)}
-.inventory-panel #inv{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:6px;max-block-size:clamp(7rem,18dvh,13rem);overflow:auto;align-content:start}
+.inventory-panel #inv{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:6px;align-content:start}
 .inventory-panel .stock-card{grid-template-columns:44px minmax(0,1fr);gap:2px 6px;align-content:center;padding:5px 7px;background:linear-gradient(130deg,var(--panel2),var(--panel));border-radius:7px}
 .inventory-panel .stock-card img{width:44px;height:44px;grid-row:1/3}
 .inventory-panel .stock-card b{grid-column:2;line-height:1;text-align:right;font-size:14px}
@@ -620,10 +634,6 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 @media(prefers-reduced-motion:no-preference){#fx .forge{animation:forge-enter .28s ease-out both}}
 @keyframes forge-enter{from{opacity:.2;transform:translateY(4px)}}
 @media(min-width:1100px) and (min-height:620px){
-  .layout-grid>.col-right{align-self:stretch;overflow:auto}
-  .layout-grid>.col-right>.activity-panel{flex:0 0 auto}
-  .layout-grid>.col-right:not(.ascended)>.trial-panel{flex:1 1 0;min-block-size:min(12rem,38%);overflow:auto}
-  .trial-panel>.panel-heading,.trial-panel>.trial-tools{flex-shrink:0}
   .profile .stat{grid-template:auto auto auto / 48px minmax(0,1fr);align-content:center;justify-items:start;text-align:left;column-gap:9px;padding:8px 10px}
   .profile .stat>span{grid-area:1/2}
   .profile .stat>span::before{width:44px;height:44px;top:50%;left:12px;transform:translateY(-50%);background-size:contain}
@@ -642,8 +652,10 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .nurture-body #bPlant{background-image:none;padding-inline:7px}
 .nurture-body .plant-actions strong{overflow-wrap:normal;word-break:normal}
 @media(min-width:601px){.nurture-body{grid-template-columns:auto minmax(0,1fr) minmax(205px,1.45fr)}}
-.batch-label{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px}
-.batch-label select{min-height:34px;padding:3px 8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit}
+.batch-heading{flex-wrap:wrap;row-gap:4px}
+.batch-picker{display:flex;align-items:center;gap:8px;margin-inline-start:auto;color:var(--mute);font-size:13px;white-space:nowrap}
+.batch-picker select{inline-size:7rem;min-height:34px;padding:3px 8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:600 14px/1.25 var(--field-sans)}
+.batch-picker select:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
 .field-link{display:inline-flex;align-items:center;width:max-content;max-width:100%;min-height:32px;color:var(--field-accent);text-underline-offset:3px;font-size:13px}
 #autoGuide{margin-top:4px}
 .trial-guide{display:flex;flex-wrap:wrap;align-items:center;gap:3px 12px;margin-top:5px;color:var(--mute);font-size:13px}
@@ -662,9 +674,32 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 #journalHeading{white-space:nowrap}
 #journalHeading::after{display:none}
 #expandJournal{width:auto;flex:none;min-height:32px;padding:2px 8px;font-size:13px}
-@media(min-width:1100px) and (min-height:620px){
-  .layout-grid>.col-left{overflow:auto;align-self:stretch;align-content:start}
-  .journal #log{flex:1 1 0;height:auto;min-height:0;overflow:auto}
+@media(min-width:860px) and (max-width:1100px){
+  .profile .profile-hero{--profile-inset:clamp(94px,12vw,132px);min-height:clamp(150px,21dvh,182px);column-gap:12px}
+  .profile .stat{grid-template:auto auto auto / 24px minmax(0,1fr);align-content:center;justify-items:start;text-align:left;column-gap:5px;padding:5px 6px}
+  .profile .stat>span{grid-area:1/2}
+  .profile .stat>span::before{width:22px;height:22px;top:50%;left:5px;transform:translateY(-50%);background-size:contain}
+  .profile .stat>b{grid-area:2/2}
+  .profile .stat .life{grid-area:3/2}
+  .profile .stat small{grid-area:4/2}
+  .layout-grid>.journal #log{min-height:90px}
+  .inventory-panel #inv{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr))}
+  .inventory-panel .stock-card{grid-template-columns:30px minmax(0,1fr);padding:4px}
+  .inventory-panel .stock-card img{width:30px;height:30px}
+  .inventory-panel .stock-card :is(strong,small){overflow-wrap:anywhere}
+}
+@media(min-width:860px) and (max-height:819px){
+  .profile .profile-hero{--profile-inset:clamp(94px,14vw,184px);min-height:clamp(144px,20dvh,172px);padding-block:8px}
+  .profile .pname{font-size:clamp(24px,2.1vw,32px)}
+  .profile .traits-strip{padding-block:4px}
+  .inventory-panel{padding-block:7px}
+}
+@media(max-width:330px){
+  .profile .profile-hero{--profile-inset:62px;column-gap:5px;padding-right:8px}
+  .profile .profile-art{width:calc(var(--profile-inset) + 18px)}
+  .profile .ring{width:62px;padding:4px}
+  .profile .ring #qiPercent{font-size:20px}
+  .inventory-footer{flex-wrap:wrap}
 }
 #ev .event-choice:disabled{opacity:1;background:var(--bg2);border-inline-start-color:var(--line);color:var(--mute)}
 #ev .choice-locked{margin:0 0 4px;color:var(--field-warning);font-weight:700}
@@ -677,7 +712,7 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
   .mobile-actions a{display:grid;place-items:center;min-height:44px;padding:2px 3px;border-radius:5px;color:var(--ink);font:600 13px/1.25 var(--field-sans);text-align:center;text-decoration:none}
   .mobile-actions a[data-ready="yes"]{background:var(--retreat-bg);color:var(--retreat-ink);border:1px solid var(--jade)}
   .activity-toast{bottom:calc(62px + env(safe-area-inset-bottom))}
-  #expandJournal,.batch-label select,.field-link{min-height:44px}
+  #expandJournal,.batch-picker select,.field-link{min-height:44px}
   .field-panel[id]{scroll-margin-block:12px 64px}
 }
 @media(max-width:600px){.nurture-body .plant-actions{grid-column:1/-1}}
@@ -696,21 +731,18 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 #closeJournal{width:auto;min-height:44px}
 #readerLog{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--journal-scroll) var(--panel)}
 
-/* Ngoại du: giữ bộ chọn số lượt và thao tác bắt đầu trong cùng một nhóm. */
-.expedition-actions{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;gap:3px 5px;min-width:0}
-.expedition-actions label{font-size:.8rem}
-.expedition-actions select{min-width:0;min-height:34px;padding:3px 8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit}
-@media(max-width:859px){
-  .expedition-actions{gap:8px}
-  .expedition-actions select{min-height:44px}
-}
-.expedition-actions button{grid-column:1/-1;width:100%}
 /* Adapt the illustrated action to the width of its panel in either desktop column. */
 .cultivation-actions{container-type:inline-size}
 .cultivation-actions #bCult :is(strong,.action-meta){white-space:nowrap}
 @container (max-width:480px){
   .cultivation-actions #bCult{grid-template-columns:1fr;justify-items:center;padding-inline:4px}
   .cultivation-actions #bCult::before{grid-row:auto;width:30px;height:30px}
+}
+@media(min-width:860px){
+ @container(min-width:390px) and (max-width:480px){
+  .cultivation-actions #bCult{grid-template-columns:auto auto;column-gap:5px;padding-inline:4px}
+  .cultivation-actions #bCult::before{grid-row:1/3}
+ }
 }
 /* Batch ledger and encounter interruption use the same jade and gold accents. */
 #evBatch:not([hidden]){
