@@ -193,6 +193,7 @@ function syncBatch(){
     else{b.phase='paused';b.reason='Đã xử lý cơ duyên. Chọn tiếp tục hoặc kết thúc lô.'}
   }
   dialog.dataset.phase=b.phase;
+  dialog.dataset.outcome=b.trip||!b.done?'':b.reason.startsWith('Nổ lò')?'burst':b.wins===b.done?'pill':b.wins?'mixed':'ash';
   $('batchProgress').textContent=(b.phase==='paused'?'Tạm dừng · ':b.phase==='finished'?'Đã thực hiện · ':'Tiến trình · ')+progress;
   $('batchPercent').textContent=Math.round(b.done/b.total*100)+'%';
   $('batchMeter').max=b.total;$('batchMeter').value=b.done;

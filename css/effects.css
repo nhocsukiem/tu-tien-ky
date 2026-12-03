@@ -128,3 +128,7 @@ button:active:not(:disabled){transform:scale(.97)}
   68%{opacity:1;transform:translate(-50%,-26%) scale(var(--growth-from))}
   95%,100%{opacity:0;transform:translate(-8%,-50%) scale(.66)}
 }
+
+.forge .cin-camera::before{content:"";position:absolute;z-index:3;left:31%;top:42%;width:38%;height:15%;border:2px solid #a2ffd6;border-inline-color:transparent;border-radius:50%;box-shadow:0 0 10px #63e6b9;animation:forge-spiral 4s ease-in-out both}
+@keyframes forge-spiral{0%,35%,76%,100%{opacity:0;transform:scale(.55) rotate(-12deg)}48%,62%{opacity:.82;transform:scale(1) rotate(12deg)}70%{opacity:.65;transform:translateY(-45%) scale(.35)}}
+.cin-pill img[src$=".webp"]{inset:0;width:100%;height:100%;object-fit:contain}

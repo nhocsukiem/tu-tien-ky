@@ -123,6 +123,6 @@ function alchemy(kind='qi',count=1,batch=count>1){
   }
   const ending=res.boom?'burst':produced?'pill':'ash';
   const captions={burst:'Hỏa hầu mất khống chế, lò đan nứt vỡ!',ash:'Lửa tắt, dược liệu hóa tro.',pill:'Đan hương tỏa ra, linh đan xuất lò!'};
-  const pillArt=kind==='bd'?IMG.itemBreak:kind==='heal'?IMG.itemHeal:IMG.itemPill;
+  const pillArt=recipeVisuals[kind].art;
   fxShow(ending,['Đưa linh thảo vào lò…','Đậy nắp, dẫn linh hỏa…','Dược lực ngưng tụ…',captions[ending]],res,produced?pillArt:null);
 }

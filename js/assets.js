@@ -38,6 +38,8 @@ function journalKind(source,color,text=''){
   return JOURNAL_TEXT_RULES.find(([,pattern])=>pattern.test(text))?.[0]||(color==='b'?'adverse':'ordinary');
 }
 const IMG={
+  itemDetox:'img/jade/detox.webp',
+  itemEssence:'img/jade/essence.webp',
   itemBreak:"img/jade/break.jpg",
   mentor:'img/chi-diem.jpg',
   itemStone:'img/jade/stone.jpg',

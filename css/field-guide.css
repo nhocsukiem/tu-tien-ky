@@ -843,3 +843,18 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
   #alchemyPanel .batch-picker{flex-wrap:wrap;min-width:0}
   #ddOpen{min-height:44px}
 }
+
+.dd-shell{width:min(100%,850px);padding:0;box-shadow:0 20px 80px #0008}
+.dd-shell header{padding:16px 20px;background:linear-gradient(90deg,#0e2629ee,#12373388),url("../img/retreat-cave.webp") center 48%/cover}
+.dd-shell header h2{color:#ffdfa3;font: bold clamp(24px,4vw,36px)/1.15 Georgia,serif}
+.dd-content{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);padding:12px;align-items:start}
+.dd-card{display:grid;gap:8px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.dd-card h3{display:flex;align-items:center;gap:8px;margin:0;color:var(--field-heading);font:700 20px/1.2 Georgia,serif}
+.dd-card h3 img,.dd-recipe strong img{width:38px;height:38px;object-fit:contain}
+.dd-card :is(progress,meter){width:100%;accent-color:#359675}
+.dd-library{grid-column:2;grid-row:1/span 2}
+.dd-recipe{padding-top:8px;border-top:1px solid var(--line)}
+.dd-recipe strong{display:flex;align-items:center;gap:6px}
+@media(max-width:650px){.dd-content{grid-template-columns:1fr}.dd-library{grid-column:auto;grid-row:auto}.dd-card{padding:9px}.dd-shell header{padding:10px 14px}}
+#batchDialog[data-outcome=mixed][data-phase=finished] #batchOutcomes{border-inline-start:4px solid #b69350;background:linear-gradient(110deg,#39a57b22,#ad813922)}
+@media(prefers-reduced-motion:no-preference){#batchDialog[data-motion=full][data-outcome=mixed][data-phase=finished] #batchOutcomes{animation:dd-mixed .7s ease-out}@keyframes dd-mixed{from{filter:brightness(1.55)}to{filter:brightness(1)}}}

@@ -104,17 +104,23 @@
   <section class="dd-shell">
     <header><h2 id="ddTitle">Đan Đạo</h2><button id="ddClose" type="button">Đóng</button></header>
     <div class="dd-content">
-      <p id="ddRank"></p>
+      <section class="dd-card"><h3><img src="img/jade/rank.webp" alt="">Luyện Đan Sư</h3><p id="ddRank"></p><progress id="ddXp" aria-label="Tiến độ cấp luyện đan"></progress></section>
+      <section class="dd-card"><h3><img src="img/jade/detox.webp" alt="">Đan Độc &amp; Kháng Dược</h3>
       <p id="ddToxicity"></p>
-      <p id="ddResistance"></p>
-      <p>Ngưỡng đan độc 20, 50 và 75 làm chậm tu luyện 8%, 16% và 25%. Đan độc và kháng tính giảm theo thời gian, nhanh hơn khi tu luyện, tĩnh tọa và bế quan.</p>
+      <meter id="ddToxin" min="0" max="100" low="20" high="50" optimum="0" aria-label="Đan độc"></meter><p id="ddResistance"></p>
+      <p>Ngưỡng đan độc 20, 50 và 75 làm chậm tu luyện 8%, 16% và 25%. Đan độc và kháng tính giảm theo thời gian, nhanh hơn khi tu luyện, tĩnh tọa và bế quan.</p><button id="ddRest" type="button">Tĩnh tọa giải độc · 6 tháng</button></section>
+      <section class="dd-card dd-library"><h3><img src="img/jade/recipe.webp" alt="">Đan Phương</h3>
+      <label for="ddFormula">Tra cứu đan phương</label>
+      <select id="ddFormula"><option value="qi">Tụ Linh Đan</option><option value="heal">Hồi Thương Đan</option><option value="bd">Đan đột phá</option><option value="detox">Thanh Độc Đan</option><option value="essence">Tinh Nguyên Đan</option></select>
+      <p id="ddForecast" aria-live="polite"></p><p id="ddGrades"></p>
+      <button id="ddCraft" type="button" aria-describedby="ddForecast">Xem trước mẻ luyện</button>
       <div class="batch-picker">
         <label for="ddCount">Số lần</label>
         <select id="ddCount"><option value="1">×1 lần</option><option value="5">×5 lần</option><option value="10">×10 lần</option></select>
       </div>
-      <button id="ddRest" type="button">Tĩnh tọa giải độc · 6 tháng</button>
-      <div class="dd-recipe"><button id="bAlchDetox" type="button" aria-describedby="bAlchDetoxHint"><strong>Thanh Độc Đan</strong><span id="bAlchDetoxMeta"></span></button><small id="bAlchDetoxHint"></small><small id="bAlchDetoxEffect"></small></div>
-      <div class="dd-recipe"><button id="bAlchEssence" type="button" aria-describedby="bAlchEssenceHint"><strong>Tinh Nguyên Đan</strong><span id="bAlchEssenceMeta"></span></button><small id="bAlchEssenceHint"></small><small id="bAlchEssenceEffect"></small></div>
+      
+      <div class="dd-recipe"><button id="bAlchDetox" type="button" aria-describedby="bAlchDetoxHint"><strong><img src="img/jade/detox.webp" alt="">Thanh Độc Đan</strong><span id="bAlchDetoxMeta"></span></button><small id="bAlchDetoxHint"></small><small id="bAlchDetoxEffect"></small></div>
+      <div class="dd-recipe"><button id="bAlchEssence" type="button" aria-describedby="bAlchEssenceHint"><strong><img src="img/jade/essence.webp" alt="">Tinh Nguyên Đan</strong><span id="bAlchEssenceMeta"></span></button><small id="bAlchEssenceHint"></small><small id="bAlchEssenceEffect"></small></div></section>
     </div>
   </section>
 </div>

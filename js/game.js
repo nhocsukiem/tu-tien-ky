@@ -647,6 +647,8 @@ $("nameIn").oninput=()=>{
 $("genderMale").onchange=$("genderFemale").onchange=e=>{S.gender=e.target.value};
 $("bHealS").onclick=()=>{healStone();render();save()};
 const recipeVisuals={
+  detox:{art:IMG.itemDetox,aura:'#55d99c'},
+  essence:{art:IMG.itemEssence,aura:'#c08af4'},
   qi:{art:IMG.itemPill,aura:'#50abff'},
   heal:{art:IMG.itemHeal,aura:'#df4154'},
   bd:{art:IMG.itemBreak,aura:'#ac76eb'}
@@ -666,11 +668,27 @@ function renderDanDao(){
   const d=DanDao.read(S),{xp,rank,next,proficiency}=DanDao.progression(S),penalty=DanDao.penalty(d.toxicity);
   $("ddRank").textContent=rank.name+' · '+fmtNum(xp)+' kinh nghiệm · Thuần thục '+proficiency+'/100 · Hỏa hầu '+rank.fire+'/4'+
     (next?' · '+next.name+' ở '+next.xp+' kinh nghiệm':'');
+  $("ddXp").max=next?next.xp-rank.xp:1;
+  $("ddXp").value=next?xp-rank.xp:1;
+  $("ddToxin").value=d.toxicity;
+  $("ddRest").title=d.toxicity?'Tĩnh tọa sáu tháng để hồi đan độc và kháng tính.':'Chưa tích đan độc.';
   $("ddToxicity").textContent='Đan độc '+fmtDecimal(d.toxicity)+'/100'+(penalty?' · Tốc độ tu luyện −'+Math.round(penalty*100)+'%':'')+'.';
   $("ddResistance").textContent='Kháng tính (/80): Tăng tu vi '+fmtDecimal(d.resistance.qi)+' · Chữa thương '+fmtDecimal(d.resistance.heal)+' · Đột phá '+fmtDecimal(d.resistance.bd)+'.';
+  if(!$("ddPanel").hidden)renderFormula();
   $("ddRest").disabled=!canDetoxRest();
   $("ddOpen").disabled=S.dead||S.rolling;
 }
+function renderFormula(){
+  const q=DanDao.quote(S,$("ddFormula").value||'qi');
+  const reason=q.reason||(S.m+q.months>=S.life*12?'Không đủ thọ nguyên.':'');
+  $("ddCraft").disabled=S.dead||!q.max||!!reason;
+  $("ddForecast").textContent=q.r?[q.r.name, q.r.cost+' linh thảo/mẻ (kho '+S.herb+')',
+    DanDao.requirementText(q.r), fmtT(q.months), fmtDecimal(q.success*100)+'% thành công',
+    fmtDecimal(q.blast*100)+'% nổ khi thất bại', reason].filter(Boolean).join(' · '):reason;
+  $("ddGrades").textContent=q.r?'Khi thành đan · '+q.odds.map((n,i)=>ITEM_QUALITY[QUALITY_IDS[i]]+' '+fmtDecimal(n*100)+'%').join(' · '):'';
+}
+$("ddFormula").onchange=renderFormula;
+$("ddCraft").onclick=()=>requestAlchemy($("ddFormula").value||'qi');
 function requestAlchemy(kind){
   const quote=DanDao.quote(S,kind);
   if(activeBatch||S.rolling||S.dead||fxBusy||pendingEncounter()||!quote.max||
@@ -694,7 +712,7 @@ function requestAlchemy(kind){
   $("cf").style.setProperty("--pill-aura",visual.aura);
   $("cf").dataset.motion=reducedEffects()?'reduced':'full';
   askConfirm(text,()=>{
-    if(r.ingredient)$("ddPanel").hidden=true;
+    $("ddPanel").hidden=true;
     alchemy(kind,count,requested>1);render();save();
   },"Khai lò","Để sau","Luyện đan — "+r.name);
 }

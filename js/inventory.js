@@ -13,9 +13,9 @@ function inventoryRows(){
     {...EventEngine.itemDefinition('herb'),c:S.herb,d:S.herb?'Nguyên liệu luyện đan · Phẩm trung bình: '+QN[Math.round(avgQ())]+'.':'Nguyên liệu luyện đan. Có thể thu nhanh ở ven núi hoặc trồng trong Linh Điền.'},
     {...EventEngine.itemDefinition('pill'),c:S.pill,d:qiInfo('qi'),use:{ok:S.pill>0&&!full,f:eatPill}},
     {...EventEngine.itemDefinition('heal'),c:S.heal,d:heal,use:{ok:S.heal>0&&(S.hurt||S.demon>0),f:healPill}},
-    {...EventEngine.itemDefinition('pill'),id:'essence',n:DanDao.recipe(S,'essence').name,c:DanDao.stock(S,'essence'),
+    {...EventEngine.itemDefinition('pill'),id:'essence',art:'itemEssence',n:DanDao.recipe(S,'essence').name,c:DanDao.stock(S,'essence'),
       d:qiInfo('essence'),use:{ok:DanDao.stock(S,'essence')>0&&!full,f:()=>eatPill('essence')}},
-    {...EventEngine.itemDefinition('heal'),id:'detox',n:detox.r.name,c:DanDao.stock(S,'detox'),
+    {...EventEngine.itemDefinition('heal'),id:'detox',art:'itemDetox',n:detox.r.name,c:DanDao.stock(S,'detox'),
       d:detox.toxicity<=0?'Chưa có đan độc.':detox.detoxWait?'Có thể dùng sau '+fmtT(detox.detoxWait)+'.'
         :'Giảm '+fmtDecimal(Math.min(detox.detox,detox.toxicity))+' đan độc. Cách mỗi liều ít nhất 6 tháng.',
       use:{ok:DanDao.stock(S,'detox')>0&&detox.useful,f:takeDetox}},
