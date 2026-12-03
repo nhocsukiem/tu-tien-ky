@@ -121,6 +121,10 @@ const DanDao=(()=>{
     const n=stock(s,id),recorded=pillGradesFor(s,id,n);
     return Object.values(recorded).reduce((sum,qty)=>sum+qty,0)<n?'ungraded':grades.find(key=>recorded[key])||'ungraded';
   }
+  function gradeEffect(r,tier){
+    return {boost:[1,1.10,1.20,1.35][tier],toxin:r.toxin?Math.max(0,r.toxin-2*tier):0,
+      detox:r.detox?r.detox+5*tier:0};
+  }
   function dose(s,id){
     const r=recipe(s,id);
     if(!r)return null;
@@ -128,8 +132,7 @@ const DanDao=(()=>{
     const resistance=d.resistance[r.family]||0;
     const factor=clamp((1-resistance*.006)*(1-penalty(d.toxicity)/2),.45,1);
     const detoxWait=Math.max(0,d.detoxReadyAt-s.m);
-    return {r,grade,tier,factor,boost:[1,1.10,1.20,1.35][tier],resistance,
-      toxin:r.toxin?Math.max(0,r.toxin-2*tier):0,detox:r.detox?r.detox+5*tier:0,
+    return {r,grade,tier,factor,resistance,...gradeEffect(r,tier),
       useful:!r.detox||(d.toxicity>0&&detoxWait===0),detoxWait,toxicity:d.toxicity};
   }
   function takeDose(s,id){
@@ -153,5 +156,5 @@ const DanDao=(()=>{
     return clamp(base+effect.tier*.025-(1-effect.factor)*.22,.05,.95);
   }
   return {advanced,recipe,progression,requirementText,known,discover,quote,rollGrade,read,settle,restore,penalty,
-    cultivationMonths,stock,setStock,dose,takeDose,doseGain,woundRelief,breakthroughChance};
+    cultivationMonths,stock,setStock,gradeEffect,dose,takeDose,doseGain,woundRelief,breakthroughChance};
 })();

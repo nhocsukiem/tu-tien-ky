@@ -1640,7 +1640,7 @@
         id:'try_variant',
         label:'Thử biến thể mới',
         chance:0.5,
-        success:{effects:{pill:2,alch:+2,recipe:'essence',log:'Biến thể thành công, thu được 2 viên đan đặc biệt.',logColor:'y'}},
+        success:{effects:{pill:2,alch:+2,recipe:'essence',log:'Biến thể thành công, thu được 2 viên Tụ Linh Đan.',logColor:'y'}},
         failure:{effects:{herb:-3,log:'Biến thể thất bại, 3 linh thảo bị hỏng.',logColor:'b'}}
       },
       {

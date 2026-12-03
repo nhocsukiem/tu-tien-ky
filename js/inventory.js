@@ -1,3 +1,22 @@
+function advancedPillUse(id){
+  const effect=DanDao.dose(S,id),{r,toxicity,resistance}=effect,count=DanDao.stock(S,id);
+  const full=S.realm>=TOP||S.qi>=need();
+  let reason=S.dead?'Kiếp tu hành đã kết thúc.':!count?'Chưa có đan dược trong túi.':'';
+  const grade=ITEM_QUALITY[effect.grade]||'Chưa phân phẩm';
+  let preview;
+  if(r.detox){
+    if(!reason)reason=toxicity<=0?'Đan độc hiện tại bằng 0.':effect.detoxWait?
+      'Chưa hết thời gian hồi sử dụng. Có thể dùng sau '+fmtT(effect.detoxWait)+'.':'';
+    preview='Đan độc '+fmtDecimal(toxicity)+'/100. Liều kế tiếp ('+grade+') giảm '+
+      fmtDecimal(Math.min(toxicity,effect.detox))+' đan độc. Cách mỗi liều ít nhất 6 tháng.';
+  }else{
+    if(!reason&&full)reason='Tu vi đã đầy.';
+    preview='Liều kế tiếp ('+grade+') tăng '+fmtQiAmount(full?0:DanDao.doseGain(effect,need(),S.qi))+
+      ' tu vi · Đan độc '+fmtDecimal(toxicity)+'/100 → '+fmtDecimal(Math.min(100,toxicity+effect.toxin))+
+      '/100 · Kháng tăng tu vi '+fmtDecimal(resistance)+'/80 → '+fmtDecimal(Math.min(80,resistance+r.tolerance))+'/80.';
+  }
+  return {reason,preview,count,name:r.name};
+}
 function inventoryRows(){
   const full=S.realm>=TOP||S.qi>=need();
   const doseText=effect=>'Dùng '+(ITEM_QUALITY[effect.grade]||'đan chưa phân phẩm')+' trước. Đan độc +'+effect.toxin+' · Kháng tính '+fmtDecimal(effect.resistance)+'/80.';
@@ -5,7 +24,7 @@ function inventoryRows(){
     const dose=DanDao.dose(S,id);
     return full?'Tu vi đã đầy.':'Tăng '+fmtQiAmount(DanDao.doseGain(dose,need(),S.qi))+' tu vi. '+doseText(dose);
   };
-  const healing=DanDao.dose(S,'heal'),detox=DanDao.dose(S,'detox');
+  const healing=DanDao.dose(S,'heal');
   const heal=S.hurt?(S.hurt>DanDao.woundRelief(healing)?'Giảm thương thế một bậc.':'Chữa khỏi thương thế.')+' '+doseText(healing)
     :S.demon>0?'Xua tan một tầng tâm ma. '+doseText(healing):'Chưa cần dùng (không bị thương, không có tâm ma).';
   const rows=[
@@ -13,12 +32,13 @@ function inventoryRows(){
     {...EventEngine.itemDefinition('herb'),c:S.herb,d:S.herb?'Nguyên liệu luyện đan · Phẩm trung bình: '+QN[Math.round(avgQ())]+'.':'Nguyên liệu luyện đan. Có thể thu nhanh ở ven núi hoặc trồng trong Linh Điền.'},
     {...EventEngine.itemDefinition('pill'),c:S.pill,d:qiInfo('qi'),use:{ok:S.pill>0&&!full,f:eatPill}},
     {...EventEngine.itemDefinition('heal'),c:S.heal,d:heal,use:{ok:S.heal>0&&(S.hurt||S.demon>0),f:healPill}},
-    {...EventEngine.itemDefinition('pill'),id:'essence',art:'itemEssence',n:DanDao.recipe(S,'essence').name,c:DanDao.stock(S,'essence'),
-      d:qiInfo('essence'),use:{ok:DanDao.stock(S,'essence')>0&&!full,f:()=>eatPill('essence')}},
-    {...EventEngine.itemDefinition('heal'),id:'detox',art:'itemDetox',n:detox.r.name,c:DanDao.stock(S,'detox'),
-      d:detox.toxicity<=0?'Chưa có đan độc.':detox.detoxWait?'Có thể dùng sau '+fmtT(detox.detoxWait)+'.'
-        :'Giảm '+fmtDecimal(Math.min(detox.detox,detox.toxicity))+' đan độc. Cách mỗi liều ít nhất 6 tháng.',
-      use:{ok:DanDao.stock(S,'detox')>0&&detox.useful,f:takeDetox}},
+    ...DanDao.advanced.map(id=>{
+      const info=advancedPillUse(id);
+      return {...EventEngine.itemDefinition(id==='detox'?'heal':'pill'),id,
+        art:id==='detox'?'itemDetox':'itemEssence',n:info.name,c:info.count,
+        d:[info.preview,info.reason].filter(Boolean).join(' '),
+        use:{ok:!info.reason,f:id==='detox'?takeDetox:()=>eatPill(id)}};
+    }),
   ];
   BDAN.forEach((name,realm)=>{
     const count=S.bdp?.[realm]||0;

@@ -105,23 +105,57 @@
   <section class="dd-shell">
     <header><h2 id="ddTitle">Đan Đạo</h2><button id="ddClose" type="button">Đóng</button></header>
     <div class="dd-content">
-      <section class="dd-card"><h3><img src="img/jade/rank.webp" alt="">Luyện Đan Sư</h3><p id="ddRank"></p><progress id="ddXp" aria-label="Tiến độ cấp luyện đan"></progress></section>
-      <section class="dd-card"><h3><img src="img/jade/detox.webp" alt="">Đan Độc &amp; Kháng Dược</h3>
-      <p id="ddToxicity"></p>
-      <meter id="ddToxin" min="0" max="100" low="20" high="50" optimum="0" aria-label="Đan độc"></meter><p id="ddResistance"></p>
-      <p>Ngưỡng đan độc 20, 50 và 75 làm chậm tu luyện 8%, 16% và 25%. Đan độc và kháng tính giảm theo thời gian, nhanh hơn khi tu luyện, tĩnh tọa và bế quan.</p><button id="ddRest" type="button">Tĩnh tọa giải độc · 6 tháng</button></section>
-      <section class="dd-card dd-library"><h3><img src="img/jade/recipe.webp" alt="">Đan Phương</h3>
-      <label for="ddFormula">Tra cứu đan phương</label>
-      <select id="ddFormula"><option value="qi">Tụ Linh Đan</option><option value="heal">Hồi Thương Đan</option><option value="bd">Đan đột phá</option><option value="detox">Thanh Độc Đan</option><option value="essence">Tinh Nguyên Đan</option></select>
-      <p id="ddForecast" aria-live="polite"></p><p id="ddGrades"></p>
-      <button id="ddCraft" type="button" aria-describedby="ddForecast">Xem trước mẻ luyện</button>
-      <div class="batch-picker">
-        <label for="ddCount">Số lần</label>
-        <select id="ddCount"><option value="1">×1 lần</option><option value="5">×5 lần</option><option value="10">×10 lần</option></select>
+      <div class="dd-sidebar">
+        <section class="dd-card">
+          <h3><img src="img/jade/rank.webp" alt="">Luyện Đan Sư</h3>
+          <dl class="dd-stats"><div><dt>Cấp bậc</dt><dd id="ddRank"></dd></div><div><dt>Hỏa hầu</dt><dd id="ddFire"></dd></div></dl>
+          <p id="ddXpText"></p><progress id="ddXp" aria-label="Tiến độ lên cấp"></progress>
+          <p class="dd-caption" id="ddNext"></p>
+        </section>
+        <section class="dd-card">
+          <h3><img src="img/jade/detox.webp" alt="">Đan Độc &amp; Kháng Dược</h3>
+          <p id="ddToxicity"></p>
+          <meter id="ddToxin" min="0" max="100" low="20" high="50" optimum="0" aria-label="Đan độc"></meter>
+          <p class="dd-caption">Từ 20, 50 và 75 đan độc, tốc độ tu luyện giảm lần lượt 8%, 16% và 25%.</p>
+          <div id="ddResistance"></div>
+          <button id="ddRest" type="button">Tĩnh tọa giải độc · 6 tháng</button>
+          <p class="dd-caption" id="ddRestHint"></p>
+        </section>
       </div>
-      
-      <div class="dd-recipe"><button id="bAlchDetox" type="button" aria-describedby="bAlchDetoxHint"><strong><img src="img/jade/detox.webp" alt="">Thanh Độc Đan</strong><span id="bAlchDetoxMeta"></span></button><small id="bAlchDetoxHint"></small><small id="bAlchDetoxEffect"></small></div>
-      <div class="dd-recipe"><button id="bAlchEssence" type="button" aria-describedby="bAlchEssenceHint"><strong><img src="img/jade/essence.webp" alt="">Tinh Nguyên Đan</strong><span id="bAlchEssenceMeta"></span></button><small id="bAlchEssenceHint"></small><small id="bAlchEssenceEffect"></small></div></section>
+      <section class="dd-card dd-library">
+        <h3><img src="img/jade/recipe.webp" alt="">Đan Phương</h3>
+        <label for="ddFormula">Chọn đan phương</label>
+        <select id="ddFormula"><option value="qi">Tụ Linh Đan</option><option value="heal">Hồi Thương Đan</option><option value="bd">Đan đột phá</option><option value="detox">Thanh Độc Đan</option><option value="essence">Tinh Nguyên Đan</option></select>
+        <div class="dd-preview">
+          <img id="ddArt" alt="">
+          <dl id="ddForecast" class="dd-stats"></dl>
+        </div>
+        <div id="ddQuality"><h4>Phẩm chất khi thành đan</h4><dl id="ddGrades" class="dd-stats"></dl></div>
+      </section>
+      <section class="dd-card dd-crafting" aria-label="Điều kiện và thao tác luyện đan">
+        <details id="ddEligibilityDetails">
+          <summary id="ddEligibility" role="status"></summary>
+          <ul id="ddRequirements"></ul>
+        </details>
+        <div class="dd-actions">
+          <div class="batch-picker"><label for="ddCount">Số mẻ luyện</label>
+            <select id="ddCount"><option value="1">×1 mẻ</option><option value="5">×5 mẻ</option><option value="10">×10 mẻ</option></select>
+          </div>
+          <button id="ddCraft" type="button" aria-describedby="ddEligibility ddRequirements">Xem trước luyện đan</button>
+        </div>
+      </section>
+      <section id="ddDose" class="dd-card" aria-labelledby="ddDoseTitle">
+        <div class="dd-dose-summary">
+          <h4 id="ddDoseTitle">Sử dụng đan dược</h4>
+          <p id="ddDoseInventory"></p>
+          <p id="ddDoseDetails"></p>
+        </div>
+        <div class="dd-dose-controls">
+          <details id="ddDoseQuality"><summary>Hiệu quả theo phẩm</summary><dl id="ddDoseGrades" class="dd-stats"></dl></details>
+          <p id="ddDoseStatus" role="status"></p>
+          <button id="ddUse" type="button" aria-describedby="ddDoseStatus">Sử dụng đan dược</button>
+        </div>
+      </section>
     </div>
   </section>
 </div>

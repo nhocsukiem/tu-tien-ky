@@ -820,41 +820,92 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 
 #ddOpen{width:auto;min-height:34px;padding:3px 8px;color:var(--field-heading);white-space:nowrap}
 #ddPanel:not([hidden]){
-  position:fixed;inset:0;z-index:9;display:grid;place-items:center;
+  position:fixed;inset:0;z-index:9;display:grid;place-items:safe center;
   padding:clamp(8px,2.4dvh,24px) 10px;background:#04100dd9
 }
-.dd-shell{
-  width:min(100%,520px);max-height:100%;min-height:0;overflow:auto;
-  padding:12px 16px;background:var(--panel);color:var(--ink);
-  border:1px solid var(--gold);border-radius:12px
-}
-.dd-shell header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-block-end:8px}
-.dd-shell h2{margin:0;color:var(--field-heading)}
-.dd-shell header button{width:auto;min-height:44px}
-.dd-content{display:grid;gap:8px;padding-block:10px 4px;font:500 14px/1.45 var(--field-sans)}
-.dd-content p{margin:0}
-#ddRank{font-weight:700;color:var(--field-heading)}
-.dd-content .batch-picker{margin-inline-start:0}
-.dd-content .batch-picker select,.dd-content button{min-height:44px}
-.dd-recipe{display:grid;gap:4px}
-.dd-recipe button{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;text-align:start}
-.dd-recipe small{color:var(--mute)}
-@media(max-width:859px){
-  #alchemyPanel .batch-picker{flex-wrap:wrap;min-width:0}
-  #ddOpen{min-height:44px}
-}
 
-.dd-shell{width:min(100%,850px);padding:0;box-shadow:0 20px 80px #0008}
-.dd-shell header{padding:16px 20px;background:linear-gradient(90deg,#0e2629ee,#12373388),url("../img/retreat-cave.webp") center 48%/cover}
-.dd-shell header h2{color:#ffdfa3;font: bold clamp(24px,4vw,36px)/1.15 Georgia,serif}
-.dd-content{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);padding:12px;align-items:start}
-.dd-card{display:grid;gap:8px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-.dd-card h3{display:flex;align-items:center;gap:8px;margin:0;color:var(--field-heading);font:700 20px/1.2 Georgia,serif}
-.dd-card h3 img,.dd-recipe strong img{width:38px;height:38px;object-fit:contain}
-.dd-card :is(progress,meter){width:100%;accent-color:#359675}
-.dd-library{grid-column:2;grid-row:1/span 2}
-.dd-recipe{padding-top:8px;border-top:1px solid var(--line)}
-.dd-recipe strong{display:flex;align-items:center;gap:6px}
-@media(max-width:650px){.dd-content{grid-template-columns:1fr}.dd-library{grid-column:auto;grid-row:auto}.dd-card{padding:9px}.dd-shell header{padding:10px 14px}}
+.dd-shell{width:min(100%,1160px);max-height:100%;min-height:0;overflow:auto;color:var(--ink);background:var(--panel);border:1px solid var(--gold);border-radius:14px;box-shadow:0 20px 80px #0008}
+.dd-shell header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--gold);background:linear-gradient(90deg,#0b2528,#10363599),url("../img/retreat-cave.webp") center 48%/cover}
+.dd-shell h2{margin:0;color:#ffdfa3;font:700 clamp(26px,4vw,39px)/1.1 Georgia,serif}
+.dd-shell header button{width:auto;min-height:44px;background:#122e2c;color:#ffe7b6}
+.dd-content{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-areas:"sidebar library" "craft craft" "dose dose";align-items:start;gap:10px;padding:10px;font:500 14px/1.42 var(--field-sans)}
+.dd-sidebar{grid-area:sidebar;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dd-library{grid-area:library;align-self:stretch}
+.dd-crafting{grid-area:craft}
+.dd-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:10px 13px;border:1px solid var(--gold);border-radius:10px;background:linear-gradient(145deg,#36877512,transparent 62%),var(--panel)}
+.dd-card h3{display:flex;align-items:center;gap:9px;margin:0;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--field-heading);font:700 clamp(19px,2.4vw,26px)/1.2 Georgia,serif}
+.dd-card h3 img{width:34px;height:34px;object-fit:contain}
+.dd-card :is(p,h4){margin:0}
+.dd-card h4{color:var(--field-heading)}
+.dd-caption{color:var(--mute);font-size:.92em}
+.dd-card :is(progress,meter){display:block;width:100%;height:12px;accent-color:#378e72}
+#ddResistance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#ddResistance progress{margin-top:3px}
+.dd-preview{display:grid;grid-template-columns:clamp(160px,12vw,180px) minmax(0,1fr);gap:12px;align-items:center}
+#ddArt{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:radial-gradient(#32736345,transparent 72%);border:1px solid var(--line);border-radius:10px}
+.dd-stats{display:grid;gap:2px;margin:0}
+.dd-stats div{display:flex;justify-content:space-between;gap:8px;padding-block:2px;border-bottom:1px solid var(--line)}
+.dd-stats dd{margin:0;text-align:end;font-weight:700}
+#ddGrades{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+.dd-card select{width:100%;min-height:44px;padding:5px 10px;background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:7px;font:inherit}
+.dd-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.dd-actions .batch-picker{margin:0}
+.dd-actions select{width:auto}
+.dd-card button{min-height:44px}
+#ddCraft{flex:1 1 160px;width:auto;background:linear-gradient(#ffe2a0,#d0a44d);color:#312007;border-color:#b3812d;font-weight:800}
+#ddRequirements{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+#ddRequirements li{border-inline-start:2px solid currentColor;padding-inline-start:8px}
+@media(min-width:1201px){
+  #ddRequirements:has(>li:nth-child(4)){display:block;columns:2;column-gap:20px}
+  #ddRequirements:has(>li:nth-child(4)) li{break-inside:avoid;margin-bottom:3px}
+}
+.dd-card [data-ready=true]{color:#14634a}
+.dd-card [data-ready=false]{color:#9d461e}
+[data-theme=dark] .dd-card [data-ready=true]{color:#a0e7bb}
+[data-theme=dark] .dd-card [data-ready=false]{color:#ffcb87}
+#ddDose{grid-area:dose;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.dd-dose-summary{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0}
+.dd-dose-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:6px 10px;min-width:0}
+#ddDose h4{border-bottom:1px solid var(--line);padding-bottom:5px;font:700 18px/1.2 Georgia,serif}
+#ddDose #ddUse{width:min(100%,260px)}
+#ddDoseQuality{grid-column:1/-1}
+#ddDoseQuality[hidden],#ddUse[hidden]{display:none}
+#ddEligibilityDetails{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+#ddEligibility{cursor:pointer;font-weight:700}
+#ddEligibilityDetails[open] #ddRequirements{margin-top:8px}
+.dd-card progress,.dd-card meter{appearance:none;background:#193a36;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.dd-card progress::-webkit-progress-bar,.dd-card meter::-webkit-meter-bar{background:#193a36;border:0;border-radius:99px}
+.dd-card progress::-webkit-progress-value{background:linear-gradient(90deg,#319478,#83d9b5);border-radius:99px}
+.dd-card progress::-moz-progress-bar{background:#55b997;border-radius:99px}
+.dd-card meter::-webkit-meter-optimum-value{background:#60bd99}
+.dd-card meter::-webkit-meter-suboptimum-value{background:#d5a54d}
+.dd-card meter::-webkit-meter-even-less-good-value{background:#d97961}
+.dd-shell{scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.dd-shell::-webkit-scrollbar{width:9px}
+.dd-shell::-webkit-scrollbar-thumb{background:var(--gold);border-radius:9px}
+.dd-shell::-webkit-scrollbar-track{background:#18362f}
+@media(max-width:1200px){
+  .dd-content{grid-template-columns:minmax(0,1fr);grid-template-areas:"library" "craft" "sidebar" "dose"}
+  .dd-preview{grid-template-columns:160px minmax(0,1fr)}
+  .dd-shell header{padding:10px 14px}
+  #ddOpen{min-height:44px}
+  #alchemyPanel .batch-picker{flex-wrap:wrap;min-width:0}
+}
+@media(max-width:620px){#ddDose{grid-template-columns:minmax(0,1fr);gap:8px}.dd-dose-controls{grid-template-columns:minmax(0,1fr)}#ddDose #ddUse{width:100%}}
+@media(max-width:520px){
+  .dd-preview{grid-template-columns:120px minmax(0,1fr)}
+  #ddResistance{grid-template-columns:minmax(0,1fr)}
+  #ddGrades{grid-template-columns:minmax(0,1fr)}
+  .dd-content{padding:8px;gap:8px}
+  .dd-card{padding:9px 10px}
+}
+@media(max-width:390px){.dd-preview{grid-template-columns:minmax(0,1fr)}#ddArt{width:160px;justify-self:center}}
 #batchDialog[data-outcome=mixed][data-phase=finished] #batchOutcomes{border-inline-start:4px solid #b69350;background:linear-gradient(110deg,#39a57b22,#ad813922)}
 @media(prefers-reduced-motion:no-preference){#batchDialog[data-motion=full][data-outcome=mixed][data-phase=finished] #batchOutcomes{animation:dd-mixed .7s ease-out}@keyframes dd-mixed{from{filter:brightness(1.55)}to{filter:brightness(1)}}}
+
+#ddDoseQuality{border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+#ddDoseQuality summary{cursor:pointer;font-weight:700;color:var(--field-heading)}
+#ddDoseQuality[open] dl{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin-top:6px}
+#ddDoseQuality[open] .dd-stats div{display:grid;grid-template-columns:minmax(96px,30%) minmax(0,1fr);align-items:start;gap:8px}
+#ddDoseQuality[open] .dd-stats dd{text-align:left;overflow-wrap:break-word}
+@media(max-width:340px){#ddDoseQuality[open] .dd-stats div{grid-template-columns:minmax(0,1fr);gap:1px}}
