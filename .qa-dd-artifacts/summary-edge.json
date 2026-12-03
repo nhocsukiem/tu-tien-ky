@@ -1,0 +1,19 @@
+{
+  "count": 320,
+  "failCount": 0,
+  "fail": [],
+  "pageErrors": [
+    {
+      "profile": "early",
+      "errors": []
+    },
+    {
+      "profile": "mid",
+      "errors": []
+    }
+  ],
+  "maxDesktopTopRowGap": 68.71875,
+  "maxInnerGap": 11,
+  "maxArt": 160,
+  "scrollAt100": []
+}
