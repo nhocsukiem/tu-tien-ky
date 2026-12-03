@@ -1,5 +1,11 @@
 # Lịch sử cập nhật Tu Tiên Ký
 
+## V2.3.0 · Đan Đạo
+
+- Tra cứu công thức và dự báo mẻ luyện theo linh thảo, hỏa hầu và kinh nghiệm. Bổ sung Thanh Độc Đan, Tinh Nguyên Đan, kháng tính và hồi phục theo thời gian hoạt động.
+- Thêm tranh riêng cho hai viên đan, cuộn đan phương và phù hiệu nghề. Hoạt cảnh có vòng linh khí ngưng tụ và tổng kết riêng cho lô hỗn hợp.
+- Điều chỉnh tỉ lệ luyện đan đột phá từ Hợp Thể để giảm lượt hái thảo cuối game. Xem kết quả 120 kiếp trong báo cáo Đan Đạo.
+
 ## V2.2.1 · Phản hồi playtest Linh Dược
 
 - Thu nhanh cung cấp nguyên liệu chung Hạ phẩm; dược lực của lô trồng góp vào xác suất thành công và phẩm đan.

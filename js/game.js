@@ -671,7 +671,8 @@ function renderDanDao(){
   $("ddXp").max=next?next.xp-rank.xp:1;
   $("ddXp").value=next?xp-rank.xp:1;
   $("ddToxin").value=d.toxicity;
-  $("ddRest").title=d.toxicity?'Tĩnh tọa sáu tháng để hồi đan độc và kháng tính.':'Chưa tích đan độc.';
+  $("ddRest").title=S.m+detoxRestMonths>=S.life*12?'Không đủ thọ nguyên để tĩnh tọa.':
+    canDetoxRest()?'Tĩnh tọa sáu tháng để hồi đan độc và kháng tính.':'Chưa có đan độc hoặc kháng tính cần hồi phục.';
   $("ddToxicity").textContent='Đan độc '+fmtDecimal(d.toxicity)+'/100'+(penalty?' · Tốc độ tu luyện −'+Math.round(penalty*100)+'%':'')+'.';
   $("ddResistance").textContent='Kháng tính (/80): Tăng tu vi '+fmtDecimal(d.resistance.qi)+' · Chữa thương '+fmtDecimal(d.resistance.heal)+' · Đột phá '+fmtDecimal(d.resistance.bd)+'.';
   if(!$("ddPanel").hidden)renderFormula();

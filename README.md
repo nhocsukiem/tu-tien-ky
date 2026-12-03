@@ -2,7 +2,9 @@
 
 Tu Tiên Ký là game tu tiên một người chơi trên trình duyệt. Mỗi kiếp bắt đầu với một linh căn, một thể chất và thọ nguyên hữu hạn. Bế quan có thể giúp nhân vật tiến gần tới đột phá, nhưng một năm trong động phủ cũng là một năm tuổi đời. Khi thọ nguyên sắp cạn, tìm đan dược hay chuẩn bị cho kiếp sau đều là những lựa chọn đáng cân nhắc.
 
-**Phiên bản V2.2.1 · Linh Dược** · [Lịch sử cập nhật](CHANGELOG.md)
+**Phiên bản V2.3.0 · Đan Đạo** · [Lịch sử cập nhật](CHANGELOG.md)
+
+Trong bảng **Đan Đạo**, chọn đan phương để xem số gốc cần dùng, thời gian, xác suất và phân bố phẩm. Tĩnh tọa hoặc dùng Thanh Độc Đan để xử lý đan độc. [Báo cáo kiểm thử V2.3.0](V2.3.0-DD4-DD5-REPORT-VI.md).
 
 ## Bắt đầu chơi
 

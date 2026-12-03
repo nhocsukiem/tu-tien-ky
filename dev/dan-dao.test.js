@@ -161,3 +161,13 @@ test('DD3 · cơ duyên mở đan phương, ngưỡng kinh nghiệm là đườn
   g.run("S.alch=6; const early=DanDao.quote(S,'qi'); S.alch=100; const late=DanDao.quote(S,'qi')");
   assert.ok(g.run("DanDao.known(S,'essence')&&late.success>early.success&&late.months<early.months&&late.blast<early.blast&&late.odds[3]>early.odds[3]"));
 });
+
+test('DD5 · số đan, độc và hỏa hầu bắt đầu lại đúng một lần khi chuyển kiếp',()=>{
+  const g=game();
+  g.run("S.alch=100;S.pill=8;S.danDao=DanDao.settle(S);S.danDao.toxicity=70;die();reborn()");
+  const snapshot="([S.gen,S.m,S.alch,S.pill,DanDao.read(S).toxicity,DanDao.stock(S,'detox'),S.completedLives.length])";
+  const fresh=g.val(snapshot);
+  assert.deepEqual(fresh.slice(1),[192,0,0,0,0,1]);
+  g.run('S=load()');
+  assert.deepEqual(g.val(snapshot),fresh);
+});

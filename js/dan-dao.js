@@ -23,7 +23,7 @@ const DanDao=(()=>{
   }
   const breakthrough=Object.freeze(BDAN.map((name,realm)=>Object.freeze({
     name,realm,stock:'bdp:'+realm,family:'bd',cost:3+2*realm,months:2+Math.floor(realm/3),
-    base:.41-.045*realm,blast:.25+.025*realm,toxin:15,tolerance:20
+    base:.41-.045*Math.min(realm,5),blast:.25+.025*realm,toxin:15,tolerance:20
   })));
   const advanced=Object.freeze(['detox','essence']);
   const families=['qi','heal','bd'];
@@ -57,7 +57,8 @@ const DanDao=(()=>{
     const mix=LinhDuoc.planIngredients(s,r.cost,r.ingredient);
     const months=Math.max(1,r.months-Math.floor(fire/2));
     const success=clamp(r.base+.035*Math.min(xp,6)+.0035*Math.max(0,proficiency-6)
-      +.06*((mix?.quality??0)-1)+(mix?.bonus??0)-.02*s.realm,.15,.92);
+      +.06*((mix?.quality??0)-1)+(mix?.bonus??0)-.02*s.realm,
+      id==='bd'&&s.realm>=6?.20+.001*proficiency:.15,.92);
     const blast=clamp(r.blast-fire*.036-(mix?.bonus??0)*.5,.06,.50);
     const odds=gradeOdds((mix?.bonus??0)/2+Math.max(0,(mix?.quality??0)-1)*.012+fire*.005);
     const catalysts=r.ingredient?Math.floor(LinhDuoc.countIngredients(s,r.ingredient)/r.ingredient.n):Infinity;
