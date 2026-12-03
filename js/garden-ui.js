@@ -3,6 +3,12 @@ const gardenTabs=['Linh Điền','Kho Linh Dược','Hạt giống','Bình Dư�
 let gardenTab=0,gardenSlot=0,gardenSeed='',gardenSort='potency',gardenSearch='',gardenElement='',gardenQuality='';
 const seedLabel=k=>(k.startsWith('ancient:')?'Hạt cổ ':'Hạt ')+LinhDuoc.seedSpecies(k).name;
 const gardenGrowth=ratio=>Math.min(1,.25+ratio*.65);
+const GARDEN_SEED_ART='img/cinema/spirit-seed.webp';
+function gardenStageArt(stage){
+  if(stage.ratio<.25)return GARDEN_SEED_ART;
+  if(stage.ratio<.55)return 'img/linh-duoc/seedling.webp';
+  return stage.sp.art;
+}
 const searchKey=value=>value.toLocaleLowerCase('vi').normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d').trim();
 
 function gardenNode(tag,text,cls){
@@ -47,21 +53,18 @@ function focusGardenPlot(){
 function gardenAct(action,index,key){
   if(!gardenOpen||fxBusy||activeBatch||pendingEncounter())return;
   const before=LinhDuoc.stage(S,index);
-  let text,captions,art;
+  let text,captions;
   if(action==='sowing'){
     if(!LinhDuoc.sow(S,index,key))return;
     text='Đã gieo '+seedLabel(key)+' vào ô '+(index+1)+'.';
-    art=LinhDuoc.seedSpecies(key).art;
     captions=['Đặt hạt xuống luống đất…','Phủ đất quanh hạt…',text];
   }else if(action==='nurturing'){
     if(!LinhDuoc.nurture(S,index))return;
     text='Đã dùng '+before.cost+' linh dịch · Thúc cây thêm '+fmtT(before.boost)+'.';
-    art=before.sp.art;
     captions=['Nghiêng Bình Dưỡng Linh…','Linh dịch thấm vào rễ…',text];
   }else{
     const crop=LinhDuoc.harvest(S,index);
     if(!crop)return;
-    art=before.sp.art;
     text='Thu 1 gốc '+before.sp.name+' · '+QN[crop.q]+(crop.mut?' · Biến dị':'')+' · '+fmtNum(crop.age)+' năm.';
     captions=['Thu cây khỏi luống đất…','Cất dược liệu vào kho…',text];
     say(text,'g','herb');
@@ -74,8 +77,12 @@ function gardenAct(action,index,key){
   $('gardenMessage').textContent=text;
   if(reducedEffects()){focusGardenPlot();return}
   fxShow('garden',captions,{title:action==='sowing'?'Gieo hạt':action==='nurturing'?'Dưỡng linh thảo':'Thu hoạch',
-    lines:[text],onClose:()=>setTimeout(focusGardenPlot,0)},null,
-    {action,art,from:gardenGrowth(before?.ratio||0),to:gardenGrowth(after?.ratio||0)});
+    art:action==='sowing'?GARDEN_SEED_ART:gardenStageArt(after||before),
+    lines:[action==='sowing'?'Đã gieo hạt vào ô '+(index+1)+'.':action==='nurturing'?text:text.replace('Thu 1 gốc '+before.sp.name+' · ','')],
+    garden:{action,name:action==='sowing'?LinhDuoc.seedSpecies(key).name:before.sp.name},
+    onClose:()=>setTimeout(focusGardenPlot,0)},{gardenScene:{action,
+      before:before?gardenStageArt(before):null,after:after?gardenStageArt(after):null,
+      from:gardenGrowth(before?.ratio||0),to:gardenGrowth(after?.ratio||0)}});
 }
 function drawPlot(grid,index,unlocked){
   const a=LinhDuoc.stage(S,index),locked=index>=unlocked;
@@ -90,7 +97,7 @@ function drawPlot(grid,index,unlocked){
   button.setAttribute('aria-label','Ô '+(index+1)+' · '+status+' · '+note);
   const art=gardenNode('span',undefined,'plot-art');
   if(a){
-    art.append(gardenArt(a.ratio<.25?'img/mysterySeed.png':a.sp.art));
+    art.append(gardenArt(gardenStageArt(a)));
     art.style.setProperty('--growth',gardenGrowth(a.ratio));
   }else art.append(gardenNode('span',locked?'◇':'+','plot-mark'));
   art.setAttribute('aria-hidden','true');
@@ -128,7 +135,7 @@ function drawGrowing(details,d,a){
   const header=gardenNode('div',undefined,'plant-preview'),text=gardenNode('div');
   text.append(gardenNode('h3',a.sp.name),gardenNode('small',a.sp.element+' · '+a.sp.rarity),
     gardenNode('p',a.label+' · '+fmtNum(a.age)+' năm dược tính'));
-  header.append(gardenArt(a.sp.art),text);details.append(header);
+  header.append(gardenArt(gardenStageArt(a)),text);details.append(header);
   const level=Math.min(a.level+1,3),grown=d.plots[gardenSlot].g,target=level*a.sp.months;
   const progress=a.level===3?1:(grown-a.level*a.sp.months)/a.sp.months;
   const remaining=Math.max(0,target-grown);
@@ -198,7 +205,7 @@ function gardenStore(body,d){
     const other=S.herb-d.lots.reduce((sum,b)=>sum+b.n,0);
     if(other>0&&!gardenElement&&!gardenQuality&&searchKey('Linh thảo chung').includes(query)){
       const row=gardenNode('article',undefined,'garden-lot common-lot');
-      row.append(gardenArt('img/spirit-herb.webp'),gardenNode('span','Linh thảo chung'),gardenNode('strong','×'+fmtNum(other),'lot-count'),
+      row.append(gardenArt(IMG.itemHerb),gardenNode('span','Linh thảo chung'),gardenNode('strong','×'+fmtNum(other),'lot-count'),
         gardenNode('small','Chưa phân loài và niên đại'));
       list.append(row);
     }
@@ -239,7 +246,7 @@ function drawSeeds(body,d){
     row.append(gardenArt(sp.art),info,button);list.append(row);
   }
   if(list.children.length)body.append(list);
-  else body.append(gardenEmpty('img/mysterySeed.png','Chưa có hạt giống','Tìm hạt khi Ngoại du hoặc trao đổi với thương nhân.'));
+  else body.append(gardenEmpty(GARDEN_SEED_ART,'Chưa có hạt giống','Tìm hạt khi Ngoại du hoặc trao đổi với thương nhân.'));
   if(S.ee?.items?.mysterySeed)body.append(gardenNode('p','Hạt giống bí ẩn nằm trong Túi trữ vật và được gieo qua cơ duyên riêng.','garden-note'));
 }
 function drawBottle(body,d){

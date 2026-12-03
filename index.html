@@ -12,7 +12,7 @@
 <meta name="application-name" content="Tu Tiên Ký V2.3.0 · Đan Đạo">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Tu Tiên Ký.">
 <meta property="og:image" content="https://nhocsukiem.github.io/tu-tien-ky/img/bi-canh.jpg">
-<link rel="icon" href="img/bi-canh.jpg"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/bicanh-icon.png" type="image/png" sizes="32x32"><link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 
@@ -60,7 +60,7 @@
 </div>
 <div class="entry-page">
 <button id="continueGame" class="entry-save" hidden disabled>
-  <img id="savedPortrait" src="img/mountain-retreat.webp" width="52" height="52" alt="">
+  <img id="savedPortrait" src="img/mountain-retreat-profile.webp" width="52" height="52" alt="">
   <span><strong id="slotTitle">Tiếp tục tu hành</strong><small id="saveInfo"></small></span><span aria-hidden="true">›</span>
 </button>
 <div id="savedPortraitRecovery" class="saved-portrait-recovery" hidden>
@@ -216,7 +216,7 @@
 <div class="col-left">
 <section class="field-panel profile" aria-labelledby="pname">
   <div class="profile-hero">
-    <img class="profile-art" id="profilePortrait" src="img/mountain-retreat.webp" width="288" height="320" alt="" decoding="async">
+    <img class="profile-art" id="profilePortrait" src="img/mountain-retreat-profile.webp" width="288" height="320" alt="" decoding="async">
     <div class="profile-copy">
       <h2 class="pname" id="pname"></h2>
       <div class="realm-line"><strong id="realm"></strong><span id="stage"></span></div>
@@ -238,9 +238,11 @@
     <small id="alchemyXp"></small>
   </div>
   <div class="inv-bar" id="inv"></div>
-  <p id="emptyInventory" class="sub" hidden>Chưa có vật phẩm.</p>
   <div class="inventory-footer">
-    <span id="stockNotes"></span>
+    <div class="inventory-summary">
+      <p id="emptyInventory" class="sub" hidden>Chưa có vật phẩm.</p>
+      <span id="stockNotes"></span>
+    </div>
     <button id="bBag" class="bag-btn" onclick="openBag()">Túi trữ vật <span aria-hidden="true">›</span></button>
   </div>
   <section id="eventStatuses" aria-labelledby="eventStatusHeading" hidden>

@@ -74,7 +74,7 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 .inventory-panel .bag-btn span{margin-left:6px;font-size:18px}
 .inventory-panel .inv-bar{margin:0;justify-content:flex-start;gap:6px}
 .inventory-panel .inv-chip{white-space:normal}
-#emptyInventory{margin:2px 0 0}
+#emptyInventory{margin:0}
 #eventStatuses{margin-top:11px}
 #eventStatuses ul{margin-bottom:0}
 .journal-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-bottom:7px;flex:0 0 auto}
@@ -204,7 +204,7 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 /* Bìa ký sự và trang thức tỉnh dùng cùng màu giấy, mực và ngọc của màn chơi. */
 #roll{background:var(--bg2);padding:clamp(12px,3vw,42px)}
 #roll .roll-card{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch;gap:0;flex:none;width:min(100%,1010px);max-width:none;padding:0;border:1px solid var(--retreat-border);border-radius:6px;overflow:hidden;box-shadow:0 16px 55px var(--shadow)}
-.entry-cover{position:relative;min-height:535px;background:#d8d6c6 url("../img/nhap-dao.jpg") center center/cover no-repeat}
+.entry-cover{position:relative;min-height:535px;background:#d8d6c6 url("../img/nhap-dao.jpg") 50% 43%/cover no-repeat}
 .entry-inscription{position:absolute;inset:9% auto auto 8%;color:#183c34;text-align:left}
 .entry-inscription h1{margin:9px 0 0;color:inherit;font:600 clamp(45px,5vw,78px)/1 Georgia,serif;letter-spacing:-.055em;text-shadow:0 1px 8px #fff9}
 .entry-seal{display:inline-block;padding:3px 7px;color:#fff4dc;background:#854335;border:3px double #edce9d;font-size:13px;letter-spacing:.07em}
@@ -242,7 +242,7 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 @media(max-width:680px){
  #roll{padding:12px}
  #roll .roll-card{grid-template-columns:minmax(0,1fr);max-width:460px}
- .entry-cover{min-height:132px;background-position:50% 58%}
+ .entry-cover{min-height:132px;background-position:50% 49%}
  .entry-inscription{inset:12px auto auto 16px;padding:4px 10px;background:#f6ead4e8}
  .entry-inscription h1{font-size:36px;margin-top:3px}
  .entry-page{padding:16px;gap:7px}
@@ -497,7 +497,10 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 @media(max-width:600px){.profile .realm-line{gap:2px;padding:2px 5px}.profile .realm-line strong{font-size:14px}.journal :is(#log,#readerLog) p:not(.journal-empty){gap:6px}}
 /* Portrait, resources and carried items share one compact reading order. */
 .profile .profile-hero{grid-template-columns:minmax(0,max-content) auto;justify-content:center;column-gap:clamp(10px,2.2vw,38px);padding-inline-start:calc(var(--profile-inset) + 6px)}
-.profile .profile-art{width:calc(var(--profile-inset) + 30px);object-position:50% 33%;mask-image:linear-gradient(90deg,#000 52%,#000c 76%,transparent)}
+.profile .profile-art{width:calc(var(--profile-inset) + 30px);object-position:50% 33%;mask-image:linear-gradient(90deg,#000 58%,#000b 80%,transparent)}
+.profile .profile-art[data-portrait=male]{object-position:53% 24%}
+.profile .profile-art[data-portrait=female]{object-position:47% 25%}
+.profile .profile-art[data-portrait=landscape]{object-position:31% 46%}
 .profile .profile-copy{max-width:30ch}
 .profile .realm-line{border-radius:2px 9px 2px 9px;box-shadow:inset 0 -2px 0 var(--line)}
 .profile .ring{background:conic-gradient(from -90deg,#246854 0%,#41aa88 calc(var(--p)*.55%),#a0efc5 calc(var(--p)*1%),var(--line) 0);outline:1px solid var(--retreat-border);outline-offset:2px}
@@ -527,7 +530,7 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .inventory-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:10px 12px}
 .inventory-panel .panel-heading{grid-column:1;margin:0;justify-content:flex-start;flex-wrap:wrap;gap:4px 12px}
 .inventory-panel #stockNotes{margin:0;font-size:12px}
-.inventory-panel :is(#inv,#emptyInventory){grid-column:1;grid-row:2}
+.inventory-panel #inv{grid-column:1;grid-row:2}
 .inventory-panel #bBag{grid-column:2;grid-row:1/3;align-self:stretch;display:flex;align-items:center;justify-content:center;padding-inline:12px}
 .inventory-panel #eventStatuses{grid-column:1/-1}
 .inventory-panel .stock-card{grid-template-columns:38px minmax(0,1fr) auto;min-width:min(160px,100%);max-width:100%;padding:4px 9px 4px 5px}
@@ -535,7 +538,7 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 @media(max-width:600px){
  .inventory-panel #bBag{grid-row:1;align-self:center;padding:4px 6px}
  .inventory-panel #bBag::before{width:24px;height:24px}
- .inventory-panel :is(#inv,#emptyInventory){grid-column:1/-1}
+ .inventory-panel #inv{grid-column:1/-1}
 }
 .inventory-panel .panel-heading{grid-column:1/-1;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:6px}
 .inventory-panel #alchemyXp{font:600 12px/1.4 var(--field-sans);color:var(--field-heading);padding:3px 8px;border:1px solid var(--line);border-radius:6px}
@@ -602,7 +605,8 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .inventory-panel [data-grade=high] small{color:var(--field-heading)}
 .inventory-panel [data-grade=supreme] small{color:light-dark(#77348d,#e2a8fc)}
 .inventory-panel #bBag{grid-column:2;grid-row:3;justify-self:end;align-self:center;min-height:46px;color:#ffe4a0;background:linear-gradient(145deg,#514125,#342815);border:1px solid #bb974d;box-shadow:inset 0 0 0 2px #79603755}
-.inventory-footer{grid-column:1/-1;display:flex;align-items:baseline;gap:8px}
+.inventory-footer{grid-column:1/-1;display:flex;align-items:center;gap:8px}
+.inventory-summary{flex:1;min-width:0;display:grid;gap:2px}
 .inventory-panel .inventory-footer #stockNotes{min-width:0;font-size:clamp(15px,1.2vw,18px);font-weight:700;color:var(--ink)}
 .inventory-panel .inventory-footer #bBag{margin-inline-start:auto;align-self:baseline;flex:none}
 @media(max-width:600px){
@@ -620,9 +624,30 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 #ev .story-panel .evt,#fx:not(.reincarnation) #fxt{font-size:clamp(21px,2vw,28px);line-height:1.2;margin:4px 0 10px}
 #ev .story-panel #evDesc,#fx:not(.reincarnation) #fxl{font-size:15px;line-height:1.55;overflow-wrap:anywhere}
 #ev .story-panel .acts{max-width:none}
-.story-panel button{min-height:42px}
+.story-panel button{min-height:44px}
 #fx:not(.reincarnation) .story-panel #fxim[hidden]{display:none}
 .inventory-panel [data-grade=supreme] small{color:color-mix(in srgb,var(--ink) 48%,#bf58dd)}
+/* Herb grades use the same compact card in both themes. */
+:root{--herb-low:#66717a;--herb-medium:#237b49;--herb-high:#246eb1;--herb-supreme:#793b9c}
+:root[data-theme="dark"]{--herb-low:#bcc5ca;--herb-medium:#72dda0;--herb-high:#79bfff;--herb-supreme:#dea6f5}
+.inventory-panel .stock-card[data-herb-stock]{position:relative}
+.herb-quality-toggle{display:table;width:auto;min-height:0;margin:0;padding:0 5px;border:1px solid currentColor;border-radius:8px;background:transparent;color:var(--ink);font:500 11px/1.4 var(--field-sans);text-align:left;cursor:pointer}
+.inventory-panel [data-herb-stock][data-grade=low] .herb-quality-toggle,#bag [data-herb-stock][data-grade=low] small,[data-herb-grade=low]{color:var(--herb-low)}
+.inventory-panel [data-herb-stock][data-grade=medium] .herb-quality-toggle,#bag [data-herb-stock][data-grade=medium] small,[data-herb-grade=medium]{color:var(--herb-medium)}
+.inventory-panel [data-herb-stock][data-grade=high] .herb-quality-toggle,#bag [data-herb-stock][data-grade=high] small,[data-herb-grade=high]{color:var(--herb-high)}
+.inventory-panel [data-herb-stock][data-grade=supreme] .herb-quality-toggle,#bag [data-herb-stock][data-grade=supreme] small,[data-herb-grade=supreme]{color:var(--herb-supreme)}
+.herb-quality-toggle:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+.herb-quality-popover{position:absolute;z-index:20;top:calc(100% + 5px);left:0;width:min(230px,calc(100vw - 32px));padding:9px;border:1px solid var(--gold);border-radius:8px;background:var(--panel);color:var(--ink);box-shadow:0 8px 24px #0006;display:none;line-height:1.4;pointer-events:none}
+.herb-quality-popover>strong{display:block;margin-bottom:4px;color:var(--field-heading);font-size:12px}
+.herb-quality-popover>span{display:flex;justify-content:space-between;gap:10px;padding:2px 0;border-top:1px solid var(--line);font-size:12px}
+.herb-quality-popover b{color:inherit;white-space:nowrap}
+@media(hover:hover){.stock-card[data-herb-stock]:hover .herb-quality-popover{display:block}}
+.stock-card[data-herb-stock][data-open=true] .herb-quality-popover{display:block}
+.herb-breakdown-heading{display:block;margin:8px 4px 4px;color:var(--field-heading);font-size:13px}
+.herb-quality-breakdown{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;margin:0 4px 7px;font-size:13px}
+.herb-quality-breakdown :is(dt,dd){margin:0;padding:3px 0;border-top:1px solid var(--line)}
+.herb-quality-breakdown dd{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+@media(max-width:600px){.herb-quality-popover{left:auto;right:0}}
 /* Encounter scale follows narrative importance; the available viewport always wins. */
 :is(#ev,#fx)[data-tier=standard]{--story-width:640px;--story-art:96px}
 :is(#ev,#fx)[data-tier=significant]{--story-width:800px;--story-art:min(29dvh,225px)}
@@ -718,7 +743,7 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
   .mobile-actions{position:fixed;z-index:7;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px max(8px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));border-top:1px solid var(--line);background:var(--panel)}
   .mobile-actions a{display:grid;place-items:center;min-height:44px;padding:2px 3px;border-radius:5px;color:var(--ink);font:600 13px/1.25 var(--field-sans);text-align:center;text-decoration:none}
   .mobile-actions a[data-ready="yes"]{background:var(--retreat-bg);color:var(--retreat-ink);border:1px solid var(--jade)}
-  .activity-toast{bottom:calc(62px + env(safe-area-inset-bottom))}
+ .activity-toast{bottom:calc(62px + env(safe-area-inset-bottom));max-width:min(330px,calc(100vw - 24px));line-height:1.35}
   #expandJournal,.batch-picker select,.field-link{min-height:44px}
   .field-panel[id]{scroll-margin-block:12px 64px}
 }

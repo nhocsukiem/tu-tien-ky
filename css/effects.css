@@ -3,23 +3,41 @@
 .cin-camera{position:absolute;inset:-2%;background:linear-gradient(0deg,#08100df2,transparent 40%,#12262166),linear-gradient(#14382c55,#12282099),url("../img/mountain-retreat.webp") center/cover;animation:cin-push 4s ease-out both}
 .forge .cin-camera{background-image:linear-gradient(0deg,#0c100ff5,transparent 50%,#111c20aa),url("../img/retreat-cave.webp");color:#ffd28a}
 .cin-camera>*{position:absolute;pointer-events:none}
-.cin-gourd{height:43%;left:23%;top:6%;transform-origin:55% 68%;animation:cin-pour 4s ease-in-out both;filter:drop-shadow(0 0 9px #61efaeaa)}
-.garden .cin-herb{height:46%;left:50%;bottom:14%;transform-origin:50% 100%;animation:cin-grow 4s ease-in-out both}
-.garden .cin-camera::before{content:"";position:absolute;inset:auto 39% 11%;height:6%;background:radial-gradient(ellipse,#15211780,transparent 70%)}
-.cin-drop{width:1.7%;height:5%;border-radius:65% 32% 70% 40%;background:#c6ffdc;box-shadow:0 0 11px #76ffc0;left:49%;top:30%;opacity:0;animation:cin-drop .52s ease-in .95s 3}
+.cin-gourd{
+  height:36%;left:43%;top:30%;translate:-50% 0;transform-origin:50% 13%;
+  animation:cin-pour 4s ease-in-out both;filter:saturate(.82) drop-shadow(0 2px 4px #14251f66)
+}
+.garden .cin-herb{height:46%;left:50%;bottom:18%;transform-origin:50% 93%}
+.cin-drop{
+  width:1.2%;height:3%;z-index:2;border-radius:65% 32% 70% 40%;
+  background:linear-gradient(#d7ecce,#6fa894);box-shadow:0 0 6px #a1deac70;
+  left:43%;top:35%;animation:cin-drop .48s ease-in .98s 3 both
+}
+.cin-ground-shadow,.cin-wet-soil,.cin-harvest-soil{
+  left:42%;top:75%;width:16%;height:8%;border-radius:50%;
+  background:radial-gradient(ellipse,#14150ec9,transparent 65%)
+}
+.cin-wet-soil{animation:cin-wet-soil 4s ease-out both}
+.cin-harvest-soil{
+  background:radial-gradient(ellipse,#ac8c61b0,transparent 68%);
+  animation:cin-harvest-soil 4s ease-out both
+}
+.garden[data-action=harvesting] .cin-ground-shadow{animation:cin-shadow-release 4s ease-out both}
 .cin-furnace{width:37%;bottom:13%;left:31.5%;z-index:2;filter:drop-shadow(0 6px 5px #15120e)}
 .cin-lid{width:23.4%;left:38.3%;bottom:43%;transform-origin:50% 70%;z-index:3;animation:cin-lid 4s ease-in-out both}
 .forge .cin-herb{width:13%;left:29%;top:16%;animation:cin-feed 4s ease-in both;z-index:3}
-.cin-fire{width:31%;height:39%;left:34.5%;bottom:13%;border-radius:65% 35% 52% 48%;background:radial-gradient(ellipse at bottom,#ffe998 4%,#e87623 39%,transparent 71%);filter:blur(5px);animation:cin-fire .42s ease-in-out infinite alternate}
+.cin-fire{width:27%;height:30%;left:36.5%;bottom:13%;border-radius:65% 35% 52% 48%;background:radial-gradient(ellipse at bottom,#efba74ad 4%,#bd6a32aa 38%,transparent 70%);filter:blur(5px);animation:cin-fire .42s ease-in-out infinite alternate}
 .cin-pill{z-index:4;width:6%;aspect-ratio:1;left:47%;top:42%;border-radius:50%;overflow:hidden;box-shadow:0 0 15px #ffe5a8;animation:cin-condense 4s ease-out both}
 .cin-pill img{position:absolute;width:300%;max-width:none;left:-100%;top:-84%}
 .cin-smoke{display:none;z-index:4;width:26%;height:30%;left:37%;top:21%;border-radius:50%;background:radial-gradient(ellipse,#b9afa477,transparent 66%);animation:cin-smoke 4s ease-out both}
 .cine:not([data-ending=pill]) .cin-smoke{display:block}
-.cine:is([data-ending=ash],[data-ending=burst]) .cin-furnace{animation:cin-rattle .16s ease-in-out 2.35s 6 alternate}
+.cine[data-ending=burst] .cin-furnace{animation:cin-rattle .16s ease-in-out 2.35s 6 alternate}
 .cine[data-ending=burst] .cin-lid{animation-name:cin-blast}
 .forge .cin-camera::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,#ffe394a0,transparent 48%);animation:cin-release 4s both}
 .cine[data-ending=burst] .cin-camera::after{background:radial-gradient(ellipse at 50% 44%,#ffd091de,#dd652e77 20%,transparent 64%)}
 .cine[data-ending=ash] .cin-camera::after{background:radial-gradient(ellipse at 50% 44%,#67645b88,transparent 48%)}
+.forge[data-ending=ash] .cin-camera{animation:cin-push 4s ease-out both,cin-coal-dim 4s ease-out both}
+@keyframes cin-coal-dim{0%,76%{filter:none}100%{filter:brightness(.73) saturate(.78)}}
 .cine:is([data-ending=burst],[data-ending=ash]) .cin-fire{animation:cin-fire .13s ease-in-out infinite alternate,cin-extinguish 4s both}
 @keyframes cin-extinguish{0%,57%{opacity:.9}73%{opacity:1}92%,100%{opacity:.07}}
 @keyframes cin-release{0%,67%{opacity:0;transform:scale(.35)}78%{opacity:.85}100%{opacity:0;transform:scale(1.18)}}
@@ -29,9 +47,18 @@
 #fxskip{display:block;margin:8px auto;color:var(--ink);background:var(--panel);min-width:9em}
 #fxskip[hidden]{display:none}
 @keyframes cin-push{from{transform:scale(1)}to{transform:scale(1.055) translateY(-.5%)}}
-@keyframes cin-pour{0%,100%{transform:translateY(2%) rotate(-8deg)}28%,62%{transform:translate(12%,-6%) rotate(100deg)}}
-@keyframes cin-drop{0%{opacity:0}15%{opacity:1}100%{transform:translate(90%,520%);opacity:0}}
-@keyframes cin-grow{0%,24%{transform:translateX(-50%) scale(.08,.06)}55%{transform:translateX(-50%) scale(.4,.62)}85%,100%{transform:translateX(-50%) scale(1)}}
+@keyframes cin-pour{
+  0%{opacity:0;transform:translate(-25%,8%) rotate(-10deg)}
+  14%{opacity:1}24%,61%{opacity:1;transform:rotate(103deg)}
+  85%,100%{opacity:0;transform:translate(-25%,8%) rotate(-10deg)}
+}
+@keyframes cin-drop{
+  0%{opacity:0}16%,78%{opacity:.9}
+  99%,100%{left:49.5%;top:78%;opacity:0;transform:scale(.64)}
+}
+@keyframes cin-wet-soil{0%,34%{opacity:0;transform:scale(.45)}56%{opacity:.82}100%{opacity:.40;transform:scale(1.25)}}
+@keyframes cin-harvest-soil{0%,33%{opacity:0;transform:scale(.55)}42%{opacity:.64}78%,100%{opacity:0;transform:scale(1.45)}}
+@keyframes cin-shadow-release{0%,32%{opacity:1}70%,100%{opacity:.22}}
 /* The lid starts beside the vessel. Feed through the clear mouth, then seal it. */
 @keyframes cin-feed{
   0%{opacity:0;transform:translate(40%,-24%) rotate(-30deg)}
@@ -52,7 +79,7 @@
   100%{transform:translate(145%,128%) rotate(95deg)}
 }
 @media(prefers-reduced-motion:no-preference){
-  html:not(.reduced-motion) body:has(.forge:is([data-ending=ash],[data-ending=burst])) :is(main,#fx .fxbox){
+  html:not(.reduced-motion) body:has(.forge[data-ending=burst]) :is(main,#fx .fxbox){
     animation:forge-impact .32s ease-out 3s both;
   }
   html:not(.reduced-motion) body:has(.forge[data-ending=burst]) :is(main,#fx .fxbox){--impact:7px}
@@ -101,34 +128,120 @@ button:active:not(:disabled){transform:scale(.97)}
 .forge[data-ending=ash] .cin-spark{box-shadow:none;background:#908b80;animation-name:cin-ash}
 @keyframes cin-ash{from{opacity:0}25%{opacity:.8}to{opacity:0;transform:rotate(var(--a)) translateY(-22px) translateY(10px)}}
 
+.forage .cin-camera{
+  background-image:linear-gradient(0deg,#13271f91,transparent 40%),url("../img/linh-thao-truong-thanh.jpg");
+  background-position:50% 58%;background-size:cover;transform-origin:49% 74%;animation:cin-forage 4s ease-out both
+}
+.cin-forage-dust{
+  left:38%;bottom:19%;width:24%;height:17%;
+  background:radial-gradient(ellipse,#d6bc8766,transparent 61%);
+  animation:cin-harvest-soil 4s ease-out both;animation-delay:.65s
+}
+@keyframes cin-forage{
+  0%{transform:scale(1)}
+  62%,82%{transform:scale(1.12)}
+  100%{transform:scale(1.14);filter:brightness(.88)}
+}
+
+#tribu::before{
+  content:"";position:absolute;inset:0;
+  background:url("../img/jade/formation.jpg") center 68%/min(110vw,78dvh) auto no-repeat;
+  mask-image:radial-gradient(ellipse min(55vw,37dvh) 29dvh at 50% 62%,#000 52%,transparent);
+  opacity:.76
+}
+#tribu.tribulation-settling canvas{transition:opacity .5s ease-out;opacity:0}
+
 /* The garden stays open below the shared cinematic, with one active dialog. */
 #fx.garden-cinematic{z-index:29}
 .garden[data-action] .cin-camera{
-  background-image:linear-gradient(0deg,#08100de8,transparent 58%,#12262144),url("../img/linh-duoc/garden.webp");
-  background-position:center 69%;background-size:cover
+  background-image:linear-gradient(0deg,#07150e8c,transparent 36%,#10251b18),url("../img/cinema/garden-bed.webp");
+  background-position:center;background-size:cover
 }
-.cin-seed{
-  width:12%;left:44%;bottom:14%;height:auto;transform-origin:center bottom;
-  filter:drop-shadow(0 4px 4px #071712);animation:cin-sow 4s ease-in-out both
+.garden .cin-herb{z-index:1;object-fit:contain;filter:saturate(.84) drop-shadow(0 3px 2px #16201570)}
+.garden[data-action=sowing] .cin-camera{animation:cin-push 4s ease-out both}
+.garden[data-action=sowing] .cin-camera{
+  background-image:linear-gradient(0deg,#07150e8c,transparent 36%,#10251b18),url("../img/cinema/garden-bed-hole.webp")
 }
-.garden[data-action=nurturing] .cin-herb{animation-name:cin-nurture}
-.garden[data-action=harvesting] .cin-herb{animation-name:cin-harvest}
+.garden[data-action=sowing] .cin-seed{
+  z-index:3;width:17%;height:auto;left:41.5%;top:14%;
+  filter:drop-shadow(0 4px 5px #211508b0);animation:cin-sow 4s ease-in-out both
+}
+.garden[data-action=sowing] .cin-fill{
+  z-index:4;inset:0;background:url("../img/cinema/garden-bed.webp") center/cover;
+  -webkit-mask-image:radial-gradient(ellipse 16% 12% at 50% 79%,#000 40%,transparent 100%);
+  mask-image:radial-gradient(ellipse 16% 12% at 50% 79%,#000 40%,transparent 100%);
+  animation:cin-earth-cover 4s ease-in-out both
+}
+.garden[data-action=sowing] .cin-breath{
+  z-index:5;left:44%;top:67%;width:12%;height:20%;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 85%,#d8e9c6a8,#88c39b6b 30%,transparent 68%);
+  filter:blur(3px);animation:cin-spirit-breath 4s ease-out both
+}
+.garden[data-action=sowing] .cin-spark:nth-of-type(n+7){display:none}
+.garden[data-action=sowing] .cin-spark{top:73%;color:#c6dba3;animation-delay:calc(2.45s + var(--n)*.04s)}
+.garden[data-action=nurturing] .cin-herb{animation:cin-nurture 4s ease-in-out both}
+.garden[data-action=nurturing] .cin-growth-before{animation:cin-nurture 4s ease-in-out both,cin-growth-before 4s both}
+.garden[data-action=nurturing] .cin-growth-after{animation:cin-nurture 4s ease-in-out both,cin-growth-after 4s both}
+.garden[data-action=harvesting] .cin-herb{animation:cin-harvest 4s ease-in-out both}
 @keyframes cin-sow{
-  0%{opacity:0;transform:translate(-55%,-150%) rotate(-20deg)}
+  0%{opacity:0;top:8%;transform:scale(.72) rotate(-9deg)}
   12%{opacity:1}
-  36%{transform:translate(0,-5%) rotate(0)}
-  56%,100%{opacity:1;transform:scale(.72)}
+  39%{top:64%;transform:scale(.77) rotate(4deg)}
+  48%{top:67%;transform:scale(.72) rotate(0deg)}
+  64%,100%{top:73%;opacity:0;transform:scale(.55)}
 }
+@keyframes cin-earth-cover{0%,48%{opacity:0}62%{opacity:.55}80%,100%{opacity:1}}
+@keyframes cin-spirit-breath{0%,60%{opacity:0;transform:translateY(12%) scale(.35)}78%,85%{opacity:.68}100%{opacity:0;transform:translateY(-55%) scale(1.15)}}
 @keyframes cin-nurture{
-  0%,32%{transform:translateX(-50%) scale(var(--growth-from))}
+  0%,37%{transform:translateX(-50%) scale(var(--growth-from))}
   78%,100%{transform:translateX(-50%) scale(var(--growth-to))}
 }
+@keyframes cin-growth-before{0%,47%{opacity:1}62%,100%{opacity:0}}
+@keyframes cin-growth-after{0%,47%{opacity:0}62%,100%{opacity:1}}
 @keyframes cin-harvest{
   0%,32%{opacity:1;transform:translateX(-50%) scale(var(--growth-from))}
   68%{opacity:1;transform:translate(-50%,-26%) scale(var(--growth-from))}
   95%,100%{opacity:0;transform:translate(-8%,-50%) scale(.66)}
 }
 
+#fx.garden-cinematic .fxbox:has(#fxres[data-garden-result]:not([hidden])){max-width:min(100%,540px)}
+#fxres[data-garden-result]{
+  display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto auto;
+  align-items:center;column-gap:14px;row-gap:4px;padding:18px 20px;
+  background:linear-gradient(135deg,var(--panel),var(--panel2));text-align:left;
+  animation:garden-result-enter .24s ease-out both
+}
+@keyframes garden-result-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#fxres[data-garden-result] #fxim{
+  grid-column:1;grid-row:1/3;width:92px;height:92px;max-height:none;margin:0;padding:5px;
+  object-fit:contain;background:radial-gradient(circle at 50% 65%,#44745e44,transparent 72%);
+  border:1px solid var(--line);border-radius:10px;box-shadow:none
+}
+#fxres[data-garden-result] #fxt{grid-column:2;grid-row:1;margin:0;font-size:clamp(19px,2vw,24px);line-height:1.2;color:var(--field-heading)}
+#fxres[data-garden-result] #fxl{grid-column:2;grid-row:2;display:grid;gap:3px;margin:0;line-height:1.4}
+#fxres[data-garden-result] .garden-result-name{color:var(--ink);font-size:clamp(16px,1.7vw,19px)}
+#fxres[data-garden-result] #fxl span{color:var(--mute)}
+#fxres[data-garden-result] #fxok{grid-column:1/-1;grid-row:3;min-height:44px;margin-top:8px}
+@media(max-width:430px){
+  #fxres[data-garden-result]{grid-template-columns:70px minmax(0,1fr);gap:3px 10px;padding:13px}
+  #fxres[data-garden-result] #fxim{width:70px;height:70px}
+}
+@media(prefers-reduced-motion:reduce){#fxres[data-garden-result]{animation:none}}
+
 .forge .cin-camera::before{content:"";position:absolute;z-index:3;left:31%;top:42%;width:38%;height:15%;border:2px solid #a2ffd6;border-inline-color:transparent;border-radius:50%;box-shadow:0 0 10px #63e6b9;animation:forge-spiral 4s ease-in-out both}
 @keyframes forge-spiral{0%,35%,76%,100%{opacity:0;transform:scale(.55) rotate(-12deg)}48%,62%{opacity:.82;transform:scale(1) rotate(12deg)}70%{opacity:.65;transform:translateY(-45%) scale(.35)}}
 .cin-pill img[src$=".webp"]{inset:0;width:100%;height:100%;object-fit:contain}
+
+#fxl .result-item{
+  display:flex;align-items:center;gap:9px;margin-bottom:6px;color:var(--field-heading);text-align:left
+}
+.result-item img{width:36px;height:36px;object-fit:contain;border:1px solid var(--line);border-radius:8px}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.reduced-motion) #fxres:is([data-result-motion=ash],[data-result-motion=burst],[data-result-motion=pill],[data-result-motion=forage],[data-result-motion=dpOk],[data-result-motion=dpFail]){
+    animation:cin-result-reveal .28s ease-out both
+  }
+  html:not(.reduced-motion) #fxres[data-result-motion=bequan] #fxim{animation:cin-retreat-breath 2.2s ease-in-out}
+}
+@keyframes cin-result-reveal{from{opacity:0;transform:translateY(5px)}}
+@keyframes cin-retreat-breath{0%,100%{filter:none}45%{filter:brightness(1.09) saturate(1.1)}}
+#fx.reincarnation #fxim{width:auto;max-width:100%;max-height:min(34dvh,320px);object-fit:contain}

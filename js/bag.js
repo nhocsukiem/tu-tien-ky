@@ -68,7 +68,16 @@ function renderBag(focusId){
     const metadata=document.createElement('p');
     metadata.textContent=[inventoryCategories[r.category],r.stackable?'Có thể cộng dồn':'Độc nhất',r.source&&'Có thể nhận từ: '+r.source].filter(Boolean).join(' · ');
     detail.append(summary,description,metadata);
-    if(r.quality?.length){
+    if(r.id==='herb'&&r.quality?.length){
+      const heading=document.createElement('strong');heading.className='herb-breakdown-heading';heading.textContent='Phân bố phẩm chất';
+      const breakdown=document.createElement('dl');breakdown.className='herb-quality-breakdown';
+      for(const grade of r.quality){
+        const term=document.createElement('dt'),count=document.createElement('dd');
+        term.dataset.herbGrade=grade.id;term.textContent=grade.name;
+        count.textContent='×'+fmtNum(grade.quantity);breakdown.append(term,count);
+      }
+      detail.append(heading,breakdown);
+    }else if(r.quality?.length){
       const quality=document.createElement('p');
       quality.textContent=r.quality.map(g=>g.name+' ×'+fmtNum(g.quantity)).join(' · ');
       detail.append(quality);

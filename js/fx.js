@@ -1,5 +1,5 @@
 ﻿// ===== KHUNG HIỆU ỨNG + MÀN HÌNH KẾT QUẢ DÙNG CHUNG =====
-// fxShow(art,caps,res): chạy hiệu ứng nhiều giai đoạn rồi hiện kết quả (thúc linh thảo, luyện đan).
+// fxShow(ending,caps,res,options): chạy hoạt cảnh rồi hiện kết quả.
 // fxCard(res): hiện thẳng một thẻ kết quả (đột phá, bí cảnh...).
 // res = {img:'khóa trong IMG', card:true nếu ảnh đã có chữ, glow:'r,g,b', filter, title, lines:[...], bad, boom}
 let fxBusy=false,fxOnClose=null;
@@ -13,7 +13,7 @@ function announceActivity(message){
   toast.textContent=message;
   activityToastTimer=setTimeout(()=>{toast.textContent=''},4500);
 }
-function fxShow(ending,caps,res,pillArt,gardenScene){
+function fxShow(ending,caps,res,{pillArt,gardenScene}={}){
   fxBusy=true;stopAuto();
   const overlay=$('fx'),skip=$('fxskip'),stage=$('fxart');
   overlay.hidden=false;overlay.className=gardenScene?'garden-cinematic':'';$('fxres').hidden=true;
@@ -22,13 +22,26 @@ function fxShow(ending,caps,res,pillArt,gardenScene){
   const pill=pillArt?'<span class="cin-pill"><img src="'+pillArt+'" alt=""></span>':'';
   const particles=Array.from({length:14},(_,i)=>'<i class="cin-spark" style="--a:'+i*26+'deg;--n:'+i+'"></i>').join('');
   const action=gardenScene?.action;
-  const herb=gardenScene?'<img class="cin-herb" src="'+gardenScene.art+'" alt="" style="--growth-from:'+gardenScene.from+';--growth-to:'+gardenScene.to+'">':layer('herb');
-  const gardenLayers=action==='sowing'?'<img class="cin-seed" src="img/mysterySeed.png" alt="">':
-    herb+(action==='harvesting'?'':layer('gourd')+'<i class="cin-drop"></i>');
-  stage.innerHTML='<div aria-hidden="true" class="cine '+(garden?'garden':'forge')+'" data-ending="'+ending+'"'+
-    (action?' data-action="'+action+'"':'')+'><div class="cin-camera">'+
-    (garden?gardenLayers:'<div class="cin-fire"></div>'+layer('furnace')+layer('lid')+layer('herb')+pill+'<i class="cin-smoke"></i>')+
-    particles+'</div></div>';
+  let layers;
+  if(action==='sowing'){
+    layers='<img class="cin-seed" src="'+GARDEN_SEED_ART+'" alt=""><i class="cin-fill"></i><i class="cin-breath"></i>';
+  }else if(gardenScene){
+    const {before,after,from,to}=gardenScene;
+    const changed=after&&before!==after;
+    const herb=(art,cls)=>'<img class="cin-herb '+cls+'" src="'+art+'" alt="" style="--growth-from:'+from+';--growth-to:'+to+'">';
+    layers='<i class="cin-ground-shadow"></i>'+herb(before,changed?'cin-growth-before':'');
+    if(changed)layers+=herb(after,'cin-growth-after');
+    if(action==='nurturing')layers+=layer('gourd')+'<i class="cin-drop"></i><i class="cin-wet-soil"></i>';
+    else layers+='<i class="cin-harvest-soil"></i>';
+  }else if(ending==='forage'){
+    layers='<i class="cin-forage-dust"></i>';
+  }else{
+    layers='<div class="cin-fire"></div>'+layer('furnace')+layer('lid')+layer('herb')+pill+'<i class="cin-smoke"></i>';
+  }
+  const scene=garden?'garden':ending==='forage'?'forage':'forge';
+  stage.innerHTML='<div aria-hidden="true" class="cine '+scene+'" data-ending="'+ending+'"'+
+    (action?' data-action="'+action+'"':'')+'><div class="cin-camera">'+layers+
+    (scene==='forage'?'':particles)+'</div></div>';
   $('fxcap').hidden=false;$('fxcap').textContent=caps[0];
   skip.hidden=false;skip.focus();
   let i=0;
@@ -54,12 +67,18 @@ const resultTiers={dpOk:'major',dpFail:'major',kyngo:'significant',bicanh:'major
 function fxResult(r,endingPlayed){
   $('fx').dataset.tier=r.presentation||resultTiers[r.img]||'standard';
   $('fxcap').hidden=true;$('fxart').innerHTML='';$('fxres').hidden=false;
+  if(r.garden)$('fxres').dataset.gardenResult=r.garden.action;
+  else delete $('fxres').dataset.gardenResult;
+  const motion=endingPlayed||r.img;
+  if(!reducedEffects()&&motion)$('fxres').dataset.resultMotion=motion;
+  else delete $('fxres').dataset.resultMotion;
   const noTextImg=r.img in FX_TITLES;
   const title=r.title||(noTextImg?FX_TITLES[r.img]:'');
   const im=$('fxim');
-  im.hidden=!IMG[r.img];
+  const resultArt=r.art||IMG[r.img];
+  im.hidden=!resultArt;
   im.onerror=()=>{im.hidden=true};
-  if(IMG[r.img])im.src=IMG[r.img];
+  if(resultArt)im.src=resultArt;
   else im.removeAttribute('src');
   im.className=r.card&&!noTextImg?'card':'';im.style.filter='none';
   im.style.setProperty('--g',r.glow||'168,129,46');
@@ -69,7 +88,16 @@ function fxResult(r,endingPlayed){
   if(!S.dead&&(S.ev!=null||EventEngine.isEnabled()&&EventEngine.hasPending(S))){
     lines.push('Có cơ duyên đang chờ ngươi.');
   }
-  $('fxl').textContent=lines.join('\n');
+  if(r.garden){
+    const name=document.createElement('strong');name.className='garden-result-name';name.textContent=r.garden.name;
+    const detail=document.createElement('span');detail.textContent=lines.join('\n');
+    $('fxl').replaceChildren(name,detail);
+  }else if(r.itemArt){
+    const item=document.createElement('strong');item.className='result-item';
+    const icon=document.createElement('img');icon.alt='';icon.src=r.itemArt;
+    item.append(icon,lines.shift());
+    $('fxl').replaceChildren(item,document.createTextNode(lines.join('\n')));
+  }else $('fxl').textContent=lines.join('\n');
   $('fxok').textContent=r.okText||'Tiếp tục';fxOnClose=r.onClose||null;
   if(r.boom&&!['burst','ash'].includes(endingPlayed)&&!reducedEffects())$('fx').classList.add('shake');
   render();
@@ -87,7 +115,7 @@ function deathCard(){
   S.deathShown=true;
   const asc=S.realm>=TOP;
   const isTmDeath=!!(S.dmsg&&S.dmsg.indexOf('tâm ma')>=0);
-  fxCard({img:asc?null:(isTmDeath?'dpFail':'bequan'),card:false,bad:!asc,glow:asc?'255,215,120':'255,70,60',title:asc?'Phi Thăng Tiên Giới':'Đạo Lộ Kết Thúc',okText:asc?'Xem lại hành trình':'Chuyển thế luân hồi',onClose:asc?reviewAscension:reborn,
+  fxCard({img:asc?'dpOk':isTmDeath?'dpFail':'bequan',card:false,bad:!asc,glow:asc?'255,215,120':'255,70,60',title:asc?'Phi Thăng Tiên Giới':'Đạo Lộ Kết Thúc',okText:asc?'Xem lại hành trình':'Chuyển thế luân hồi',onClose:asc?reviewAscension:reborn,
     lines:[S.dmsg||'',asc?'':'Cảnh giới đạt được: '+REALMS[S.realm],'Kiếp thứ '+fmtNum(S.gen)+' · '+fmtNum(age())+' tuổi',asc?'Thời gian tu hành đã ghi nhận: '+fmtT((S.previousMonths||0)+S.m-192):'',asc?'Đột phá thất bại đã ghi nhận: '+fmtNum(S.totalFailures||0)+' · Phi thăng: '+fmtNum(S.ascensions||1):'','Đạo Duyên nhận được: +'+fmtNum(S.pts||0)+' (tổng: '+fmtNum(S.legacy)+')','Mỗi điểm Đạo Duyên tăng 5% tốc độ tu luyện ở kiếp sau.'].filter(Boolean)});
 }
 function reviewAscension(){

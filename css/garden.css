@@ -14,7 +14,7 @@
 .garden-hero{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:clamp(11px,2dvh,20px) clamp(14px,3vw,28px);color:#ffeac0;
-  background:linear-gradient(90deg,#0a2726fa,#0a27269e 62%,#0a272655),url('../img/linh-duoc/garden.webp') center 48%/cover;
+  background:linear-gradient(90deg,#0a2726fa,#0a27269e 62%,#0a272655),url('../img/linh-duoc/garden-banner.webp') 55% 53%/cover;
   border-bottom:1px solid var(--gold)
 }
 .garden-hero small{font:600 13px/1.35 var(--field-sans);color:#fae4ad}

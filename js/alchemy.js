@@ -13,7 +13,7 @@ function fmtT(m){
   return fmtDecimal(m/12)+' năm';
 }
 // Kho linh thảo: S.herb là số lượng, S.hqs là tổng điểm phẩm chất (0 Hạ ... 4 Biến dị) để tính phẩm chất trung bình.
-function addHerb(n,q){S.herb+=n;S.hqs=(S.hqs||0)+n*q}
+function addHerb(n,q){LinhDuoc.addGeneric(S,n,q)}
 function avgQ(){return S.herb>0?Math.max(0,Math.min(4,(S.hqs||0)/S.herb)):1}
 const PILL_STOCK_IDS=['pill','heal',...BDAN.map((_,realm)=>'bdp:'+realm),...DanDao.advanced];
 
@@ -76,7 +76,7 @@ function plant(count=1){
   const summary='Thu '+fmtNum(done*PLANT_YIELD)+' gốc linh thảo chung · Hạ phẩm · '+fmtT(S.m-m0)+'.';
   if(S.dead)return;
   if(reducedEffects()){announceActivity(summary);return}
-  fxShow('garden',['Tìm linh thảo ven núi…','Linh thảo hiện rõ giữa sương…','Thu gom dược liệu.'],
+  fxShow('forage',['Tìm linh thảo ven núi…','Phát hiện linh thảo bên sườn đá…','Thu gom dược liệu.'],
     {img:'itemHerb',glow:QC[0],title:'Thu gom dược liệu',lines:[summary,'Nguyên liệu chung dùng cho các công thức luyện đan.']});
 }
 
@@ -124,5 +124,6 @@ function alchemy(kind='qi',count=1,batch=count>1){
   const ending=res.boom?'burst':produced?'pill':'ash';
   const captions={burst:'Hỏa hầu mất khống chế, lò đan nứt vỡ!',ash:'Lửa tắt, dược liệu hóa tro.',pill:'Đan hương tỏa ra, linh đan xuất lò!'};
   const pillArt=recipeVisuals[kind].art;
-  fxShow(ending,['Đưa linh thảo vào lò…','Đậy nắp, dẫn linh hỏa…','Dược lực ngưng tụ…',captions[ending]],res,produced?pillArt:null);
+  if(produced)res.itemArt=pillArt;
+  fxShow(ending,['Đưa linh thảo vào lò…','Đậy nắp, dẫn linh hỏa…','Dược lực ngưng tụ…',captions[ending]],res,{pillArt:produced?pillArt:null});
 }

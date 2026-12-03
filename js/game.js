@@ -456,7 +456,8 @@ function render(){
   if(!S.rolling){
     const portrait=$("profilePortrait");
     const src=S.gender==="female"?"img/nu-dao-si.jpg"
-      :S.gender==="male"?"img/dao-si.jpg":"img/mountain-retreat.webp";
+      :S.gender==="male"?"img/dao-si.jpg":"img/mountain-retreat-profile.webp";
+    portrait.dataset.portrait=S.gender==="female"||S.gender==="male"?S.gender:"landscape";
     if(portrait.dataset.asset!==src){
       portrait.src=src;
       portrait.dataset.asset=src;
@@ -496,7 +497,7 @@ function render(){
   $("bExp").disabled=dead;
   $("bPlant").disabled=$("bPlantBatch").disabled=dead;
   const stock=inventoryRows();
-  const stockMarkup=stock.slice(0,4).map(itemCard).join("");
+  const stockMarkup=stock.slice(0,4).map(row=>itemCard(row,true)).join("");
   if($("inv")._markup!==stockMarkup){$("inv").innerHTML=stockMarkup;$("inv")._markup=stockMarkup}
   $("inv").hidden=!stock.length;
   $("emptyInventory").hidden=!!stock.length;
@@ -591,7 +592,19 @@ function render(){
   if(fxBusy&&$("fxres").hidden)return;
   renderJournal();
 }
-$("bCult").onclick=()=>{cult(STEP());render();save()};
+$("bCult").onclick=()=>{
+  const before=S.qi;
+  cult(STEP());render();save();
+  if(S.qi>before&&!reducedEffects()){
+    const ring=$("ring");
+    ring.getAnimations().filter(animation=>animation.id==='cultivation-pulse').forEach(animation=>animation.cancel());
+    ring.animate([
+      {boxShadow:'0 0 0 0 #75c19b00'},
+      {boxShadow:'0 0 0 4px #75c19b55, 0 0 16px #75c19b55',offset:.36},
+      {boxShadow:'0 0 0 9px #75c19b00'}
+    ],{id:'cultivation-pulse',duration:2100,easing:'ease-out'});
+  }
+};
 function retreatMonths(){return Math.max(12,STEP()*5)}
 function requestRetreat(months){
   const duration=monthsUntilFull(months,'quan');
@@ -858,7 +871,7 @@ function showMenu(){
   const playable=isResumableSave(saved);
   const slot=$("continueGame");
   slot.disabled=!playable;
-  if(playable)$("savedPortrait").src=saved.gender==="male"?"img/dao-si.jpg":saved.gender==="female"?"img/nu-dao-si.jpg":"img/mountain-retreat.webp";
+  if(playable)$("savedPortrait").src=saved.gender==="male"?"img/dao-si.jpg":saved.gender==="female"?"img/nu-dao-si.jpg":"img/mountain-retreat-profile.webp";
   $("savedPortraitRecovery").hidden=!playable||!!saved.gender;
   $("savedPortraitStatus").textContent="";
   $("saveInfo").textContent=playable?[saved.name,REALMS[saved.realm],"Kiếp "+saved.gen].join(" · "):"Chưa có lưu game";

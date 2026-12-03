@@ -29,7 +29,7 @@ function inventoryRows(){
     :S.demon>0?'Xua tan một tầng tâm ma. '+doseText(healing):'Chưa cần dùng (không bị thương, không có tâm ma).';
   const rows=[
     {...EventEngine.itemDefinition('stone'),c:S.stone,d:'Bày pháp trận ('+ptCost()+' mỗi tầng), chữa thương hoặc trao đổi.'},
-    {...EventEngine.itemDefinition('herb'),c:S.herb,d:S.herb?'Nguyên liệu luyện đan · Phẩm trung bình: '+QN[Math.round(avgQ())]+'.':'Nguyên liệu luyện đan. Có thể thu nhanh ở ven núi hoặc trồng trong Linh Điền.'},
+    {...EventEngine.itemDefinition('herb'),c:S.herb,quality:LinhDuoc.herbQualityRows(S),d:'Nguyên liệu luyện đan. Có thể thu nhanh ở ven núi hoặc trồng trong Linh Điền.'},
     {...EventEngine.itemDefinition('pill'),c:S.pill,d:qiInfo('qi'),use:{ok:S.pill>0&&!full,f:eatPill}},
     {...EventEngine.itemDefinition('heal'),c:S.heal,d:heal,use:{ok:S.heal>0&&(S.hurt||S.demon>0),f:healPill}},
     ...DanDao.advanced.map(id=>{
@@ -51,13 +51,35 @@ function inventoryRows(){
 
 const inventoryCategories={resource:'Tài nguyên',herb:'Linh thảo',pill:'Đan dược',seed:'Hạt giống',manual:'Công pháp',treasure:'Linh bảo',artifact:'Pháp khí',event:'Vật phẩm cơ duyên'};
 
-function itemCard(row){
-  const grades=row.quality||[];
-  const quality=row.id==='herb'?QN[Math.round(avgQ())]:grades.length===1?grades[0].name:grades.length>1?grades.length+' phẩm chất':'';
-  const grade=QUALITY_IDS[QN.indexOf(quality)]||'';
-  return '<span class="stock-card" data-grade="'+grade+'"><img alt="" src="'+IMG[row.art]+'"><span><strong>'+row.n+'</strong>'+
-    (quality?'<small>'+(row.id==='herb'?'Phẩm TB: ':'')+quality+'</small>':'')+'</span><b>×'+fmtNum(row.c)+'</b></span>';
+function herbQualityLabel(rows){
+  const known=rows.filter(g=>g.id!=='unknown');
+  return known.length===1?known[0].name+(rows.some(g=>g.id==='unknown')?' + chưa phân phẩm':''):
+    known.length?known.length+' loại phẩm chất':rows.length?'Chưa phân phẩm':'';
 }
+function itemCard(row,interactive=false){
+  const grades=row.quality||[];
+  const herb=row.id==='herb',quality=herb?herbQualityLabel(grades):grades.length===1?grades[0].name:grades.length>1?grades.length+' phẩm chất':'';
+  const grade=herb?(grades.length===1?grades[0].id:''):QUALITY_IDS[QN.indexOf(quality)]||'';
+  const breakdown=herb&&interactive?'<span class="herb-quality-popover" role="tooltip"><strong>Phân bố phẩm chất</strong>'+
+    grades.map(g=>'<span data-herb-grade="'+g.id+'"><span>'+g.name+'</span><b>×'+fmtNum(g.quantity)+'</b></span>').join('')+'</span>':'';
+  const label=quality?(herb&&interactive?'<button type="button" class="herb-quality-toggle" aria-expanded="false" aria-label="Xem phân bố phẩm chất linh thảo">'+quality+'</button>':'<small>'+quality+'</small>'):'';
+  return '<span class="stock-card" data-grade="'+grade+'"'+(herb?' data-herb-stock=""':'')+'><img alt="" src="'+IMG[row.art]+'"><span><strong>'+row.n+'</strong>'+label+'</span><b>×'+fmtNum(row.c)+'</b>'+breakdown+'</span>';
+}
+document.getElementById('inv').addEventListener('click',event=>{
+  const button=event.target.closest('.herb-quality-toggle');if(!button)return;
+  const card=button.closest('.stock-card'),open=card.dataset.open==='true';
+  card.dataset.open=String(!open);button.setAttribute('aria-expanded',String(!open));
+});
+document.addEventListener('click',event=>{
+  if(event.target.closest('.herb-quality-toggle'))return;
+  const card=document.querySelector('#inv .stock-card[data-open="true"]');
+  if(card){card.dataset.open='false';card.querySelector('.herb-quality-toggle')?.setAttribute('aria-expanded','false')}
+});
+document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape')return;
+  const card=document.querySelector('#inv .stock-card[data-open="true"]');
+  if(card){card.dataset.open='false';card.querySelector('.herb-quality-toggle')?.setAttribute('aria-expanded','false')}
+});
 
 function discardObsoletePills(realm,count){
   if(S.dead||!Number.isInteger(realm)||realm<0||realm>=S.realm||!Number.isSafeInteger(count)||count<1||S.bdp[realm]!==count)return false;

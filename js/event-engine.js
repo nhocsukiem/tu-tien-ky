@@ -831,11 +831,9 @@
 
     if(Number.isFinite(effects.stone)||effects.stoneCost)s.stone=stone0+(effects.stone||0)-(effects.stoneCost||0);
     if(Number.isFinite(effects.herb)&&effects.herb!==0){
-      const before=s.herb||0;
-      if(effects.herb>0)s.herb=before+effects.herb;
       if(effects.herb>0){
         const quality=Number.isFinite(effects.herbQuality)?effects.herbQuality:1;
-        s.hqs=(s.hqs||0)+effects.herb*quality;
+        LinhDuoc.addGeneric(s,effects.herb,quality);
       }else{
         LinhDuoc.consume(s,-effects.herb);
       }

@@ -25,11 +25,12 @@ function bequan(months){
   const lines=[summary,'Giới hạn cảnh giới: '+fmtNum(max)+(S.qi>=max?' (viên mãn)':'')];
   if(demonBefore>(S.demon||0))lines.push('Đã hóa giải '+(demonBefore-(S.demon||0))+' tầng tâm ma. Số lần thất bại tại cảnh giới này: '+S.fails+'/3.');
   if(S.demon>0)lines.push('Tĩnh dưỡng tâm ma: '+fmtDecimal((S.restM||0)/12)+'/10 năm cho tầng tiếp theo.');
-  travelResult({img:'bequan',card:false,glow:'120,200,255',title:'Bế Quan Tu Luyện',lines});
+  travelResult({img:'bequan',card:false,glow:'120,200,255',title:'Bế Quan Tu Luyện',lines},summary);
 }
-function travelResult(card){
+function travelResult(card,summary){
   if(!reducedEffects()){fxCard(card);return}
-  announceActivity(card.title+' · '+card.lines.join(' · '));
+  const lines=summary?[summary,...card.lines.slice(1)]:[card.title,...card.lines];
+  announceActivity(lines.join(' · '));
   render();startAuto();
 }
 function thamhiem(requested=1){

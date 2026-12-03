@@ -14,10 +14,41 @@ const LinhDuoc=(()=>{
   const byId=new Map(species.map(x=>[x.id,x]));
   const seedSpecies=key=>byId.get(typeof key==='string'?key.replace(/^ancient:/,''):'');
   const nat=n=>Number.isSafeInteger(n)&&n>=0?n:0;
+  const gradeNames=['Hạ phẩm','Trung phẩm','Thượng phẩm','Cực phẩm'];
+  const gradeIds=['low','medium','high','supreme'];
+  function addGeneric(s,n,q){
+    if(!nat(n)||!n||!Number.isFinite(q))return;
+    s.herb=(s.herb||0)+n;s.hqs=(s.hqs||0)+n*q;
+    if(!Number.isInteger(q)||q<0||q>3)return;
+    const grades=s.herbGrades&&typeof s.herbGrades==='object'&&!Array.isArray(s.herbGrades)?s.herbGrades:{};
+    grades[gradeIds[q]]=nat(grades[gradeIds[q]])+n;
+    s.herbGrades=grades;
+  }
+  function herbQualityRows(s){
+    const lots=s.garden?.lots||[],counts=[0,0,0,0];
+    let lotCount=0,lotPoints=0;
+    for(const lot of lots)if(Number.isInteger(lot.q)&&lot.q>=0&&lot.q<4&&nat(lot.n)){
+      counts[lot.q]+=lot.n;lotCount+=lot.n;lotPoints+=lot.n*lot.q;
+    }
+    const generic=Math.max(0,nat(s.herb)-lotCount),genericPoints=Math.max(0,(s.hqs||0)-lotPoints);
+    const recorded=gradeIds.map(id=>nat(s.herbGrades?.[id]));
+    const known=recorded.reduce((a,b)=>a+b,0),knownPoints=recorded.reduce((a,n,q)=>a+n*q,0);
+    if(known<=generic&&knownPoints<=genericPoints){for(let q=0;q<4;q++)counts[q]+=recorded[q]}
+    const remainder=generic-(known<=generic&&knownPoints<=genericPoints?known:0);
+    const remainingPoints=genericPoints-(known<=generic&&knownPoints<=genericPoints?knownPoints:0);
+    let unknown=0;
+    if(remainder&&(remainder===1||remainingPoints===0||remainingPoints===3*remainder)&&Number.isInteger(remainingPoints/remainder)&&remainingPoints/remainder>=0&&remainingPoints/remainder<4)
+      counts[remainingPoints/remainder]+=remainder;
+    else unknown=remainder;
+    return [...counts.map((quantity,q)=>({id:gradeIds[q],name:gradeNames[q],quantity})).filter(row=>row.quantity),
+      ...(unknown?[{id:'unknown',name:'Chưa phân phẩm',quantity:unknown}]:[])];
+  }
   const slots=s=>Math.min(6,2+Math.floor(s.realm/2));
   const capacity=s=>24+12*s.realm;
   function fresh(s){return {v:1,month:s.m,liquid:6,seeds:{'thanh-nguyen':2},plots:Array(6).fill(null),lots:[]}}
   function restore(s){
+    if(!s.herbGrades||typeof s.herbGrades!=='object'||Array.isArray(s.herbGrades))delete s.herbGrades;
+    else s.herbGrades=Object.fromEntries(gradeIds.map(id=>[id,nat(s.herbGrades[id])]).filter(([,n])=>n));
     const d=s.garden;
     if(!d||typeof d!=='object'||d.v===undefined){s.garden=fresh(s);return}
     if(d.v!==1)throw Error('Phiên bản Linh Điền chưa được hỗ trợ');
@@ -35,6 +66,8 @@ const LinhDuoc=(()=>{
       const n=Math.min(remaining,nat(b.n),b.q?Math.floor(points/b.q):remaining);
       if(n){merge(d,{id:b.id,age:b.age,q:b.q,mut:b.mut,n});remaining-=n;points-=n*b.q}
     }
+    const recorded=gradeIds.map(id=>nat(s.herbGrades?.[id]));
+    if(recorded.reduce((a,b)=>a+b,0)>remaining||recorded.reduce((a,n,q)=>a+n*q,0)>points)delete s.herbGrades;
   }
   function sync(s){
     const d=s.garden||(s.garden=fresh(s)),elapsed=Math.max(0,s.m-d.month);
@@ -87,8 +120,16 @@ const LinhDuoc=(()=>{
   function consumePlan(s,mix){
     if(!mix||s.herb<mix.count)return false;
     const d=sync(s);
-    if(s.herb-d.lots.reduce((sum,b)=>sum+b.n,0)<mix.genericUsed)return false;
+    const genericBefore=s.herb-d.lots.reduce((sum,b)=>sum+b.n,0);
+    if(genericBefore<mix.genericUsed)return false;
     for(const [b,n] of mix.picks)if(!d.lots.includes(b)||b.n<n)return false;
+    if(mix.genericUsed){
+      const grades=gradeIds.filter(id=>nat(s.herbGrades?.[id]));
+      const only=grades.length===1?grades[0]:null;
+      if(only&&s.herbGrades[only]===genericBefore)
+        s.herbGrades[only]-=mix.genericUsed;
+      else delete s.herbGrades; // Mixed generic ingredients are consumed by average quality, not by tier.
+    }
     for(const [b,n] of mix.picks)b.n-=n;
     d.lots=d.lots.filter(b=>b.n);s.herb-=mix.count;s.hqs=Math.max(0,(s.hqs||0)-mix.points);
     return true;
@@ -131,5 +172,5 @@ const LinhDuoc=(()=>{
     const liquid=s.garden?s.garden.liquid+Math.max(0,s.m-s.garden.month)*.5:6;
     return Math.max(0,capacity(s)-liquid);
   }
-  return {lotBonus,springRoom,species,byId,seedSpecies,restore,sync,slots,capacity,stage,sow,nurture,harvest,stock,consume,planIngredients,countIngredients,consumePlan,potency,reward};
+  return {lotBonus,springRoom,species,byId,seedSpecies,restore,sync,slots,capacity,stage,sow,nurture,harvest,stock,consume,planIngredients,countIngredients,consumePlan,potency,reward,addGeneric,herbQualityRows};
 })();
