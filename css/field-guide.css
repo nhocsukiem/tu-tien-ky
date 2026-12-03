@@ -272,7 +272,7 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 /* Khung ngọc và họa tiết vân mây dùng chung cho các màn. */
 :root[data-theme=dark]{--bg:#041714;--bg2:#02100f;--panel:#09231d;--panel2:#0c3026;--ink:#fff5dd;--mute:#bed0bc;--jade:#58d6a6;--gold:#dbb461;--line:#405d47;--field-heading:#f4cc78;--retreat-border:#618c70;--field-action:#0b2b22;--primary-start:#17684b}
 main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
-.masthead{justify-content:flex-end;border:0;border-bottom:1px solid var(--gold);border-radius:0;min-height:88px;background:#051a17}
+.masthead{justify-content:flex-end;border:0;border-bottom:1px solid var(--gold);border-radius:0;min-height:78px;background:#051a17}
 .masthead-art{object-position:50% 42%}
 .masthead::after{background:linear-gradient(90deg,transparent,#00130f6b 45%,#00100eb3)}
 .masthead-copy{position:absolute;left:50%;transform:translateX(-50%);text-align:center;border:0;padding:0}
@@ -355,6 +355,9 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
  .col-right .trial-tools{margin-top:4px}
 }
 @media(min-width:860px) and (max-height:819px){
+  main{gap:3px;padding-top:2px}
+  .layout-grid{padding:5px}
+  .layout-grid>.col-right{gap:4px}
  .masthead{min-height:58px}
  .masthead h1{font-size:29px}
  .col-right .activity-panel:has(.cultivation-actions){display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:6px}
