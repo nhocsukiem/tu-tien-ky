@@ -859,6 +859,8 @@ function showMenu(){
   const slot=$("continueGame");
   slot.disabled=!playable;
   if(playable)$("savedPortrait").src=saved.gender==="male"?"img/dao-si.jpg":saved.gender==="female"?"img/nu-dao-si.jpg":"img/mountain-retreat.webp";
+  $("savedPortraitRecovery").hidden=!playable||!!saved.gender;
+  $("savedPortraitStatus").textContent="";
   $("saveInfo").textContent=playable?[saved.name,REALMS[saved.realm],"Kiếp "+saved.gen].join(" · "):"Chưa có lưu game";
   $("emptySlotText").textContent=unreadableSlot?"Bản lưu hiện có chưa thể đọc bằng phiên bản này.":"Chưa có lưu game";
   previewingNewLife=!!playable;
@@ -867,6 +869,17 @@ function showMenu(){
   render();
   if(S.dead&&!S.ascensionReviewed){S.deathShown=false;deathCard()}
 }
+for(const button of document.querySelectorAll('[data-saved-gender]'))button.onclick=()=>{
+  const saved=load();
+  if(!isResumableSave(saved)||saved.gender){showMenu();return}
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY));
+    if(!sane(raw))throw new Error('invalid save');
+    raw.gender=button.dataset.savedGender;
+    localStorage.setItem(KEY,JSON.stringify(raw));
+    showMenu();
+  }catch(e){$("savedPortraitStatus").textContent="Chưa lưu được chân dung. Hãy thử lại."}
+};
 function requestStart(){
   if(!S.rolling||$("rGo").disabled||!$("cf").hidden)return;
   const saved=previewingNewLife&&load();

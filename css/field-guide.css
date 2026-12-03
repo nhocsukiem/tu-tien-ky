@@ -227,6 +227,10 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 .entry-save{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:8px 12px;margin-bottom:8px;text-align:left;background:var(--retreat-bg);color:var(--retreat-ink);border:1px solid var(--retreat-border)}
 .entry-save img{object-fit:cover;object-position:center 25%;border-radius:50%}
 .entry-save small{display:block;font-size:13px}
+.saved-portrait-recovery{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:-5px 0 3px;font:600 12px/1.4 var(--field-sans);color:var(--mute)}
+.saved-portrait-recovery[hidden]{display:none}
+.saved-portrait-recovery button{width:auto;min-height:30px;padding:4px 12px;border:1px solid var(--retreat-border);background:var(--retreat-bg);color:var(--retreat-ink)}
+.saved-portrait-recovery small{color:var(--field-warning)}
 .trial-panel .panel-heading{min-height:58px;padding:9px 15px;background:linear-gradient(90deg,#132820ed,#13282055),url("../img/dot-pha-thanh-cong.jpg") center 47%/cover;border-radius:5px}
 .trial-panel .panel-heading h2{color:#f8e5b7}
 #bCult:not(:disabled){background:linear-gradient(90deg,#103b33eb,#143b32b8),url("../img/be-quan-tu-luyen.jpg") center 48%/cover;color:#fff7df}
