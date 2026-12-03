@@ -2,7 +2,7 @@
 
 ## V2.3.1 — Ổn định nền tảng
 
-Mốc này khôi phục kiểm thử, đối chiếu save cũ, kiểm tra tài sản và nghiệm thu phát hành trước V2.4.0. Trạng thái và lệnh chạy thực tế nằm trong `../V2.3.1-IMPLEMENTATION-REPORT-VI.md`. Các mục P0–P8 bên dưới là lộ trình lịch sử của giai đoạn trước.
+Mốc này đã khôi phục kiểm thử, đối chiếu save cũ, kiểm tra tài sản và nghiệm thu phát hành. Kết quả lịch sử nằm trong `../docs/releases/V2.3.1.md`; đặc tả hiện hành nằm trong `../docs/gameplay/`. Các mục P0–P8 bên dưới là lộ trình lịch sử của giai đoạn trước, không phải kế hoạch triển khai đang chạy.
 
 Chính sách này thay thế các hướng dẫn kiểm thử trước. Phạm vi tính năng P2–P8 cần đối chiếu với đặc tả của từng phase khi có.
 

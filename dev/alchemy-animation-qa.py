@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 SHARED = runpy.run_path(str(Path(__file__).with_name("batch221-browser.py")))
-OUT = ROOT / ".qa-alchemy-upgrade" / "after"
+OUT = ROOT / "dev" / "results" / "local" / "alchemy-upgrade" / "after"
 OUT.mkdir(parents=True, exist_ok=True)
 
 

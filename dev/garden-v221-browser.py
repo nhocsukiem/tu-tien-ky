@@ -6,7 +6,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT / "art-review" / "v221-linh-duoc"
+ART = ROOT / "dev" / "results" / "local" / "art-review" / "v221-linh-duoc"
 SHARED = runpy.run_path(str(ROOT / "dev" / "batch221-browser.py"))
 SIZES = ((1440, 900), (375, 812))
 THEMES = ("light", "dark")

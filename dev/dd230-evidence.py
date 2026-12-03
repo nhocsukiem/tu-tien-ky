@@ -5,7 +5,8 @@ from PIL import Image
 ThreadingHTTPServer.request_queue_size=128
 from playwright.sync_api import sync_playwright
 qa=runpy.run_path(str(Path(__file__).with_name("dan-dao-browser.py")))
-dest=Path("art-review/dd230")
+dest=Path(__file__).resolve().parent / "results" / "local" / "art-review" / "dd230"
+dest.mkdir(parents=True, exist_ok=True)
 with qa["SHARED"]["serving"]() as url,sync_playwright() as pw,pw.chromium.launch() as browser:
     for theme,width,height in [("light",375,812),("dark",1536,864)]:
         page=browser.new_page(viewport={"width":width,"height":height},color_scheme=theme)

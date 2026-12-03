@@ -1,6 +1,6 @@
-# Kiểm thử Phase 0 của Tu Tiên Ký v2.1.0
+# Công cụ QA của Tu Tiên Ký
 
-Chạy từ thư mục gốc bằng Node.js 18 trở lên. Phần trình duyệt dùng Python, Playwright và Chromium có sẵn. Chính sách hiện hành nằm trong `ROADMAP.md`.
+Chạy từ thư mục gốc bằng Node.js 18 trở lên. Phần trình duyệt dùng Python, Playwright và Chromium có sẵn. Bộ QA-01–09 được khôi phục ở V2.3.1; kết quả phát hành nằm trong [`docs/releases/V2.3.1.md`](../docs/releases/V2.3.1.md). Các script tạo ảnh QA ghi vào `dev/results/local/`, được Git bỏ qua. Phần Phase 0 phía dưới là hướng dẫn lịch sử.
 
 ```powershell
 rtk proxy node dev/phase0.js --case=QA-07-01

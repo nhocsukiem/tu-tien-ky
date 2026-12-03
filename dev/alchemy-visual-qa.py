@@ -7,7 +7,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / ".qa-alchemy-upgrade"
+OUT = ROOT / "dev" / "results" / "local" / "alchemy-upgrade"
 SHARED = runpy.run_path(str(Path(__file__).with_name("batch221-browser.py")))
 
 

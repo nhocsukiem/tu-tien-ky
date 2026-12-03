@@ -8,7 +8,7 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT / "art-review" / "v221-batch"
+ART = ROOT / "dev" / "results" / "local" / "art-review" / "v221-batch"
 
 
 class Handler(SimpleHTTPRequestHandler):

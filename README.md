@@ -2,9 +2,9 @@
 
 Tu Tiên Ký là game tu tiên một người chơi trên trình duyệt. Mỗi kiếp bắt đầu với một linh căn, một thể chất và thọ nguyên hữu hạn. Bế quan có thể giúp nhân vật tiến gần tới đột phá, nhưng một năm trong động phủ cũng là một năm tuổi đời. Khi thọ nguyên sắp cạn, tìm đan dược hay chuẩn bị cho kiếp sau đều là những lựa chọn đáng cân nhắc.
 
-**Phiên bản V2.3.1 · Ổn định nền tảng** · [Lịch sử cập nhật](CHANGELOG.md) · [Báo cáo nghiệm thu V2.3.1](V2.3.1-IMPLEMENTATION-REPORT-VI.md)
+**Phiên bản V2.3.1 · Ổn định nền tảng** · [Lịch sử cập nhật](CHANGELOG.md) · [Tài liệu](docs/README.md) · [Nghiệm thu V2.3.1](docs/releases/V2.3.1.md)
 
-Trong bảng **Đan Đạo**, chọn đan phương để xem nguyên liệu còn thiếu, thời gian, xác suất và phân bố phẩm. Đan Phòng đặt lò đan ở trung tâm; hoạt cảnh luyện chế hiển thị theo kết quả thành đan, thất bại hoặc nổ lò thực tế. Có thể bật **Giảm hiệu ứng** trong Cài đặt để nhận kết quả ngay và dùng ảnh tĩnh trong Đan Phòng. Tĩnh tọa hoặc dùng Thanh Độc Đan để xử lý đan độc. [Báo cáo kiểm thử V2.3.0](V2.3.0-DD4-DD5-REPORT-VI.md).
+Trong bảng **Đan Đạo**, chọn đan phương để xem nguyên liệu còn thiếu, thời gian, xác suất và phân bố phẩm. Đan Phòng đặt lò đan ở trung tâm; hoạt cảnh luyện chế hiển thị theo kết quả thành đan, thất bại hoặc nổ lò thực tế. Có thể bật **Giảm hiệu ứng** trong Cài đặt để nhận kết quả ngay và dùng ảnh tĩnh trong Đan Phòng. Tĩnh tọa hoặc dùng Thanh Độc Đan để xử lý đan độc. [Quy tắc Đan Đạo](docs/gameplay/DAN-DAO.md) · [Nghiệm thu V2.3.0](docs/releases/V2.3.0.md).
 
 ## Bắt đầu chơi
 
@@ -17,7 +17,7 @@ Trong bảng **Đan Đạo**, chọn đan phương để xem nguyên liệu còn
 
 Trong **Dưỡng linh**, chọn **Vào Linh Điền**, chọn ô trống và gieo một trong hai hạt Thanh Nguyên ban đầu. Cây lớn theo số tháng nhân vật trải qua. Bạn có thể tưới để thu sớm hoặc để cây lâu năm nhằm tăng dược lực. Mở **Kho Linh Dược** để xem từng lô và **Bình Dưỡng Linh** để xem lượng dịch còn lại.
 
-[Thiết kế Linh Dược V2.2.0](LINH-DUOC.md) · [Thay đổi cân bằng và kết quả playtest V2.2.1](V2.2.1-PLAYTEST.md).
+[Quy tắc Linh Dược hiện hành](docs/gameplay/LINH-DUOC.md) · [Nghiệm thu V2.2.1](docs/releases/V2.2.1.md).
 
 ## Một kiếp tu hành
 
@@ -47,7 +47,7 @@ Sau Phi thăng, chọn **Xem lại hành trình** để đọc tổng thời gia
 
 Dự án dùng HTML, CSS và JavaScript thuần. Các script được nạp theo thứ tự khai báo trong `index.html`.
 
-Trước khi phát hành V2.3.1, chạy `node dev/phase0.js` để kiểm tra QA-01–09. Các ca trình duyệt dùng Python có Playwright và Chromium; xem [hướng dẫn kiểm thử](dev/README.md). Để kiểm tra riêng Đan Đạo, chạy `node --test dev/dan-dao.test.js` và `python dev/alchemy-animation-qa.py`.
+Khi kiểm tra hồi quy, chạy `node dev/phase0.js` cho QA-01–09. Các ca trình duyệt dùng Python có Playwright và Chromium; xem [hướng dẫn kiểm thử](dev/README.md). Để kiểm tra riêng Đan Đạo, chạy `node --test dev/dan-dao.test.js` và `python dev/alchemy-animation-qa.py`.
 
 | Muốn chỉnh | Bắt đầu từ |
 | --- | --- |

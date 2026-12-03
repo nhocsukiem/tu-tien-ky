@@ -8,7 +8,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = ROOT / "art-review" / "v221-responsive"
+ART = ROOT / "dev" / "results" / "local" / "art-review" / "v221-responsive"
 shared = runpy.run_path(str(ROOT / "dev" / "batch221-browser.py"))
 VIEWPORTS = ((1920, 1080), (1600, 900), (1536, 864), (1366, 768),
              (1280, 720), (1024, 768), (768, 1024), (375, 812))
