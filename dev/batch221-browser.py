@@ -104,7 +104,7 @@ def counts(page, width):
             expect(page.locator("#batchLog li").last).to_contain_text("Thượng phẩm")
             page.locator("#batchEnd").click()
         else:
-            expect(page.locator("#activityToast")).to_contain_text("1/1 mẻ thành công")
+            expect(page.locator("#activityToast")).to_contain_text("1/1 lần thành công")
 
 
 def encounter(page, label):
@@ -156,8 +156,8 @@ def results(page, label):
     }""")
     alchemy(page, 10)
     phase(page, "finished")
-    expect(page.locator("#batchWin")).to_have_text("7 mẻ · 70%")
-    expect(page.locator("#batchLoss")).to_have_text("3 mẻ · 30%")
+    expect(page.locator("#batchWin")).to_have_text("7 lần · 70%")
+    expect(page.locator("#batchLoss")).to_have_text("3 lần · 30%")
     expect(page.locator("#batchTotals")).to_contain_text("30 gốc")
     expect(page.locator("#batchTotals")).to_contain_text("20 tháng")
     assert page.evaluate("[S.m,S.herb,S.alch,S.pill]") == [212, 0, 10, 11]
@@ -182,10 +182,10 @@ def stops(page):
     page.evaluate("S.herb=12; Math.random=()=>.05")
     page.locator("#alchemyBatch").select_option("10")
     page.locator("#bAlch").click()
-    expect(page.locator("#cft")).to_contain_text("Số mẻ: 4")
+    expect(page.locator("#cft")).to_contain_text("Số lần: 4")
     page.locator("#cfy").click()
     phase(page, "finished")
-    expect(page.locator("#batchProgress")).to_contain_text("4/4 mẻ")
+    expect(page.locator("#batchProgress")).to_contain_text("4/4 lần")
     page.locator("#batchEnd").click()
 
     setup(page, effects=True)

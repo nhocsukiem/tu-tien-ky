@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tu Tiên Ký</title>
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/effects.css?v=231204b">
 <link rel="stylesheet" href="css/bag.css">
 <link rel="stylesheet" href="css/field-guide.css">
 <link rel="stylesheet" href="css/garden.css">
-<meta name="application-name" content="Tu Tiên Ký V2.3.0 · Đan Đạo">
+<meta name="application-name" content="Tu Tiên Ký V2.3.1 · Ổn định nền tảng">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Tu Tiên Ký.">
 <meta property="og:image" content="https://nhocsukiem.github.io/tu-tien-ky/img/bi-canh.jpg">
 <link rel="icon" href="img/bicanh-icon.png" type="image/png" sizes="32x32"><link rel="manifest" href="manifest.webmanifest">
@@ -36,11 +36,11 @@
   <div class="batch-progress"><strong id="batchProgress" aria-live="polite"></strong><span id="batchPercent" aria-hidden="true"></span></div>
   <progress id="batchMeter" aria-label="Tiến trình"></progress>
   <div id="batchOutcomes" hidden>
-    <progress id="batchRatio" aria-label="Tỉ lệ mẻ thành công"></progress>
+    <progress id="batchRatio" aria-label="Tỉ lệ lần luyện thành công"></progress>
     <div class="batch-outcome-cards"><div><span>Thành công</span><strong id="batchWin"></strong></div><div><span>Thất bại</span><strong id="batchLoss"></strong></div></div>
   </div>
   <dl id="batchTotals"></dl>
-  <ol id="batchLog" tabindex="0" aria-label="Nhật ký từng lượt hoặc mẻ"></ol>
+  <ol id="batchLog" tabindex="0" aria-label="Nhật ký từng lượt hoặc lần luyện"></ol>
   <p id="batchStatus" role="status" hidden></p>
   <div class="batch-controls"><button id="batchEnd">Kết thúc</button><button class="main" id="batchNext"></button></div></div></section>
 </div>
@@ -128,6 +128,16 @@
           <p class="dd-caption" id="ddRestHint"></p>
         </section>
       </div>
+      <section id="ddRoom" class="dd-card dd-room" aria-labelledby="ddRoomTitle">
+        <div class="dd-room-image">
+          <img class="dd-room-poster" src="img/cinema/jade-cauldron-poster.webp" alt="Lò đan bằng đồng cổ trong Đan Phòng">
+          <img id="ddRoomMotion" alt="" hidden>
+        </div>
+        <div class="dd-room-meta">
+          <h3 id="ddRoomTitle">Đan Phòng</h3>
+          <p id="ddRoomState" role="status"></p>
+        </div>
+      </section>
       <section class="dd-card dd-library">
         <h3><img src="img/jade/recipe.webp" alt="">Đan Phương</h3>
         <label for="ddFormula">Chọn đan phương</label>
@@ -140,14 +150,19 @@
       </section>
       <section class="dd-card dd-crafting" aria-label="Điều kiện và thao tác luyện đan">
         <details id="ddEligibilityDetails">
-          <summary id="ddEligibility" role="status"></summary>
+          <summary><span id="ddEligibility" role="status"></span></summary>
+          <div id="ddMaterials" class="dd-materials" hidden>
+            <div><span>Linh thảo</span><strong id="ddHerbCount"></strong></div>
+            <progress id="ddHerbProgress" aria-label="Linh thảo cho một lần luyện"></progress>
+            <p id="ddHerbMissing"></p>
+          </div>
           <ul id="ddRequirements"></ul>
         </details>
         <div class="dd-actions">
-          <div class="batch-picker"><label for="ddCount">Số mẻ luyện</label>
-            <select id="ddCount"><option value="1">×1 mẻ</option><option value="5">×5 mẻ</option><option value="10">×10 mẻ</option></select>
+          <div class="batch-picker"><label for="ddCount">Số lần luyện</label>
+            <select id="ddCount"><option value="1">×1 lần</option><option value="5">×5 lần</option><option value="10">×10 lần</option></select>
           </div>
-          <button id="ddCraft" type="button" aria-describedby="ddEligibility ddRequirements">Xem trước luyện đan</button>
+          <button id="ddCraft" type="button" aria-describedby="ddEligibility">Xem trước luyện đan</button>
         </div>
       </section>
       <section id="ddDose" class="dd-card" aria-labelledby="ddDoseTitle">
@@ -350,7 +365,7 @@
   <a href="#cultivationPanel">Tu hành</a><a href="#explorePanel">Ngoại du</a><a href="#nurturePanel">Dưỡng linh</a><a id="mobileTrial" href="#trialPanel">Đột phá</a>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
-<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="Đan Đạo" aria-label="Phiên bản v2.3.0">v2.3.0</span></footer>
+<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="Ổn định nền tảng" aria-label="Phiên bản v2.3.1">v2.3.1</span></footer>
 </main>
 <script src="js/linh-duoc.js"></script>
 <script src="js/character.js"></script>

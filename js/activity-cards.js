@@ -50,7 +50,7 @@ let activeBatch=null;
 
 function beginBatch(kind,total){
   if(activeBatch||fxBusy||S.rolling||S.dead||pendingEncounter())return;
-  const trip=kind==='explore',unit=trip?'lượt':'mẻ';
+  const trip=kind==='explore',unit=trip?'lượt':'lần';
   stopAuto();
   const b=activeBatch={kind,total,trip,unit,done:0,wins:0,pills:0,spent:0,
     month:S.m,stone:S.stone,herbs:S.herb,qi:S.qi,phase:'running',reason:'',
@@ -129,7 +129,7 @@ function stepBatch(b){
   const quote=b.trip?null:DanDao.quote(S,b.kind);
   const duration=b.trip?3:quote.months;
   if((quote&&!quote.max)||S.m+duration>=S.life*12){
-    finishBatch(b,quote&&!quote.max?'Không đủ linh thảo cho mẻ tiếp theo. '+quote.reason:'Không đủ thọ nguyên cho '+b.unit+' tiếp theo.');
+    finishBatch(b,quote&&!quote.max?'Không đủ linh thảo cho lần luyện tiếp theo. '+quote.reason:'Không đủ thọ nguyên cho '+b.unit+' tiếp theo.');
     syncBatch();return;
   }
   const prior=S.log[0],month=S.m;
@@ -163,8 +163,8 @@ function renderBatchTotals(b){
   $('batchOutcomes').hidden=b.trip||b.done===0;
   if(!b.trip&&b.done){
     const wins=Math.round(b.wins/b.done*100);
-    $('batchWin').textContent=b.wins+' mẻ · '+wins+'%';
-    $('batchLoss').textContent=(b.done-b.wins)+' mẻ · '+(100-wins)+'%';
+    $('batchWin').textContent=b.wins+' lần · '+wins+'%';
+    $('batchLoss').textContent=(b.done-b.wins)+' lần · '+(100-wins)+'%';
     $('batchRatio').value=b.wins;
     $('batchRatio').max=b.done;
   }

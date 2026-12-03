@@ -1,0 +1,396 @@
+{
+  "sourceCommit": "320ce7c",
+  "sourceSha256": "06c4c4a8fd2b900a4c7ec51791b315a9ff86b86a554acb80397ff6bf6e6ea0f6",
+  "eventData": [
+    {
+      "i": 0,
+      "t": "Ngươi phát hiện một gốc linh dược trăm năm mọc bên vách đá, nhưng có yêu thú canh giữ gần đó.",
+      "img": null,
+      "c": null,
+      "o": [
+        {
+          "l": "Liều mạng đoạt lấy",
+          "nb": false,
+          "ok": null,
+          "f": "8a85ef1b77d3c84a"
+        },
+        {
+          "l": "Dùng 1 linh thạch bày trận dụ yêu thú đi (thành công 85%)",
+          "nb": false,
+          "ok": "a35fb54b5eeff5c1",
+          "f": "7d9b7b379e125f5c"
+        },
+        {
+          "l": "Bỏ qua, giữ mạng quan trọng hơn",
+          "nb": false,
+          "ok": null,
+          "f": "92bf1f92b4406fc2"
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "t": "Một tu sĩ đi một mình ngang qua, túi trữ vật căng phồng, chưa nhận ra ngươi.",
+      "img": null,
+      "c": null,
+      "o": [
+        {
+          "l": "Ra tay giết người đoạt bảo",
+          "nb": false,
+          "ok": null,
+          "f": "0ec6e40651a1964a"
+        },
+        {
+          "l": "Kết giao làm quen",
+          "nb": false,
+          "ok": null,
+          "f": "280391567a8de655"
+        },
+        {
+          "l": "Lẳng lặng tránh đi",
+          "nb": false,
+          "ok": null,
+          "f": "c14593f7919344db"
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "t": "Một bí cảnh cổ xưa hé mở, linh khí cuồn cuộn, nhưng nghe nói nhiều người vào không có ra.",
+      "img": "bicanh",
+      "c": null,
+      "o": [
+        {
+          "l": "Tiến vào thám hiểm",
+          "nb": false,
+          "ok": null,
+          "f": "4b5ce9269483fd98"
+        },
+        {
+          "l": "Không vào, ở lại tĩnh tu",
+          "nb": false,
+          "ok": null,
+          "f": "99be0f7c9f2c0610"
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "t": "Một lão giả bày quán ven đường, rao bán một bộ công pháp cổ.",
+      "img": null,
+      "c": null,
+      "o": [
+        {
+          "l": "Bỏ 2 linh thạch mua công pháp (thật 70%)",
+          "nb": false,
+          "ok": "95ae2009ca973492",
+          "f": "93f1352d339c1fbe"
+        },
+        {
+          "l": "Không mua",
+          "nb": false,
+          "ok": null,
+          "f": "21c18bd85d68b68d"
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "t": "Ngươi ghé phường thị, có người rao mua bán đan dược.",
+      "img": null,
+      "c": null,
+      "o": [
+        {
+          "l": "Mua 1 Tụ Linh Đan (2 linh thạch)",
+          "nb": false,
+          "ok": "95ae2009ca973492",
+          "f": "3dd6223ea52ee13b"
+        },
+        {
+          "l": "Mua 1 Hồi Thương Đan (2 linh thạch)",
+          "nb": false,
+          "ok": "95ae2009ca973492",
+          "f": "37fde6bd3d5720bd"
+        },
+        {
+          "l": "Bán 1 Tụ Linh Đan (được 2 linh thạch)",
+          "nb": true,
+          "ok": "21044611c97658b5",
+          "f": "e3dcb96648efd505"
+        },
+        {
+          "l": "Chỉ xem rồi đi",
+          "nb": false,
+          "ok": null,
+          "f": "51fbd6efbfe19c61"
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "t": "Ngươi gặp một lão giả bị thương nặng bên đường, thều thào xin một viên đan chữa thương.",
+      "img": null,
+      "c": "94939671f2378b0f",
+      "o": [
+        {
+          "l": "Cho ông ta 1 Hồi Thương Đan",
+          "nb": false,
+          "ok": "94939671f2378b0f",
+          "f": "cb5ab20a245ece84"
+        },
+        {
+          "l": "Làm ngơ",
+          "nb": false,
+          "ok": null,
+          "f": "2680b8b110c3ccee"
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "t": "Ngươi tình cờ phát hiện một hang động bí ẩn, từ bên trong tỏa ra linh khí nhàn nhạt. Có vào khám phá hay không?",
+      "img": null,
+      "c": null,
+      "o": [
+        {
+          "l": "Vào khám phá",
+          "nb": false,
+          "ok": null,
+          "f": "9d653ebd664babc5"
+        },
+        {
+          "l": "Không vào",
+          "nb": false,
+          "ok": null,
+          "f": "fd3742613655624d"
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "t": "Ngươi thấy một ngôi miếu cổ đổ nát, bên trong có bức tượng đá tỏa ánh sáng lạ. Có vào bái lạy không?",
+      "img": null,
+      "c": null,
+      "o": [
+        {
+          "l": "Vào bái lạy",
+          "nb": false,
+          "ok": null,
+          "f": "7390a3b6877a099c"
+        },
+        {
+          "l": "Không vào",
+          "nb": false,
+          "ok": null,
+          "f": "dd9366301f11d236"
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "t": "Một đoàn thương nhân mời ngươi đi cùng một chuyến buôn đường xa, hứa chia lợi. Có tham gia không?",
+      "img": null,
+      "c": null,
+      "o": [
+        {
+          "l": "Tham gia",
+          "nb": false,
+          "ok": null,
+          "f": "ef86dd047bfef41e"
+        },
+        {
+          "l": "Không tham gia",
+          "nb": false,
+          "ok": null,
+          "f": "d84f600974d60dac"
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "t": "Một nữ kiếm tu có cảnh giới cao hơn chặn đường, đòi ngươi nộp linh thạch mua mạng.",
+      "img": null,
+      "c": "b0511a27ca69a88f",
+      "o": [
+        {
+          "l": "Nộp 2 linh thạch",
+          "nb": false,
+          "ok": "95ae2009ca973492",
+          "f": "da47895d7783a88f"
+        },
+        {
+          "l": "Liều chiến (thắng 40%)",
+          "nb": false,
+          "ok": null,
+          "f": "40ea73014bcf1ce4"
+        },
+        {
+          "l": "Bỏ chạy (thoát 60%)",
+          "nb": false,
+          "ok": null,
+          "f": "7c7c0283bb6ced07"
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "t": "Một tông môn nhỏ mời ngươi làm khách khanh, bù lại ngươi phải làm việc cho họ hai năm.",
+      "img": null,
+      "c": "b0511a27ca69a88f",
+      "o": [
+        {
+          "l": "Nhận lời",
+          "nb": false,
+          "ok": null,
+          "f": "6389e9c68111c879"
+        },
+        {
+          "l": "Từ chối",
+          "nb": false,
+          "ok": null,
+          "f": "a03340356e57e269"
+        }
+      ]
+    },
+    {
+      "i": 11,
+      "t": "Một tu sĩ cùng cảnh giới mời ngươi luận đạo, hẹn chỉ điểm lẫn nhau.",
+      "img": null,
+      "c": "bb9ad97ed9ee56db",
+      "o": [
+        {
+          "l": "Nhận lời luận đạo",
+          "nb": false,
+          "ok": null,
+          "f": "d2f72f425c6008be"
+        },
+        {
+          "l": "Từ chối khéo",
+          "nb": false,
+          "ok": null,
+          "f": "4f01ad93e76320a6"
+        }
+      ]
+    },
+    {
+      "i": 12,
+      "t": "Ngươi tìm thấy một ngọc giản cổ ghi công pháp thất truyền, nhưng cần ba năm tham ngộ mới hiểu hết.",
+      "img": null,
+      "c": "0906c4d6736c367c",
+      "o": [
+        {
+          "l": "Dành ba năm tham ngộ (thành công 70%)",
+          "nb": false,
+          "ok": null,
+          "f": "e3ad4b40aab52bb7"
+        },
+        {
+          "l": "Cất đi, để dành lúc khác",
+          "nb": false,
+          "ok": null,
+          "f": "6c637cd98c68a685"
+        }
+      ]
+    },
+    {
+      "i": 13,
+      "t": "Thiên địa dị tượng: linh khí trời đất bỗng bạo động, cuồn cuộn đổ về quanh ngươi.",
+      "img": null,
+      "c": "8ee694ae188ff47d",
+      "o": [
+        {
+          "l": "Nhân cơ hội hấp thụ linh khí",
+          "nb": false,
+          "ok": null,
+          "f": "fd4d0f46c7490e59"
+        },
+        {
+          "l": "Tránh xa, chờ yên",
+          "nb": false,
+          "ok": null,
+          "f": "f8204448d5271080"
+        }
+      ]
+    },
+    {
+      "i": 14,
+      "t": "Một tu sĩ cường đại phát hiện ngươi mang bảo vật quý và đuổi theo.",
+      "img": null,
+      "c": "886c540a6a604520",
+      "o": [
+        {
+          "l": "Dốc toàn lực chống trả (thắng 50%)",
+          "nb": false,
+          "ok": null,
+          "f": "a226b1f6b7b815dd"
+        },
+        {
+          "l": "Bỏ chạy (thoát 70%)",
+          "nb": false,
+          "ok": null,
+          "f": "22a71fa008bbb4f0"
+        }
+      ]
+    },
+    {
+      "i": 15,
+      "t": "Phường thị mở hội đấu giá, vé vào cửa 3 linh thạch.",
+      "img": null,
+      "c": null,
+      "o": [
+        {
+          "l": "Mua vé vào xem (3 linh thạch)",
+          "nb": true,
+          "ok": "30e6d8106739b927",
+          "f": "18b32cfc9a0d0a51"
+        },
+        {
+          "l": "Không đi",
+          "nb": false,
+          "ok": null,
+          "f": "6b6217c179463022"
+        }
+      ]
+    },
+    {
+      "i": 16,
+      "t": "Ngươi nghe đồn gần đây có một dòng suối linh giúp lành thương thế.",
+      "img": null,
+      "c": "6821b7b649656b50",
+      "o": [
+        {
+          "l": "Tìm đến ngâm mình (mất 3 tháng)",
+          "nb": false,
+          "ok": null,
+          "f": "d9bcf3ab87bf8556"
+        },
+        {
+          "l": "Mặc kệ, tự dưỡng thương",
+          "nb": false,
+          "ok": null,
+          "f": "c23b145cabbe49ed"
+        }
+      ]
+    }
+  ],
+  "simpleEvents": [
+    "9f3c87852ca9fb7f",
+    "58184cd0f34aedb8",
+    "b9eee40e2a152109",
+    "03e4391c124df7d8",
+    "739bb4a3c5cddf70",
+    "4293618c19962396",
+    "5e19b36cc46d2863",
+    "4f66e3e4a2fff1a7",
+    "90ace22df6ca5d7c"
+  ],
+  "passiveEvents": [
+    "88e600096814fa8c",
+    "98f8a58abd378da3",
+    "9cff8c73c5b53923",
+    "72e0e6d8a4fd4f54",
+    "46dcaed7a14ceed9",
+    "ae77e73440405bb2",
+    "699fe6053b76f8ef"
+  ]
+}

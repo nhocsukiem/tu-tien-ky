@@ -2,6 +2,34 @@
 .cine{position:relative;isolation:isolate;overflow:hidden;width:min(100%,680px,105dvh);aspect-ratio:1.72;margin:auto;border:1px solid #8b8052;border-radius:12px;background:#10221d;color:#b5ffcc}
 .cin-camera{position:absolute;inset:-2%;background:linear-gradient(0deg,#08100df2,transparent 40%,#12262166),linear-gradient(#14382c55,#12282099),url("../img/mountain-retreat.webp") center/cover;animation:cin-push 4s ease-out both}
 .forge .cin-camera{background-image:linear-gradient(0deg,#0c100ff5,transparent 50%,#111c20aa),url("../img/retreat-cave.webp");color:#ffd28a}
+.forge .cin-camera::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 62%,transparent 20%,#08120e80 90%),linear-gradient(115deg,transparent 33%,#e8d19d12 49%,transparent 62%);animation:cin-depth 4s ease-out both}
+.forge{--aura:#e7b972;--aura-soft:#d7a45040;--fire-core:#ffe1a2;--fire-edge:#bc602c}
+.forge[data-fire="1"]{--fire-core:#a5f7ef;--fire-edge:#398b9e}
+.forge[data-fire="2"]{--fire-core:#c0ef8a;--fire-edge:#328f61}
+.forge[data-fire="3"]{--fire-core:#ffe6a2;--fire-edge:#d37936}
+.forge[data-fire="4"]{--fire-core:#eed0ff;--fire-edge:#8451b6}
+.forge[data-grade="high"]{--reveal:#9ad5ff}
+.forge[data-grade="supreme"]{--reveal:#f1ca78}
+.cin-shadow{z-index:1;left:32%;bottom:6%;width:36%;height:11%;border-radius:50%;background:radial-gradient(ellipse,#030807c9 12%,#080c0866 49%,transparent 72%);filter:blur(4px);animation:cin-shadow-breathe 4s ease-in-out both}
+.cin-aura{z-index:1;left:29%;bottom:9%;width:42%;height:56%;border-radius:50%;background:radial-gradient(ellipse at 50% 70%,var(--aura-soft),transparent 67%);filter:blur(12px);animation:cin-aura 4s ease-in-out both}
+.cin-ring{z-index:1;left:27%;bottom:7%;width:46%;height:14%;border:2px solid var(--aura);border-radius:50%;box-shadow:0 0 12px var(--aura),inset 0 0 7px var(--aura);animation:cin-ring 4s ease-in-out both}
+.cin-ring-front{z-index:4;bottom:10%;width:42%;left:29%;border-top-color:transparent;animation-delay:.2s}
+.cin-runes{z-index:4;left:37%;top:47%;width:26%;height:12%;display:flex;align-items:center;justify-content:space-around;gap:4px;color:#f7c76f;text-shadow:0 0 8px #ffc766,0 0 16px #ffa646;animation:cin-runes 4s ease-in-out both}
+.cin-runes b{font:700 clamp(10px,1.4vw,19px)/1 Georgia,serif}
+.cin-runes b:nth-child(even){font-size:.72em;align-self:flex-end}
+.cin-ember{z-index:6;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#ffe4a1;box-shadow:0 0 5px 2px #eabb6599;animation:cin-ember 4s ease-out both}
+.forge[data-grade="supreme"] .cin-ember{box-shadow:0 0 8px 3px #ffe6a1}
+.forge[data-grade="supreme"] .cin-ring-back::after{content:"";position:absolute;inset:-65% -13%;border:2px solid var(--aura);border-radius:50%;box-shadow:0 0 16px var(--aura);transform:rotate(-18deg)}
+@keyframes cin-depth{from{opacity:.6;transform:translateX(-2%)}to{opacity:1;transform:translateX(2%)}}
+@keyframes cin-shadow-breathe{0%,35%{opacity:.55;transform:scale(.92)}65%,85%{opacity:1;transform:scale(1.13)}100%{opacity:.8;transform:scale(1)}}
+@keyframes cin-aura{0%,34%{opacity:0;transform:scale(.65)}48%,70%{opacity:.55;transform:scale(1)}86%{opacity:.75;transform:scale(1.12)}100%{opacity:.2;transform:scale(1.2)}}
+@keyframes cin-ring{0%,32%{opacity:0;transform:scale(.72)}45%,72%{opacity:.65;transform:scale(1)}88%{opacity:1;transform:scale(1.08)}100%{opacity:.08;transform:scale(1.35)}}
+@keyframes cin-runes{0%,39%{opacity:0;filter:brightness(.5)}53%,72%{opacity:.68;filter:brightness(1)}82%{opacity:1;filter:brightness(1.7)}100%{opacity:0;filter:brightness(2)}}
+@keyframes cin-ember{0%,31%{opacity:0;transform:translateY(14px) scale(.2)}47%{opacity:.85;transform:translateY(-3px) scale(1)}72%{opacity:.7;transform:translateY(-22px) scale(.7)}100%{opacity:0;transform:translateY(-48px) scale(.2)}}
+.forge[data-ending=ash] :is(.cin-aura,.cin-ring,.cin-runes){filter:grayscale(1);animation-name:cin-ash-aura}
+.forge[data-ending=burst] :is(.cin-aura,.cin-ring,.cin-runes){--aura:#ff9d55;--aura-soft:#ff632d99;animation-name:cin-burst-aura}
+@keyframes cin-ash-aura{0%,28%{opacity:0}52%{opacity:.6}77%{opacity:.25}100%{opacity:0}}
+@keyframes cin-burst-aura{0%,30%{opacity:0;transform:scale(.7)}69%{opacity:.7;transform:scale(1)}82%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1.7)}}
 .cin-camera>*{position:absolute;pointer-events:none}
 .cin-gourd{
   height:36%;left:43%;top:30%;translate:-50% 0;transform-origin:50% 13%;
@@ -23,23 +51,28 @@
   animation:cin-harvest-soil 4s ease-out both
 }
 .garden[data-action=harvesting] .cin-ground-shadow{animation:cin-shadow-release 4s ease-out both}
-.cin-furnace{width:37%;bottom:13%;left:31.5%;z-index:2;filter:drop-shadow(0 6px 5px #15120e)}
-.cin-lid{width:23.4%;left:38.3%;bottom:43%;transform-origin:50% 70%;z-index:3;animation:cin-lid 4s ease-in-out both}
-.forge .cin-herb{width:13%;left:29%;top:16%;animation:cin-feed 4s ease-in both;z-index:3}
-.cin-fire{width:27%;height:30%;left:36.5%;bottom:13%;border-radius:65% 35% 52% 48%;background:radial-gradient(ellipse at bottom,#efba74ad 4%,#bd6a32aa 38%,transparent 70%);filter:blur(5px);animation:cin-fire .42s ease-in-out infinite alternate}
-.cin-pill{z-index:4;width:6%;aspect-ratio:1;left:47%;top:42%;border-radius:50%;overflow:hidden;box-shadow:0 0 15px #ffe5a8;animation:cin-condense 4s ease-out both}
+.forge .cin-furnace{width:43%;bottom:12%;left:28.5%;z-index:2;filter:drop-shadow(0 8px 5px #070b08a8);animation:cin-vessel 4s ease-in-out both}
+.forge .cin-lid{width:27.2%;left:36.4%;bottom:47%;transform-origin:50% 70%;z-index:5;filter:drop-shadow(0 6px 8px #080e0ba8);animation:cin-lid 4s ease-in-out both}
+.forge .cin-herb{width:13%;left:29%;top:16%;animation:cin-feed 4s ease-in both;z-index:4;filter:drop-shadow(0 0 8px #e7d39c99)}
+.cin-fire{z-index:1;left:37%;bottom:8%;width:26%;height:25%;border-radius:50%;background:radial-gradient(ellipse at 50% 85%,var(--fire-core),var(--fire-edge) 29%,transparent 70%);filter:blur(3px) drop-shadow(0 0 9px var(--fire-edge));animation:cin-ignite 4s ease-in-out both}
+.cin-flame{position:absolute;bottom:6%;left:calc(8% + var(--f)*17%);width:15%;height:calc(43% + var(--f)*6%);border-radius:65% 25% 55% 50%;background:linear-gradient(0deg,var(--fire-edge),var(--fire-core) 68%,transparent);filter:blur(3px);transform-origin:50% 100%;animation:cin-flutter .33s ease-in-out calc(var(--f)*-.08s) infinite alternate}
+.cin-beam{z-index:1;left:45%;top:14%;width:10%;height:60%;background:linear-gradient(90deg,transparent,var(--reveal,#ffe6ad) 45%,transparent);filter:blur(17px);animation:cin-beam 4s ease-out both}
+.cin-pill-halo{z-index:3;left:43%;top:28%;width:14%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--reveal,#ffe6ad) 1%,#f9d77799 35%,transparent 71%);filter:blur(7px);animation:cin-pill-halo 4s ease-out both}
+.cin-pill{z-index:6;width:6%;aspect-ratio:1;left:47%;top:42%;border-radius:50%;overflow:hidden;box-shadow:0 0 15px #ffe5a8,0 0 25px var(--reveal,#e7bc66);animation:cin-condense 4s ease-out both}
 .cin-pill img{position:absolute;width:300%;max-width:none;left:-100%;top:-84%}
 .cin-smoke{display:none;z-index:4;width:26%;height:30%;left:37%;top:21%;border-radius:50%;background:radial-gradient(ellipse,#b9afa477,transparent 66%);animation:cin-smoke 4s ease-out both}
 .cine:not([data-ending=pill]) .cin-smoke{display:block}
-.cine[data-ending=burst] .cin-furnace{animation:cin-rattle .16s ease-in-out 2.35s 6 alternate}
+.cine[data-ending=burst] .cin-furnace{animation:cin-vessel 4s ease-in-out both,cin-rattle .11s ease-in-out 2.35s 10 alternate}
 .cine[data-ending=burst] .cin-lid{animation-name:cin-blast}
+.cine[data-ending=ash] .cin-lid{animation-name:cin-lid-ash}
+.cine:not([data-ending=pill]) :is(.cin-beam,.cin-pill-halo){display:none}
 .forge .cin-camera::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,#ffe394a0,transparent 48%);animation:cin-release 4s both}
 .cine[data-ending=burst] .cin-camera::after{background:radial-gradient(ellipse at 50% 44%,#ffd091de,#dd652e77 20%,transparent 64%)}
 .cine[data-ending=ash] .cin-camera::after{background:radial-gradient(ellipse at 50% 44%,#67645b88,transparent 48%)}
 .forge[data-ending=ash] .cin-camera{animation:cin-push 4s ease-out both,cin-coal-dim 4s ease-out both}
 @keyframes cin-coal-dim{0%,76%{filter:none}100%{filter:brightness(.73) saturate(.78)}}
-.cine:is([data-ending=burst],[data-ending=ash]) .cin-fire{animation:cin-fire .13s ease-in-out infinite alternate,cin-extinguish 4s both}
-@keyframes cin-extinguish{0%,57%{opacity:.9}73%{opacity:1}92%,100%{opacity:.07}}
+.cine:is([data-ending=burst],[data-ending=ash]) .cin-fire{animation:cin-ignite 4s both,cin-extinguish 4s both}
+@keyframes cin-extinguish{0%,33%{opacity:0}44%,57%{opacity:.9}73%{opacity:1}92%,100%{opacity:.07}}
 @keyframes cin-release{0%,67%{opacity:0;transform:scale(.35)}78%{opacity:.85}100%{opacity:0;transform:scale(1.18)}}
 .cin-spark{left:50%;top:42%;width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:0 0 7px currentColor;animation:cin-spark .9s ease-out calc(2.85s + var(--n)*.018s) both}
 .garden .cin-spark{top:63%}
@@ -67,14 +100,21 @@
   24%,100%{opacity:0;transform:translate(113%,85%) scale(.1)}
 }
 @keyframes cin-lid{
-  0%,24%,79%,100%{transform:translate(-138%,128%) rotate(-8deg)}
-  30%,73%{transform:translate(-32%,-40%) rotate(-6deg)}
-  37%,68%{transform:none}
+  0%,24%{transform:translate(-138%,128%) rotate(-8deg)}
+  30%{transform:translate(-32%,-40%) rotate(-6deg)}
+  38%,72%{transform:none}
+  82%{transform:translate(20%,-18%) rotate(8deg)}
+  100%{transform:translate(45%,-32%) rotate(12deg)}
+}
+@keyframes cin-lid-ash{
+  0%,24%{transform:translate(-138%,128%) rotate(-8deg)}
+  30%{transform:translate(-32%,-40%) rotate(-6deg)}
+  38%,100%{transform:none}
 }
 @keyframes cin-blast{
   0%,24%{transform:translate(-138%,128%) rotate(-8deg)}
   30%{transform:translate(-32%,-40%) rotate(-6deg)}
-  37%,75%{transform:none}
+  38%,75%{transform:none}
   85%{transform:translate(110%,-90%) rotate(52deg)}
   100%{transform:translate(145%,128%) rotate(95deg)}
 }
@@ -90,6 +130,11 @@
   40%{translate:calc(-1 * var(--impact,3px)) -2px}
   68%{translate:2px 1px}
 }
+@keyframes cin-vessel{0%,39%{transform:translateY(0)}55%{transform:translateY(-2px)}68%{transform:translateY(1px)}76%{transform:translateY(-3px)}86%{transform:translateY(0)}100%{transform:translateY(0)}}
+@keyframes cin-ignite{0%,33%{opacity:0;transform:scale(.45,.3)}44%{opacity:.75;transform:scale(1,.8)}63%,85%{opacity:1;transform:scale(1.15,1.1)}100%{opacity:.55;transform:scale(.8,.6)}}
+@keyframes cin-flutter{from{transform:rotate(-13deg) scaleY(.8)}to{transform:rotate(12deg) scaleY(1.3)}}
+@keyframes cin-beam{0%,68%{opacity:0;transform:scaleX(.2)}82%{opacity:.7;transform:scaleX(1)}100%{opacity:.15;transform:scaleX(1.8)}}
+@keyframes cin-pill-halo{0%,75%{opacity:0;transform:scale(.2)}88%{opacity:.9;transform:scale(1)}100%{opacity:.25;transform:scale(1.8)}}
 @keyframes cin-fire{to{transform:scale(.88,1.23);opacity:.69}}
 @keyframes cin-condense{0%,81%{opacity:0;transform:translateY(35%) scale(.16)}85%{opacity:1}94%,100%{opacity:1;transform:translateY(-195%) scale(1)}}
 @keyframes cin-smoke{0%,66%{opacity:0;transform:translateY(60%) scale(.3)}88%{opacity:1}100%{transform:translateY(-23%) scale(1.5);opacity:.5}}
@@ -228,8 +273,6 @@ button:active:not(:disabled){transform:scale(.97)}
 }
 @media(prefers-reduced-motion:reduce){#fxres[data-garden-result]{animation:none}}
 
-.forge .cin-camera::before{content:"";position:absolute;z-index:3;left:31%;top:42%;width:38%;height:15%;border:2px solid #a2ffd6;border-inline-color:transparent;border-radius:50%;box-shadow:0 0 10px #63e6b9;animation:forge-spiral 4s ease-in-out both}
-@keyframes forge-spiral{0%,35%,76%,100%{opacity:0;transform:scale(.55) rotate(-12deg)}48%,62%{opacity:.82;transform:scale(1) rotate(12deg)}70%{opacity:.65;transform:translateY(-45%) scale(.35)}}
 .cin-pill img[src$=".webp"]{inset:0;width:100%;height:100%;object-fit:contain}
 
 #fxl .result-item{

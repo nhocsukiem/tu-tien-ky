@@ -1,6 +1,6 @@
 // ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
 const KEY="tutien_save_v2";
-const APP_VERSION="v2.3.0";
+const APP_VERSION="v2.3.1";
 let S,auto=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -517,7 +517,7 @@ function render(){
     $(id).disabled=dead||!!reason;
     $(id+"Meta").textContent=quote.r.cost+" linh thảo";
     $(id).setAttribute('aria-label','Luyện '+quote.r.name+' · '+(reason||quote.r.cost+' linh thảo · '+time));
-    $(id).title=reason||'Mẻ đầu: '+Math.round(quote.success*100)+'% thành công · '+time;
+    $(id).title=reason||'Lần đầu: '+Math.round(quote.success*100)+'% thành công · '+time;
   }
   renderDanDao();
   const recipeHint=$("recipeHint");
@@ -682,6 +682,7 @@ function renderDanDao(){
   $("ddOpen").disabled=S.dead||S.rolling;
   if($("ddPanel").hidden)return;
   const d=DanDao.read(S),{xp,rank,next}=DanDao.progression(S),penalty=DanDao.penalty(d.toxicity);
+  $("ddRoom").dataset.fire=String(rank.fire);
   $("ddRank").textContent=rank.name;
   $("ddFire").textContent=rank.fire+'/4';
   $("ddXp").max=next?.xp??rank.xp;
@@ -704,7 +705,7 @@ function renderDanDao(){
 }
 function recipeChecks(kind,r){
   const xp=DanDao.progression(S).xp;
-  const checks=[[S.herb>=r.cost,'Linh thảo: '+S.herb+'/'+r.cost+' gốc/mẻ','Linh thảo · '+S.herb+'/'+r.cost+' gốc/mẻ']];
+  const checks=[[S.herb>=r.cost,'Linh thảo: '+S.herb+'/'+r.cost+' gốc/lần','Linh thảo · '+S.herb+'/'+r.cost+' gốc/lần']];
   if(r.realm!=null)checks.push([S.realm>=r.realm,'Cảnh giới: '+REALMS[S.realm]+'; cần '+REALMS[r.realm]+' trở lên','Cảnh giới · '+REALMS[S.realm]]);
   if(r.xp)checks.push([xp>=r.xp,'Kinh nghiệm luyện đan: '+xp+'/'+r.xp,'Kinh nghiệm · '+xp+'/'+r.xp]);
   if(r.study){
@@ -761,11 +762,27 @@ function basicPillGuidance(kind,r){
 }
 function renderFormula(){
   const kind=$("ddFormula").value||'qi',q=DanDao.quote(S,kind),r=q.r;
+  $("ddRoomState").textContent=r?r.name+' · '+(q.max?'Linh thảo sẵn sàng':'Xem điều kiện luyện chế'):
+    'Đan phương chưa mở ở cảnh giới này';
   const checks=r?recipeChecks(kind,r):[[false,q.reason]];
-  if(r&&S.m+q.months>=S.life*12)checks.push([false,'Không đủ thọ nguyên cho một mẻ']);
-  const ready=!!(r&&q.max&&!S.dead&&checks.every(([ok])=>ok));
-  $("ddCraft").disabled=!ready;
-  $("ddEligibility").textContent=ready?'✓ Đã đủ điều kiện luyện đan':'! Chưa thể luyện · Xem điều kiện còn thiếu';
+  if(r&&S.m+q.months>=S.life*12)checks.push([false,'Không đủ thọ nguyên cho một lần luyện']);
+  if(S.dead)checks.push([false,'Nhân vật đã qua đời']);
+  const ready=!!(r&&q.max&&!S.dead&&S.m+q.months<S.life*12);
+  const missingHerbs=r?Math.max(0,r.cost-S.herb):0;
+  const missingMaterials=missingHerbs>0||!!(r?.ingredient&&LinhDuoc.countIngredients(S,r.ingredient)<r.ingredient.n);
+  $("ddMaterials").hidden=!r;
+  if(r){
+    $("ddHerbCount").textContent=fmtNum(S.herb)+' / '+fmtNum(r.cost)+' gốc';
+    $("ddHerbCount").dataset.ready=String(!missingHerbs);
+    $("ddHerbProgress").max=r.cost;
+    $("ddHerbProgress").value=Math.min(S.herb,r.cost);
+    $("ddHerbProgress").dataset.ready=String(!missingHerbs);
+    $("ddHerbMissing").hidden=!missingHerbs;
+    $("ddHerbMissing").textContent=missingHerbs?'Còn thiếu '+fmtNum(missingHerbs)+' gốc linh thảo.':'';
+  }
+  $("ddCraft").disabled=!r||S.dead;
+  $("ddEligibility").textContent=ready?'✓ Đã đủ điều kiện luyện đan':
+    missingMaterials?'Chưa đủ nguyên liệu luyện đan':'Chưa đủ điều kiện luyện đan';
   $("ddEligibilityDetails").open=!ready;
   $("ddEligibility").dataset.ready=String(ready);
   $("ddRequirements").replaceChildren(...(ready?checks:checks.filter(([ok])=>!ok)).map(([ok,label,compact])=>{
@@ -773,10 +790,10 @@ function renderFormula(){
     line.dataset.ready=String(ok);line.textContent=(ok?'✓ ':'! ')+(ok&&ready&&compact?compact:label);
     return line;
   }));
-  $("ddArt").src=recipeVisuals[kind].art;
+  $("ddArt").src=(recipeVisuals[kind]||recipeVisuals.qi).art;
   ddStats('ddForecast',r?[
-    ['Nguyên liệu',r.cost+' gốc/mẻ · Kho '+S.herb],
-    ['Thời gian mỗi mẻ',fmtT(q.months)],
+    ['Nguyên liệu',r.cost+' gốc/lần · Kho '+S.herb],
+    ['Thời gian mỗi lần',fmtT(q.months)],
     ['Thành công',fmtDecimal(q.success*100)+'%'],
     ['Nguy cơ nổ lò khi thất bại',fmtDecimal(q.blast*100)+'%']
   ]:[]);
@@ -816,33 +833,38 @@ $("ddUse").onclick=()=>{
   render();save();
 };
 $("ddFormula").onchange=renderFormula;
-$("ddCraft").onclick=()=>requestAlchemy($("ddFormula").value||'qi');
-function requestAlchemy(kind){
+$("ddCraft").onclick=()=>requestAlchemy($("ddFormula").value||'qi',true);
+function requestAlchemy(kind,allowPreview=false){
   const quote=DanDao.quote(S,kind);
-  if(activeBatch||S.rolling||S.dead||fxBusy||pendingEncounter()||!quote.max||
-    S.m+quote.months>=S.life*12||!$("cf").hidden)return;
   const {r,mix,months,success,blast,odds}=quote;
+  if(activeBatch||S.rolling||S.dead||fxBusy||pendingEncounter()||!r||!$("cf").hidden)return;
+  const enoughLife=S.m+months<S.life*12;
+  const ready=!!quote.max&&enoughLife;
+  if(!ready&&!allowPreview)return;
   const chance=Math.round(success*100),requested=Number($("alchemyBatch").value)||1;
   const count=Math.min(requested,quote.max);
   const gradeText=odds.map((n,i)=>ITEM_QUALITY[QUALITY_IDS[i]]+' '+fmtDecimal(n*100)+'%').join(' · ');
-  const text="Mẻ đầu · "+chance+"% thành công · "+(100-chance)+"% thất bại · Nổ lò "+fmtDecimal(blast*100)+"% khi thất bại.\n"
+  const forecast=(ready?"Lần đầu":"Ước tính mỗi lần")+" · "+chance+"% thành công · "+(100-chance)+"% thất bại · Nổ lò "+fmtDecimal(blast*100)+"% khi thất bại.\n"
     +"Khi thành đan: "+gradeText+".\n"
-    +(mix.bonus?"Dược lực mẻ đầu: "+fmtDecimal(mix.potency)+" trung bình · +"+fmtDecimal(mix.bonus*100)+" điểm % thành công (tối đa 92%).\n":"")
-    +"Số mẻ: "+count+" · "+fmtNum(r.cost)+" linh thảo/mẻ\n"
-    +(r.ingredient?"Trong mỗi mẻ: "+DanDao.requirementText(r)+".\n":"")
+    +(mix?.bonus?"Dược lực lần đầu: "+fmtDecimal(mix.potency)+" trung bình · +"+fmtDecimal(mix.bonus*100)+" điểm % thành công (tối đa 92%).\n":"");
+  const text=ready?forecast+"Số lần: "+count+" · "+fmtNum(r.cost)+" linh thảo/lần\n"
+    +(r.ingredient?"Trong mỗi lần: "+DanDao.requirementText(r)+".\n":"")
     +"Nguyên liệu: "+fmtNum(count*r.cost)+" linh thảo · Hiện có "+fmtNum(S.herb)+"\n"
-    +(count===1?"Thời gian: "+fmtT(months)+", kể cả khi thất bại.":"Thời gian: "+fmtT(months)+" cho mẻ đầu, tối đa "+fmtT(count*months)+" cho "+count+" mẻ.")
-    +(requested>1?" Tỉ lệ và thời gian được tính lại từng mẻ. Tạm dừng khi gặp cơ duyên. Nổ lò hoặc cạn thọ nguyên sẽ kết thúc lô.":"")
-    +(count<requested?" Chỉ đủ nguyên liệu cho "+count+" mẻ.":"")
-    +(S.m+count*months>=S.life*12?" Có nguy cơ cạn thọ nguyên.":"");
+    +(count===1?"Thời gian: "+fmtT(months)+", kể cả khi thất bại.":"Thời gian: "+fmtT(months)+" cho lần đầu, tối đa "+fmtT(count*months)+" cho "+count+" lần.")
+    +(requested>1?" Tỉ lệ và thời gian được tính lại từng lần. Tạm dừng khi gặp cơ duyên. Nổ lò hoặc cạn thọ nguyên sẽ kết thúc lô.":"")
+    +(count<requested?" Chỉ đủ nguyên liệu cho "+count+" lần.":"")
+    +(S.m+count*months>=S.life*12?" Có nguy cơ cạn thọ nguyên.":""):
+    (quote.reason?quote.reason+"\n":"")+(!enoughLife?"Không đủ thọ nguyên cho một lần luyện.\n":"")+
+    "\n"+forecast+"Linh thảo: "+fmtNum(S.herb)+" / "+fmtNum(r.cost)+" gốc cho mỗi lần.\n"+
+    (r.ingredient?DanDao.requirementText(r)+".\n":"")+"Thời gian mỗi lần: "+fmtT(months)+".";
   const visual=recipeVisuals[kind]||recipeVisuals[kind==='detox'?'heal':'qi'];
   $("cf").style.setProperty("--recipe-art",'url("'+new URL(visual.art,document.baseURI).href+'")');
   $("cf").style.setProperty("--pill-aura",visual.aura);
   $("cf").dataset.motion=reducedEffects()?'reduced':'full';
-  askConfirm(text,()=>{
-    $("ddPanel").hidden=true;
+  askConfirm(text,ready?()=>{
+    closeDanDao();
     alchemy(kind,count,requested>1);render();save();
-  },"Bắt đầu luyện đan","Để sau","Luyện đan — "+r.name);
+  }:null,"Bắt đầu luyện đan",ready?"Để sau":"Đóng xem trước",(ready?"Luyện đan — ":"Xem trước luyện đan — ")+r.name);
 }
 $("bAlch").onclick=()=>requestAlchemy("qi");
 $("bAlchH").onclick=()=>requestAlchemy("heal");
@@ -854,11 +876,23 @@ $("ddOpen").onclick=()=>{
   stopAuto();
   $("ddCount").value=$("alchemyBatch").value||"1";
   $("ddPanel").hidden=false;renderDanDao();
+  const motion=$("ddRoomMotion");
+  if(!reducedEffects()){
+    motion.src='img/cinema/jade-cauldron-awakening.gif';motion.hidden=false;
+  }else motion.hidden=true;
 };
 function closeDanDao(){
-  $("ddPanel").hidden=true;startAuto();
+  $("ddPanel").hidden=true;
+  const motion=$("ddRoomMotion");motion.hidden=true;motion.removeAttribute('src');
+  startAuto();
 }
 $("ddClose").onclick=closeDanDao;
+$("reduceFx").addEventListener('change',()=>{
+  if($("ddPanel").hidden)return;
+  const motion=$("ddRoomMotion");
+  if(reducedEffects()){motion.hidden=true;motion.removeAttribute('src')}
+  else{motion.src='img/cinema/jade-cauldron-awakening.gif';motion.hidden=false}
+});
 $("bStone").onclick=()=>{useStone();render();save()};
 $("bBreak").onclick=()=>{if(S.dead)reborn();else if(!tribuOn&&canBreak()){tribuOn=true;stopAuto();tribulation()}};
 $("journeyRebirth").onclick=reborn;

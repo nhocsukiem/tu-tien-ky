@@ -114,16 +114,17 @@ function alchemy(kind='qi',count=1,batch=count>1){
   const quote=DanDao.quote(S,kind);
   if(!quote.max||S.m+quote.months>=S.life*12)return;
   if(batch){beginBatch(kind,Math.min(count,quote.max));return}
-  const {res,produced}=alchemyOnce(kind,quote);
+  const {res,produced,grade}=alchemyOnce(kind,quote);
   if(S.dead)return;
   if(reducedEffects()){
     const name=quote.r.name;
-    announceActivity(name+' · '+(produced?1:0)+'/1 mẻ thành công · '+produced+' viên · Tốn '+fmtNum(quote.r.cost)+' linh thảo'+(res.boom?' · Lò nổ, bị thương nhẹ.':'.'));
+    announceActivity(name+' · '+(produced?1:0)+'/1 lần thành công · '+produced+' viên · Tốn '+fmtNum(quote.r.cost)+' linh thảo'+(res.boom?' · Lò nổ, bị thương nhẹ.':'.'));
     return;
   }
   const ending=res.boom?'burst':produced?'pill':'ash';
   const captions={burst:'Hỏa hầu mất khống chế, lò đan nứt vỡ!',ash:'Lửa tắt, dược liệu hóa tro.',pill:'Đan hương tỏa ra, linh đan xuất lò!'};
   const pillArt=recipeVisuals[kind].art;
   if(produced)res.itemArt=pillArt;
-  fxShow(ending,['Đưa linh thảo vào lò…','Đậy nắp, dẫn linh hỏa…','Dược lực ngưng tụ…',captions[ending]],res,{pillArt:produced?pillArt:null});
+  if(res.boom)res.art='img/cinema/jade-cauldron-explosion.gif';
+  fxShow(ending,['Đưa linh thảo vào lò…','Đậy nắp, dẫn linh hỏa…','Dược lực ngưng tụ…',captions[ending]],res,{pillArt:produced?pillArt:null,grade});
 }

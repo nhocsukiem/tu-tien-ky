@@ -1,0 +1,271 @@
+[
+ {
+  "id": "f01-choose-screen",
+  "file": "f01-choose-screen.json",
+  "key": "tutien_save_v2",
+  "desc": "brand new game, still on the choose-linh-can screen",
+  "expect": {
+   "saved": false,
+   "loaded": true,
+   "fields": {
+    "rolling": true,
+    "realm": 0,
+    "ev": null
+   }
+  },
+  "md5": "173499eeca892b5eb0e583ed39ddbbc9"
+ },
+ {
+  "id": "f02-early-life",
+  "file": "f02-early-life.json",
+  "key": "tutien_save_v2",
+  "desc": "early Luyen Khi life: some herbs and stones, a few log lines",
+  "expect": {
+   "saved": true,
+   "loaded": true,
+   "fields": {
+    "realm": 0,
+    "herb": 4,
+    "stone": 3,
+    "name": "Han Lap",
+    "rolling": false,
+    "ev": null
+   }
+  },
+  "md5": "5e7b33f662dae7444075eccee9ce9486"
+ },
+ {
+  "id": "f03-pending-event-numeric",
+  "file": "f03-pending-event-numeric.json",
+  "key": "tutien_save_v2",
+  "desc": "a choice event is pending: S.ev is the old numeric index (bi canh event)",
+  "expect": {
+   "saved": true,
+   "loaded": true,
+   "pendingEvent": true,
+   "fields": {
+    "realm": 2,
+    "stone": 6
+   }
+  },
+  "md5": "8641fd19c00133b00374a2f47eeeb714"
+ },
+ {
+  "id": "f04-pending-event-gated",
+  "file": "f04-pending-event-gated.json",
+  "key": "tutien_save_v2",
+  "desc": "a gated event is pending (spring: only valid while injured), player injured with a Hoi Thuong Dan",
+  "expect": {
+   "saved": true,
+   "loaded": true,
+   "pendingEvent": true,
+   "fields": {
+    "realm": 1,
+    "hurt": 1,
+    "heal": 1
+   }
+  },
+  "md5": "a15ccb9c436e30fd975e5a1347200b57"
+ },
+ {
+  "id": "f05-injured-tam-ma",
+  "file": "f05-injured-tam-ma.json",
+  "key": "tutien_save_v2",
+  "desc": "Hoa Than, seriously injured, 2 accumulated breakthrough failures, healing pills in the bag",
+  "expect": {
+   "saved": true,
+   "loaded": true,
+   "fields": {
+    "realm": 4,
+    "hurt": 2,
+    "fails": 2,
+    "heal": 3,
+    "pill": 2
+   }
+  },
+  "md5": "dee80ae2a060e6ac74fb44fc7e21a910"
+ },
+ {
+  "id": "f06-inventory",
+  "file": "f06-inventory.json",
+  "key": "tutien_save_v2",
+  "desc": "Nguyen Anh with a full inventory: herbs with quality, stones, pills, a breakthrough pill and a formation layer",
+  "expect": {
+   "saved": true,
+   "loaded": true,
+   "fields": {
+    "realm": 3,
+    "herb": 20,
+    "hqs": 30,
+    "stone": 60,
+    "pill": 5,
+    "heal": 4,
+    "boost": 2,
+    "alch": 8
+   },
+   "bdp3": 2
+  },
+  "md5": "7b73e647c4a1df70fe4deea516bba86b"
+ },
+ {
+  "id": "f07-late-game",
+  "file": "f07-late-game.json",
+  "key": "tutien_save_v2",
+  "desc": "Dai Thua, many years old, after several reincarnations",
+  "expect": {
+   "saved": true,
+   "loaded": true,
+   "fields": {
+    "realm": 7,
+    "gen": 6,
+    "legacy": 40,
+    "stone": 300
+   }
+  },
+  "md5": "432ff8e62fbe37916857fdf4a7ee8046"
+ },
+ {
+  "id": "f08-dead-pending-reincarnation",
+  "file": "f08-dead-pending-reincarnation.json",
+  "key": "tutien_save_v2",
+  "desc": "the character just died (old age); the death was not yet shown to the player",
+  "expect": {
+   "saved": true,
+   "loaded": true,
+   "fields": {
+    "dead": true,
+    "realm": 3
+   },
+   "reborn": true
+  },
+  "md5": "50abd5fd2e8a5ba89c5e34815b19c4c1"
+ },
+ {
+  "id": "f09-old-partial-save",
+  "file": "f09-old-partial-save.json",
+  "key": "tutien_save_v2",
+  "desc": "hand-written OLD save: only the fields early versions had (no heal, bdp, fails, hurt, boost...)",
+  "expect": {
+   "saved": true,
+   "loaded": true,
+   "fields": {
+    "realm": 0,
+    "name": "Cu",
+    "herb": 3,
+    "pill": 1,
+    "stone": 2,
+    "heal": 0
+   },
+   "failsIsZero": true
+  },
+  "md5": "48dd9b256b27aa804fb3b991ce234e7e"
+ },
+ {
+  "id": "f10-corrupt-json",
+  "file": "f10-corrupt-json.txt",
+  "key": "tutien_save_v2",
+  "desc": "corrupt save: truncated JSON text",
+  "expect": {
+   "saved": false,
+   "newGame": true
+  },
+  "md5": "0ebf0d37a2369d1726c3c5c900355566"
+ },
+ {
+  "id": "f11-invalid-realm",
+  "file": "f11-invalid-realm.json",
+  "key": "tutien_save_v2",
+  "desc": "valid JSON but impossible data: realm 99",
+  "expect": {
+   "saved": false,
+   "newGame": true
+  },
+  "md5": "16668a3aecea60386016216463cc6b11"
+ },
+ {
+  "id": "f12-pending-out-of-range",
+  "file": "f12-pending-out-of-range.json",
+  "key": "tutien_save_v2",
+  "desc": "pending event index 999 (no such event): must be dropped, game still loads",
+  "expect": {
+   "saved": true,
+   "loaded": true,
+   "fields": {
+    "realm": 2,
+    "ev": null
+   },
+   "pendingEvent": false
+  },
+  "md5": "56b97151802043fe86e0f6058ab8af74"
+ },
+ {
+  "id": "f13-pending-string-id",
+  "file": "f13-pending-string-id.json",
+  "key": "tutien_save_v2",
+  "desc": "pending event stored as a string id (what a future engine may write): the legacy game drops it",
+  "expect": {
+   "saved": true,
+   "loaded": true,
+   "fields": {
+    "realm": 2,
+    "ev": null
+   },
+   "pendingEvent": false,
+   "note": "CURRENT legacy behavior; a later phase will change this on purpose, after review"
+  },
+  "md5": "2e0ea9afc9e27f35d67e61827dfd350a"
+ },
+ {
+  "id": "f14-future-fields",
+  "file": "f14-future-fields.json",
+  "key": "tutien_save_v2",
+  "desc": "a save carrying fields the legacy game does not know (items, flags, buffs, chains, event history): they must survive load+save",
+  "expect": {
+   "saved": true,
+   "loaded": true,
+   "fields": {
+    "realm": 3,
+    "stone": 60
+   },
+   "extraKeys": [
+    "items",
+    "flags",
+    "buffs",
+    "chains",
+    "evh",
+    "evq",
+    "bt",
+    "draws"
+   ]
+  },
+  "md5": "3b4fd19a041d07957f46c11b69ddc264"
+ },
+ {
+  "id": "f15-old-v1-key",
+  "file": "f15-old-v1-key.json",
+  "key": "tutien_save_v1",
+  "desc": "a save stored under the OLD key tutien_save_v1: the game must ignore it and start fresh, leaving it untouched",
+  "expect": {
+   "saved": false,
+   "newGame": true,
+   "leftoverV1": true
+  },
+  "md5": "5e7b33f662dae7444075eccee9ce9486"
+ },
+ {
+  "id": "f16-pending-event-numeric-string",
+  "file": "f16-pending-event-numeric-string.json",
+  "key": "tutien_save_v2",
+  "desc": "pending event stored as the string \"2\": the legacy load() check (s.ev>=0&&s.ev<EV.length) lets numeric-looking strings through",
+  "expect": {
+   "saved": true,
+   "loaded": true,
+   "pendingEvent": "string-index",
+   "fields": {
+    "realm": 2
+   },
+   "note": "CURRENT legacy behavior (JS coercion). Relevant to the Phase 1 S.ev migration."
+  },
+  "md5": "e5ae8e913970e7a7c42341dd024c5d6c"
+ }
+]

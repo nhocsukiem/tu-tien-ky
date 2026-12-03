@@ -168,7 +168,7 @@ function gardenLot(lot){
     gardenNode('small','Dược lực '+fmtNum(LinhDuoc.potency(lot))));
   head.append(gardenArt(sp.art),text,gardenNode('strong','×'+fmtNum(lot.n),'lot-count'));
   const bonus=LinhDuoc.lotBonus(lot);
-  row.append(head,gardenNode('p',sp.element+' · '+sp.rarity+'. Nếu cả mẻ dùng lô này: +'+fmtDecimal(100*bonus)+
+  row.append(head,gardenNode('p',sp.element+' · '+sp.rarity+'. Nếu cả lần luyện dùng lô này: +'+fmtDecimal(100*bonus)+
     ' điểm % thành công (tối đa 92%) và '+fmtDecimal(2+50*bonus)+'% Cực phẩm khi thành đan.','lot-details'));
   return row;
 }

@@ -1,5 +1,13 @@
 # Lịch sử cập nhật Tu Tiên Ký
 
+## V2.3.1 · Ổn định nền tảng
+
+- Khôi phục bộ kiểm thử Node và trình duyệt, đồng bộ các fixture lịch sử với quy tắc Linh Dược, tâm ma và Đan Đạo hiện hành.
+- Chuẩn hóa kiểm tra điều kiện luyện đan, bổ sung lý do khóa khi nhân vật đã chết và xử lý công thức không hợp lệ.
+- Kiểm chứng lưu/tải qua nhiều chu kỳ, tài sản runtime, hai chủ đề giao diện và bố cục desktop/mobile.
+- Thống nhất cách gọi số lần luyện đan trên bộ chọn, bản xem trước và kết quả lô.
+- Nâng cấp Đan Phòng với lò đan làm điểm nhấn, thẻ nguyên liệu và hoạt cảnh 2.5D có hỏa hầu, kết quả thành đan, thất bại và nổ lò theo trạng thái thật; sửa vòng sáng xanh xuất hiện sai trên thân lò.
+
 ## V2.3.0 · Đan Đạo
 
 - Tra cứu công thức và dự báo mẻ luyện theo linh thảo, hỏa hầu và kinh nghiệm. Bổ sung Thanh Độc Đan, Tinh Nguyên Đan, kháng tính và hồi phục theo thời gian hoạt động.

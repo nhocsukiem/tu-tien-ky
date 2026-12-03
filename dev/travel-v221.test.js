@@ -39,11 +39,11 @@ test('giảm hiệu ứng trả ngay và giữ đúng tổng mẻ đã xác nh�
     game.el('alchemyBatch').value='10';
     game.run('S.herb='+count+'*3; Math.random=()=>.05');
     game.click('bAlch');
-    assert.match(game.el('cft').textContent,new RegExp('Số mẻ: '+count+' ·'));
+    assert.match(game.el('cft').textContent,new RegExp('Số lần: '+count+' ·'));
     game.click('cfy');
     assert.deepEqual(game.val('[S.alch,S.herb,S.m,activeBatch.done,activeBatch.total,activeBatch.phase,activeBatch.timer,auto]'),
       [count,0,192+count*2,count,count,'finished',null,null]);
-    assert.equal(game.el('batchWin').textContent,count+' mẻ · 100%');
+    assert.equal(game.el('batchWin').textContent,count+' lần · 100%');
     assert.match(game.el('batchLog').children[0].children[1].textContent,/Thượng phẩm/);
   }
 });
@@ -111,7 +111,7 @@ test('cơ duyên khi luyện đan giữ nguyên mẻ đã tính và cộng đún
   const game=journey();
   game.run('S.realm=1; S.evT=0; Math.random=()=>.05; alchemy("qi",5)');
   assert.deepEqual(game.val('[activeBatch.phase,activeBatch.done,S.alch,S.herb,S.m]'),['encounter',1,1,27,194]);
-  assert.match(game.el('evBatch').textContent,/Luyện đan · 1\/5 mẻ/);
+  assert.match(game.el('evBatch').textContent,/Luyện đan · 1\/5 lần/);
   game.el('evO').children[0].click();
   assert.deepEqual(game.val('[activeBatch.phase,activeBatch.done,S.alch,S.herb,S.m]'),['paused',1,1,27,200]);
   assert.match(game.el('batchLog').children[0].children[1].children[0].textContent,/nghiền ngẫm/);

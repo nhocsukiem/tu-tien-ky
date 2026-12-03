@@ -32,12 +32,13 @@ function htmlInfo(){
 const KNOWN=new Set(['hidden','textContent','innerHTML','value','disabled','className','style','dataset','classList','setAttribute',
   'onclick','oninput','onkeydown','onchange','onload','onerror','src','alt','title','id','width','height',
   'appendChild','children','click','focus','getContext','placeholder','_last','_markup','checked','inert','open',
-  'animate','max','scrollTop','scrollHeight','removeAttribute','replaceChildren','append','prepend','remove','getClientRects','contains','querySelectorAll','closest']);
+  'animate','getAnimations','max','scrollTop','scrollHeight','removeAttribute','replaceChildren','append','prepend','remove','getClientRects','contains','querySelectorAll','closest','addEventListener','removeEventListener','dispatchEvent']);
 
 function mkEl(id,info,stats,dom={}){
   const st={hidden:!!(info&&info.hidden),disabled:!!(info&&info.disabled),textContent:'',innerHTML:'',value:'',src:'',alt:'',title:'',
     onclick:null,oninput:null,style:{setProperty(k,v){this[k]=v}},dataset:{},children:[]};
   const cls=new Set(info?info.classes:[]);
+  const listeners=new Map();
   const classList={add:(...c)=>c.forEach(x=>cls.add(x)),remove:(...c)=>c.forEach(x=>cls.delete(x)),
     toggle:(c,f)=>{const on=f===undefined?!cls.has(c):!!f;on?cls.add(c):cls.delete(c);return on},contains:c=>cls.has(c)};
   const label='#'+id;
@@ -55,7 +56,11 @@ function mkEl(id,info,stats,dom={}){
       if(k==='remove')return()=>{};
       if(k==='replaceChildren')return(...children)=>{st.children=children};
       if(k==='click')return()=>{if(!st.disabled&&typeof st.onclick==='function')st.onclick({})};
+      if(k==='addEventListener')return(type,listener)=>{if(!listeners.has(type))listeners.set(type,new Set());listeners.get(type).add(listener)};
+      if(k==='removeEventListener')return(type,listener)=>listeners.get(type)?.delete(listener);
+      if(k==='dispatchEvent')return event=>{for(const listener of listeners.get(event.type)||[])listener.call(element,event);return true};
       if(k==='animate')return()=>{};
+      if(k==='getAnimations')return()=>[];
       if(k==='focus')return()=>{dom.activeElement=element};
       if(k==='removeAttribute')return name=>{delete st[name]};
       if(k==='setAttribute')return(name,value)=>{st[name]=String(value)};
@@ -92,6 +97,11 @@ function loadGame(opts){
   let rng=mulberry32(opts.seed===undefined?12345:opts.seed);
   const store=new Map(Object.entries(opts.storage||{}));
   const els={},dom={activeElement:null};
+  const savedGenderButtons=['male','female'].map(gender=>{
+    const button=mkEl('saved-gender-'+gender,null,stats,dom);
+    button.dataset.savedGender=gender;
+    return button;
+  });
   const selectors=Object.fromEntries(['main','.col-right','.profile'].map(selector=>[selector,mkEl(selector,null,stats,dom)]));
   dom.details=mkEl('details',null,stats,dom);
   const el=id=>{stats.lookups++;if(!info.ids[id]){stats.nullLookups++;return null}return els[id]||(els[id]=mkEl(id,info.ids[id],stats,dom))};   // like a browser: unknown id => null
@@ -121,9 +131,14 @@ function loadGame(opts){
     requestAnimationFrame:fn=>{frameQ.push(fn);return frameQ.length},
     // Layout, MutationObserver delivery and keyboard behavior are verified in the real browser.
     MutationObserver:class {observe(){}},
-    document:{baseURI:"file:///tu-tien-ky/index.html",getElementById:el,createElement:tag=>mkEl('created:'+tag,null,stats,dom),hidden:false,
+    document:{baseURI:"file:///tu-tien-ky/index.html",getElementById:el,createElement:tag=>mkEl('created:'+tag,null,stats,dom),createTextNode:text=>({textContent:String(text)}),hidden:false,
       documentElement:mkEl('html',null,stats,dom),get activeElement(){return dom.activeElement},
       querySelector:selector=>selectors[selector]||null,
+      querySelectorAll:selector=>{
+        if(selector==='[data-saved-gender]')return savedGenderButtons;
+        if(selector==='.journal-toolbar input')return [];
+        throw new Error('stub DOM: unsupported document selector '+selector);
+      },
       addEventListener:(t,f)=>{(docListeners[t]=docListeners[t]||[]).push(f)}},
     localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>{stats.saves++;store.set(k,String(v))},removeItem:k=>{store.delete(k)}},
     setTimeout:(fn,ms)=>addTimer(fn,ms,0),

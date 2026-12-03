@@ -1,4 +1,4 @@
-﻿// ===== KHUNG HIỆU ỨNG + MÀN HÌNH KẾT QUẢ DÙNG CHUNG =====
+// ===== KHUNG HIỆU ỨNG + MÀN HÌNH KẾT QUẢ DÙNG CHUNG =====
 // fxShow(ending,caps,res,options): chạy hoạt cảnh rồi hiện kết quả.
 // fxCard(res): hiện thẳng một thẻ kết quả (đột phá, bí cảnh...).
 // res = {img:'khóa trong IMG', card:true nếu ảnh đã có chữ, glow:'r,g,b', filter, title, lines:[...], bad, boom}
@@ -13,7 +13,7 @@ function announceActivity(message){
   toast.textContent=message;
   activityToastTimer=setTimeout(()=>{toast.textContent=''},4500);
 }
-function fxShow(ending,caps,res,{pillArt,gardenScene}={}){
+function fxShow(ending,caps,res,{pillArt,gardenScene,grade}={}){
   fxBusy=true;stopAuto();
   const overlay=$('fx'),skip=$('fxskip'),stage=$('fxart');
   overlay.hidden=false;overlay.className=gardenScene?'garden-cinematic':'';$('fxres').hidden=true;
@@ -36,11 +36,18 @@ function fxShow(ending,caps,res,{pillArt,gardenScene}={}){
   }else if(ending==='forage'){
     layers='<i class="cin-forage-dust"></i>';
   }else{
-    layers='<div class="cin-fire"></div>'+layer('furnace')+layer('lid')+layer('herb')+pill+'<i class="cin-smoke"></i>';
+    const flames=Array.from({length:5},(_,i)=>'<i class="cin-flame" style="--f:'+i+'"></i>').join('');
+    const embers=[['33','43'],['39','34'],['45','54'],['51','29'],['57','51'],['63','37'],['69','47'],['42','42'],['60','43']]
+      .map(([x,y],i)=>'<i class="cin-ember" style="--x:'+x+'%;--y:'+y+'%;--n:'+i+'"></i>').join('');
+    layers='<i class="cin-shadow"></i><i class="cin-aura"></i><i class="cin-ring cin-ring-back"></i>'+
+      '<div class="cin-fire">'+flames+'</div><i class="cin-beam"></i>'+layer('furnace')+
+      '<i class="cin-runes"><b>✦</b><b>◇</b><b>✦</b><b>◇</b><b>✦</b></i>'+layer('lid')+layer('herb')+
+      '<i class="cin-pill-halo"></i>'+pill+'<i class="cin-ring cin-ring-front"></i>'+embers+'<i class="cin-smoke"></i>';
   }
   const scene=garden?'garden':ending==='forage'?'forage':'forge';
+  const fire=scene==='forge'?Math.max(0,Math.min(4,DanDao.progression(S).rank.fire)):0;
   stage.innerHTML='<div aria-hidden="true" class="cine '+scene+'" data-ending="'+ending+'"'+
-    (action?' data-action="'+action+'"':'')+'><div class="cin-camera">'+layers+
+    (action?' data-action="'+action+'"':'')+(scene==='forge'?' data-fire="'+fire+'" data-grade="'+(grade||'none')+'"':'')+'><div class="cin-camera">'+layers+
     (scene==='forage'?'':particles)+'</div></div>';
   $('fxcap').hidden=false;$('fxcap').textContent=caps[0];
   skip.hidden=false;skip.focus();

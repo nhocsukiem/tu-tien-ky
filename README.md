@@ -2,9 +2,9 @@
 
 Tu Tiên Ký là game tu tiên một người chơi trên trình duyệt. Mỗi kiếp bắt đầu với một linh căn, một thể chất và thọ nguyên hữu hạn. Bế quan có thể giúp nhân vật tiến gần tới đột phá, nhưng một năm trong động phủ cũng là một năm tuổi đời. Khi thọ nguyên sắp cạn, tìm đan dược hay chuẩn bị cho kiếp sau đều là những lựa chọn đáng cân nhắc.
 
-**Phiên bản V2.3.0 · Đan Đạo** · [Lịch sử cập nhật](CHANGELOG.md)
+**Phiên bản V2.3.1 · Ổn định nền tảng** · [Lịch sử cập nhật](CHANGELOG.md) · [Báo cáo nghiệm thu V2.3.1](V2.3.1-IMPLEMENTATION-REPORT-VI.md)
 
-Trong bảng **Đan Đạo**, chọn đan phương để xem số gốc cần dùng, thời gian, xác suất và phân bố phẩm. Tĩnh tọa hoặc dùng Thanh Độc Đan để xử lý đan độc. [Báo cáo kiểm thử V2.3.0](V2.3.0-DD4-DD5-REPORT-VI.md).
+Trong bảng **Đan Đạo**, chọn đan phương để xem nguyên liệu còn thiếu, thời gian, xác suất và phân bố phẩm. Đan Phòng đặt lò đan ở trung tâm; hoạt cảnh luyện chế hiển thị theo kết quả thành đan, thất bại hoặc nổ lò thực tế. Có thể bật **Giảm hiệu ứng** trong Cài đặt để nhận kết quả ngay và dùng ảnh tĩnh trong Đan Phòng. Tĩnh tọa hoặc dùng Thanh Độc Đan để xử lý đan độc. [Báo cáo kiểm thử V2.3.0](V2.3.0-DD4-DD5-REPORT-VI.md).
 
 ## Bắt đầu chơi
 
@@ -33,7 +33,7 @@ Trong **Dưỡng linh**, chọn **Vào Linh Điền**, chọn ô trống và gie
 
 **Tạm dừng tự tu luyện** và **Chờ đột phá** dừng đồng hồ tự động. Những hành động bạn chủ động chọn vẫn tốn thời gian. Khi tu vi viên mãn, dùng liên kết **Xem điều kiện đột phá** để kiểm tra pháp trận, đan và ngộ đạo.
 
-**Thu nhanh linh thảo** cho nguyên liệu chung và tiêu thời gian trong game. **Thu nhanh ×5** chạy tối đa năm lượt. Trong **Linh Điền**, tưới bằng linh dịch và thu hoạch theo từng loài. Trong **Luyện đan**, chọn số mẻ rồi chọn công thức để xem nguyên liệu và thời gian tối đa trước khi khai lò. Mỗi mẻ dùng tỉ lệ hiện hành. Lô dừng khi gặp cơ duyên, cạn thọ nguyên hoặc nổ lò. Phẩm chất linh thảo trong Hành trang là phẩm trung bình của kho.
+**Thu nhanh linh thảo** cho nguyên liệu chung và tiêu thời gian trong game. **Thu nhanh ×5** chạy tối đa năm lượt. Trong **Linh Điền**, tưới bằng linh dịch và thu hoạch theo từng loài. Trong **Luyện đan**, chọn số lần rồi chọn công thức để xem nguyên liệu và thời gian tối đa trước khi khai lò. Mỗi lần dùng tỉ lệ hiện hành. Lô dừng khi gặp cơ duyên, cạn thọ nguyên hoặc nổ lò. Hành trang hiển thị số gốc linh thảo theo từng phẩm chất hiện có trong kho.
 
 ## Lưu tiến độ và giao diện
 
@@ -46,6 +46,8 @@ Sau Phi thăng, chọn **Xem lại hành trình** để đọc tổng thời gia
 ## Dành cho người phát triển
 
 Dự án dùng HTML, CSS và JavaScript thuần. Các script được nạp theo thứ tự khai báo trong `index.html`.
+
+Trước khi phát hành V2.3.1, chạy `node dev/phase0.js` để kiểm tra QA-01–09. Các ca trình duyệt dùng Python có Playwright và Chromium; xem [hướng dẫn kiểm thử](dev/README.md). Để kiểm tra riêng Đan Đạo, chạy `node --test dev/dan-dao.test.js` và `python dev/alchemy-animation-qa.py`.
 
 | Muốn chỉnh | Bắt đầu từ |
 | --- | --- |

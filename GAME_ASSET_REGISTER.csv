@@ -1,4 +1,4 @@
-﻿"Tệp","Vai trò","Phân loại","Nguồn","Quyền sử dụng","Nơi dùng / lưu ý","Rộng","Cao","Byte"
+"Tệp","Vai trò","Phân loại","Nguồn","Quyền sử dụng","Nơi dùng / lưu ý","Rộng","Cao","Byte"
 "img/alchemy-embers.webp","Luyện đan","KEEP","Có sẵn trong repository; chưa ghi nguồn gốc","Chưa xác minh","Phù hợp bảng màu và chất liệu, hoặc là biểu tượng UI có chủ đích","640","427","45718"
 "img/be-quan-tu-luyen.jpg","Bối cảnh hoặc vật phẩm","KEEP","Có sẵn trong repository; chưa ghi nguồn gốc","Chưa xác minh","Phù hợp bảng màu và chất liệu, hoặc là biểu tượng UI có chủ đích","960","717","152820"
 "img/bi-canh.jpg","Ngoại du và cơ duyên","IMPROVE","Có sẵn trong repository; chưa ghi nguồn gốc","Chưa xác minh","Ảnh ngang giữ cho cơ duyên và OG; crop riêng phục vụ favicon/manifest.","720","480","66454"
@@ -91,3 +91,6 @@
 "img/mountain-retreat-profile.webp","Nhân vật","KEEP","Crop từ img/mountain-retreat.webp","Kế thừa ảnh nguồn; chưa xác minh","Fallback hồ sơ/ô lưu; đã xem trên mobile","288","320","18926"
 "img/linh-duoc/garden-banner.webp","Linh Điền","KEEP","Crop từ img/linh-duoc/garden.webp","Kế thừa ảnh nguồn; chưa xác minh","Dải ảnh đầu Linh Điền; giảm 104.130 B","1008","336","98824"
 "img/linh-duoc/seedling.webp","Linh Điền","KEEP","ImageGen tích hợp; prompt và xử lý trong GAME_ASSET_AUDIT.md","Ảnh tạo theo prompt dự án; xem điều khoản công cụ","Cây non 25–55%; đã xác minh alpha và sử dụng trong Playwright","240","240","10544"
+"img/cinema/jade-cauldron-awakening.gif","Đan Phòng","KEEP","GIF do người dùng cung cấp: Enchanted Jade Alchemy Cauldron Awakens.gif","Người dùng phê duyệt sử dụng trong yêu cầu nâng cấp Đan Đạo","Chỉ tải khi mở Đan Đạo và bật chuyển động","478","357","1030775"
+"img/cinema/jade-cauldron-explosion.gif","Kết quả nổ lò","KEEP","GIF do người dùng cung cấp: Animated Alchemy Cauldron Explosion.gif","Người dùng phê duyệt sử dụng trong yêu cầu nâng cấp Đan Đạo","Chỉ hiển thị khi kết quả gameplay là nổ lò và bật chuyển động","412","411","956740"
+"img/cinema/jade-cauldron-poster.webp","Đan Phòng","KEEP","Khung đầu của GIF jade-cauldron-awakening.gif do người dùng cung cấp","Kế thừa quyền sử dụng GIF nguồn","Poster tĩnh cho giảm chuyển động; trích bằng Canvas và nén WebP","478","357","34584"

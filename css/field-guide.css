@@ -305,7 +305,6 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .recipes button{grid-template-columns:auto minmax(0,1fr);align-content:center;text-align:left;justify-items:start;column-gap:10px;padding:6px 10px}
 .recipes img{width:clamp(38px,3.6vw,62px);grid-row:1/3;align-self:center}
 .recipes strong{align-self:end}
-.trial-panel{border:2px solid var(--gold);background-image:url("../img/jade/cloud.svg");background-size:50px auto;background-position:top left;background-repeat:no-repeat}
 .trial-panel .panel-heading{background:none;min-height:0;padding:3px 9px}
 .trial-panel .panel-heading h2{color:var(--field-heading)}
 .trial-odds{border:1px solid var(--gold);display:grid;justify-items:center;justify-content:center}
@@ -393,7 +392,7 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .trial-path img{vertical-align:-.15em;margin-inline:7px}
 :root[data-theme="dark"] :is(.panel-heading h2:not(#inventoryHeading),#physique,.stat:has(#legacy)>span)::before,:root[data-theme="dark"] .trial-path img{filter:brightness(1.45)}
 /* Khung đột phá tự lấy chiều cao theo nội dung ở mọi cảnh giới. */
-.field-panel.trial-panel{container-type:inline-size;align-self:start;display:block;border:1px solid var(--gold);box-shadow:none;background-position:top right;background-size:35px auto}
+.field-panel.trial-panel{container-type:inline-size;align-self:start;display:block;border:1px solid var(--gold);box-shadow:none}
 .trial-panel>.panel-heading{padding:2px 4px 6px;border-bottom:1px solid var(--line);margin:0 0 8px}
 .trial-panel>.panel-heading,#cultivationPanel>.panel-heading{flex-wrap:wrap;gap:4px 12px;justify-content:space-between}
 .trial-panel>.panel-heading .trial-guide{margin:0}
@@ -580,6 +579,11 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 #bag .stock-card img{width:48px;height:48px;border-radius:6px}
 #bag .stock-card small{display:table;border:1px solid var(--line);border-radius:9px;padding:1px 6px;margin-top:3px;color:var(--field-heading)}
 #bag .storage-item[open]{border-color:var(--gold)}
+#bag .storage-item{background:linear-gradient(110deg,#4a9b7b12,transparent 55%),var(--panel2);box-shadow:inset 0 1px #fff1}
+#bag .stock-card[data-grade=medium] small{color:var(--herb-medium);border-color:currentColor}
+#bag .stock-card[data-grade=high] small{color:var(--herb-high);border-color:currentColor}
+#bag .stock-card[data-grade=supreme] small{color:var(--herb-supreme);border-color:currentColor}
+#bag :is(.bag-title button,#bagFilter button,.bag-sort){min-height:44px}
 #bag .storage-item p{line-height:1.5}
 #bagTotal{color:var(--mute)}
 #bag .close{margin:0}
@@ -856,15 +860,29 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
   padding:clamp(8px,2.4dvh,24px) 10px;background:#04100dd9
 }
 
-.dd-shell{width:min(100%,1160px);max-height:100%;min-height:0;overflow:auto;color:var(--ink);background:var(--panel);border:1px solid var(--gold);border-radius:14px;box-shadow:0 20px 80px #0008}
-.dd-shell header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--gold);background:linear-gradient(90deg,#0b2528,#10363599),url("../img/retreat-cave.webp") center 48%/cover}
+.dd-shell{width:min(100%,1280px);max-height:100%;min-height:0;overflow:auto;color:var(--ink);background:linear-gradient(155deg,#174a4140,transparent 48%),var(--panel);border:1px solid var(--gold);border-radius:14px;box-shadow:0 20px 80px #0008,0 0 34px #69d8ad1a}
+.dd-shell header{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--gold);background:linear-gradient(90deg,#092522ee,#0c3330d9),url("../img/retreat-cave.webp") center 48%/cover}
 .dd-shell h2{margin:0;color:#ffdfa3;font:700 clamp(26px,4vw,39px)/1.1 Georgia,serif}
 .dd-shell header button{width:auto;min-height:44px;background:#122e2c;color:#ffe7b6}
-.dd-content{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-areas:"sidebar library" "craft craft" "dose dose";align-items:start;gap:10px;padding:10px;font:500 14px/1.42 var(--field-sans)}
+.dd-content{display:grid;grid-template-columns:minmax(230px,1.02fr) minmax(270px,1.12fr) minmax(330px,1.45fr);grid-template-areas:"sidebar room library" "craft craft craft" "dose dose dose";align-items:start;gap:12px;padding:14px;font:500 14px/1.42 var(--field-sans)}
 .dd-sidebar{grid-area:sidebar;display:flex;flex-direction:column;gap:10px;min-width:0}
+.dd-room{grid-area:room;align-self:stretch;overflow:hidden;padding:0;background:#081b1b;border-color:#ad8950;box-shadow:inset 0 0 20px #e4bd5e18,0 12px 26px #0003}
+.dd-room-image{position:relative;isolation:isolate;min-height:0;aspect-ratio:1/1.05;overflow:hidden;background:#09211e}
+.dd-room-image img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.dd-room-image img[hidden]{display:none}
+html.reduced-motion #ddRoomMotion{display:none}
+@media(prefers-reduced-motion:reduce){#ddRoomMotion{display:none}}
+.dd-room-image::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#081b1b 1%,transparent 30%),radial-gradient(ellipse at 50% 66%,transparent 28%,#07171655 90%)}
+.dd-room-meta{position:relative;padding:0 16px 16px;color:#f7e8c3;text-align:center}
+.dd-room .dd-room-meta h3{display:block;border:0;padding:0;color:#ffe2a1;text-shadow:0 2px 8px #000}
+#ddRoomState{color:#c0e4d8;min-height:2.7em}
+.dd-room[data-fire="2"] .dd-room-image{box-shadow:inset 0 0 25px #79d58d55}
+.dd-room[data-fire="3"] .dd-room-image{box-shadow:inset 0 0 30px #e0b75c70}
+.dd-room[data-fire="4"] .dd-room-image{box-shadow:inset 0 0 30px #c890e690}
 .dd-library{grid-area:library;align-self:stretch}
 .dd-crafting{grid-area:craft}
-.dd-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:10px 13px;border:1px solid var(--gold);border-radius:10px;background:linear-gradient(145deg,#36877512,transparent 62%),var(--panel)}
+.dd-card{display:flex;flex-direction:column;gap:7px;min-width:0;padding:12px 15px;border:1px solid var(--gold);border-radius:10px;background:linear-gradient(145deg,#3687751c,transparent 62%),var(--panel);box-shadow:inset 0 1px #ffebbd18,0 8px 20px #0002}
+.dd-room.dd-card{padding:0;background:#081b1b}
 .dd-card h3{display:flex;align-items:center;gap:9px;margin:0;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--field-heading);font:700 clamp(19px,2.4vw,26px)/1.2 Georgia,serif}
 .dd-card h3 img{width:34px;height:34px;object-fit:contain}
 .dd-card :is(p,h4){margin:0}
@@ -874,17 +892,23 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 #ddResistance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #ddResistance progress{margin-top:3px}
 .dd-preview{display:grid;grid-template-columns:clamp(160px,12vw,180px) minmax(0,1fr);gap:12px;align-items:center}
-#ddArt{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:radial-gradient(#32736345,transparent 72%);border:1px solid var(--line);border-radius:10px}
+#ddArt{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:radial-gradient(#32736345,transparent 72%);border:1px solid var(--gold);border-radius:10px;box-shadow:inset 0 0 22px #4c9f8b34}
 .dd-stats{display:grid;gap:2px;margin:0}
 .dd-stats div{display:flex;justify-content:space-between;gap:8px;padding-block:2px;border-bottom:1px solid var(--line)}
 .dd-stats dd{margin:0;text-align:end;font-weight:700}
 #ddGrades{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+#ddGrades div{padding:4px 7px;border:1px solid var(--line);border-radius:6px;margin-block:2px;background:linear-gradient(90deg,#3b8e7130,transparent)}
+#ddGrades div:nth-child(2){border-inline-start:3px solid #60bc90}
+#ddGrades div:nth-child(3){border-inline-start:3px solid #72aee6}
+#ddGrades div:nth-child(4){border-inline-start:3px solid #d5a5ed}
 .dd-card select{width:100%;min-height:44px;padding:5px 10px;background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:7px;font:inherit}
+.dd-card :is(button,select,summary):focus-visible{outline:3px solid #70dcc2;outline-offset:3px}
 .dd-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .dd-actions .batch-picker{margin:0}
 .dd-actions select{width:auto}
 .dd-card button{min-height:44px}
 #ddCraft{flex:1 1 160px;width:auto;background:linear-gradient(#ffe2a0,#d0a44d);color:#312007;border-color:#b3812d;font-weight:800}
+.dd-crafting #ddCraft:disabled,#cf.intuition #cfy:disabled{opacity:1;background:var(--bg2);color:var(--mute);border-color:var(--line)}
 #ddRequirements{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
 #ddRequirements li{border-inline-start:2px solid currentColor;padding-inline-start:8px}
 @media(min-width:1201px){
@@ -903,12 +927,17 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 #ddDoseQuality{grid-column:1/-1}
 #ddDoseQuality[hidden],#ddUse[hidden]{display:none}
 #ddEligibilityDetails{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-#ddEligibility{cursor:pointer;font-weight:700}
-#ddEligibilityDetails[open] #ddRequirements{margin-top:8px}
+#ddEligibilityDetails summary{cursor:pointer;font-weight:700}
+.dd-materials:not([hidden]){display:grid;gap:6px;margin-top:9px}
+.dd-materials>div{display:flex;justify-content:space-between;gap:8px}
+.dd-materials p{color:var(--mute)}
+#ddEligibilityDetails[open] #ddRequirements:not(:empty){margin-top:8px}
 .dd-card progress,.dd-card meter{appearance:none;background:#193a36;border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .dd-card progress::-webkit-progress-bar,.dd-card meter::-webkit-meter-bar{background:#193a36;border:0;border-radius:99px}
 .dd-card progress::-webkit-progress-value{background:linear-gradient(90deg,#319478,#83d9b5);border-radius:99px}
 .dd-card progress::-moz-progress-bar{background:#55b997;border-radius:99px}
+.dd-materials progress[data-ready=false]::-webkit-progress-value{background:currentColor}
+.dd-materials progress[data-ready=false]::-moz-progress-bar{background:currentColor}
 .dd-card meter::-webkit-meter-optimum-value{background:#60bd99}
 .dd-card meter::-webkit-meter-suboptimum-value{background:#d5a54d}
 .dd-card meter::-webkit-meter-even-less-good-value{background:#d97961}
@@ -917,7 +946,9 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .dd-shell::-webkit-scrollbar-thumb{background:var(--gold);border-radius:9px}
 .dd-shell::-webkit-scrollbar-track{background:#18362f}
 @media(max-width:1200px){
-  .dd-content{grid-template-columns:minmax(0,1fr);grid-template-areas:"library" "craft" "sidebar" "dose"}
+  .dd-content{grid-template-columns:minmax(0,1fr);grid-template-areas:"room" "library" "craft" "sidebar" "dose"}
+  .dd-room{display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr);align-items:center}
+  .dd-room-image{aspect-ratio:1.8}
   .dd-preview{grid-template-columns:160px minmax(0,1fr)}
   .dd-shell header{padding:10px 14px}
   #ddOpen{min-height:44px}
@@ -925,6 +956,10 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 }
 @media(max-width:620px){#ddDose{grid-template-columns:minmax(0,1fr);gap:8px}.dd-dose-controls{grid-template-columns:minmax(0,1fr)}#ddDose #ddUse{width:100%}}
 @media(max-width:520px){
+  .dd-room{grid-template-columns:minmax(0,1fr)}
+  .dd-room-image{aspect-ratio:2.15}
+  .dd-room-meta{padding:0 10px 9px}
+  #ddRoomState{min-height:0}
   .dd-preview{grid-template-columns:120px minmax(0,1fr)}
   #ddResistance{grid-template-columns:minmax(0,1fr)}
   #ddGrades{grid-template-columns:minmax(0,1fr)}

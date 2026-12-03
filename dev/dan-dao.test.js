@@ -16,6 +16,40 @@ function game(){
 }
 function near(expected,actual){assert.ok(Math.abs(expected-actual)<1e-9,expected+' ≠ '+actual)}
 
+test('Đan Đạo · nút luyện, điều kiện hiển thị và thao tác dùng cùng luật',()=>{
+  const g=game();
+  const cases=[
+    {name:'thiếu linh thảo',setup:'S.herb=0',kind:'qi'},
+    {name:'đủ điều kiện',setup:'S.herb=10',kind:'qi'},
+    {name:'thiếu cảnh giới',setup:'S.herb=20;S.realm=0',kind:'essence'},
+    {name:'thiếu kinh nghiệm',setup:'S.herb=20;S.realm=2',kind:'essence'},
+    {name:'chưa biết đan phương',setup:'S.herb=20;S.realm=2;S.alch=6',kind:'essence'},
+    {name:'thiếu tuổi thọ',setup:'S.herb=10;S.life=17;S.m=203',kind:'qi'},
+    {name:'đã chết',setup:'S.herb=10;S.dead=true',kind:'qi'},
+    {name:'công thức không tồn tại',setup:'S.herb=10',kind:'invalid'}
+  ];
+  for(const item of cases){
+    g.run('S=newLife(0,1);S.rolling=false;S.paused=true;S.m=192;S.life=1000;S.alch=0;S.realm=0;S.herb=0');
+    g.run(item.setup);
+    g.el('ddFormula').value=item.kind;
+    g.run('renderFormula()');
+    const quote=g.val(`DanDao.quote(S,${JSON.stringify(item.kind)})`);
+    const ready=!!(quote.r&&quote.max&&!g.run('S.dead')&&g.run('S.m')+quote.months<g.run('S.life')*12);
+    assert.equal(g.el('ddCraft').disabled,!quote.r||g.run('S.dead'),item.name);
+    assert.equal(g.el('ddEligibility').dataset.ready,String(ready),item.name);
+    if(!ready)assert.ok(g.el('ddRequirements').children.length>0||!g.el('ddHerbMissing').hidden,item.name);
+    g.run(`requestAlchemy(${JSON.stringify(item.kind)})`);
+    assert.equal(g.el('cf').hidden,!ready,item.name);
+    g.el('cf').hidden=true;
+    if(quote.r&&!g.run('S.dead')){
+      g.el('ddCraft').onclick();
+      assert.equal(g.el('cf').hidden,false,item.name);
+      assert.equal(g.el('cfy').disabled,!ready,item.name);
+      g.el('cf').hidden=true;
+    }
+  }
+});
+
 test('DD1 · đan phương dùng đúng loài, tuổi, dược lực, phẩm chất và biến dị',()=>{
   const g=game();
   g.run(`S.realm=2; S.alch=18; addHerb(10,0);
