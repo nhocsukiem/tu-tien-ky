@@ -341,7 +341,6 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 .entry-talents #rMult:empty{display:none}
 .stone-stat span::before{content:"";display:inline-block;vertical-align:middle;width:22px;height:22px;margin-right:5px;background:url("../img/spirit-stone.webp") center/contain no-repeat;border-radius:50%}
 .panel-heading h2::after{content:"";height:1px;width:clamp(16px,3vw,42px);background:var(--gold);opacity:.55}
-.nurture-body{background:var(--retreat-bg);border-inline-start:2px solid var(--retreat-border);padding:6px 9px;border-radius:3px}
 .nurture-body .gourd-art{object-fit:contain;background:#16342a}
 .profile-art{object-position:center 34%}
 .character-gender-options img{object-position:center 36%}
@@ -439,7 +438,6 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
  .col-right .recipes img,.col-right #bCult::before{width:clamp(32px,4.6vh,45px);height:auto;aspect-ratio:1}
  .activity-panel .recipes button{padding-block:4px}
  .col-right .gourd-art{width:auto;height:clamp(44px,6vh,58px)}
- .col-right .nurture-body{padding-block:3px}
  .col-right #recipeHint{margin:4px 0 0}
  .col-right .trial-tools{margin-top:4px}
 }
@@ -527,7 +525,6 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 @media(min-width:1100px) and (min-height:991px){
  .col-right>.field-panel{padding:clamp(9px,1vh,14px) clamp(12px,1vw,18px)}
  .col-right .recipes img{width:clamp(52px,5.5vh,68px)}
- .col-right .nurture-body{padding-block:7px}
 }
 @media(min-width:860px) and (max-height:990px){
  .col-right :is(.cultivation-actions,.scenic-panel,.nurture-body) button{min-height:44px;padding-block:5px}
@@ -559,7 +556,7 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
  :root{--field-gap:6px}
 }
 @media(min-width:1000px) and (max-width:1199px) and (max-height:819px){
- #nurturePanel .nurture-body{grid-template-columns:auto minmax(0,1fr) minmax(172px,1.4fr);gap:6px;padding-inline:6px}
+ #nurturePanel .nurture-body{grid-template-columns:auto minmax(0,1fr) minmax(172px,1.4fr);gap:6px}
  #nurturePanel .gourd-art{height:36px}
 }
 

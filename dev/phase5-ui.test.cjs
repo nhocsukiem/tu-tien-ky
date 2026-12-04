@@ -167,6 +167,28 @@ test('light theme cultivation and Dao Co surfaces match parchment panels',async(
     assert.deepEqual(errors,[]);await page.close();
   }
 });
+test('nurture controls use the panel surface without a second frame in both themes',async()=>{
+  for(const [theme,width,height] of [['light',1920,1080],['dark',1920,1080],['light',390,844],['dark',390,844]]){
+    const {page,errors}=await pageAt(width,height,theme);
+    const panel=page.locator('#nurturePanel'),body=panel.locator('.nurture-body');
+    const layout=await body.evaluate(el=>{
+      const css=getComputedStyle(el),box=el.getBoundingClientRect();
+      const children=[...el.children].map(item=>item.getBoundingClientRect());
+      return {
+        background:css.backgroundColor,border:css.borderInlineStartWidth,
+        padding:[css.paddingTop,css.paddingRight,css.paddingBottom,css.paddingLeft],
+        contained:children.every(rect=>rect.left>=box.left&&rect.right<=box.right&&rect.top>=box.top&&rect.bottom<=box.bottom)
+      };
+    });
+    assert.equal(layout.background,'rgba(0, 0, 0, 0)',`${theme} should use the outer panel surface`);
+    assert.equal(layout.border,'0px',`${theme} should have no nested accent frame`);
+    assert.deepEqual(layout.padding,['0px','0px','0px','0px']);
+    assert.equal(layout.contained,true,`nurture content should fit at ${width}px`);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    await panel.screenshot({path:path.join(os.tmpdir(),`tu-tien-ky-nurture-${theme}-${width}.png`)});
+    assert.deepEqual(errors,[]);await page.close();
+  }
+});
 test('disabled reasons, instability warning, and action feedback with reduced motion',async()=>{
   const {page,errors}=await pageAt(390,844,'dark','reduce');
   assert.equal(await page.locator('#daoCoCompression').isDisabled(),true);
