@@ -1882,4 +1882,30 @@
     ]
   });
 
+  EE.register({
+    id:'ee_dao_co_spring',
+    category:'explore',activity:'explore',group:'dao_co',maxPerLife:1,weight:1,
+    title:'Linh tuyền tẩy mạch',
+    img:'daoSpring',
+    description:'Một dòng linh tuyền tinh khiết chảy qua vách đá.',
+    conditions:(s,ee)=>ee.pending==='ee_dao_co_spring'||DaoCo.canOpportunity(s,'spring'),
+    choices:[
+      {id:'purify',label:'Tinh lọc bên suối',conditions:s=>DaoCo.canOpportunity(s,'spring'),
+        effects:{daoCo:'spring',log:'Linh lực được tẩy luyện.',logColor:'g'}},
+      {id:'leave',label:'Rời linh tuyền',effects:{log:'Ngươi rời linh tuyền.'}}
+    ]
+  });
+  EE.register({
+    id:'ee_dao_co_cave',
+    category:'quan',activity:'quan',group:'dao_co',maxPerLife:1,weight:1,
+    title:'Thạch thất dưỡng mạch',
+    img:'daoCave',
+    description:'Vết khắc trong thạch thất gợi ra cách vận khí dưỡng mạch.',
+    conditions:(s,ee)=>ee.pending==='ee_dao_co_cave'||DaoCo.canOpportunity(s,'cave'),
+    choices:[
+      {id:'strengthen',label:'Vận khí theo vết khắc',conditions:s=>DaoCo.canOpportunity(s,'cave'),
+        effects:{daoCo:'cave',log:'Kinh mạch được dưỡng luyện.',logColor:'g'}},
+      {id:'leave',label:'Khép cửa đá',effects:{log:'Ngươi khép cửa đá và rời thạch thất.'}}
+    ]
+  });
 })(typeof window!=='undefined'?window:globalThis);

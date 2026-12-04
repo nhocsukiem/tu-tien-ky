@@ -1,5 +1,38 @@
 # Kiểm kê mỹ thuật — Tu Tiên Ký
 
+## Checklist nguồn gốc và quyền phát hành V2.4.0
+
+[Sổ tài sản](GAME_ASSET_REGISTER.csv) là danh sách kiểm **theo từng tệp**; lọc cột `Quyền sử dụng` chứa `chưa xác minh` để lấy đúng **97 dòng** đang chặn phát hành công khai. Giữ nguyên đường dẫn `Tệp` làm khóa đối chiếu, không lập bản sao 97 dòng ở tài liệu khác. Phân nhóm hiện tại: **84** tệp có sẵn trong repository nhưng chưa ghi nguồn; **4** crop kế thừa ảnh repository chưa rõ quyền; **9** tranh tĩnh Đạo Cơ từ ba PNG người dùng cung cấp. Bốn WebP động Đạo Cơ kế thừa cùng ba PNG nguồn và cũng bị chặn theo nguồn, dù cột quyền của chúng hiện ghi `Kế thừa ảnh nguồn` và không nằm trong số 97 dòng lọc. Quyền dùng nội bộ hoặc việc có ảnh trong repository **không** tự chứng minh quyền tái phân phối.
+
+Với **mỗi dòng trong 97 dòng** và mỗi bản phái sinh phụ thuộc, người rà quyền cần hoàn tất checklist sau ngay tại bản ghi `Nguồn`, `Quyền sử dụng` và ghi chú của sổ:
+
+- [ ] Xác định tệp gốc, tác giả/chủ quyền, ngày nhận và quan hệ crop/animation/phái sinh; truy ngược tới nguồn gốc cuối cùng.
+- [ ] Lưu đường dẫn hoặc mã tham chiếu đến bằng chứng có thể kiểm lại: giấy phép, điều khoản công cụ tạo ảnh tại ngày tạo, hợp đồng chuyển giao hoặc xác nhận bằng văn bản từ chủ quyền. Không ghi bản thân tệp ảnh là bằng chứng quyền.
+- [ ] Kiểm phạm vi cho **phân phối công khai**, thương mại nếu dự kiến, sửa đổi/phái sinh và yêu cầu ghi công; ghi điều kiện cụ thể thay cho nhãn “được dùng”.
+- [ ] Kiểm các thành phần bên trong ảnh (nhân vật, logo, watermark, tài sản game khác), cùng các hạn chế của ảnh nguồn và ảnh phái sinh.
+- [ ] Ghi người rà, ngày, kết luận và tài liệu dẫn chiếu trong sổ hoặc hồ sơ quyền được liên kết từ sổ. Chỉ đổi trạng thái `Chưa xác minh` sau khi bằng chứng đủ cho phạm vi phát hành; nếu không, giữ blocker.
+
+Hai GIF Đan Đạo do người dùng cung cấp, poster kế thừa và bốn ảnh ImageGen không thuộc 97 dòng lọc nhưng vẫn cần đối chiếu điều khoản/ủy quyền trước public release; sổ hiện chưa phải giấy phép tổng thể. Không xóa hoặc thay thế asset production bằng kết quả quét tham chiếu tĩnh. Cổng công khai chỉ mở khi mọi tài sản thực tế phân phối có bằng chứng quyền phù hợp và người phụ trách phát hành duyệt riêng.
+
+**Nghiệm thu Phase 7 (04/12/2026).** Audit toàn bộ `img/` bằng `python dev/phase7-asset-audit.py`: 108/108 tệp khớp sổ, không thiếu, không ngoài sổ, không sai dung lượng; tổng 6.805.434 byte. Hai GIF Đan Đạo cũ vượt 500 KiB (1.030.775 và 956.740 byte), đã tải và giải mã trong QA browser. Quét chuỗi tĩnh đánh dấu 38 đường dẫn không xuất hiện nguyên văn trong HTML/CSS/JS; nhiều ảnh được ghép đường dẫn ở runtime, nên đây là danh sách cần rà thủ công, **không phải kết luận tài sản thừa**. 97 mục vẫn ghi quyền tái phân phối chưa xác minh. Đó là blocker của phát hành công khai; không xóa hay thay ảnh trong Phase 7. Xem [báo cáo nghiệm thu](../releases/V2.4.0-ACCEPTANCE.md).
+
+## Bổ sung Đạo Cơ · Phase 5 (04/12/2026)
+
+Tranh mới là crop từ các PNG do người dùng gửi trong yêu cầu Phase 5. Quyền sử dụng trong dự án được suy ra từ yêu cầu; giấy phép tái phân phối bên ngoài chưa được xác minh. `img/dao-co/spring.webp` từ *Linh Tuyền Ngọc Bích Giữa Núi Mây-1.png*; `cave.webp`, `truc-co.webp`, `kim-dan.webp`, `nguyen-anh.webp`, `compression.webp`, `meridians.webp`, `stability.webp` từ *Hành trình tu luyện giữa núi non huyền ảo-2.png*; `purity.webp` từ *Thiền Định Bên Liên Hoa Ngọc Bích-3.png*. Bốn WebP động lấy trực tiếp từ hai PNG gốc, mỗi ảnh có tám khung 540×324 trong một vòng hai giây, sáng cục bộ và zoom nhẹ. Trình duyệt chỉ nạp WebP động sau thao tác; chế độ giảm hiệu ứng nạp poster WebP. Không tạo ảnh mới từ nguồn không rõ quyền.
+
+| Nhóm | Tệp | Kích thước | Dung lượng | Sử dụng |
+|---|---|---:|---:|---|
+| Cơ duyên | `spring.webp`, `cave.webp` | 720×405; 720×390 | 75.026; 42.318 B | Cửa sổ sự kiện |
+| Mốc | `truc-co.webp`, `kim-dan.webp`, `nguyen-anh.webp` | 540×476; 540×455; 540×470 | 37.548; 36.358; 34.214 B | Dự báo và thẻ thành công |
+| Poster thao tác | `purity.webp`, `compression.webp`, `meridians.webp`, `stability.webp` | 360×215 | 17–20 KiB/tệp | Giảm chuyển động |
+| Phản hồi thao tác | `*-motion.webp` | 540×324 | xem số byte chính xác trong asset register | Chỉ tải khi hành động tương ứng hoàn tất |
+
+Kiểm crop trên mobile và desktop, hai chủ đề; nguồn của mốc Trúc Cơ–Nguyên Anh là ba ô cùng bộ tranh nên nhân vật/pháp quang đồng nhất. Kiểm giải mã WebP động bằng Chromium. Không còn tranh bắt buộc thiếu trong phạm vi Phase 5. Bộ năm ảnh đính kèm còn lại không phải chỉ thị gameplay; hai tệp không dùng là tham chiếu phong cách dự phòng.
+
+Nghiệm thu giao diện cuối Phase 5 không tạo thêm tài sản. Bốn thumbnail và toàn bộ nút thao tác luôn hiện trong thẻ Đạo Cơ; Đột phá trở lại sau Luyện đan. Playwright kiểm ảnh, tỷ lệ, trạng thái nút, hai chủ đề và giảm chuyển động tại 1920×1080, 1600×900, 1366×768, 1024×812 và 375×812. Bốn WebP động lần lượt `purity`, `compression`, `meridians`, `stability`: 414.398, 340.036, 298.802, 379.334 B; poster tĩnh 360×215. Tranh cơ duyên giữ 720×405 và 720×390; tranh mốc giữ 540×476, 540×455, 540×470. Không thấy ảnh thiếu hoặc méo trong các viewport mục tiêu; quyền tái phân phối bên ngoài vẫn cần xác minh trước khi phát hành.
+
+**Audit Phase 6.** `python dev/phase6-asset-audit.py` đối chiếu 13/13 tệp Đạo Cơ với dung lượng trong sổ, không thiếu hoặc sai byte. Trong toàn bộ 108 mục của sổ, 97 mục ghi rõ quyền chưa xác minh; bốn WebP động Đạo Cơ kế thừa tình trạng quyền ảnh PNG nguồn. Quyền dùng trong bản làm việc không chứng minh quyền phân phối công khai. Cần lưu giấy phép/nguồn quyền của ảnh do người dùng gửi và các ảnh repository cũ trước khi phát hành ngoài dự án.
+
 **Bản kiểm kê lịch sử ngày 03/12/2026.** Số lượng, trạng thái tích hợp, đề xuất và kết quả QA phản ánh mốc đó; không thay thế kiểm tra mã và tài sản runtime V2.3.1. Ảnh chụp QA tạm từng ở `art-review/` đã được loại khỏi nhánh chính khi dọn repository; có thể xem lại trong lịch sử Git. Đường dẫn `img/` trong bảng là đường dẫn tính từ gốc repository.
 
 ## Tài sản Linh Dược từ V2.2.0

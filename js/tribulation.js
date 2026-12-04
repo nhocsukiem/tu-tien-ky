@@ -62,7 +62,11 @@ function tribulation(){
       const lines=S.log.slice(0,S.dead&&!ok?2:1).map(l=>l.t).reverse();
       const paused='Tự tu luyện đã tạm dừng. Bật lại khi ngươi sẵn sàng.';
       if(S.dead)deathCard();
-      else if(ok)fxCard({img:'dpOk',filter:'hue-rotate('+before*16+'deg)',card:true,glow:'255,215,120',lines:[S.realm>=TOP?'Ngươi đã phi thăng tiên giới!':'Cảnh giới mới: '+REALMS[S.realm],'Thọ nguyên: '+(S.life>=99999?'vô hạn':S.life+' năm'),K.n+': vượt qua '+n+' đạo kiếp',paused]});
+      else if(ok){
+        const milestone=['daoTruc','daoKim','daoAnh'][before];
+        const earned=before<3?DaoCo.history(S).at(-1):null;
+        fxCard({img:milestone||'dpOk',title:milestone?'Đột Phá Thành Công':undefined,filter:milestone?'':'hue-rotate('+before*16+'deg)',card:true,glow:'255,215,120',lines:[S.realm>=TOP?'Ngươi đã phi thăng tiên giới!':'Cảnh giới mới: '+REALMS[S.realm],...(earned?['Đạo Cơ đã đạt: '+earned]:[]),'Thọ nguyên: '+(S.life>=99999?'vô hạn':S.life+' năm'),K.n+': vượt qua '+n+' đạo kiếp',paused]});
+      }
       else fxCard({img:'dpFail',card:true,bad:true,glow:'255,70,60',lines:[...lines,paused]});
     }
   }

@@ -2,7 +2,7 @@
 // fxShow(ending,caps,res,options): chạy hoạt cảnh rồi hiện kết quả.
 // fxCard(res): hiện thẳng một thẻ kết quả (đột phá, bí cảnh...).
 // res = {img:'khóa trong IMG', card:true nếu ảnh đã có chữ, glow:'r,g,b', filter, title, lines:[...], bad, boom}
-let fxBusy=false,fxOnClose=null;
+let fxBusy=false,fxOnClose=null,fxTransient=null;
 function reducedEffects(){
   return $("reduceFx").checked||window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -69,6 +69,13 @@ function fxCard(res){
   fxResult(res);
   $('fx').classList.toggle('reincarnation',!!S.dead);
 }
+function fxTransientCard(res,focusAfterClose){
+  const resumeAuto=!!auto;
+  fxCard(res);
+  $('fx').setAttribute('aria-labelledby','fxt');
+  $('fx').setAttribute('aria-describedby','fxl');
+  fxTransient={resumeAuto,focusAfterClose};
+}
 const FX_TITLES={dpOk:'Đột Phá Thành Công',dpFail:'Đột Phá Thất Bại',bequan:'Bế Quan Tu Luyện',thamhiem:'Thám Hiểm Bí Cảnh'};
 const resultTiers={dpOk:'major',dpFail:'major',kyngo:'significant',bicanh:'major',ok:'significant',herb:'significant'};
 function fxResult(r,endingPlayed){
@@ -104,14 +111,25 @@ function fxResult(r,endingPlayed){
     const icon=document.createElement('img');icon.alt='';icon.src=r.itemArt;
     item.append(icon,lines.shift());
     $('fxl').replaceChildren(item,document.createTextNode(lines.join('\n')));
-  }else $('fxl').textContent=lines.join('\n');
+  }else if(r.details)$('fxl').replaceChildren(r.details);
+  else $('fxl').textContent=lines.join('\n');
   $('fxok').textContent=r.okText||'Tiếp tục';fxOnClose=r.onClose||null;
   if(r.boom&&!['burst','ash'].includes(endingPlayed)&&!reducedEffects())$('fx').classList.add('shake');
   render();
 }
 function fxClose(){
+  const transient=fxTransient;fxTransient=null;
   const cb=fxOnClose;fxOnClose=null;
   $('fx').hidden=true;$('fx').className='';fxBusy=false;
+  if(transient){
+    delete $('fx').dataset.tier;
+    $('fx').removeAttribute('aria-labelledby');
+    $('fx').removeAttribute('aria-describedby');
+    $('fxim').removeAttribute('src');
+    render();
+    if(transient.resumeAuto)startAuto();
+    return;
+  }
   if(cb)cb();
   render();save();startAuto();
   if(S.dead)deathCard();

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="css/bag.css">
 <link rel="stylesheet" href="css/field-guide.css">
 <link rel="stylesheet" href="css/garden.css">
-<meta name="application-name" content="Tu Tiên Ký V2.3.1 · Ổn định nền tảng">
+<meta name="application-name" content="Tu Tiên Ký V2.4.0 · Đạo Cơ">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Tu Tiên Ký.">
 <meta property="og:image" content="https://nhocsukiem.github.io/tu-tien-ky/img/bi-canh.jpg">
 <link rel="icon" href="img/bicanh-icon.png" type="image/png" sizes="32x32"><link rel="manifest" href="manifest.webmanifest">
@@ -278,6 +278,52 @@
     <button id="bAuto"><strong id="autoLabel">Tự tu luyện</strong><span id="autoDetail" class="action-meta"></span></button>
   </div>
 </section>
+<section id="daoCoPanel" class="field-panel activity-panel dao-co-panel" aria-labelledby="daoCoTitle">
+  <h2 id="daoCoTitle" tabindex="-1">Chuẩn bị Đạo Cơ</h2>
+  <div id="daoCoStats" class="dao-co-stats" role="group" aria-label="Chỉ số Đạo Cơ">
+    <div class="dao-co-stat" data-stat="purity">
+      <span id="daoCoPurityStat">Tinh thuần</span><strong id="daoCoPurityValue"></strong>
+      <meter id="daoCoPurityMeter" min="0" max="100" value="0" aria-labelledby="daoCoPurityStat"></meter>
+      <details class="dao-co-help"><summary aria-label="Giải thích Tinh thuần">?</summary><p>Linh lực càng tinh thuần, phẩm Đạo Cơ dự kiến càng cao. Đạt 55 điểm để mở Nén tu vi.</p></details>
+    </div>
+    <div class="dao-co-stat" data-stat="compression">
+      <span id="daoCoCompressionStat">Mức nén tu vi</span><strong id="daoCoCompressionValue"></strong>
+      <meter id="daoCoCompressionMeter" min="0" max="100" value="0" aria-labelledby="daoCoCompressionStat"></meter>
+      <details class="dao-co-help"><summary aria-label="Giải thích Mức nén tu vi">?</summary><p>Độ cô đọng của tu vi giúp nâng phẩm dự kiến. Mỗi lần nén có thể làm tăng Bất ổn.</p></details>
+    </div>
+    <div class="dao-co-stat" data-stat="meridians">
+      <span id="daoCoMeridiansStat">Kinh mạch</span><strong id="daoCoMeridiansValue"></strong>
+      <meter id="daoCoMeridiansMeter" min="0" max="100" value="0" aria-labelledby="daoCoMeridiansStat"></meter>
+      <details class="dao-co-help"><summary aria-label="Giải thích Kinh mạch">?</summary><p>Kinh mạch vững giúp nâng phẩm dự kiến. Cường hóa kinh mạch đồng thời hạ Bất ổn.</p></details>
+    </div>
+    <div class="dao-co-stat" data-stat="instability">
+      <span id="daoCoStabilityStat">Bất ổn</span><strong id="daoCoStabilityValue"></strong>
+      <meter id="daoCoStabilityMeter" min="0" max="100" value="0" aria-labelledby="daoCoStabilityStat"></meter>
+      <details class="dao-co-help"><summary aria-label="Giải thích Bất ổn">?</summary><p>Bất ổn càng thấp càng tốt. Từ 40 điểm, phẩm dự kiến chỉ đạt bậc thấp nhất.</p></details>
+    </div>
+  </div>
+  <p class="dao-co-forecast"><span>Phẩm dự kiến nếu đột phá thành công</span><strong id="daoCoForecast"></strong></p>
+  <p id="daoCoWarning" class="dao-co-warning" hidden></p>
+  <p id="daoCoHint" class="sub" hidden></p>
+  <div class="dao-co-actions">
+    <button id="daoCoPurity" type="button" aria-labelledby="daoCoPurityLabel" aria-describedby="daoCoPurityMeta">
+      <img src="img/dao-co/purity.webp" alt="" width="44" height="35">
+      <strong id="daoCoPurityLabel">Tinh luyện linh lực</strong><small id="daoCoPurityMeta"></small>
+    </button>
+    <button id="daoCoCompression" type="button" aria-labelledby="daoCoCompressionLabel" aria-describedby="daoCoCompressionMeta">
+      <img src="img/dao-co/compression.webp" alt="" width="44" height="35">
+      <strong id="daoCoCompressionLabel">Nén tu vi</strong><small id="daoCoCompressionMeta"></small>
+    </button>
+    <button id="daoCoMeridians" type="button" aria-labelledby="daoCoMeridiansLabel" aria-describedby="daoCoMeridiansMeta">
+      <img src="img/dao-co/meridians.webp" alt="" width="44" height="35">
+      <strong id="daoCoMeridiansLabel">Cường hóa kinh mạch</strong><small id="daoCoMeridiansMeta"></small>
+    </button>
+    <button id="daoCoStability" type="button" aria-labelledby="daoCoStabilityLabel" aria-describedby="daoCoStabilityMeta">
+      <img src="img/dao-co/stability.webp" alt="" width="44" height="35">
+      <strong id="daoCoStabilityLabel">Ổn định Đạo Cơ</strong><small id="daoCoStabilityMeta"></small>
+    </button>
+  </div>
+</section>
 <section id="explorePanel" class="field-panel activity-panel scenic-panel" aria-labelledby="exploreHeading" tabindex="-1">
   <div class="panel-heading batch-heading"><h2 id="exploreHeading">Ngoại du</h2>
     <div class="batch-picker">
@@ -316,7 +362,7 @@
   <div class="panel-heading"><h2 id="trialHeading">Đột phá cảnh giới</h2>
     <div id="trialGuide" class="trial-guide" hidden><span id="trialLife"></span><a class="field-link" id="trialExplore" href="#explorePanel" hidden>Thám hiểm kiếm linh thạch</a><a class="field-link" id="trialAlchemy" href="#alchemyPanel" hidden>Đến Luyện đan</a></div>
   </div>
-  <div class="trial-body"><div class="formation-frame"><img class="formation-art" src="img/jade/formation.jpg" alt="Tu sĩ tĩnh tọa giữa trận pháp đột phá"></div>
+  <div class="trial-body"><div class="formation-frame"><img id="trialFormationArt" class="formation-art" src="img/jade/formation.jpg" alt="Tu sĩ tĩnh tọa giữa trận pháp đột phá"></div>
     <div class="trial-requirements" id="trialRequirements">
       <p id="trialPath" class="trial-path"><span id="trialFrom"></span><img src="img/jade/mark-swords.svg" width="20" height="20" alt=" đến "><span id="trialTo"></span></p>
       <small>Điều kiện đột phá</small>
@@ -327,10 +373,12 @@
     </div>
     <div class="trial-call">
       <div id="trialOdds" class="trial-odds"><span id="trialOddsLabel">Tỉ lệ dự kiến</span><strong id="trialPercent"></strong></div>
+      <div id="trialQuality" class="trial-quality" hidden><span>Phẩm dự kiến nếu thành công</span><strong id="trialQualityName"></strong></div>
       <button class="seal" id="bBreak">Đột phá</button>
     </div>
   </div>
   <p class="sub" id="brkHint" hidden></p>
+  <p id="daoCoHistory" class="sub"></p>
   <div class="trial-tools" id="trialTools">
     <button id="bInsight" hidden>Bế quan tự ngộ (3 năm)</button>
     <button id="bStudy" hidden>Tham ngộ tàn quyển (1 năm)</button>
@@ -365,9 +413,10 @@
   <a href="#cultivationPanel">Tu hành</a><a href="#explorePanel">Ngoại du</a><a href="#nurturePanel">Dưỡng linh</a><a id="mobileTrial" href="#trialPanel">Đột phá</a>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
-<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="Ổn định nền tảng" aria-label="Phiên bản v2.3.1">v2.3.1</span></footer>
+<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="Đạo Cơ" aria-label="Phiên bản v2.4.0">v2.4.0</span></footer>
 </main>
 <script src="js/linh-duoc.js"></script>
+<script src="js/dao-co.js"></script>
 <script src="js/character.js"></script>
 <script src="js/events.js"></script>
 <script src="js/assets.js"></script>

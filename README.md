@@ -2,7 +2,9 @@
 
 Tu Tiên Ký là game tu tiên một người chơi trên trình duyệt. Mỗi kiếp bắt đầu với một linh căn, một thể chất và thọ nguyên hữu hạn. Bế quan có thể giúp nhân vật tiến gần tới đột phá, nhưng một năm trong động phủ cũng là một năm tuổi đời. Khi thọ nguyên sắp cạn, tìm đan dược hay chuẩn bị cho kiếp sau đều là những lựa chọn đáng cân nhắc.
 
-**Phiên bản V2.3.1 · Ổn định nền tảng** · [Lịch sử cập nhật](CHANGELOG.md) · [Tài liệu](docs/README.md) · [Nghiệm thu V2.3.1](docs/releases/V2.3.1.md)
+**Ứng viên V2.4.0 · Đạo Cơ (chưa phát hành)** · [Lịch sử cập nhật](CHANGELOG.md) · [Tài liệu](docs/README.md) · [Nghiệm thu V2.4.0](docs/releases/V2.4.0-ACCEPTANCE.md)
+
+Ở ba mốc Trúc Cơ, Kim Đan và Nguyên Anh, khung **Chuẩn bị Đạo Cơ** cho phép tinh luyện, nén tu vi, cường hóa kinh mạch và ổn định nền móng khi đủ 75% tu vi. Phẩm dự kiến chỉ được nhận nếu đột phá thành công; tỉ lệ thành công hiển thị riêng. Hai cơ duyên Ngoại du và Bế quan có thể hỗ trợ chuẩn bị. [Luật Đạo Cơ](docs/gameplay/DAO-CO.md).
 
 Trong bảng **Đan Đạo**, chọn đan phương để xem nguyên liệu còn thiếu, thời gian, xác suất và phân bố phẩm. Đan Phòng đặt lò đan ở trung tâm; hoạt cảnh luyện chế hiển thị theo kết quả thành đan, thất bại hoặc nổ lò thực tế. Có thể bật **Giảm hiệu ứng** trong Cài đặt để nhận kết quả ngay và dùng ảnh tĩnh trong Đan Phòng. Tĩnh tọa hoặc dùng Thanh Độc Đan để xử lý đan độc. [Quy tắc Đan Đạo](docs/gameplay/DAN-DAO.md) · [Nghiệm thu V2.3.0](docs/releases/V2.3.0.md).
 
@@ -47,7 +49,7 @@ Sau Phi thăng, chọn **Xem lại hành trình** để đọc tổng thời gia
 
 Dự án dùng HTML, CSS và JavaScript thuần. Các script được nạp theo thứ tự khai báo trong `index.html`.
 
-Khi kiểm tra hồi quy, chạy `node dev/phase0.js` cho QA-01–09. Các ca trình duyệt dùng Python có Playwright và Chromium; xem [hướng dẫn kiểm thử](dev/README.md). Để kiểm tra riêng Đan Đạo, chạy `node --test dev/dan-dao.test.js` và `python dev/alchemy-animation-qa.py`.
+Khi kiểm tra hồi quy, chạy `node dev/phase0.js` cho QA-01–09. Runner dùng Python Playwright nếu có, hoặc Node.js Playwright và Chromium đã cài; xem [hướng dẫn kiểm thử](dev/README.md). Để kiểm tra riêng Đan Đạo, chạy `node --test dev/dan-dao.test.js` và `python dev/alchemy-animation-qa.py`.
 
 | Muốn chỉnh | Bắt đầu từ |
 | --- | --- |

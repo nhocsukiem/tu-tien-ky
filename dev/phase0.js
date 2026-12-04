@@ -109,13 +109,15 @@ function browserRun(task, python) {
   }
 }
 
-function run(task, python) {
-  if (task.browser && !python) {
+function run(task, python, nodeBrowser) {
+  if (task.browser && !python && !nodeBrowser) {
     const counts = empty();
     counts[noBrowser ? 'NOT RUN' : 'BLOCKED'] = task.count;
-    return {counts, out: noBrowser ? 'Đã chọn --no-browser.' : 'Không tìm thấy Python có sẵn Playwright.'};
+    return {counts, out: noBrowser ? 'Đã chọn --no-browser.' : 'Không tìm thấy Python hoặc Node Playwright có sẵn.'};
   }
-  const child = task.browser ? browserRun(task, python) : spawnSync(task.program, task.args, opts);
+  const child = task.browser ? python ? browserRun(task, python)
+    : spawnSync(process.execPath, [path.join(dev, 'phase0-browser-node.cjs'), ...task.args], opts)
+    : spawnSync(task.program, task.args, opts);
   const out = (child.stdout || '') + (child.stderr || '') + (child.error ? '\n' + child.error.stack : '');
   const structured = /^PHASE0_COUNTS (.+)$/m.exec(out);
   const legacy = /(\d+) passed, (\d+) failed/.exec(out);
@@ -136,9 +138,13 @@ function run(task, python) {
 
 const wantsBrowser = (!selected.size || selected.has('07') || selected.has('08') || selected.has('09')) && !noBrowser;
 const python = wantsBrowser ? findPython() : null;
+const nodeBrowser = wantsBrowser && !python &&
+  fs.existsSync(path.join(dev, 'phase0-browser-node.cjs')) &&
+  fs.existsSync('C:/Program Files/nodejs/node_modules/playwright') &&
+  fs.existsSync('C:/Users/ADMIN/AppData/Local/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-win64/chrome-headless-shell.exe');
 const started = performance.now();
 const report = {
-  node: process.version, python: python || null, args, groups: results, totals
+  node: process.version, python: python || null, nodeBrowser: !!nodeBrowser, args, groups: results, totals
 };
 for (const id of allGroups) {
   if (selected.size && !selected.has(id)) continue;
@@ -147,7 +153,7 @@ for (const id of allGroups) {
   console.log('\nQA ' + id + ' ' + title);
   for (const task of tasks) {
     const start = performance.now();
-    const result = run(task, python);
+    const result = run(task, python, nodeBrowser);
     const status = statusOf(result.counts);
     const seconds = Number(((performance.now() - start) / 1000).toFixed(2));
     const evidence = result.out.split(/\r?\n/).filter(line => /\[INFO\]|\[PASS\]|\[BLOCKED\]/.test(line));

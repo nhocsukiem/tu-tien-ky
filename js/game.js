@@ -1,6 +1,6 @@
 // ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
 const KEY="tutien_save_v2";
-const APP_VERSION="v2.3.1";
+const APP_VERSION="v2.4.0";
 let S,auto=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -53,6 +53,7 @@ function load(){
     s.explorationYears=Math.min(15,Math.floor(s.explorationYears||0));
     LinhDuoc.restore(s);
     DanDao.restore(s);
+    DaoCo.restore(s);
     normalizePillGrades(s);
     if(s.realm<TOP)s.qi=Math.min(s.qi,24*Math.pow(3,s.realm)*NEEDT[s.realm]);
     if(s.ev!=null&&!(Number.isInteger(s.ev)&&s.ev>=0&&s.ev<EV.length))s.ev=null;
@@ -146,7 +147,8 @@ function renderJourney(){
 }
 function cultivationGain(months,activity){
   const adjusted=duration=>DanDao.cultivationMonths(S,duration,activity);
-  return gain()*(typeof EventEngine==='undefined'?adjusted(months):EventEngine.effectiveMonths(S,activity,months,adjusted));
+  return gain()*(typeof EventEngine==='undefined'?adjusted(months):EventEngine.effectiveMonths(S,activity,months,adjusted))*
+    (1+DaoCo.bonus(S));
 }
 function cult(months,activity='cultivation'){
   if(S.dead)return;
@@ -190,17 +192,20 @@ function breakthrough(){
   if(S.dead||!canBreak())return;
   S.paused=true;stopAuto();
   const p=DanDao.breakthroughChance(S);
+  const daoQuality=DaoCo.predict(S);
   DanDao.takeDose(S,"bd");
   S.boost=0;
   if(Math.random()<p){
     S.realm++;S.qi=0;S.fails=0;S.demon=0;S.restM=0;S.explorationYears=0;
+    const qualityAwarded=DaoCo.commit(S,daoQuality);
     S.life=S.life+LIFE[S.realm]-LIFE[S.realm-1];
     if(S.realm===TOP){
       S.ascensions=(S.ascensions||0)+1;
       const pts=TOP*3+1+15;S.legacy+=pts;S.pts=pts;S.dmsg='Ngươi vượt qua thiên kiếp cuối cùng và phi thăng tiên giới!'; // = phần thưởng chết ở cảnh giới cao nhất + 15 thưởng phi thăng
       say("Thiên kiếp giáng xuống, ngươi vượt qua tất cả và phi thăng tiên giới! Nhận "+pts+" đạo duyên. Bắt đầu kiếp mới để tiếp tục.","y",'tribulation');
       S.dead=true;stopAuto();
-    }else say("Đột phá thành công! Ngươi đã đạt cảnh giới "+REALMS[S.realm]+".","y",'breakthrough');
+    }else say("Đột phá thành công! Ngươi đã đạt cảnh giới "+REALMS[S.realm]+
+      (qualityAwarded?' · '+daoQuality.name+'.':'.'),"y",'breakthrough');
   }else{
     // Thất bại: cảnh giới càng cao, hậu quả càng nặng.
     // Tổn thọ: 5 + realm*5 năm (Luyện Khí 5, Trúc Cơ 10, Kết Đan 15 ... Độ Kiếp 45).
@@ -312,7 +317,7 @@ function renderJournal(){
   log._last=S.log[0];
   lastJournalFilter=journalFilter;
   const entries=journalFilter==="all"?S.log:S.log.filter(entry=>entry.c===journalFilter);
-  log.innerHTML=entries.map(l=>'<p class="'+(['g','b','y'].includes(l.c)?l.c:'')+'"><img class="journal-icon" alt="" width="24" height="24" src="img/icons/journal/'+journalKind(l.kind)+'.svg"><span>'+l.t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</span></p>').join("")
+  log.innerHTML=entries.map(l=>'<p class="'+(['g','b','y'].includes(l.c)?l.c:'')+'"><img class="journal-icon" alt="" width="24" height="24" src="img/icons/journal/'+journalKind(l.kind)+'.svg"><span>'+daoCoJournalText(l.t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</span></p>').join("")
     ||'<p class="journal-empty">'+(journalFilter==="all"?"Chưa có ghi chép.":"Chưa có ghi chép thuộc mục này.")+'</p>';
 }
 
@@ -494,6 +499,35 @@ function render(){
   $("retreatTime").textContent=fmtT(retreatMonths());
   $("bYear10").hidden=S.realm<1;
   $("bYear10").disabled=dead||full||S.realm>=TOP;
+  const daoPanel=$("daoCoPanel");
+  daoPanel.hidden=S.realm>2||S.rolling||dead;
+  if(!daoPanel.hidden){
+    const prep=S.daoCo.preparation;
+    for(const [id,buttonId] of Object.entries(daoCoButtons)){
+      const value=prep[id==='stability'?'instability':id];
+      $(buttonId+'Value').textContent=value+'/100';
+      $(buttonId+'Meter').value=value;
+    }
+    const forecast=DaoCo.predict(S);
+    $("daoCoForecast").textContent=forecast?.name||'';
+    $("daoCoWarning").hidden=prep.instability<40;
+    $("daoCoWarning").textContent=prep.instability>=40?'Đạo Cơ bất ổn: nếu đột phá thành công, phẩm chỉ đạt bậc thấp nhất.':'';
+    const hint=$("daoCoHint");
+    hint.hidden=progress>=75;
+    hint.textContent='Tu vi hiện tại '+Math.floor(progress)+'%. Mở chuẩn bị Đạo Cơ ở 75%.';
+    for(const [id,buttonId] of Object.entries(daoCoButtons)){
+      const button=$(buttonId),reason=daoCoReason(id);
+      button.disabled=!!reason;
+      button.title=reason;
+      const meta=$(buttonId+'Meta');
+      if(reason){meta.textContent=reason;continue}
+      const effect=Object.entries(DaoCo.preview(prep,id)).flatMap(([field,value])=>{
+        const delta=value-prep[field];
+        return delta?[daoCoStatNames[field]+' '+(delta>0?'+':'−')+Math.abs(delta)]:[];
+      });
+      meta.textContent=[fmtT(DaoCo.actions[id].months),...effect].join(' · ');
+    }
+  }
   $("bExp").disabled=dead;
   $("bPlant").disabled=$("bPlantBatch").disabled=dead;
   const stock=inventoryRows();
@@ -549,6 +583,17 @@ function render(){
   const trialActive=!dead&&S.realm<TOP;
   const ascended=S.realm===TOP;
   $("trialHeading").textContent=ascended?"Phi thăng tiên giới":dead?"Chuyển thế":"Đột phá cảnh giới";
+  const predictedQuality=DaoCo.predict(S);
+  const milestoneArt=['daoTruc','daoKim','daoAnh'][S.realm];
+  const formationArt=$("trialFormationArt");
+  const formationSrc=milestoneArt?IMG[milestoneArt]:'img/jade/formation.jpg';
+  if(formationArt.dataset.artKey!==formationSrc){formationArt.src=formationSrc;formationArt.dataset.artKey=formationSrc}
+  formationArt.alt=milestoneArt?'Minh họa mốc '+REALMS[S.realm+1]:'Tu sĩ tĩnh tọa giữa trận pháp đột phá';
+  $("trialQuality").hidden=!predictedQuality||dead;
+  $("trialQualityName").textContent=predictedQuality?predictedQuality.name:'';
+  const qualityHistory=DaoCo.history(S);
+  $("daoCoHistory").hidden=!qualityHistory.length;
+  $("daoCoHistory").textContent=qualityHistory.join(' · ');
   $("bBreak").hidden=ascended;
   $("trialGuide").hidden=!trialActive||!full;
   $("trialLife").textContent="Thọ nguyên "+$("lifeRemaining").textContent.toLocaleLowerCase("vi-VN");
@@ -633,6 +678,85 @@ $("bInsight").onclick=()=>seekInsight(false);
 $("bStudy").onclick=()=>seekInsight(true);
 $("bYear").onclick=()=>requestRetreat(retreatMonths());
 $("bYear10").onclick=()=>requestRetreat(retreatMonths()*2);
+const daoCoButtons={purity:'daoCoPurity',compression:'daoCoCompression',meridians:'daoCoMeridians',stability:'daoCoStability'};
+const daoCoStatNames={purity:'Tinh thuần',compression:'Mức nén tu vi',meridians:'Kinh mạch',instability:'Bất ổn'};
+const daoCoResultDescriptions={
+  purity:'Tạp chất tiêu tán, linh lực trong như ngọc.',
+  compression:'Linh lực ngưng tụ, căn cơ tiến thêm một bước.',
+  meridians:'Kinh mạch thêm bền, linh khí lưu chuyển thông suốt.',
+  stability:'Linh tức lắng lại, Đạo Cơ dần vững như bàn thạch.'
+};
+const daoCoActionNames=new Set(Object.values(DaoCo.actions).map(action=>action.name));
+function daoCoJournalText(text){
+  if(!daoCoActionNames.has(text.split(' · ',1)[0]))return text;
+  return text.replace(/ · (purity|compression|meridians|instability)(?= \d+ → \d+)/g,
+    (_,field)=>' · '+daoCoStatNames[field]);
+}
+let daoCoBusy=false;
+function daoCoReason(id){
+  if(daoCoBusy||activeBatch||pendingEncounter()||fxBusy||tribuOn||gardenOpen||bagOpen||journalOpen||
+    !$("cf").hidden||!$("ddPanel").hidden)return 'Đang có thao tác khác cần hoàn tất.';
+  return DaoCo.quote(S,id).reason;
+}
+function prepareDaoCo(id){
+  if(daoCoReason(id))return false;
+  daoCoBusy=true;
+  try{
+    const action=DaoCo.actions[id],result=DaoCo.apply(S,id);
+    if(!result)return false;
+    advance(action.months,true,'meditate');
+    const changes=Object.keys(daoCoStatNames).filter(field=>result.after[field]!==result.before[field])
+      .map(field=>daoCoStatNames[field]+' '+result.before[field]+' → '+result.after[field]);
+    say(action.name+' · '+fmtT(action.months)+' · '+changes.join(' · ')+'.','g','cultivation');
+    finishActivity('quan');
+    daoCoBusy=false;
+    render();save();
+    return true;
+  }finally{daoCoBusy=false}
+}
+function daoCoResultDetails(id,before,after,months){
+  const details=document.createDocumentFragment();
+  const description=document.createElement('p');
+  description.className='dao-co-result-description';
+  description.textContent=daoCoResultDescriptions[id];
+  const rows=document.createElement('dl');
+  rows.className='dao-co-result-rows';
+  for(const [field,label] of Object.entries(daoCoStatNames)){
+    const delta=after[field]-before[field];
+    if(!delta)continue;
+    const term=document.createElement('dt');
+    term.textContent=label;
+    const value=document.createElement('dd');
+    value.textContent=before[field]+' → '+after[field];
+    const change=document.createElement('span');
+    change.className=field==='instability'&&delta>0?'dao-co-loss':'dao-co-gain';
+    change.textContent=(delta>0?'+':'−')+Math.abs(delta);
+    value.append(' ',change);
+    rows.append(term,value);
+  }
+  const timeLabel=document.createElement('dt'),timeValue=document.createElement('dd');
+  timeLabel.textContent='Thời gian tiêu hao';
+  timeValue.textContent=fmtT(months);
+  rows.append(timeLabel,timeValue);
+  details.append(description,rows);
+  return details;
+}
+for(const [id,buttonId] of Object.entries(daoCoButtons)){
+  const button=$(buttonId);
+  button.onclick=()=>{
+    const before={...S.daoCo.preparation};
+    if(!prepareDaoCo(id)||pendingEncounter()||S.dead)return;
+    const action=DaoCo.actions[id];
+    const focusAfterClose=button.disabled
+      ?button.parentElement.querySelector('button:enabled')||$("daoCoTitle")
+      :button;
+    fxTransientCard({
+      art:'img/dao-co/'+id+(reducedEffects()?'.webp':'-motion.webp'),
+      presentation:'dao-co',card:true,title:action.name+' hoàn tất',
+      details:daoCoResultDetails(id,before,S.daoCo.preparation,action.months)
+    },focusAfterClose);
+  };
+}
 $("bExp").onclick=()=>thamhiem(Number($("expeditionCount").value));
 function requestPlant(count){
   const act=()=>{plant(count);render();save();startAuto()};

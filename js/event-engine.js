@@ -269,6 +269,7 @@
     return typeof v==='function'||listOf(validCondition)(v)||fields(conditionFields)(v);
   }
   const effectFields={
+    daoCo:v=>v==='spring'||v==='cave',
     recipe:v=>DanDao.advanced.includes(v),
     gardenReward:v=>['seed','ancient','spring','wild'].includes(v),
     timedStatus:v=>statusDefs.has(v),removeTimedStatus:v=>statusDefs.has(v),
@@ -807,6 +808,10 @@
     const before=Object.fromEntries(Object.keys(statNames).map(key=>[key,s[key]||0]));
     const multiplierBefore=s.mult||1;
     const receipts=[];
+    if(effects.daoCo){
+      const receipt=DaoCo.reward(s,effects.daoCo);
+      if(receipt)receipts.push(receipt);
+    }
     if(effects.eventItems){
       const inventory=s.ee.items;
       for(const [id,delta] of Object.entries(effects.eventItems)){
@@ -993,6 +998,14 @@
       if(fx.qiLoss||fx.qi<0||fx.qiPct<0)consequences.push('Mất tu vi');
       if(fx.recipe&&!DanDao.known(s,fx.recipe))rewards.push('đan phương '+DanDao.recipe(s,fx.recipe).name);
       if(fx.alch>0)rewards.push(fx.alch+' kinh nghiệm luyện đan');
+      if(fx.daoCo&&s.daoCo?.preparation){
+        const prep=s.daoCo.preparation;
+        if(fx.daoCo==='spring')rewards.push('Tinh thuần +'+Math.min(15,100-prep.purity));
+        if(fx.daoCo==='cave'){
+          rewards.push('Kinh mạch +'+Math.min(15,100-prep.meridians));
+          consequences.push('Bất ổn −'+Math.min(12,prep.instability));
+        }
+      }
       if(fx.life>0)rewards.push(fx.life+' năm thọ nguyên');
       if(fx.mult>0||fx.multScale>1)consequences.push('Tăng tốc độ tu luyện');
       if(fx.hurt)consequences.push('Bị thương');

@@ -9,7 +9,9 @@ function controls(panel){
 }
 function syncDialogs(){
   const top=overlays.find(panel=>!panel.hidden);
-  if(top&&!activeOverlay)returnFocus=document.activeElement;
+  if(top&&!activeOverlay){
+    returnFocus=top===$("fx")&&fxTransient?fxTransient.focusAfterClose:document.activeElement;
+  }
   mainPanel.inert=!!top;
   overlays.forEach(panel=>panel.inert=panel!==top);
   if(top){
