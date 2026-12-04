@@ -2,6 +2,10 @@
 const overlays=["cf","bag","journalDialog","fx","gardenDialog","tribu","ev","batchDialog","roll","ddPanel"].map($);
 const mainPanel=document.querySelector("main");
 const gameSettings=$("gameSettings");
+const daoCoHelp=[...$("daoCoStats").querySelectorAll(".dao-co-help")];
+function closeDaoCoHelp(except){
+  for(const help of daoCoHelp)if(help!==except)help.open=false;
+}
 let activeOverlay=null,returnFocus=null;
 function controls(panel){
   const selector="button:enabled:not([tabindex='-1']),input:enabled,select:enabled,summary,a[href],[tabindex='0']";
@@ -33,8 +37,15 @@ overlays.forEach(panel=>dialogObserver.observe(panel,{subtree:true,attributes:tr
 document.addEventListener("pointerdown",e=>{
   if(gameSettings.open&&!gameSettings.contains(e.target))gameSettings.open=false;
 });
+document.addEventListener("click",e=>{
+  closeDaoCoHelp(e.target.closest?.("#daoCoStats .dao-co-help"));
+});
 document.addEventListener("keydown",e=>{
   if(!activeOverlay){
+    if(e.key==="Escape"){
+      const openHelp=daoCoHelp.find(help=>help.open);
+      if(openHelp){e.preventDefault();closeDaoCoHelp();openHelp.querySelector("summary").focus();return}
+    }
     if(e.key==="Escape"&&gameSettings.open){
       e.preventDefault();
       gameSettings.open=false;

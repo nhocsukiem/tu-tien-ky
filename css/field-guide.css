@@ -222,7 +222,7 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
   .layout-grid>.journal{grid-column:auto;grid-row:auto}
   .profile{order:1}.inventory-panel{order:2}.activity-panel{order:3}.trial-panel{order:4}.layout-grid .journal{order:5}
   .profile-hero{--profile-inset:clamp(100px,25vw,155px)}
-  .layout-grid>.journal #log{height:auto;min-height:0;resize:none;overflow:visible}
+  .layout-grid>.journal #log{height:auto;max-height:clamp(160px,28dvh,232px);min-height:0;resize:none;overflow:auto;-webkit-overflow-scrolling:touch}
 }
 @media(max-width:460px){
   :root{--field-padding:11px;--field-gap:9px}
@@ -665,7 +665,7 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 #bag .close{margin:0}
 /* The three seals share a baseline even when only lifespan has a meter. */
 .profile .stats{gap:6px;align-items:stretch}
-.profile .stat{display:grid;grid-template:28px auto auto auto auto / minmax(0,1fr);justify-items:center;align-content:start;text-align:center;padding:7px 4px;row-gap:2px;background:linear-gradient(155deg,var(--panel2),var(--panel));border-radius:8px}
+.profile .stat{display:grid;grid-template:36px auto auto auto auto / minmax(0,1fr);justify-items:center;align-content:start;text-align:center;padding:7px 4px;row-gap:2px;background:linear-gradient(155deg,var(--panel2),var(--panel));border-radius:8px}
 .profile .stat>span{display:block;grid-area:3/1;font:500 12px/1.35 var(--field-sans)}
 .profile .stat{position:relative}
 .profile .stat>span::before{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:28px;height:28px;margin:0}

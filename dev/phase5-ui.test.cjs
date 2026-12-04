@@ -18,6 +18,104 @@ async function pageAt(width,height,theme='dark',motion='no-preference'){
   await page.evaluate(theme=>{document.documentElement.dataset.theme=theme;S.rolling=false;S.paused=true;S.realm=0;S.life=5000;S.qi=need()*.76;S.evT=1e9;S.pT=1e9;render()},theme);
   return {page,errors};
 }
+test('Dao Co help closes other hints, outside click and Escape on desktop/mobile',async()=>{
+  for(const [width,height] of [[1280,900],[375,812]]){
+    const {page,errors}=await pageAt(width,height,width===375?'light':'dark');
+    const help=page.locator('#daoCoStats .dao-co-help');
+    await help.nth(0).locator('summary').click();
+    assert.equal(await page.locator('#daoCoStats .dao-co-help[open]').count(),1);
+    await help.nth(1).locator('summary').click();
+    assert.equal(await page.locator('#daoCoStats .dao-co-help[open]').count(),1);
+    assert.equal(await help.nth(1).evaluate(el=>el.open),true);
+    await page.locator('#daoCoPanel').scrollIntoViewIfNeeded();
+    await page.screenshot({path:path.join(os.tmpdir(),'tu-tien-ky-dao-co-help-'+width+'.png')});
+    await page.locator('#daoCoForecast').click();
+    assert.equal(await page.locator('#daoCoStats .dao-co-help[open]').count(),0);
+    await help.nth(2).locator('summary').focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await help.nth(2).evaluate(el=>el.open),true);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#daoCoStats .dao-co-help[open]').count(),0);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    assert.deepEqual(errors,[]);
+    await page.close();
+  }
+});
+test('mobile journal stays compact, scrolls in place and opens the complete reader',async()=>{
+  for(const [width,height] of [[375,812],[768,812]]){
+    const {page,errors}=await pageAt(width,height);
+    await page.evaluate(()=>{
+      S.log=Array.from({length:20},(_,i)=>({t:'Ghi chép kiểm thử '+i,c:i%2?'y':'g',kind:'cultivation'}));
+      render();
+    });
+    assert.equal(await page.locator('#log p').count(),20);
+    const log=page.locator('#log');
+    assert.deepEqual(await log.evaluate(el=>({overflow:getComputedStyle(el).overflowY,scrollable:el.scrollHeight>el.clientHeight})),{overflow:'auto',scrollable:true});
+    if(width===375){
+      await log.scrollIntoViewIfNeeded();
+      await page.screenshot({path:path.join(os.tmpdir(),'tu-tien-ky-journal-preview-375.png')});
+    }
+    await log.hover();
+    await page.mouse.wheel(0,260);
+    await page.waitForFunction(()=>$('log').scrollTop>0);
+    const offset=await log.evaluate(el=>el.scrollTop);
+    if(width===375)await page.screenshot({path:path.join(os.tmpdir(),'tu-tien-ky-journal-scrolled-375.png')});
+    await page.locator('#expandJournal').click();
+    assert.equal(await page.locator('#readerLog p:visible').count(),20);
+    if(width===375)await page.screenshot({path:path.join(os.tmpdir(),'tu-tien-ky-journal-expanded-375.png')});
+    await page.locator('#closeJournal').click();
+    assert.equal(await log.evaluate(el=>el.scrollTop),offset);
+    await page.locator('#journalNotes').check({force:true});
+    assert.equal(await page.locator('#log p').count(),10);
+    await page.locator('#expandJournal').click();
+    assert.equal(await page.locator('#readerLog p:visible').count(),10);
+    await page.locator('#closeJournal').click();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    assert.deepEqual(errors,[]);
+    await page.close();
+  }
+});
+test('compact lifespan card keeps hourglass clear of age on narrow screens',async()=>{
+  for(const [width,height] of [[768,812],[375,812]]){
+    const {page,errors}=await pageAt(width,height);
+    await page.evaluate(()=>{S.m=89*12;S.life=120;render()});
+    const gap=await page.locator('#lifeStat').evaluate(stat=>{
+      const icon=getComputedStyle(stat.querySelector('span'),'::before');
+      return stat.querySelector('b').getBoundingClientRect().top-
+        (stat.getBoundingClientRect().top+parseFloat(icon.top)+parseFloat(icon.height));
+    });
+    assert.ok(gap>=6,`hourglass-to-age gap ${gap}px at ${width}px`);
+    await page.locator('.profile .stats').screenshot({path:path.join(os.tmpdir(),'tu-tien-ky-life-card-'+width+'.png')});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    assert.deepEqual(errors,[]);
+    await page.close();
+  }
+});
+test('mobile journal responds to a real touch swipe',async()=>{
+  const context=await browser.newContext({viewport:{width:375,height:812},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.stack));
+  try{
+    await page.goto(url);
+    await page.evaluate(()=>{
+      stopAuto();S.rolling=false;S.paused=true;S.life=5000;
+      S.log=Array.from({length:20},(_,i)=>({t:'Ghi chép vuốt '+i,c:'g',kind:'cultivation'}));render();
+    });
+    const log=page.locator('#log');
+    await log.scrollIntoViewIfNeeded();
+    const box=await log.boundingBox(),x=box.x+box.width/2,start=box.y+box.height-25,end=box.y+30;
+    const cdp=await context.newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y:start,id:1}]});
+    for(let step=1;step<=6;step++){
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:start+(end-start)*step/6,id:1}]});
+      await page.waitForTimeout(16);
+    }
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await page.waitForFunction(()=>$('log').scrollTop>0);
+    assert.ok(await log.evaluate(el=>el.scrollTop)>0);
+    assert.deepEqual(errors,[]);
+  }finally{await context.close()}
+});
 test('desktop/mobile: compact Dao Co, both themes, quality distinct from probability',async()=>{
   for(const [name,width,height,theme] of [['desktop-dark',1280,900,'dark'],['tablet-light',768,1024,'light'],['mobile-light',390,844,'light'],['mobile-dark',375,812,'dark']]){
     const {page,errors}=await pageAt(width,height,theme);
@@ -274,7 +372,8 @@ test('restored panel order keeps preparation actions visible and breakthrough la
         assert.ok(layout.logScroll>layout.logClient,'journal must retain internal scrolling');
       }else{
         assert.ok(layout.scroll>height,'mobile should scroll naturally');
-        assert.equal(layout.journalOverflow,'visible');
+        assert.equal(layout.journalOverflow,'auto');
+        assert.ok(layout.logScroll>layout.logClient,'mobile journal preview should scroll internally');
       }
       if(theme==='dark'||width===375||width===1920)await page.screenshot({path:path.join(root,'dev','results','local',`phase5-restored-${width}-${theme}.png`)});
       if(width===375){
