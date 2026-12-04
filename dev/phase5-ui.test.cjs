@@ -133,6 +133,40 @@ test('desktop/mobile: compact Dao Co, both themes, quality distinct from probabi
     assert.deepEqual(errors,[]);await page.close();
   }
 });
+test('light theme cultivation and Dao Co surfaces match parchment panels',async()=>{
+  for(const [width,height] of [[1920,1080],[390,844]]){
+    const {page,errors}=await pageAt(width,height,'light');
+    const colors=await page.evaluate(()=>{
+      const style=selector=>getComputedStyle(document.querySelector(selector));
+      return {
+        panel:style('#daoCoPanel').backgroundColor,
+        text:style('#daoCoPanel').color,
+        stat:style('#daoCoPurity').backgroundColor,
+        disabled:style('#daoCoCompression').backgroundColor,
+        cultivation:style('#bCult').color,
+        retreat:style('#bYear').color,
+        cultivationArt:style('#bCult').backgroundImage,
+        retreatArt:style('#bYear').backgroundImage
+      };
+    });
+    const channels=color=>color.match(/\d+/g).slice(0,3).map(Number);
+    assert.ok(channels(colors.panel).every(value=>value>200),`Dao Co panel should be light: ${JSON.stringify(colors)}`);
+    assert.ok(channels(colors.text).every(value=>value<100),'Dao Co text should remain dark');
+    assert.ok(channels(colors.disabled).every(value=>value>200),'disabled preparation should match the light theme');
+    assert.ok(channels(colors.cultivation).every(value=>value<100),'cultivation label should contrast with its light image overlay');
+    assert.ok(channels(colors.retreat).every(value=>value<100),'retreat label should contrast with its light image overlay');
+    assert.match(colors.cultivationArt,/be-quan-tu-luyen\.jpg/);
+    assert.match(colors.retreatArt,/retreat-cave\.webp/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    await page.locator('#cultivationPanel').scrollIntoViewIfNeeded();
+    await page.screenshot({path:path.join(os.tmpdir(),`tu-tien-ky-light-format-${width}.png`)});
+    if(width===390){
+      await page.locator('#daoCoPanel').scrollIntoViewIfNeeded();
+      await page.screenshot({path:path.join(os.tmpdir(),'tu-tien-ky-light-dao-co-mobile.png')});
+    }
+    assert.deepEqual(errors,[]);await page.close();
+  }
+});
 test('disabled reasons, instability warning, and action feedback with reduced motion',async()=>{
   const {page,errors}=await pageAt(390,844,'dark','reduce');
   assert.equal(await page.locator('#daoCoCompression').isDisabled(),true);
@@ -182,7 +216,10 @@ test('all four Dao Co cinematics fit desktop and mobile, then restore the two-co
     const labels=await panel.locator('.dao-co-stat span').allTextContents();
     assert.deepEqual(labels,['Tinh thuần','Mức nén tu vi','Kinh mạch','Bất ổn']);
     const colors=await panel.locator('.dao-co-stat strong').evaluateAll(items=>items.map(i=>getComputedStyle(i).color));
-    assert.deepEqual(colors,['rgb(83, 214, 173)','rgb(233, 187, 89)','rgb(114, 185, 233)','rgb(217, 119, 87)']);
+    const expectedColors=width===390
+      ? ['rgb(33, 107, 86)','rgb(128, 93, 28)','rgb(40, 103, 140)','rgb(162, 63, 50)']
+      : ['rgb(83, 214, 173)','rgb(233, 187, 89)','rgb(114, 185, 233)','rgb(217, 119, 87)'];
+    assert.deepEqual(colors,expectedColors);
     for(const summary of await panel.locator('.dao-co-help summary').all()){
       await summary.focus();
       await page.keyboard.press('Enter');

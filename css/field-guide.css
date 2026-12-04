@@ -150,6 +150,18 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 .dao-co-panel :is(button,summary):focus-visible{outline:2px solid var(--dao-jade);outline-offset:1px}
 .dao-co-panel .dao-co-actions button:disabled{background:#0a1f1a;color:var(--dao-muted);border:1px dashed var(--dao-edge)}
 .dao-co-actions button:disabled img{opacity:.55}
+:root[data-theme=light] .dao-co-panel{
+  --dao-jade:#216b56;--dao-gold:#805d1c;--dao-blue:#28678c;--dao-ember:#a23f32;
+  --dao-surface:#f5f0e3;--dao-edge:#aebfaa;--dao-ink:#21362f;--dao-muted:#4b6258
+}
+:root[data-theme=light] .dao-co-panel h2{color:#765719}
+:root[data-theme=light] .dao-co-panel .dao-co-stat meter,
+:root[data-theme=light] .dao-co-panel .dao-co-stat meter::-webkit-meter-bar{background:#d9e3d6}
+:root[data-theme=light] .dao-co-panel .dao-co-help p{background:#fffaf0;box-shadow:0 4px 14px #263b2933}
+:root[data-theme=light] .dao-co-panel .dao-co-warning{color:#9c382d}
+:root[data-theme=light] .dao-co-panel .dao-co-actions button:enabled{background:#e2ebdf;color:var(--dao-ink);border-color:#98b09d}
+:root[data-theme=light] .dao-co-panel .dao-co-actions button:enabled:hover{background:#d5e4d7;border-color:var(--dao-jade)}
+:root[data-theme=light] .dao-co-panel .dao-co-actions button:disabled{background:#eeeadd;color:var(--dao-muted);border-color:var(--dao-edge)}
 @media(max-width:600px){
   .field-panel.dao-co-panel,.dao-co-panel :is(.dao-co-stats,.dao-co-actions){gap:6px}
   .dao-co-actions button{grid-template-columns:27px minmax(0,1fr);gap:3px 5px;min-height:56px;padding-inline:6px}
@@ -307,6 +319,9 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 #bCult:not(:disabled){background:linear-gradient(90deg,#103b33eb,#143b32b8),url("../img/be-quan-tu-luyen.jpg") center 48%/cover;color:#fff7df}
 .retreat-actions :is(#bYear,#bYear10):not(:disabled){background:linear-gradient(90deg,#152e28ed,#152e28b8),url("../img/retreat-cave.webp") center/cover;color:#f7edda}
 .retreat-actions button:not(:disabled) .action-meta{color:#e4eadd}
+:root[data-theme=light] #bCult:not(:disabled){background:linear-gradient(90deg,#e8eee1d9,#f5eedfe8),url("../img/be-quan-tu-luyen.jpg") center 48%/cover;color:#1e4338}
+:root[data-theme=light] .retreat-actions :is(#bYear,#bYear10):not(:disabled){background:linear-gradient(90deg,#e5e9d9cf,#f5eedfe6),url("../img/retreat-cave.webp") center/cover;color:#1e4338}
+:root[data-theme=light] :is(#bCult,.retreat-actions button):not(:disabled) .action-meta{color:#365c4e}
 #fx.reincarnation #fxres{border:3px double var(--gold);padding:20px;background:var(--panel)}
 #fx.reincarnation #fxt{font-size:27px;color:var(--field-heading)}
 #fx.reincarnation #fxl{border-inline-start:2px solid var(--gold);padding-inline-start:12px}
