@@ -1,5 +1,11 @@
 # Lịch sử cập nhật Tu Tiên Ký
 
+## V2.4.0 · Đạo Cơ — ứng viên, chưa phát hành
+
+- Bổ sung chuẩn bị Đạo Cơ, phẩm Trúc Cơ, Kim Đan I–IX và Nguyên Anh, thưởng tu luyện theo phẩm cao nhất và hai cơ duyên Event Engine. Lưu cũ được di trú mà không cấp phẩm hồi tố.
+- Tích hợp giao diện Đạo Cơ, dự báo phẩm tách khỏi xác suất đột phá, minh họa mốc/cơ duyên và phản hồi WebP động có bản tĩnh khi giảm hiệu ứng.
+- Nghiệm thu kỹ thuật Phase 7: QA-01–09 đạt 219/219; kiểm thử mục tiêu và hành trình trình duyệt đạt. Quyền tái phân phối 97 tài sản chưa xác minh, nên chưa đủ điều kiện phát hành công khai. [Báo cáo nghiệm thu](docs/releases/V2.4.0-ACCEPTANCE.md).
+
 ## V2.3.1 · Ổn định nền tảng
 
 - Khôi phục bộ kiểm thử Node và trình duyệt, đồng bộ các fixture lịch sử với quy tắc Linh Dược, tâm ma và Đan Đạo hiện hành.

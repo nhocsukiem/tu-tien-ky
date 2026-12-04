@@ -1,6 +1,17 @@
 # Công cụ QA của Tu Tiên Ký
 
-Chạy từ thư mục gốc bằng Node.js 18 trở lên. Phần trình duyệt dùng Python, Playwright và Chromium có sẵn. Bộ QA-01–09 được khôi phục ở V2.3.1; kết quả phát hành nằm trong [`docs/releases/V2.3.1.md`](../docs/releases/V2.3.1.md). Các script tạo ảnh QA ghi vào `dev/results/local/`, được Git bỏ qua. Phần Phase 0 phía dưới là hướng dẫn lịch sử.
+Chạy từ thư mục gốc bằng Node.js 18 trở lên. Phần trình duyệt ưu tiên Python Playwright nếu có; khi thiếu, runner dùng Node Playwright và Chromium đã cài với tám assertion tương đương. Bộ QA-01–09 V2.4.0 đã đạt 219/219; xem [nghiệm thu Phase 7](../docs/releases/V2.4.0-ACCEPTANCE.md). Các script tạo ảnh QA ghi vào `dev/results/local/`, được Git bỏ qua. Phần Phase 0 phía dưới là hướng dẫn lịch sử.
+
+```powershell
+node dev/phase0.js
+node dev/phase6-targeted.cjs
+node dev/phase4-targeted.cjs
+node dev/phase5-targeted.cjs
+node --test --test-reporter=tap dev/phase7-e2e.test.cjs
+python dev/phase7-asset-audit.py
+```
+
+`phase0.js` ghi tổng hợp theo suite tại `dev/results/phase0-rebuild/summary.json`. `phase6-targeted.cjs` giữ TAP đầy đủ tại `dev/results/local/phase6-targeted.tap`, gồm tên ca và stack khi FAIL. Bản ghi mô phỏng 10.080 kiếp và seed ở [báo cáo Phase 6](PHASE6-BALANCE.md). Không bật retry, bỏ ca hoặc nới assertion khi runner đổi từ Python sang Node.
 
 ```powershell
 rtk proxy node dev/phase0.js --case=QA-07-01
@@ -8,9 +19,9 @@ rtk proxy node dev/phase0.js --case=QA-08-01
 rtk proxy node dev/phase0.js --case=QA-07-01,QA-08-01
 ```
 
-`--case=` chạy ca đã chọn và các kiểm tra chịu ảnh hưởng trực tiếp. Dùng `--group=` khi cần kiểm tra cả nhóm và các ca liên quan chưa tách được. `--no-browser` ghi các ca trình duyệt là NOT RUN. Runner tìm Python đã có Playwright, gồm bản cài theo người dùng trên Windows. Có thể truyền đường dẫn trình thông dịch cho riêng lần chạy qua `PHASE0_PYTHON`. Mã thoát của Node là 0 khi các ca đã chọn đều PASS, 1 khi có FAIL và 2 khi có BLOCKED hoặc NOT RUN mà không có FAIL.
+`--case=` chạy ca đã chọn và các kiểm tra chịu ảnh hưởng trực tiếp. Dùng `--group=` khi cần kiểm tra cả nhóm và các ca liên quan chưa tách được. `--no-browser` ghi các ca trình duyệt là NOT RUN. Runner tìm Python đã có Playwright, gồm bản cài theo người dùng trên Windows; nếu thiếu thì dùng Node Playwright/Chromium có sẵn. Có thể truyền đường dẫn trình thông dịch cho riêng lần chạy qua `PHASE0_PYTHON`. Mã thoát của Node là 0 khi các ca đã chọn đều PASS, 1 khi có FAIL và 2 khi có BLOCKED hoặc NOT RUN mà không có FAIL.
 
-Lệnh `rtk proxy node dev/phase0.js` dành cho nghiệm thu toàn bộ sau khi P8 hoàn tất. Trong từng phase, chỉ chạy kiểm thử liên quan trực tiếp đến thay đổi. Khi nghiệm thu phát hiện lỗi, sửa và chạy lại ca lỗi cùng các ca bị ảnh hưởng. Chờ người dùng phê duyệt trước khi chạy lại toàn bộ.
+Hướng dẫn P8 ở các mục lịch sử bên dưới phản ánh kế hoạch phiên bản cũ. Phase 7 V2.4.0 đã được duyệt để chạy toàn bộ `node dev/phase0.js`; sau sửa lỗi phát hành phải chạy lại ca chịu ảnh hưởng rồi toàn bộ hồi quy.
 
 ## Kiểm thử chọn lọc Phase 3
 

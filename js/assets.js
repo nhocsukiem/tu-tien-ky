@@ -57,6 +57,11 @@ const IMG={
   ldFail:'img/luyen-dan-that-bai.jpg',    // lò đan nổ
   dpOk:'img/dot-pha-thanh-cong.jpg',      // đột phá thành công
   dpFail:'img/dot-pha-that-bai.jpg',      // đột phá thất bại
+  daoSpring:'img/dao-co/spring.webp',
+  daoCave:'img/dao-co/cave.webp',
+  daoTruc:'img/dao-co/truc-co.webp',
+  daoKim:'img/dao-co/kim-dan.webp',
+  daoAnh:'img/dao-co/nguyen-anh.webp',
   bicanh:'img/bi-canh.jpg',               // phát hiện bí cảnh (ảnh đầu sự kiện bí cảnh)
   bequan:'img/retreat-cave.webp',          // bế quan
   thamhiem:'img/tham-hiem-bi-canh.jpg',   // thám hiểm

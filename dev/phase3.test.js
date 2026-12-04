@@ -22,13 +22,16 @@ function choose(g, event, choice, activity) {
   return g.val(`EventEngine.choose(S,${JSON.stringify(choice)})`);
 }
 
-test('danh mục giữ 72 ID, 159 lựa chọn và tham chiếu chuỗi/ảnh', () => {
+test('danh mục giữ 72 ID, 159 lựa chọn gốc và đúng hai cơ duyên Đạo Cơ', () => {
   const g = journey();
   const catalog = g.val('Object.fromEntries(EventEngine.list().map(e=>[e.id,e.choices.map(c=>c.id)]))');
   const baseline = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'phase0-event-ids.json')));
-  assert.deepEqual(catalog, baseline);
-  assert.equal(Object.keys(catalog).length, 72);
-  assert.equal(Object.values(catalog).flat().length, 159);
+  assert.deepEqual(Object.fromEntries(Object.entries(catalog).filter(([id])=>Object.hasOwn(baseline,id))), baseline);
+  assert.deepEqual(Object.keys(catalog).filter(id=>!Object.hasOwn(baseline,id)).sort(),['ee_dao_co_cave','ee_dao_co_spring']);
+  assert.deepEqual(catalog.ee_dao_co_cave,['strengthen','leave']);
+  assert.deepEqual(catalog.ee_dao_co_spring,['purify','leave']);
+  assert.equal(Object.keys(catalog).length, 74);
+  assert.equal(Object.values(catalog).flat().length, 163);
   assert.ok(g.run(`EventEngine.list().every(e=>(!e.img||Object.hasOwn(IMG,e.img))&&e.choices.every(c=>
     [c,c.success,c.failure].filter(Boolean).every(o=>[].concat(o.unlock||[],o.next||[]).every(id=>EventEngine.get(id)))))`));
 });
@@ -152,7 +155,7 @@ test('tóm tắt lựa chọn render được trên toàn danh mục với lư�
   for(const amount of [0,10]){
     g.run(`S.stone=S.herb=S.pill=S.heal=${amount}; S.realm=4;`);
     const choices=g.val('EventEngine.list().flatMap(e=>EventEngine.getChoicesFor(e,S))');
-    assert.equal(choices.length,159);
+    assert.equal(choices.length,163);
     assert.ok(choices.every(choice=>choice.details.every(line=>line.length&&!/undefined|NaN/.test(line))));
     for(const choice of choices.filter(choice=>choice.def.chance!==undefined)){
       assert.ok(choice.details.some(line=>line.startsWith('Thành công (')));

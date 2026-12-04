@@ -1,5 +1,11 @@
 # Định hướng mỹ thuật — Tu Tiên Ký
 
+## Đạo Cơ V2.4.0 · Phase 5
+
+Đợt Đạo Cơ dùng cùng bảng màu ngọc, mực, vàng cổ và giấy ngà bên dưới. Bốn ảnh động chuẩn bị là crop từ tranh người dùng cung cấp, 540×324, 8 khung lặp 2 giây; ảnh tĩnh 360×215 dùng khi bật Giảm hiệu ứng hoặc hệ điều hành yêu cầu giảm chuyển động. Chuyển động chỉ là nhịp sáng cục bộ và phóng nhẹ, không diễn giải lại kết quả gameplay. Hai tranh cơ duyên là cảnh 720 px, ba tranh mốc là hình riêng. Văn bản và chỉ số luôn là DOM. Nguồn và kích thước cụ thể nằm trong [kiểm kê](GAME_ASSET_AUDIT.md).
+
+Thẻ Đạo Cơ luôn hiện bốn thanh điểm, phẩm dự kiến và bốn thumbnail thao tác. Khung Đột phá nằm sau Luyện đan theo bố cục cũ. Giữ bố cục hai cột trên desktop, cuộn riêng Nhật ký và cuộn trang tự nhiên trên mobile. Không cắt nội dung bằng `overflow:hidden`; tranh Đột phá và kết quả dùng tỷ lệ khung phù hợp, thumbnail thao tác được crop có chủ đích.
+
 Các quy tắc hình ảnh áp dụng khi chỉnh giao diện hoặc tài sản. Số đo và đề xuất từ lượt kiểm kê cũ nằm trong [kiểm kê mỹ thuật](GAME_ASSET_AUDIT.md); cần đối chiếu lại với mã hiện hành trước khi xem là việc đang mở.
 
 Áp dụng cho nội dung mới và khi chỉnh một màn hình có sẵn. Đọc cùng [kiểm kê mỹ thuật](GAME_ASSET_AUDIT.md) để biết tài sản nào đã đạt chuẩn, tài sản nào cần chỉnh tích hợp và bề mặt nào còn thiếu. Tu Tiên Ký dùng mỹ thuật tiên hiệp bán hiện thực, vẽ tay, với cảnh núi mực, pháp khí ngọc và giao diện vàng cổ đã có trong game.

@@ -1,0 +1,105 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs');
+const {chromium}=require('C:/Program Files/nodejs/node_modules/playwright');
+const ROOT=path.resolve(__dirname,'..');
+const URL='file:///'+path.join(ROOT,'index.html').replace(/\\/g,'/').replace(/ /g,'%20');
+const CHROME='C:/Users/ADMIN/AppData/Local/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-win64/chrome-headless-shell.exe';
+const OUT=path.join(__dirname,'results','local');
+const KEY='tutien_save_v2';
+fs.mkdirSync(OUT,{recursive:true});
+
+test('Phase 7: một hành trình UI từ tạo nhân vật đến chuyển sinh; RNG=.48',async()=>{
+  const browser=await chromium.launch({executablePath:CHROME});
+  const context=await browser.newContext({viewport:{width:1366,height:768},reducedMotion:'reduce'});
+  const page=await context.newPage();const errors=[];
+  page.on('pageerror',error=>errors.push(error.stack));
+  page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
+  await page.route('https://fonts.googleapis.com/**',route=>route.fulfill({body:'',contentType:'text/css'}));
+  await page.addInitScript(()=>{Math.random=()=>.48});
+  try{
+    await page.goto(URL);
+    await page.locator('#rAuto').click();
+    await page.locator('#nameIn').fill('Kiểm thử trọn kiếp');
+    await page.locator('#nameIn').press('Enter');
+    assert.equal(await page.locator('#roll').isHidden(),true);
+    await page.evaluate(()=>{stopAuto();S.evT=1e9;S.pT=1e9;S.life=5000;render();save()});
+    assert.equal(await page.evaluate(()=>S.name),'Kiểm thử trọn kiếp');
+    await page.locator('#bCult').click();
+    assert.ok(await page.evaluate(()=>S.qi>0));
+    await page.evaluate(()=>{S.qi=need()*.76;render();save()});
+    await page.screenshot({path:path.join(OUT,'phase7-e2e-before.png'),fullPage:true});
+    const before=await page.evaluate(()=>({month:S.m,qi:S.qi,purity:S.daoCo.preparation.purity}));
+    await page.locator('#daoCoPurity').click();
+    await page.locator('#fxres').waitFor({state:'visible'});
+    const after=await page.evaluate(()=>({month:S.m,qi:S.qi,purity:S.daoCo.preparation.purity}));
+    assert.equal(after.month-before.month,3);
+    assert.equal(after.qi,before.qi);
+    assert.equal(after.purity-before.purity,15);
+    await page.locator('#fxok').click();
+    await page.evaluate(()=>{S.herb=10;render();save()});
+    await page.locator('#bAlchB').click();
+    assert.equal(await page.locator('#cf').isVisible(),true);
+    await page.locator('#cfy').click();
+    if(await page.locator('#fxres').isVisible())await page.locator('#fxok').click();
+    assert.ok(await page.evaluate(()=>S.herb<10),'Đan Đạo phải tiêu nguyên liệu qua UI');
+    await page.locator('#bExp').click();
+    if(await page.locator('#fxres').isVisible())await page.locator('#fxok').click();
+    if(await page.locator('#ev').isVisible())await page.locator('#evO button:enabled').first().click();
+    assert.ok(await page.evaluate(month=>S.m>month+3,before.month));
+    await page.evaluate(()=>{stopAuto();S.qi=need();S.bdp[0]=1;S.hurt=0;S.life=5000;render();save()});
+    assert.match(await page.locator('#trialQuality').innerText(),/Phẩm dự kiến/);
+    assert.match(await page.locator('#trialPercent').innerText(),/%/);
+    await page.screenshot({path:path.join(OUT,'phase7-e2e-breakthrough.png'),fullPage:true});
+    await page.locator('#bBreak').click();
+    await page.locator('#fxres').waitFor({state:'visible',timeout:10000});
+    assert.equal(await page.evaluate(()=>S.realm),1);
+    assert.equal(await page.evaluate(()=>S.daoCo.quality.trucCo!==null),true);
+    await page.locator('#fxok').click();
+    await page.locator('#saveNow').click();
+    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem(KEY)));
+    assert.equal(saved.realm,1);
+    await page.reload();
+    await page.locator('#continueGame').click();
+    assert.equal(await page.evaluate(()=>S.realm),1);
+    assert.deepEqual(await page.evaluate(()=>S.daoCo.quality),saved.daoCo.quality);
+    await page.evaluate(()=>{stopAuto();S.m=S.life*12-1;advance(2);render();save()});
+    await page.waitForTimeout(50);
+    const mortality=await page.evaluate(()=>({dead:S.dead,m:S.m,life:S.life,age:age(),realm:S.realm,gen:S.gen}));
+    assert.equal(mortality.dead,true,JSON.stringify(mortality));
+    const legacy=await page.evaluate(()=>S.legacy);
+    await page.locator('#fxres').waitFor({state:'visible'});
+    await page.locator('#fxok').click();
+    assert.equal(await page.evaluate(()=>S.gen),2);
+    assert.equal(await page.evaluate(()=>S.legacy),legacy);
+    assert.equal(await page.evaluate(()=>S.daoCo.quality.trucCo==null),true);
+    await page.screenshot({path:path.join(OUT,'phase7-e2e-reborn.png'),fullPage:true});
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();await browser.close()}
+});
+
+test('Phase 7: Ngụy linh căn chuẩn bị được khi còn thọ, khóa đúng ở biên',async()=>{
+  const browser=await chromium.launch({executablePath:CHROME});
+  const page=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
+  try{
+    await page.goto(URL);
+    await page.evaluate(()=>{
+      stopAuto();S.rolling=false;S.paused=true;S.name='Ngụy linh căn kiểm thử';
+      S.root='Ngụy linh căn';S.mult=.6;S.life=120;S.m=16*12;
+      S.qi=need()*.76;S.evT=1e9;S.pT=1e9;render();
+    });
+    assert.equal(await page.locator('#daoCoPurity').isEnabled(),true);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    const purityBefore=await page.evaluate(()=>S.daoCo.preparation.purity);
+    await page.locator('#daoCoPurity').click();
+    await page.locator('#fxres').waitFor({state:'visible'});
+    assert.equal(await page.evaluate(()=>S.daoCo.preparation.purity)-purityBefore,15);
+    await page.locator('#fxok').click();
+    await page.evaluate(()=>{S.m=S.life*12-3;render()});
+    assert.equal(await page.locator('#daoCoPurity').isDisabled(),true);
+    assert.match(await page.locator('#daoCoPurity').getAttribute('title')||await page.locator('#daoCoPurity').innerText(),/thọ|đã đạt|không đủ/i);
+    await page.screenshot({path:path.join(OUT,'phase7-low-aptitude-mobile.png'),fullPage:true});
+  }finally{await page.close();await browser.close()}
+});
