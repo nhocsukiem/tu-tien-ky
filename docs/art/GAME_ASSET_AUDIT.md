@@ -1,5 +1,7 @@
 # Kiểm kê mỹ thuật — Tu Tiên Ký
 
+**Cập nhật 05/12/2026:** [Sổ quyền V2.4.1](ASSET_RIGHTS_REGISTER.csv) và [báo cáo Asset Rights Gate](ASSET_RIGHTS_REPORT.md) đối chiếu đủ 108 tệp hiện có. Sau xác nhận nguồn, quyền input và quyền phân phối/phái sinh của chủ dự án, 97 mục từng chặn V2.4.0 đã đạt GO về quyền tài sản. Các mục dưới đây là ghi chép lịch sử và không thay thế kết luận quyền trong báo cáo mới.
+
 ## Checklist nguồn gốc và quyền phát hành V2.4.0
 
 [Sổ tài sản](GAME_ASSET_REGISTER.csv) là danh sách kiểm **theo từng tệp**; lọc cột `Quyền sử dụng` chứa `chưa xác minh` để lấy đúng **97 dòng** đang chặn phát hành công khai. Giữ nguyên đường dẫn `Tệp` làm khóa đối chiếu, không lập bản sao 97 dòng ở tài liệu khác. Phân nhóm hiện tại: **84** tệp có sẵn trong repository nhưng chưa ghi nguồn; **4** crop kế thừa ảnh repository chưa rõ quyền; **9** tranh tĩnh Đạo Cơ từ ba PNG người dùng cung cấp. Bốn WebP động Đạo Cơ kế thừa cùng ba PNG nguồn và cũng bị chặn theo nguồn, dù cột quyền của chúng hiện ghi `Kế thừa ảnh nguồn` và không nằm trong số 97 dòng lọc. Quyền dùng nội bộ hoặc việc có ảnh trong repository **không** tự chứng minh quyền tái phân phối.

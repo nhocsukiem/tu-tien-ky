@@ -99,7 +99,7 @@ function grantLegacyQi(scale){
   S.qi=Math.min(need(),before+kyngo(scale));
   return Math.max(0,S.qi-before);
 }
-const nextEv=()=>Math.max(6,Math.round(-Math.log(1-Math.random())*72*STEP()));
+const nextEv=()=>Math.max(S.realm===0?24:6,Math.round(-Math.log(1-Math.random())*72*STEP()));
 const nextP=()=>Math.max(2,Math.round(-Math.log(1-Math.random())*30*STEP()));
 const PASS=[
  ()=>{const q=grantLegacyQi(3);say('Linh khí quanh núi bất chợt dồi dào.'+qiGainText(q),'g','cultivation')},
@@ -110,4 +110,14 @@ const PASS=[
  ()=>{const q=grantLegacyQi(2);say('Nhìn sao băng vụt qua, tâm cảnh thông suốt.'+qiGainText(q),'g','fortune')},
  ()=>say('Một đạo hữu quen biết năm xưa đã qua đời, ngươi lặng người nhìn trời.','','encounter')
 ];
-function passive(){const s0=S.stone;PASS[rnd(PASS.length)]();stoneBonus(s0)}
+function passive(){
+  const s0=S.stone,seen=S.passiveCooldowns||(S.passiveCooldowns={});
+  const ids=PASS.map((_,i)=>i),gap=12*STEP();
+  const ready=ids.filter(i=>!Number.isFinite(seen[i])||S.m-seen[i]>=gap);
+  // Keep the passive-event clock intact; if every entry is cooling down,
+  // choose the one that has been absent longest.
+  const pool=ready.length?ready:ids.filter(i=>seen[i]===Math.min(...ids.map(j=>seen[j])));
+  const id=pool[rnd(pool.length)];
+  seen[id]=S.m;
+  PASS[id]();stoneBonus(s0);
+}

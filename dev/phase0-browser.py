@@ -64,7 +64,9 @@ def visual(browser, width, height):
             pg.locator('#' + button).click()
             if button == 'bAlch':
                 pg.locator('#cfy').click()
-            if button != 'bCult':
+            if button == 'bYear':
+                assert pg.locator('#activityToast').inner_text()
+            elif button != 'bCult':
                 pg.locator('#fxres').wait_for(state='visible', timeout=6000)
                 assert pg.locator('#fxl').inner_text()
                 assert pg.locator('#fxim').evaluate("(im)=>im.decode().then(()=>im.naturalWidth>0)")
@@ -445,8 +447,12 @@ def stability_controls(browser):
         assert pg.evaluate("location.hash==='#trialPanel' && $('trialPanel').getBoundingClientRect().top<innerHeight")
         pg.locator('#expandJournal').click()
         assert pg.locator('#expandJournal').get_attribute('aria-expanded') == 'true'
-        assert pg.locator('#log').evaluate("e=>getComputedStyle(e).overflowY==='visible'")
-        pg.locator('#expandJournal').click()
+        assert pg.locator('#journalDialog').is_visible()
+        assert pg.locator('#readerLog').is_visible()
+        assert pg.locator('#readerLog').inner_text() == pg.locator('#log').inner_text()
+        pg.locator('#closeJournal').click()
+        assert pg.locator('#journalDialog').is_hidden()
+        assert pg.locator('#expandJournal').get_attribute('aria-expanded') == 'false'
         text_contrast = pg.evaluate("""() => {
           const luminance=rgb=>rgb.match(/[\\d.]+/g).slice(0,3).map(n=>Number(n)/255)
             .map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4).reduce((s,n,i)=>s+n*[.2126,.7152,.0722][i],0);
@@ -497,13 +503,21 @@ def alchemy_endings(browser):
               try{return original(kind)}finally{Math.random=previous}
             }}""",rolls)
             pg.locator('#cfy').click()
+            if ending=='mixed':
+                pg.wait_for_function("$('batchDialog').dataset.phase==='finished'",timeout=5000)
+                assert pg.locator('#batchDialog').get_attribute('data-outcome') == 'mixed'
+                assert pg.locator('#batchProgress').inner_text().endswith('2/2 lần')
+                assert pg.locator('#batchWin').inner_text().startswith('1 lần')
+                assert pg.locator('#batchLoss').inner_text().startswith('1 lần')
+                pg.locator('#batchEnd').click()
+                assert pg.locator('#batchDialog').is_hidden()
+                assert not errors,errors
+                continue
             pg.locator('#fxart .cine[data-ending="'+ending+'"]').wait_for(timeout=5000)
             assert pg.locator('#fxart .cin-floor, #fxart .cin-energy').count()==0
             assert pg.locator('#fxart img').evaluate_all('imgs=>Promise.all(imgs.map(i=>i.decode())).then(()=>imgs.every(i=>i.naturalWidth>0))')
             if ending=='burst': pg.keyboard.press('Escape')
-            if ending=='mixed': pg.locator('#fxskip').click()
             pg.locator('#fxres').wait_for(state='visible',timeout=5200)
-            if ending=='mixed': assert '1/2 lần thành công' in pg.locator('#fxl').inner_text()
             assert not errors,errors
 
 
@@ -512,13 +526,13 @@ def batch_plant_fx(browser):
         pg, errors = page(ctx)
         start(pg)
         pg.locator('#bPlantBatch').click()
-        assert pg.locator('#fxart .garden').is_visible()
+        assert pg.locator('#fxart .forage').is_visible()
         assert pg.locator('#fxart .cin-floor, #fxart .cin-energy').count()==0
         pg.locator('#fxres').wait_for(state='visible',timeout=5000)
-        assert pg.locator('#fxt').inner_text() == 'Thu hoạch 5/5 lượt'
-        assert '10 gốc' in pg.locator('#fxl').inner_text()
+        assert pg.locator('#fxt').inner_text() == 'Thu gom dược liệu'
+        assert '5 gốc linh thảo chung' in pg.locator('#fxl').inner_text()
         pg.locator('#fxok').click()
-        assert pg.evaluate('S.herb===10') and not errors
+        assert pg.evaluate('S.herb===5 && S.m===197') and not errors
 
 
 def recipe_layout(browser):
@@ -541,6 +555,7 @@ def recipe_layout(browser):
                 bounds=pg.evaluate("""()=>({page:document.scrollingElement.scrollHeight,view:innerHeight,
                     tools:document.querySelector('.trial-tools').getBoundingClientRect().bottom,
                     right:document.querySelector('.col-right').getBoundingClientRect().bottom})""")
+                pg.screenshot(path=str(DEV/'results'/'local'/'v241-recipe-layout-debug.png'),full_page=True)
                 assert bounds['page']<=height+1 and bounds['tools']<=height and bounds['tools']<=bounds['right']+1,bounds
                 assert pg.locator('.col-right').evaluate("e=>getComputedStyle(e).overflowY==='auto'")
                 pg.evaluate("S.realm=2;S.qi=need();S.bdp={};S.boost=0;S.stone=3;S.herb=46;S.pill=4;S.heal=3;render()")
@@ -562,27 +577,31 @@ def stability_actions(browser):
         pg, errors = page(ctx)
         start(pg)
         pg.locator('#bAuto').click()
-        pg.evaluate("""() => {
-          const random=Math.random, rolls=[.05,.9];
-          Math.random=()=>rolls.shift()??.48;
-          try { $('bPlant').click() } finally { Math.random=random }
-        }""")
+        pg.locator('#bPlant').click()
         assert pg.locator('#fx').is_hidden()
         toast = pg.locator('#activityToast').inner_text()
-        assert '1 Hạ phẩm, 1 Cực phẩm' in toast, toast
-        assert 'Phẩm TB:' in pg.locator('#inv').inner_text(), pg.locator('#inv').inner_text()
+        assert '1 gốc linh thảo chung · Hạ phẩm · 1 tháng' in toast, toast
+        assert pg.evaluate('[S.herb,S.m]') == [1,193]
+        pg.evaluate("LinhDuoc.stock(S,'thanh-nguyen',1000,3); render()")
+        assert '2 loại phẩm chất' in pg.locator('#inv').inner_text(), pg.locator('#inv').inner_text()
         pg.locator('#bPlantBatch').click()
-        assert pg.evaluate('[S.herb,S.m]') == [12,193.5], pg.evaluate('[S.herb,S.m,S.paused]')
+        assert pg.evaluate('[S.herb,S.m]') == [7,198], pg.evaluate('[S.herb,S.m,S.paused]')
+        pg.evaluate('LinhDuoc.addGeneric(S,5,0); render()')
+        assert pg.evaluate('S.herb') == 12
         pg.locator('#alchemyBatch').select_option('5')
         pg.locator('#bAlch').click()
-        assert 'Chỉ đủ nguyên liệu cho 4 lần' in pg.locator('#cft').inner_text(), pg.locator('#cft').inner_text()
+        assert 'Chỉ đủ nguyên liệu đã chọn cho 4 lần' in pg.locator('#cft').inner_text(), pg.locator('#cft').inner_text()
         assert pg.locator('#cfn').evaluate('e=>e===document.activeElement'), pg.evaluate('document.activeElement.id')
         pg.keyboard.press('Escape')
         assert pg.evaluate('S.herb===12')
         pg.locator('#bAlch').click()
         pg.locator('#cfy').click()
         assert pg.locator('#fx').is_hidden()
-        assert pg.evaluate('[S.herb,S.alch,S.m]') == [0,4,201.5], pg.evaluate('[S.herb,S.alch,S.m]')
+        assert pg.evaluate('[S.herb,S.alch,S.m]') == [0,4,206], pg.evaluate('[S.herb,S.alch,S.m]')
+        assert pg.locator('#batchDialog').get_attribute('data-phase') == 'finished'
+        assert '4/4 lần' in pg.locator('#batchProgress').inner_text()
+        pg.locator('#batchEnd').click()
+        assert pg.locator('#batchDialog').is_hidden()
         pg.evaluate("S.ee.pending='ee_explore_rogue_cultivator'; S.ee.pendingActivity='explore'; render()")
         locked = pg.locator('#evO button').first
         assert locked.is_disabled()
@@ -601,6 +620,203 @@ def stability_actions(browser):
         pg.keyboard.press('Escape')
         assert pg.locator('#fx').is_hidden()
         assert not errors, errors
+
+
+def v241_flow(browser):
+    with browser.new_context(viewport=dict(width=1280, height=800), reduced_motion='reduce') as ctx:
+        pg, errors = page(ctx)
+        start(pg)
+        pg.evaluate('S.paused=false; startAuto()')
+        assert pg.evaluate('auto!==null && !S.paused')
+        pg.locator('#openGarden').click()
+        assert pg.evaluate('gardenOpen && auto===null')
+        pg.locator('#closeGarden').click()
+        assert pg.evaluate('!gardenOpen && auto!==null')
+        pg.locator('#ddOpen').click()
+        assert pg.evaluate("!$('ddPanel').hidden && auto===null")
+        pg.locator('#ddClose').click()
+        assert pg.evaluate("$('ddPanel').hidden && auto!==null")
+        pg.evaluate('startAuto(); startAuto()')
+        assert pg.evaluate('auto!==null')
+        pg.locator('#bAuto').click()
+        assert pg.evaluate('S.paused && auto===null')
+        for opener, closer in (('openGarden','closeGarden'),('ddOpen','ddClose')):
+            pg.locator('#'+opener).click()
+            pg.locator('#'+closer).click()
+            assert pg.evaluate('S.paused && auto===null'), opener
+        pg.evaluate("S.ev=0; render()")
+        assert pg.locator('#ev').is_visible()
+        pg.locator('#evO button:enabled').first.click()
+        assert pg.evaluate('S.paused && auto===null && S.ev===null')
+        pg.locator('#bAuto').click()
+        assert pg.evaluate('!S.paused && auto!==null')
+        pg.evaluate('stopAuto()')
+        assert not errors, errors
+
+
+def v241_responsive(browser):
+    evidence = DEV / 'results' / 'local' / 'v241-responsive'
+    evidence.mkdir(parents=True, exist_ok=True)
+    sizes = [(1024,768),(1280,800),(1920,1080),(375,812),(390,844)]
+    for width,height in sizes:
+        for theme in ('light','dark'):
+            with browser.new_context(viewport=dict(width=width,height=height), reduced_motion='reduce') as ctx:
+                pg, errors = page(ctx)
+                start(pg)
+                pg.locator('#settingsControl').click()
+                pg.locator('#themeChoice').select_option(theme)
+                if width<600:
+                    assert pg.locator('#themeChoice').bounding_box()['height']>=44
+                    assert pg.locator('#reduceFx').locator('..').bounding_box()['height']>=44
+                pg.keyboard.press('Escape')
+                name=f'{width}x{height}-{theme}'
+                assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth'), (name,'main')
+                if width<600:
+                    for control in ('openGarden','ddOpen','bAuto','expandJournal'):
+                        box=pg.locator('#'+control).bounding_box()
+                        assert box and box['height']>=44, (name,control,box)
+                pg.screenshot(path=str(evidence/(name+'-main.png')),full_page=True)
+                pg.locator('#openGarden').click()
+                assert pg.locator('#gardenDialog').is_visible()
+                assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth'), (name,'garden')
+                if width<600:
+                    assert pg.locator('.garden-grid .plot[data-state="locked"]:visible').count()==0
+                    assert pg.locator('.plot-locked-summary').is_visible()
+                    assert '4 ô đất sẽ mở' in pg.locator('.plot-locked-summary').inner_text()
+                pg.screenshot(path=str(evidence/(name+'-garden.png')))
+                pg.locator('#closeGarden').click()
+                pg.locator('#ddOpen').click()
+                assert pg.locator('#ddPanel').is_visible()
+                assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth'), (name,'alchemy')
+                pg.screenshot(path=str(evidence/(name+'-alchemy.png')))
+                pg.locator('#ddClose').click()
+                assert not errors, (name,errors)
+    return str(evidence)
+
+
+def v241_awakening(browser):
+    for width,height in ((375,812),(390,844)):
+        with browser.new_context(viewport=dict(width=width,height=height), reduced_motion='reduce') as ctx:
+            pg, errors = page(ctx)
+            before = pg.locator('#rGo').bounding_box()
+            pg.locator('#rAuto').click()
+            after = pg.locator('#rGo').bounding_box()
+            assert before and after
+            assert 'Tiến độ kiếp đầu' in pg.locator('#rMult').inner_text()
+            assert abs(after['y']-before['y'])<=24, (width,before,after)
+            assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            assert not errors, errors
+
+
+def v241_review_screens(browser):
+    evidence=DEV/'results'/'local'/'v241-review-16-34'
+    evidence.mkdir(parents=True,exist_ok=True)
+    with browser.new_context(viewport=dict(width=1024,height=768),reduced_motion='reduce') as ctx:
+        pg,errors=page(ctx)
+        start(pg)
+        shot=lambda number,label:pg.screenshot(path=str(evidence/(f'{number:02d}-{label}.png')))
+        pg.locator('#openGarden').click()
+        tab_y=pg.locator('#gardenTabs').bounding_box()['y']
+        shot(16,'linh-dien')
+        pg.locator('.garden-detail button.main').click()
+        assert pg.locator('#fx').is_hidden()
+        assert pg.evaluate('S.garden.plots[0]!==null')
+        shot(17,'gieo-hat-khong-card')
+        shot(18,'sau-gieo-khong-modal')
+        shot(19,'o-dang-trong')
+        pg.evaluate('advance(6);drawGarden();render()')
+        assert pg.locator('.garden-grid .plot').first.get_attribute('data-state')=='mature'
+        assert 'Linh Điền: ô 1 đã đạt' in pg.locator('#log').inner_text()
+        shot(20,'cay-chin')
+        pg.evaluate("LinhDuoc.stock(S,'thanh-nguyen',500,2);drawGarden();render()")
+        pg.locator('#gardenTab1').click()
+        assert abs(pg.locator('#gardenTabs').bounding_box()['y']-tab_y)<=2,(tab_y,pg.locator('#gardenTabs').bounding_box()['y'])
+        shot(21,'kho-linh-duoc')
+        pg.evaluate('S.garden.seeds={};drawGarden()')
+        pg.locator('#gardenTab2').click()
+        assert abs(pg.locator('#gardenTabs').bounding_box()['y']-tab_y)<=2
+        shot(22,'hat-giong-trong')
+        pg.locator('#gardenTab3').click()
+        assert abs(pg.locator('#gardenTabs').bounding_box()['y']-tab_y)<=2
+        shot(23,'binh-duong-linh')
+        pg.locator('#closeGarden').click()
+        pg.evaluate('S.herb=40;S.hqs=0;render()')
+        pg.locator('#ddOpen').click()
+        shot(24,'dan-dao')
+        pg.locator('#ddClose').click()
+        pg.locator('#alchemyBatch').select_option('5')
+        pg.locator('#bAlch').click()
+        assert pg.locator('#cf').is_visible()
+        shot(25,'xac-nhan-luyen-dan')
+        pg.locator('#cfy').click()
+        assert pg.locator('#batchDialog').is_visible()
+        shot(26,'lo-luyen-dan')
+        pg.locator('#batchEnd').click()
+        if pg.locator('#batchDialog').is_visible():pg.locator('#batchEnd').click()
+        pg.evaluate('S.pill=2;render()')
+        pg.locator('#bBag').click()
+        shot(27,'tui-dung-dan')
+        pg.keyboard.press('Escape')
+        pg.locator('#ddOpen').click()
+        pg.locator('#ddFormula').select_option('detox')
+        shot(28,'thanh-doc-dan')
+        shot(29,'checklist-nguyen-lieu')
+        pg.locator('#ddClose').click()
+        pg.evaluate('S.realm=0;S.qi=need()*.76;render()')
+        shot(30,'dao-co-panel')
+        pg.locator('.dao-co-help').last.locator('summary').click()
+        shot(31,'dao-co-tooltip')
+        pg.locator('.dao-co-help').last.locator('summary').click()
+        pg.evaluate('S.realm=0;S.qi=need();S.bdp[0]=1;S.daoCo.preparation={realm:0,purity:100,compression:100,meridians:100,instability:0};Math.random=()=>0;render()')
+        pg.locator('#bBreak').click()
+        pg.locator('#fxres').wait_for(state='visible',timeout=6000)
+        assert pg.evaluate("S.realm===1 && S.daoCo.quality.trucCo==='thien'")
+        assert 'Thiên Đạo Trúc Cơ' in pg.locator('#fxl').inner_text()
+        widths={id:pg.locator('#'+id).bounding_box()['width'] for id in ('bCult','bYear','bAuto')}
+        assert min(widths.values())>=100,widths
+        shot(32,'dot-pha-dao-co')
+        assert not errors,errors
+    with browser.new_context(viewport=dict(width=390,height=844),reduced_motion='reduce') as ctx:
+        pg,errors=page(ctx)
+        start(pg)
+        pg.locator('#openGarden').click()
+        pg.screenshot(path=str(evidence/'33-mobile-linh-dien.png'))
+        pg.locator('#closeGarden').click()
+        pg.locator('#ddOpen').click()
+        pg.screenshot(path=str(evidence/'34-mobile-dan-dao.png'))
+        assert not errors,errors
+    return str(evidence)
+
+
+def v241_expedition(browser):
+    with browser.new_context(viewport=dict(width=1280,height=800),reduced_motion='no-preference') as ctx:
+        pg,errors=page(ctx)
+        start(pg)
+        pg.locator('#expeditionCount').select_option('5')
+        pg.locator('#bExp').click()
+        pg.wait_for_function('activeBatch?.done>=1',timeout=5000)
+        before=pg.evaluate('activeBatch.done')
+        if not pg.evaluate('pendingEncounter()'):
+            pg.evaluate("S.ee.pending='ee_explore_rogue_cultivator';S.ee.pendingActivity='explore';syncBatch();render()")
+        assert pg.locator('#ev').is_visible()
+        assert pg.evaluate('auto===null && activeBatch.done>=1')
+        pg.wait_for_timeout(650)
+        assert pg.evaluate('activeBatch.done')==before
+        pg.locator('#evO button:enabled').first.click()
+        assert pg.evaluate('activeBatch.done')==before
+        assert pg.locator('#batchDialog').is_visible()
+        assert pg.locator('#batchNext').is_visible()
+        pg.locator('#batchNext').click()
+        for _ in range(20):
+            if pg.evaluate("activeBatch?.phase==='finished'"):break
+            if pg.locator('#ev').is_visible():pg.locator('#evO button:enabled').first.click()
+            elif pg.locator('#batchNext').is_visible():pg.locator('#batchNext').click()
+            else:pg.wait_for_timeout(340)
+        assert pg.evaluate("activeBatch?.phase==='finished' && activeBatch.done<=5")
+        assert pg.locator('#batchLog li').count()==pg.evaluate('activeBatch.done')
+        pg.locator('#batchEnd').click()
+        assert pg.evaluate('activeBatch===null && auto!==null && !S.paused')
+        assert not errors,errors
 
 
 def stability_ascension(browser):
@@ -641,7 +857,9 @@ def panel_alignment(browser):
           const matching=selector=>[...document.querySelectorAll(selector)]
             .filter(e=>e.getClientRects().length).map(rect);
           return {panels:matching('.layout-grid .field-panel'),
-            left:rect(document.querySelector('.journal')),right:rect(document.querySelector('.trial-panel')),
+            left:rect(document.querySelector('.layout-grid>.journal')),right:rect(document.querySelector('.trial-panel')),
+            rightViewport:rect(document.querySelector('.col-right')),
+            rightScroll:(()=>{const e=document.querySelector('.col-right');return e.scrollHeight>e.clientHeight})(),
             groups:['.profile .stat','.cultivation-actions > *','.recipes button','.trial-tools button','.retreat-actions button'].map(matching),
             logScroll:$('log').scrollHeight>$('log').clientHeight};
         }"""
@@ -656,7 +874,10 @@ def panel_alignment(browser):
                   render();
                 }""", populated)
                 sizes = pg.evaluate(measure)
-                assert abs(sizes['left']['bottom']-sizes['right']['bottom'])<=1,(width,populated,sizes['left'],sizes['right'])
+                visible_right=min(sizes['right']['bottom'],sizes['rightViewport']['bottom'])
+                assert abs(sizes['left']['bottom']-visible_right)<=1,(width,populated,sizes['left'],sizes['right'],sizes['rightViewport'])
+                if sizes['right']['bottom']>sizes['rightViewport']['bottom']+1:
+                    assert sizes['rightScroll'],(width,populated,'clipped without scroll')
                 assert [len(group) for group in sizes['groups']]==[3,3,3,4 if populated else 2,2 if populated else 1], (width,populated,sizes['groups'])
                 for group_index, group in enumerate(sizes['groups']):
                     for dimension in ['width','height']:
@@ -876,6 +1097,11 @@ with sync_playwright() as playwright:
             'stability-controls': ('Pause, settings, breakthrough guidance and mobile navigation', lambda: stability_controls(browser)),
             'stability-layout': ('Expanded journal, narrow layout and both visual themes', lambda: stability_layout(browser)),
             'stability-actions': ('Harvest and alchemy batches, stocks and event clarity', lambda: stability_actions(browser)),
+            'v241-flow': ('Auto cultivation through garden, alchemy and event transitions', lambda: v241_flow(browser)),
+            'v241-responsive': ('Five target viewports, both themes and core panels', lambda: v241_responsive(browser)),
+            'v241-awakening': ('Mobile awakening does not move the start button', lambda: v241_awakening(browser)),
+            'v241-review-screens': ('Reproduce missing review states 16-34', lambda: v241_review_screens(browser)),
+            'v241-expedition': ('Multi-turn expedition encounter preserves batch progress', lambda: v241_expedition(browser)),
             'batch-plant-fx': ('Batch harvest animation and actual yield', lambda: batch_plant_fx(browser)),
             'alchemy-endings': ('Pill, ashes, cracked furnace and mixed batch animations', lambda: alchemy_endings(browser)),
             'recipe-layout': ('Recipe art, result size, stat cards and dashboard scrolling', lambda: recipe_layout(browser)),

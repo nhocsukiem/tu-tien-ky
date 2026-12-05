@@ -25,6 +25,9 @@ function bequan(months){
   const lines=[summary,'Giới hạn cảnh giới: '+fmtNum(max)+(S.qi>=max?' (viên mãn)':'')];
   if(demonBefore>(S.demon||0))lines.push('Đã hóa giải '+(demonBefore-(S.demon||0))+' tầng tâm ma. Số lần thất bại tại cảnh giới này: '+S.fails+'/3.');
   if(S.demon>0)lines.push('Tĩnh dưỡng tâm ma: '+fmtDecimal((S.restM||0)/12)+'/10 năm cho tầng tiếp theo.');
+  if(S.qi<max&&demonBefore===(S.demon||0)){
+    announceActivity(summary);render();startAuto();return;
+  }
   travelResult({img:'bequan',card:false,glow:'120,200,255',title:'Bế Quan Tu Luyện',lines},summary);
 }
 function travelResult(card,summary){

@@ -14,10 +14,12 @@ console.log('1. The legacy event definitions match the V2.3.1 checkpoint snapsho
 {
   const g=loadGame({seed:1}),V=g.val;
   // The original Phase 0 golden predates the released Linh Dược and V2.2.1 event rewards.
-  // This snapshot is pinned to the events.js bytes at checkpoint 320ce7c.
+  // Choice, exploration and passive effect definitions remain pinned to the
+  // V2.3.1 golden below. V2.4.1 intentionally changed scheduling only.
   const gold=JSON.parse(fs.readFileSync(path.join(__dirname,'golden','legacy-events-v231.json'),'utf8'));
   const source=require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname,'..','js','events.js'))).digest('hex');
-  ok('legacy event source matches the approved V2.3.1 checkpoint',source===gold.sourceSha256);
+  const schedulingSource=fs.readFileSync(path.join(__dirname,'golden','events-v241.sha256'),'utf8').trim();
+  ok('event source matches the approved V2.4.1 scheduling checkpoint',source===schedulingSource);
   const ed=V(`EV.map((e,i)=>({i,t:e.t,img:e.img||null,c:e.c?String(e.c):null,o:e.o.map(o=>({l:o.l,nb:!!o.nb,ok:o.ok?String(o.ok):null,f:String(o.f)}))}))`)
     .map(e=>({i:e.i,t:e.t,img:e.img,c:e.c&&hashSrc(e.c),o:e.o.map(o=>({l:o.l,nb:o.nb,ok:o.ok&&hashSrc(o.ok),f:hashSrc(o.f)}))}));
   ok('17 choice events: titles, labels, conditions and effect functions match the golden',JSON.stringify(ed)===JSON.stringify(gold.eventData),'('+ed.length+' events, '+ed.reduce((s,e)=>s+e.o.length,0)+' options)');

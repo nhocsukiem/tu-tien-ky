@@ -67,6 +67,7 @@ function mkEl(id,info,stats,dom={}){
       if(k==='getClientRects')return()=>st.hidden?[]:[{}];
       if(k==='contains')return child=>child===element||st.children.includes(child);
       if(k==='querySelectorAll')return selector=>{
+        if(selector==='.dao-co-help')return st.children.filter(child=>child.classList?.contains('dao-co-help'));
         if(selector!=="button:enabled:not([tabindex='-1']),input:enabled,select:enabled,summary,a[href],[tabindex='0']")fail(selector,'selector');
         return st.children.filter(child=>!child.disabled);
       };

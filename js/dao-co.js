@@ -78,6 +78,7 @@ const DaoCo=(()=>{
     if(!prediction||state.realm!==milestones[prediction.key]||state.daoCo.quality[prediction.key]!==undefined)return false;
     state.daoCo.quality[prediction.key]=prediction.grade;
     state.daoCo.preparation=defaults(state.realm);
+    state.daoCo.spent=0;
     return true;
   }
   function bonus(state){
@@ -126,7 +127,7 @@ const DaoCo=(()=>{
       const value=old?.quality?.[key];
       if(state.realm>=realm&&grades[key].includes(value))quality[key]=value;
     }
-    state.daoCo={v:1,preparation,quality};
+    state.daoCo={v:1,preparation,quality,spent:Number.isFinite(old?.spent)&&old.spent>=0?old.spent:0};
     return state.daoCo;
   }
   return {defaults,restore,actions,quote,preview,apply,score,predict,commit,bonus,history,canOpportunity,reward};

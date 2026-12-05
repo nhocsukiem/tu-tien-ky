@@ -13,7 +13,7 @@ const snapshot=game=>game.val('load()');
 test('legacy save gains defaults while existing progress and inventory survive two round trips',()=>{
   const game=open(base);
   const first=snapshot(game);
-  assert.deepEqual(first.daoCo,{v:1,preparation:{realm:1,purity:40,compression:0,meridians:35,instability:0},quality:{}});
+  assert.deepEqual(first.daoCo,{v:1,preparation:{realm:1,purity:40,compression:0,meridians:35,instability:0},quality:{},spent:0});
   for(const field of ['root','name','m','qi','life','realm','stone','herb','hqs','pill','bdp','legacy','gen','mult','gender','completedLives'])
     assert.deepEqual(first[field],base[field],field);
   assert.equal(game.run('S=load();previewingNewLife=false;save()'),true);
@@ -23,12 +23,12 @@ test('legacy save gains defaults while existing progress and inventory survive t
 });
 
 test('invalid preparation values, mismatched realm and milestone grades normalize safely',()=>{
-  const input={...base,realm:2,daoCo:{v:1,preparation:{realm:2,purity:101.7,compression:-4,meridians:NaN,instability:39.9},
+  const input={...base,realm:2,daoCo:{v:1,preparation:{realm:2,purity:101.7,compression:-4,meridians:NaN,instability:39.9},spent:-2,
     quality:{trucCo:'dia',kimDan:9,nguyenAnh:'tuPhu'}}};
   const game=open(input),value=snapshot(game).daoCo;
-  assert.deepEqual(value,{v:1,preparation:{realm:2,purity:100,compression:0,meridians:35,instability:39},quality:{trucCo:'dia',kimDan:9}});
+  assert.deepEqual(value,{v:1,preparation:{realm:2,purity:100,compression:0,meridians:35,instability:39},quality:{trucCo:'dia',kimDan:9},spent:0});
   assert.deepEqual(snapshot(open({...input,daoCo:{v:1,preparation:{realm:0,purity:99},quality:{trucCo:'invalid',kimDan:4}}})).daoCo,
-    {v:1,preparation:{realm:2,purity:40,compression:0,meridians:35,instability:0},quality:{kimDan:4}});
+    {v:1,preparation:{realm:2,purity:40,compression:0,meridians:35,instability:0},quality:{kimDan:4},spent:0});
   assert.equal(snapshot(open({...input,realm:3})).daoCo.preparation,null);
 });
 
@@ -44,8 +44,8 @@ test('unsupported Dao Co version and corrupt core leave original save unreadable
 
 test('new life and reincarnation receive a fresh Dao Co record',()=>{
   const game=loadGame({seed:3});
-  assert.deepEqual(game.val('S.daoCo'),{v:1,preparation:{realm:0,purity:40,compression:0,meridians:35,instability:0},quality:{}});
+  assert.deepEqual(game.val('S.daoCo'),{v:1,preparation:{realm:0,purity:40,compression:0,meridians:35,instability:0},quality:{},spent:0});
   game.run("S.name='An';S.gender='female';S.daoCo.quality.trucCo='thien';S.daoCo.preparation.purity=92;reborn()");
-  assert.deepEqual(game.val('S.daoCo'),{v:1,preparation:{realm:0,purity:40,compression:0,meridians:35,instability:0},quality:{}});
+  assert.deepEqual(game.val('S.daoCo'),{v:1,preparation:{realm:0,purity:40,compression:0,meridians:35,instability:0},quality:{},spent:0});
   assert.equal(game.run('S.gender'),'female');
 });

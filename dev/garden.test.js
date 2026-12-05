@@ -27,3 +27,30 @@ test('Invalid lots are excluded and future schemas are rejected', () => {
   const s=life();g.restore(s);s.garden.lots=[{id:'bang-tam',age:100,q:4,n:5,mut:false}];
   g.restore(s);assert.equal(s.garden.lots.length,0);s.garden.v=20;assert.throws(()=>g.restore(s));
 });
+test('locked lots survive reload and ingredient preference selects an exact lot',()=>{
+  const s=life();g.restore(s);
+  g.stock(s,'thanh-nguyen',100,0);
+  g.stock(s,'thanh-nguyen',500,2);
+  const [small,valuable]=s.garden.lots;
+  valuable.locked=true;
+  g.restore(s);
+  assert.equal(s.garden.lots.find(b=>b.age===500).locked,true);
+  const mix=g.planIngredients(s,4,{id:'thanh-nguyen',n:1,age:100,potency:100});
+  assert.equal(mix.picks.size,1);
+  assert.equal([...mix.picks][0][0].age,100);
+  assert.equal(g.consumePlan(s,mix),true);
+  assert.equal(s.garden.lots[0].age,500);
+  s.ingredientPreference='generic';
+  assert.equal(g.planIngredients(s,1),null);
+  s.ingredientPreference='lot:'+g.lotKey(s.garden.lots[0]);
+  s.garden.lots[0].locked=false;
+  assert.equal(g.planIngredients(s,1).picks.size,1);
+});
+test('harvesting at the 500-year stage returns one seed',()=>{
+  const s=life();g.restore(s);
+  assert.equal(g.sow(s,0,'thanh-nguyen'),true);
+  s.m=12;g.sync(s);
+  assert.equal(g.stage(s,0).level,2);
+  assert.equal(g.harvest(s,0).seed,1);
+  assert.equal(s.garden.seeds['thanh-nguyen'],2);
+});

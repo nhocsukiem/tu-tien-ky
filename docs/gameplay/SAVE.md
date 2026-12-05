@@ -22,3 +22,9 @@ Phase 4 dùng lịch sử và `pending` của Event Engine để giữ hai cơ d
 Phase 7 đã chạy QA-07 49/49, fixture 46/46 trong runner và vòng trình duyệt lưu → tải lại → chuyển kiếp. Nhãn ứng viên V2.4.0 trong giao diện không đổi khóa `tutien_save_v2` hoặc cấu trúc save. Xem [nghiệm thu](../releases/V2.4.0-ACCEPTANCE.md).
 
 Hạn chế hiện tại: chưa có chức năng xuất/nhập bản lưu. Đây là hành vi đã ghi nhận, không phải cam kết cho một phiên bản sau.
+
+## Bổ sung V2.4.1
+
+Khóa LocalStorage vẫn là `tutien_save_v2`. `milestones` là lịch sử dấu mốc riêng của kiếp hiện tại; khi tải save cũ thiếu trường này, hệ thống tạo mảng rỗng và không suy diễn từ nhật ký tối đa 120 dòng. Các bản ghi không hợp lệ hoặc khác số kiếp bị lọc. `completedLives` vẫn là lịch sử kiếp đã kết thúc.
+
+Lô Linh Dược nhận cờ `locked` mặc định `false`; bộ chọn nguyên liệu `ingredientPreference` có thể là `auto`, `generic` hoặc `lot:<khóa lô>`. Lô không tồn tại/đã khóa không được chọn khi dựng giao diện. `passiveCooldowns` lưu tháng cuối của từng sự kiện thụ động; dữ liệu sai kiểu, chỉ số ngoài bảng hoặc tháng vượt thời gian hiện tại bị lọc khi tải. `daoCo.spent` thiếu trong save cũ nhận 0. QA-07 và các test migration V2.4.1 xác nhận lưu/tải không tạo lịch sử giả hoặc mất tài nguyên.

@@ -88,7 +88,10 @@ function alchemyOnce(kind,quote=DanDao.quote(S,kind)){
   const use='Tiêu hao: '+H+' linh thảo (phẩm chất trung bình: '+QN[Math.min(4,Math.round(mix.quality))]+')';
   const rate='Tỉ lệ thành công: '+Math.round(success*100)+'%';
   let res,produced=0,grade=null;
+  const priorRank=DanDao.progression(S).rank.name;
   S.alch=(S.alch||0)+1;
+  const newRank=DanDao.progression(S).rank.name;
+  if(newRank!==priorRank)announceActivity('Thăng cấp '+newRank+' · đan phương và hỏa hầu đã cập nhật.');
   if(ok){
     const tier=DanDao.rollGrade(Math.random(),odds),n=1+[0,0,1,2][tier];
     produced=n;

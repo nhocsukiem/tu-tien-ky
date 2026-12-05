@@ -68,6 +68,7 @@ const DanDao=(()=>{
     else if(xp<(r.xp??0))reason='Yêu cầu '+r.xp+' kinh nghiệm luyện đan.';
     else if(!catalysts)reason='Thiếu dược liệu đạt yêu cầu: '+requirementText(r)+'.';
     else if(s.herb<r.cost)reason='Thiếu '+(r.cost-s.herb)+' linh thảo.';
+    else if(!mix)reason='Nguồn linh thảo đã chọn không đủ hoặc lô cần dùng đang khóa.';
     return {r,mix,months,success,blast,odds,reason,max:reason?0:Math.min(catalysts,Math.floor(s.herb/r.cost))};
   }
   function rollGrade(draw,odds){

@@ -31,6 +31,6 @@ Rủi ro nổ **sau khi luyện thất bại** là `clamp(blastBase − 0,036 ×
 - Đan độc giới hạn 0…100. Từ 20 / 50 / 75 độc, hiệu suất tu luyện giảm 8% / 16% / 25%. Phần thời gian đi qua từng ngưỡng được tính theo đúng khoảng, không áp một mức cho cả lượt.
 - Ba nhóm kháng tính `qi`, `heal`, `bd` có trần 80. Hệ số tác dụng liều là `clamp((1 − 0,006 × kháng tính) × (1 − mức phạt đan độc / 2), 0,45, 1)`. Đan chưa phân phẩm được dùng trước, rồi đến phẩm thấp nhất.
 - Mỗi tháng hoạt động thường hồi 0,35 độc / 1,25 kháng; tu luyện 0,60 / 1,50; tĩnh tọa 1 / 1,75; bế quan 1,25 / 2. Thanh Độc Đan giảm 28–43 độc theo phẩm, chỉ dùng khi có độc và cách liều trước ít nhất 6 tháng.
-- Hỏa hầu chỉ tăng theo cấp luyện đan; hiện không có thao tác chỉnh lửa hay chọn lô nguyên liệu thủ công. Lô nhiều lần dừng khi nổ, thiếu tài nguyên, thiếu thọ nguyên hoặc cần quyết định cơ duyên. Kết quả từng lần đã thực hiện được lưu.
+- Hỏa hầu chỉ tăng theo cấp luyện đan; hiện không có thao tác chỉnh lửa. Từ V2.4.1, có thể khóa lô và ưu tiên một lô nguyên liệu hoặc chỉ dùng linh thảo chung cho phần không bắt buộc. Kế hoạch tiêu hao được xác nhận trước luyện đơn, nhanh và hàng loạt. Lô nhiều lần dừng khi nổ, thiếu tài nguyên, thiếu thọ nguyên hoặc cần quyết định cơ duyên. Kết quả từng lần đã thực hiện được lưu.
 
 Nguồn xác nhận: `js/dan-dao.js` (`recipes`, `breakthrough`, `progression`, `quote`, `read`, `dose`, `breakthroughChance`) và `js/alchemy.js` (`alchemyOnce`, `alchemy`).

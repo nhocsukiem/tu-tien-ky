@@ -1,5 +1,13 @@
 # Lịch sử cập nhật Tu Tiên Ký
 
+## V2.4.1 · Gameplay & UX Refinement — chốt local, chưa triển khai
+
+- Ghi dấu mốc Phi Thăng theo từng kiếp, di trú bản lưu cũ mà không tạo lịch sử giả; khóa lô linh dược, chọn nguyên liệu và xác nhận lượng tiêu hao cho mọi kiểu luyện đan.
+- Giảm thẻ kết quả ở thao tác thường, ổn định tự tu luyện qua các bảng và Ngoại du; giãn cơ duyên có lựa chọn đầu Luyện Khí tối thiểu 24 tháng và lưu cooldown sự kiện thụ động.
+- Linh Điền tái tạo hạt ở mốc 500 năm, hiển thị cây chín và dự báo; làm rõ Đan Đạo, Đan Độc, Đạo Cơ và gợi ý hành động theo trạng thái.
+- Chỉnh bố cục desktop/mobile, vùng chạm, vị trí tab, toast và đồng bộ nắp/thân lò luyện đan 2.5D. [Báo cáo nghiệm thu](docs/releases/V2.4.1-ACCEPTANCE.md).
+- Nghiệm thu Technical GO, Public Release GO sau xác nhận quyền 108 ảnh của chủ dự án; các đề xuất cân bằng chuyển sang V2.4.2. [Release notes](docs/releases/V2.4.1.md) · [Hồ sơ quyền tài sản](docs/art/ASSET_RIGHTS_REPORT.md).
+
 ## V2.4.0 · Đạo Cơ — ứng viên, chưa phát hành
 
 - Bổ sung chuẩn bị Đạo Cơ, phẩm Trúc Cơ, Kim Đan I–IX và Nguyên Anh, thưởng tu luyện theo phẩm cao nhất và hai cơ duyên Event Engine. Lưu cũ được di trú mà không cấp phẩm hồi tố.

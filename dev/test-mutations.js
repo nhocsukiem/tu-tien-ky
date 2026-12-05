@@ -34,7 +34,7 @@ function clean(dir){
 let caught=0,errors=0;const t0=Date.now();
 console.log('Control: each test must PASS on an unmodified copy (otherwise "caught" would mean nothing)');
 const ctl=mk();const tests=[...new Set(MUT.map(m=>m.test))];
-for(const t of tests){const r=run(ctl,t);const good=r.code===0;if(!good)errors++;console.log('  ['+(good?'OK':'ERROR')+'] '+t+' passes on a clean copy (exit '+r.code+')')}
+for(const t of tests){const r=run(ctl,t);const good=r.code===0;if(!good)errors++;console.log('  ['+(good?'OK':'ERROR')+'] '+t+' passes on a clean copy (exit '+r.code+')');if(!good)console.log(r.out.slice(-1200))}
 clean(ctl);
 if(errors)process.exit(1);
 console.log('\nMutations (each is applied to a fresh copy; the matching test MUST fail):');

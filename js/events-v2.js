@@ -790,7 +790,7 @@
       {
         id:'hide',
         label:'Che giấu dị tượng, tránh thu hút chú ý',
-        effects:{log:'Ngươi che giấu mọi dấu hiệu, tránh được các mét mắt không mong muốn.'}}
+        effects:{log:'Ngươi che giấu mọi dấu hiệu, tránh được ánh mắt không mong muốn.'}}
     ]
   });
 

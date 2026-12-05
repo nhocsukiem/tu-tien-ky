@@ -27,6 +27,17 @@ function session(raw){
 const base={root:'Chân linh căn',m:192,qi:0,life:120,realm:0,log:[],name:'An',paused:true};
 const from=extra=>session(JSON.stringify({...base,...extra}));
 const rescue='ee_explore_rogue_cultivator';
+test('old saves keep milestone history empty and new breakthroughs persist per life',()=>{
+  const old=from({realm:2,m:3000,life:500,log:[{t:'Đột phá thành công!',kind:'breakthrough'}]});
+  old.element('continueGame').onclick();
+  assert.equal(old.run('S.milestones.length'),0);
+  old.run('S.milestones.push({gen:S.gen,realm:2,name:"Kết Đan",age:250,quality:null});save()');
+  const resumed=session(old.raw());
+  resumed.element('continueGame').onclick();
+  assert.equal(resumed.run('S.milestones[0].age'),250);
+  resumed.run('reborn()');
+  assert.equal(resumed.run('S.milestones.length'),0);
+});
 test('resuming a resolved effect preserves expiry and reward; rebirth clears effects',()=>{
   const s=from({ee:{pending:'ee_closed_smooth',pendingActivity:'quan'},pT:999,evT:999});
   s.element('continueGame').onclick();

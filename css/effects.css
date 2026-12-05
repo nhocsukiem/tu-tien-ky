@@ -52,7 +52,7 @@
 }
 .garden[data-action=harvesting] .cin-ground-shadow{animation:cin-shadow-release 4s ease-out both}
 .forge .cin-furnace{width:43%;bottom:12%;left:28.5%;z-index:2;filter:drop-shadow(0 8px 5px #070b08a8);animation:cin-vessel 4s ease-in-out both}
-.forge .cin-lid{width:27.2%;left:36.4%;bottom:47%;transform-origin:50% 70%;z-index:5;filter:drop-shadow(0 6px 8px #080e0ba8);animation:cin-lid 4s ease-in-out both}
+.forge .cin-lid{width:27.2%;left:36.4%;bottom:45.5%;transform-origin:50% 70%;z-index:5;filter:drop-shadow(0 6px 8px #080e0ba8);animation:cin-lid 4s ease-in-out both,cin-vessel 4s ease-in-out both}
 .forge .cin-herb{width:13%;left:29%;top:16%;animation:cin-feed 4s ease-in both;z-index:4;filter:drop-shadow(0 0 8px #e7d39c99)}
 .cin-fire{z-index:1;left:37%;bottom:8%;width:26%;height:25%;border-radius:50%;background:radial-gradient(ellipse at 50% 85%,var(--fire-core),var(--fire-edge) 29%,transparent 70%);filter:blur(3px) drop-shadow(0 0 9px var(--fire-edge));animation:cin-ignite 4s ease-in-out both}
 .cin-flame{position:absolute;bottom:6%;left:calc(8% + var(--f)*17%);width:15%;height:calc(43% + var(--f)*6%);border-radius:65% 25% 55% 50%;background:linear-gradient(0deg,var(--fire-edge),var(--fire-core) 68%,transparent);filter:blur(3px);transform-origin:50% 100%;animation:cin-flutter .33s ease-in-out calc(var(--f)*-.08s) infinite alternate}
@@ -63,8 +63,8 @@
 .cin-smoke{display:none;z-index:4;width:26%;height:30%;left:37%;top:21%;border-radius:50%;background:radial-gradient(ellipse,#b9afa477,transparent 66%);animation:cin-smoke 4s ease-out both}
 .cine:not([data-ending=pill]) .cin-smoke{display:block}
 .cine[data-ending=burst] .cin-furnace{animation:cin-vessel 4s ease-in-out both,cin-rattle .11s ease-in-out 2.35s 10 alternate}
-.cine[data-ending=burst] .cin-lid{animation-name:cin-blast}
-.cine[data-ending=ash] .cin-lid{animation-name:cin-lid-ash}
+.cine[data-ending=burst] .cin-lid{animation-name:cin-blast,cin-vessel}
+.cine[data-ending=ash] .cin-lid{animation-name:cin-lid-ash,cin-vessel}
 .cine:not([data-ending=pill]) :is(.cin-beam,.cin-pill-halo){display:none}
 .forge .cin-camera::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 44%,#ffe394a0,transparent 48%);animation:cin-release 4s both}
 .cine[data-ending=burst] .cin-camera::after{background:radial-gradient(ellipse at 50% 44%,#ffd091de,#dd652e77 20%,transparent 64%)}
@@ -130,7 +130,7 @@
   40%{translate:calc(-1 * var(--impact,3px)) -2px}
   68%{translate:2px 1px}
 }
-@keyframes cin-vessel{0%,39%{transform:translateY(0)}55%{transform:translateY(-2px)}68%{transform:translateY(1px)}76%{transform:translateY(-3px)}86%{transform:translateY(0)}100%{transform:translateY(0)}}
+@keyframes cin-vessel{0%,39%{translate:0 0}55%{translate:0 -2px}68%{translate:0 1px}76%{translate:0 -3px}86%{translate:0 0}100%{translate:0 0}}
 @keyframes cin-ignite{0%,33%{opacity:0;transform:scale(.45,.3)}44%{opacity:.75;transform:scale(1,.8)}63%,85%{opacity:1;transform:scale(1.15,1.1)}100%{opacity:.55;transform:scale(.8,.6)}}
 @keyframes cin-flutter{from{transform:rotate(-13deg) scaleY(.8)}to{transform:rotate(12deg) scaleY(1.3)}}
 @keyframes cin-beam{0%,68%{opacity:0;transform:scaleX(.2)}82%{opacity:.7;transform:scaleX(1)}100%{opacity:.15;transform:scaleX(1.8)}}
