@@ -81,11 +81,17 @@ const DaoCo=(()=>{
     state.daoCo.spent=0;
     return true;
   }
-  function bonus(state){
+  function bonusParts(state){
     const quality=state.daoCo?.quality||{};
-    return Math.max(quality.trucCo==='thien'?.04:quality.trucCo==='dia'?.02:0,
-      Number.isInteger(quality.kimDan)?Math.max(0,Math.min(6,quality.kimDan-1))*.0075:0,
-      quality.nguyenAnh==='tuPhu'?.08:quality.nguyenAnh==='chan'?.04:0);
+    return [
+      quality.trucCo===undefined?null:{key:'trucCo',name:'Trúc Cơ',rate:quality.trucCo==='thien'?.04:quality.trucCo==='dia'?.02:0},
+      quality.kimDan===undefined?null:{key:'kimDan',name:'Kim Đan',rate:Number.isInteger(quality.kimDan)?Math.max(0,Math.min(6,quality.kimDan-1))*.0075:0},
+      quality.nguyenAnh===undefined?null:{key:'nguyenAnh',name:'Nguyên Anh',rate:quality.nguyenAnh==='tuPhu'?.08:quality.nguyenAnh==='chan'?.04:0}
+    ].filter(Boolean);
+  }
+  function bonus(state){
+    const rates=bonusParts(state).map(part=>part.rate).sort((a,b)=>b-a);
+    return Math.min(.10,(rates[0]||0)+.5*(rates[1]||0)+.25*(rates[2]||0));
   }
   function history(state){
     const quality=state.daoCo?.quality||{};
@@ -130,5 +136,5 @@ const DaoCo=(()=>{
     state.daoCo={v:1,preparation,quality,spent:Number.isFinite(old?.spent)&&old.spent>=0?old.spent:0};
     return state.daoCo;
   }
-  return {defaults,restore,actions,quote,preview,apply,score,predict,commit,bonus,history,canOpportunity,reward};
+  return {defaults,restore,actions,quote,preview,apply,score,predict,commit,bonus,bonusParts,history,canOpportunity,reward};
 })();

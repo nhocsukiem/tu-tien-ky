@@ -16,6 +16,7 @@ const LinhDuoc=(()=>{
   const nat=n=>Number.isSafeInteger(n)&&n>=0?n:0;
   const gradeNames=['Hạ phẩm','Trung phẩm','Thượng phẩm','Cực phẩm'];
   const gradeIds=['low','medium','high','supreme'];
+  const growthRate=1.25;
   function addGeneric(s,n,q){
     if(!nat(n)||!n||!Number.isFinite(q))return;
     s.herb=(s.herb||0)+n;s.hqs=(s.hqs||0)+n*q;
@@ -73,7 +74,7 @@ const LinhDuoc=(()=>{
     const d=s.garden||(s.garden=fresh(s)),elapsed=Math.max(0,s.m-d.month);
     if(elapsed){
       d.liquid=Math.min(capacity(s),d.liquid+elapsed*.5);
-      for(const p of d.plots)if(p)p.g=Math.min(byId.get(p.id).months*3,p.g+elapsed);
+      for(const p of d.plots)if(p)p.g=Math.min(byId.get(p.id).months*3,Math.round((p.g+elapsed*growthRate)*1e9)/1e9);
       d.month=s.m;
     }
     return d;
@@ -183,5 +184,5 @@ const LinhDuoc=(()=>{
     const liquid=s.garden?s.garden.liquid+Math.max(0,s.m-s.garden.month)*.5:6;
     return Math.max(0,capacity(s)-liquid);
   }
-  return {lotBonus,lotKey,springRoom,species,byId,seedSpecies,restore,sync,slots,capacity,stage,sow,nurture,harvest,stock,consume,planIngredients,countIngredients,consumePlan,potency,reward,addGeneric,herbQualityRows};
+  return {growthRate,lotBonus,lotKey,springRoom,species,byId,seedSpecies,restore,sync,slots,capacity,stage,sow,nurture,harvest,stock,consume,planIngredients,countIngredients,consumePlan,potency,reward,addGeneric,herbQualityRows};
 })();

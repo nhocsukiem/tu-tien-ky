@@ -35,7 +35,9 @@ const fmtNum=n=>integerFormat.format(Math.floor(n));
 const fmtDecimal=n=>decimalFormat.format(n);
 const fmtCompact=n=>n>=1e6?compactFormat.format(n):fmtNum(n);
 const fmtQiAmount=n=>n>0&&n<1?'dưới 1':fmtNum(n);
-const gain=()=>Math.max(.5,2*Math.pow(3,S.realm)*Math.pow(S.mult,1+.12*S.realm)*Math.min(1+.05*S.legacy,10)*[1,.6,.3][S.hurt||0]);
+// Stable monthly rate for balance caps; wounds and other temporary effects are excluded.
+const stableGain=()=>Math.max(.5,2*Math.pow(3,S.realm)*Math.pow(S.mult,1+.12*S.realm)*Math.min(1+.05*S.legacy,10));
+const gain=()=>Math.max(.5,stableGain()*[1,.6,.3][S.hurt||0]);
 // Mỗi lần tu luyện (nút và tự chạy) trôi bao nhiêu tháng: Luyện Khí 1 tháng, Trúc Cơ 1 năm, Hóa Thần 5 năm, Luyện Hư trở lên 10 năm.
 const STEP=()=>S.realm<1?1:S.realm<4?12:S.realm<6?60:120;
 const AUTOMS=()=>S.realm<1?300:450;

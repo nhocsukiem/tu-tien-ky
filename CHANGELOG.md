@@ -1,5 +1,12 @@
 # Lịch sử cập nhật Tu Tiên Ký
 
+## V2.4.2 · Gameplay Balance — phát hành
+
+- Giới hạn mất tu vi từ ba sự kiện thông thường ở mức tối đa 120 năm tu luyện cơ bản tương đương; nhật ký ghi lượng mất thực tế. Cơ duyên rủi ro, đột phá thất bại và thiên kiếp giữ nguyên.
+- Đạo Cơ cộng dồn giảm dần các bonus đã đạt: `min(10%, b1 + 0,5×b2 + 0,25×b3)`; bảng Đạo Cơ và lịch sử hiển thị từng mốc cùng tổng hiện tại.
+- Từ Hợp Thể, thu nhanh có 25% cơ hội nhận thêm một gốc Hạ phẩm mỗi lượt; cây Linh Điền sinh trưởng nhanh hơn 25% ở mọi cảnh giới. Giá Phi Thăng Đan vẫn là 19 gốc; luật hạt, phẩm, luyện đan, độc và kháng giữ nguyên.
+- So sánh với tag V2.4.1 bằng mô phỏng seeded tự nhiên và endgame. [Release notes](docs/releases/V2.4.2.md) · [Nghiệm thu](docs/releases/V2.4.2-ACCEPTANCE.md).
+
 ## V2.4.1 · Gameplay & UX Refinement — chốt local, chưa triển khai
 
 - Ghi dấu mốc Phi Thăng theo từng kiếp, di trú bản lưu cũ mà không tạo lịch sử giả; khóa lô linh dược, chọn nguyên liệu và xác nhận lượng tiêu hao cho mọi kiểu luyện đan.

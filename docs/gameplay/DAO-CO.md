@@ -1,5 +1,9 @@
 # Đạo Cơ — đặc tả đã duyệt V2.4.0
 
+## Bonus hiện hành V2.4.2
+
+Các phẩm Đạo Cơ đã đạt đóng góp bonus Trúc Cơ tối đa 4%, Kim Đan IX 4,5% và Tử Phủ 8%. Sắp các bonus giảm dần thành `b1`, `b2`, `b3`, rồi dùng `min(10%, b1 + 0,5×b2 + 0,25×b3)` cho tốc độ tu luyện. Khi đạt cả ba phẩm cao nhất, tổng là 10%. Bảng chuẩn bị và lịch sử hiển thị bonus từng mốc cùng tổng hiện tại. Điều kiện phẩm, chi phí tháng, điểm, các mốc thành công và save schema không đổi. Các số liệu nghiệm thu V2.4.0 bên dưới là lịch sử của phiên bản đó.
+
 **Phase 7 · Ứng viên nghiệm thu kỹ thuật.** Đặc tả Phase 0 đã được duyệt. Điểm chuẩn bị, bốn hành động, ba mốc phẩm, thưởng tu luyện và hai cơ duyên đã vào gameplay. QA-01–09 đạt 219/219; quyền phát hành công khai của một số tài sản chưa được xác minh. Luật nền và điểm tích hợp được đối chiếu tại [báo cáo Phase 0](../releases/V2.4.0.md) và [nghiệm thu cuối](../releases/V2.4.0-ACCEPTANCE.md).
 
 ## Vòng chơi

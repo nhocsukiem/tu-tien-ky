@@ -26,9 +26,9 @@ test('All registered ordinary and ancient seeds are obtainable at their first el
       assert.equal(s.garden.seeds[key],1);
       assert.ok(g.sow(s,0,key));assert.equal(g.stage(s,0).ratio,type==='seed'?0:.25);
       assert.equal(g.sow(s,1,key),false);
-      s.m+=sp.months*.56;
+      s.m+=sp.months*.56/g.growthRate;
       assert.equal(g.stage(s,0).label,'Sinh trưởng');assert.equal(g.harvest(s,0),null);
-      s.m+=sp.months;
+      s.m+=sp.months/g.growthRate;
       assert.equal(g.stage(s,0).age,100*(1+sp.realm));
       s.m+=100000;g.sync(s);assert.equal(g.stage(s,0).age,1000*(1+sp.realm));
       const before=s.garden.liquid;
@@ -38,7 +38,7 @@ test('All registered ordinary and ancient seeds are obtainable at their first el
   }
 });
 test('Nurture near cap previews net growth, consumes the displayed cost only once',()=>{
-  const {s,g}=fixture(0);g.sow(s,0,'thanh-nguyen');s.m+=17.75;
+  const {s,g}=fixture(0);g.sow(s,0,'thanh-nguyen');s.m+=17.75/g.growthRate;
   const a=g.stage(s,0),liquid=s.garden.liquid;assert.equal(a.boost,.25);
   assert.ok(g.nurture(s,0));assert.equal(s.garden.liquid,liquid-a.cost);assert.equal(g.stage(s,0).boost,0);
   assert.equal(g.nurture(s,0),false);assert.equal(s.garden.liquid,liquid-a.cost);
@@ -71,10 +71,12 @@ test('Quick collection is common-only, affordable in all realms, and preserves o
   for(let realm=0;realm<9;realm++){
     const {s,g,run}=fixture(realm,2,5);
     run("var say=()=>{},advance=m=>S.m+=m,finishActivity=()=>{},fmtNum=String;");
+    run('Math.random=()=>.1');
     const prior=s.m;run('plantOnce()');
-    assert.deepEqual([s.herb,s.hqs,s.m-prior,s.garden.lots.length],[3,5,Math.max(1,2**realm/8),0]);
+    const expected=realm>=6?4:3;
+    assert.deepEqual([s.herb,s.hqs,s.m-prior,s.garden.lots.length],[expected,5,Math.max(1,2**realm/8),0]);
     const copy=JSON.parse(JSON.stringify(s)); g.restore(copy);
-    assert.equal(copy.herb,3);assert.equal(copy.hqs,5);
+    assert.equal(copy.herb,expected);assert.equal(copy.hqs,5);
     assert.equal(g.planIngredients(copy,3).bonus,0);
   }
 });

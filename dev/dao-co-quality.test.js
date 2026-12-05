@@ -74,15 +74,15 @@ test('success commits each milestone once; failure keeps preparation and old fai
   assert.equal(game.run('S.daoCo.preparation'),null);
   assert.equal(game.run('DaoCo.commit(S,DaoCo.predict(S))'),false);
 });
-test('highest bonus only, all cultivation previews and save/rebirth',()=>{
+test('approved diminishing bonus, all cultivation previews and save/rebirth',()=>{
   const game=make(3);
   game.run("S.daoCo.quality={trucCo:'thien',kimDan:9,nguyenAnh:'tuPhu'}");
-  assert.equal(game.run('DaoCo.bonus(S)'),.08);
+  assert.equal(game.run('DaoCo.bonus(S)'),.10);
   for(const activity of ['cultivation','quan','meditate']){
     const boosted=game.run("cultivationGain(12,'"+activity+"')");
     game.run('S.daoCo.quality={}');
     const base=game.run("cultivationGain(12,'"+activity+"')");
-    assert.ok(Math.abs(boosted/base-1.08)<1e-12,activity);
+    assert.ok(Math.abs(boosted/base-1.10)<1e-12,activity);
     game.run("S.daoCo.quality={trucCo:'thien',kimDan:9,nguyenAnh:'tuPhu'}");
   }
   const preview=game.run("monthsUntilFull(60,'quan')");
@@ -91,7 +91,7 @@ test('highest bonus only, all cultivation previews and save/rebirth',()=>{
   const saved=JSON.parse(game.storage.get(key));
   assert.equal(saved.daoCo.quality.nguyenAnh,'tuPhu');
   game.run('S=load()');
-  assert.equal(game.run('DaoCo.bonus(S)'),.08);
+  assert.equal(game.run('DaoCo.bonus(S)'),.10);
   game.run("S.name='An';reborn()");
   assert.equal(game.run('DaoCo.bonus(S)'),0);
   assert.deepEqual(game.val('S.daoCo.quality'),{});

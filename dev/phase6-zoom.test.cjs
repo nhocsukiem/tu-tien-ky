@@ -2,10 +2,9 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const path=require('node:path');
-const {chromium}=require('C:/Program Files/nodejs/node_modules/playwright');
+const {chromium,executablePath}=require('./browser-playwright.cjs');
 const root=path.resolve(__dirname,'..');
 const url='file:///'+path.join(root,'index.html').replace(/\\/g,'/').replace(/ /g,'%20');
-const executablePath='C:/Users/ADMIN/AppData/Local/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-win64/chrome-headless-shell.exe';
 test('200% effective browser viewport keeps Dao Co controls and breakthrough accessible',async()=>{
   const browser=await chromium.launch({executablePath});
   try{

@@ -110,3 +110,7 @@ Options: `--no-browser` (skip on purpose), `--chrome` (use your installed Google
 
 ## Results
 `results/baseline/` holds the output of the final Phase 0 run (one file per suite, `.exit` files, `summary.txt`, and `phase0.diff`).
+
+# V2.4.2 Gameplay Balance
+
+Targeted formula tests: `node dev/v242-balance.test.js all`. Browser check: `python dev/v242-browser.py` with installed Python Playwright. Paired natural simulation: run `dev/v242-paired-sim.cjs` twice with `V242_GAME_ROOT` set to a clean `git archive v2.4.1` extraction and to the working root; use `V242_LABEL` and `V242_OUT` for distinct outputs. Controlled endgame: `dev/v242-endgame.cjs` uses the same variables. Outputs and screenshots belong under ignored `dev/results/local/`; scripts and approved checkpoint `dev/golden/events-v242-approved.json` are repository material. Final acceptance runs `node dev/phase0.js`, `node --test dev/*.test.js dev/*.test.cjs`, JS syntax checks and the selected `phase0-browser.py` stability/review cases. The browser Node tests use `dev/browser-playwright.cjs` to find existing local Playwright/Chromium without machine-specific paths.

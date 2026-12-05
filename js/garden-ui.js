@@ -60,7 +60,7 @@ function gardenAct(action,index,key){
     captions=['Đặt hạt xuống luống đất…','Phủ đất quanh hạt…',text];
   }else if(action==='nurturing'){
     if(!LinhDuoc.nurture(S,index))return;
-    text='Đã dùng '+before.cost+' linh dịch · Thúc cây thêm '+fmtT(before.boost)+'.';
+    text='Đã dùng '+before.cost+' linh dịch · Rút ngắn chờ thêm '+fmtT(before.boost/LinhDuoc.growthRate)+'.';
     captions=['Nghiêng Bình Dưỡng Linh…','Linh dịch thấm vào rễ…',text];
   }else{
     const crop=LinhDuoc.harvest(S,index);
@@ -124,7 +124,7 @@ function drawPlanting(details,d){
   select.value=gardenSeed;
   const paint=()=>{
     const sp=LinhDuoc.seedSpecies(gardenSeed),text=gardenNode('div');
-    const time=gardenSeed.startsWith('ancient:')?sp.months*.75:sp.months;
+    const time=(gardenSeed.startsWith('ancient:')?sp.months*.75:sp.months)/LinhDuoc.growthRate;
     text.append(gardenNode('h4',sp.name),gardenNode('small',sp.element+' · '+sp.rarity),
       gardenFacts([['Trưởng thành sau',fmtT(time)],['Thu hoạch','1 gốc']]));
     preview.replaceChildren(gardenArt(sp.art),text);
@@ -137,13 +137,13 @@ function drawPlanting(details,d){
 function drawGrowing(details,d,a){
   const header=gardenNode('div',undefined,'plant-preview'),text=gardenNode('div');
   text.append(gardenNode('h3',a.sp.name),gardenNode('small',a.sp.element+' · '+a.sp.rarity),
-    gardenNode('p',a.ready?a.label+' · '+fmtNum(a.age)+' năm dược tính':a.label+' · Chín sau '+fmtT(Math.max(0,a.sp.months-d.plots[gardenSlot].g))));
+    gardenNode('p',a.ready?a.label+' · '+fmtNum(a.age)+' năm dược tính':a.label+' · Chín sau '+fmtT(Math.max(0,a.sp.months-d.plots[gardenSlot].g)/LinhDuoc.growthRate)));
   header.append(gardenArt(gardenStageArt(a)),text);details.append(header);
   const level=Math.min(a.level+1,3),grown=d.plots[gardenSlot].g,target=level*a.sp.months;
   const progress=a.level===3?1:(grown-a.level*a.sp.months)/a.sp.months;
   const remaining=Math.max(0,target-grown);
   const next=[100,500,1000][level-1]*(a.sp.realm+1);
-  details.append(gardenNode('p',remaining?'Mốc '+fmtNum(next)+' năm · còn '+fmtT(remaining):'Đã đạt niên đại tối đa.','garden-progress-label'),
+  details.append(gardenNode('p',remaining?'Mốc '+fmtNum(next)+' năm · còn '+fmtT(remaining/LinhDuoc.growthRate):'Đã đạt niên đại tối đa.','garden-progress-label'),
     gardenMeter('Tiến độ tới mốc niên đại',progress,1));
   const care=d.plots[gardenSlot].care,shift=.07*care+.06*(Math.max(1,a.level)-1),bound=x=>Math.max(0,Math.min(1,x-shift));
   const probabilities=[bound(.43),bound(.78)-bound(.43),bound(1.02)-bound(.78),1-bound(1.02)];
@@ -153,7 +153,7 @@ function drawGrowing(details,d,a){
   const buttons=gardenNode('div',undefined,'garden-actions');
   const nurtureLabel=!a.boost?'Đã đạt trần tuổi':d.liquid<a.cost?'Thiếu '+fmtDecimal(a.cost-d.liquid)+' linh dịch':'Tưới · '+a.cost+' dịch';
   const nurture=gardenButton(nurtureLabel,()=>gardenAct('nurturing',gardenSlot),!a.boost||d.liquid<a.cost);
-  if(a.boost&&d.liquid>=a.cost)nurture.append(gardenNode('small','Thúc thêm '+fmtT(a.boost)));
+  if(a.boost&&d.liquid>=a.cost)nurture.append(gardenNode('small','Rút ngắn chờ '+fmtT(a.boost/LinhDuoc.growthRate)));
   const harvest=gardenButton('Thu hoạch',()=>gardenAct('harvesting',gardenSlot),!a.ready);
   harvest.className='main';
   buttons.append(nurture,harvest);details.append(buttons);

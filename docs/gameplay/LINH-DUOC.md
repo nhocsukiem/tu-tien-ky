@@ -1,4 +1,4 @@
-# Linh Dược — quy tắc hiện hành (bổ sung V2.4.1)
+# Linh Dược — quy tắc hiện hành (bổ sung V2.4.2)
 
 Đối chiếu với `js/linh-duoc.js`, `js/alchemy.js` và `js/game.js` tại commit `b4e6f20`. Đây là đặc tả hành vi hiện hành; kết quả nghiệm thu lịch sử nằm ở [V2.2.0](../releases/V2.2.0.md) và [V2.2.1](../releases/V2.2.1.md).
 
@@ -29,3 +29,8 @@
 Cơ duyên hiện có có thể cho hạt thường, hạt cổ, dược liệu hoang dã hoặc linh dịch. Linh tuyền chỉ nhận tối đa phần còn trống của bình. Hạt cổ chọn trong các loài cao nhất đang đủ cảnh giới; hạt nhiệm vụ bí ẩn vẫn là vật phẩm thuộc chuỗi sự kiện riêng.
 
 Nguồn xác nhận: `js/linh-duoc.js` (`species`, `slots`, `capacity`, `sync`, `stage`, `sow`, `nurture`, `harvest`, `potency`, `planIngredients`, `restore`) và `js/alchemy.js` (`plantT`, `plantOnce`).
+
+## Thay đổi đã duyệt V2.4.2
+
+- Tốc độ sinh trưởng Linh Điền là **1,25 đơn vị tăng trưởng cho mỗi tháng lịch** ở mọi cảnh giới; thời gian cơ bản chia 1,25. Niên đại và phẩm vẫn tính từ đơn vị tăng trưởng đã tích lũy. Thời gian chín và mốc kế tiếp trên giao diện đổi ngược ra tháng lịch. Tưới, luật hạt trả về và save schema giữ nguyên.
+- Từ Hợp Thể (`realm ≥ 6`), mỗi lượt thu nhanh độc lập có 25% cơ hội nhận thêm **một gốc chung Hạ phẩm**. Lượt ×5/×10 cộng kết quả thật của từng lượt, không nhân hạt hay lô đã trồng. Thời gian thu nhanh và giá Phi Thăng Đan 19 gốc giữ nguyên.

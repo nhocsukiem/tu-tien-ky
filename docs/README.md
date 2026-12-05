@@ -1,6 +1,6 @@
 # Tài liệu Tu Tiên Ký
 
-Các đặc tả V2.3.1 được đối chiếu với mã ở mốc phát hành `b4e6f20`; các mục bổ sung V2.4.1 ở cuối đặc tả mô tả ứng viên hiện tại trên `main`. Tài liệu phát hành ghi kết quả và giới hạn **tại thời điểm** từng phiên bản; khi luật cũ khác mã hiện tại, dùng mục gameplay tương ứng.
+Các đặc tả V2.3.1 được đối chiếu với mã ở mốc phát hành `b4e6f20`; các mục bổ sung V2.4.2 ở cuối đặc tả mô tả ứng viên hiện tại trên `main`. Tài liệu phát hành ghi kết quả và giới hạn **tại thời điểm** từng phiên bản; khi luật cũ khác mã hiện tại, dùng mục gameplay tương ứng.
 
 ## Gameplay
 
@@ -9,7 +9,9 @@ Các đặc tả V2.3.1 được đối chiếu với mã ở mốc phát hành 
 - [Bản lưu](gameplay/SAVE.md): tương thích dữ liệu và hành vi khi tải lại.
 - [Đạo Cơ V2.4.0](gameplay/DAO-CO.md): bốn thao tác chuẩn bị, phẩm đột phá và cơ duyên đã tích hợp.
 
-## Phiên bản chốt local và ứng viên chưa triển khai
+## Phiên bản hiện tại và mốc trước
+
+- [Release notes V2.4.2](releases/V2.4.2.md) · [Nghiệm thu](releases/V2.4.2-ACCEPTANCE.md) · [Nhật ký triển khai](releases/V2.4.2-WORKING.md) · [Quyết định cân bằng đã duyệt](releases/V2.4.2-BALANCE-DECISIONS.md).
 
 - [Release notes V2.4.1](releases/V2.4.1.md) — nội dung, tương thích, kết quả nghiệm thu và phạm vi tag local.
 - [Nghiệm thu V2.4.1](releases/V2.4.1-ACCEPTANCE.md) — ma trận review, QA, mô phỏng cân bằng và quyết định còn chờ.

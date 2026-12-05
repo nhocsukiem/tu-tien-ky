@@ -1,6 +1,6 @@
 // ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
 const KEY="tutien_save_v2";
-const APP_VERSION="v2.4.1";
+const APP_VERSION="v2.4.2";
 let S,auto=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -539,7 +539,8 @@ function render(){
     }
     const forecast=DaoCo.predict(S);
     $("daoCoForecast").textContent=forecast?.name||'';
-    $("daoCoScore").textContent='Điểm Đạo Cơ '+(forecast?.score||0)+'/100 · Đã đầu tư '+fmtT(S.daoCo.spent||0)+' (không tăng tu vi) · Bonus hiện có +'+fmtDecimal(DaoCo.bonus(S)*100)+'% tốc độ.';
+    $("daoCoScore").textContent='Điểm Đạo Cơ '+(forecast?.score||0)+'/100 · Đã đầu tư '+fmtT(S.daoCo.spent||0)+' (không tăng tu vi) · Bonus hiện có +'+fmtDecimal(DaoCo.bonus(S)*100)+'% tốc độ'+
+      (DaoCo.bonusParts(S).length?' ('+DaoCo.bonusParts(S).map(part=>part.name+' +'+fmtDecimal(part.rate*100)+'%').join(' · ')+')':'')+'.';
     $("daoCoCriteria").textContent=S.realm===0?
       'Địa Đạo: điểm ≥60, Kinh mạch ≥50, Bất ổn <40. Thiên Đạo: điểm ≥85, Tinh thuần ≥85, Nén ≥80, Kinh mạch ≥80, Bất ổn ≤12.':
       S.realm===1?'Kim Đan I–IX Phẩm: điểm càng cao, phẩm càng cao; Bất ổn ≥40 chỉ đạt I Phẩm.':
@@ -594,8 +595,8 @@ function render(){
     :S.herb<3?"Cần thêm "+(3-S.herb)+" linh thảo để luyện đan."
     :missingBreakthrough>0?"Thiếu "+missingBreakthrough+" linh thảo để luyện đan đột phá.":"";
   recipeHint.hidden=dead||!recipeHint.textContent;
-  $("plantTime").textContent=PLANT_YIELD+" gốc · "+fmtT(plantT());
-  $("plantBatchTime").textContent=fmtT(5*plantT())+" · "+5*PLANT_YIELD+" gốc";
+  $("plantTime").textContent=S.realm>=EXTRA_HERB_REALM?'1–2 gốc · 25% thêm 1 · '+fmtT(plantT()):PLANT_YIELD+" gốc · "+fmtT(plantT());
+  $("plantBatchTime").textContent=fmtT(5*plantT())+" · ít nhất "+5*PLANT_YIELD+" gốc"+(S.realm>=EXTRA_HERB_REALM?' · mỗi lượt 25% thêm 1':'');
   $("nurtureHerb").textContent="Linh thảo chung · Hạ phẩm";
   $("nurtureYield").textContent="Thu "+PLANT_YIELD+" gốc · nguyên liệu luyện đan";
   $("bHealS").disabled=dead||!S.hurt||S.stone<2;
@@ -629,7 +630,12 @@ function render(){
   const ripe=LinhDuoc.sync(S).plots.slice(0,LinhDuoc.slots(S)).filter((plot,i)=>plot&&LinhDuoc.stage(S,i).ready).length;
   $("openGarden").textContent='Vào Linh Điền'+(ripe?' · '+ripe+' cây chín':'')+' ›';
   $("daoCoHistory").hidden=!qualityHistory.length;
-  $("daoCoHistory").textContent=qualityHistory.join(' · ');
+  const daoBonuses=DaoCo.bonusParts(S);
+  const daoKeys=['trucCo','kimDan','nguyenAnh'];
+  $("daoCoHistory").textContent=qualityHistory.map((name,i)=>{
+    const part=daoBonuses.find(item=>item.key===daoKeys[i]);
+    return name+(part?' (+'+fmtDecimal(part.rate*100)+'%)':'');
+  }).join(' · ')+(daoBonuses.length?' · Tổng bonus hiện tại +'+fmtDecimal(DaoCo.bonus(S)*100)+'% tốc độ.':'');
   $("bBreak").hidden=ascended;
   $("trialGuide").hidden=!trialActive||!full;
   $("trialLife").textContent="Thọ nguyên "+$("lifeRemaining").textContent.toLocaleLowerCase("vi-VN");

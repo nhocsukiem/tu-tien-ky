@@ -6,6 +6,7 @@ const QC=['154,170,160','90,200,140','90,170,255','255,200,70','230,90,255'];
 // A common reagent, collected independently of the planted plots.
 const plantT=()=>Math.max(1,Math.pow(2,S.realm)/8);
 const PLANT_YIELD=1;
+const EXTRA_HERB_REALM=6,EXTRA_HERB_CHANCE=.25;
 function fmtT(m){
   if(m<=0)return '0 tháng';
   if(m<1)return fmtNum(Math.max(1,Math.round(m*4)))+' tuần';
@@ -59,21 +60,22 @@ function recordPillGrade(s,id,grade,count){
 // ---------- thu hái nguyên liệu chung ven núi ----------
 function plantOnce(){
   const t=plantT();
-  addHerb(PLANT_YIELD,0);
-  say('Thu nhanh '+PLANT_YIELD+' gốc linh thảo chung · Hạ phẩm · '+fmtT(t)+'.','g','herb');
+  const yieldCount=PLANT_YIELD+(S.realm>=EXTRA_HERB_REALM&&Math.random()<EXTRA_HERB_CHANCE?1:0);
+  addHerb(yieldCount,0);
+  say('Thu nhanh '+yieldCount+' gốc linh thảo chung · Hạ phẩm · '+fmtT(t)+'.','g','herb');
   advance(t);
   finishActivity('plant');
-  return PLANT_YIELD;
+  return yieldCount;
 }
 function plant(count=1){
   if(count<1||S.dead||S.rolling||fxBusy||gardenOpen||activeBatch||pendingEncounter())return;
   const m0=S.m;
-  let done=0;
+  let done=0,harvested=0;
   while(done<count&&!S.dead&&!pendingEncounter()){
-    plantOnce();
+    harvested+=plantOnce();
     done++;
   }
-  const summary='Thu '+fmtNum(done*PLANT_YIELD)+' gốc linh thảo chung · Hạ phẩm · '+fmtT(S.m-m0)+'.';
+  const summary='Thu '+fmtNum(harvested)+' gốc linh thảo chung · Hạ phẩm · '+fmtT(S.m-m0)+'.';
   if(S.dead)return;
   if(reducedEffects()){announceActivity(summary);return}
   fxShow('forage',['Tìm linh thảo ven núi…','Phát hiện linh thảo bên sườn đá…','Thu gom dược liệu.'],

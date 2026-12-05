@@ -2,7 +2,7 @@
 
 Tu Tiên Ký là game tu tiên một người chơi trên trình duyệt. Mỗi kiếp bắt đầu với một linh căn, một thể chất và thọ nguyên hữu hạn. Bế quan có thể giúp nhân vật tiến gần tới đột phá, nhưng một năm trong động phủ cũng là một năm tuổi đời. Khi thọ nguyên sắp cạn, tìm đan dược hay chuẩn bị cho kiếp sau đều là những lựa chọn đáng cân nhắc.
 
-**V2.4.1 · Gameplay & UX Refinement (đã chốt local, chưa triển khai)** · [Lịch sử cập nhật](CHANGELOG.md) · [Tài liệu](docs/README.md) · [Release notes](docs/releases/V2.4.1.md) · [Nghiệm thu V2.4.1](docs/releases/V2.4.1-ACCEPTANCE.md)
+**V2.4.2 · Gameplay Balance** · [Lịch sử cập nhật](CHANGELOG.md) · [Tài liệu](docs/README.md) · [Release notes](docs/releases/V2.4.2.md) · [Nghiệm thu V2.4.2](docs/releases/V2.4.2-ACCEPTANCE.md)
 
 Ở ba mốc Trúc Cơ, Kim Đan và Nguyên Anh, khung **Chuẩn bị Đạo Cơ** cho phép tinh luyện, nén tu vi, cường hóa kinh mạch và ổn định nền móng khi đủ 75% tu vi. Phẩm dự kiến chỉ được nhận nếu đột phá thành công; tỉ lệ thành công hiển thị riêng. Hai cơ duyên Ngoại du và Bế quan có thể hỗ trợ chuẩn bị. [Luật Đạo Cơ](docs/gameplay/DAO-CO.md).
 

@@ -5,16 +5,25 @@
 //   Trong kết quả dùng say('chữ','g|b|y') để ghi nhật ký (g xanh, b đỏ, y vàng).
 // PASS: biến cố nhỏ tự xảy ra, không cần chọn.
 // nextEv/nextP: thời gian chờ ngẫu nhiên giữa các sự kiện (tính theo tháng).
+// Only routine passive/exploration outcomes use this time-equivalent cap.
+const ORDINARY_QI_LOSS_YEARS=120;
+function ordinaryQiLoss(retained){
+  const before=S.qi,uncapped=before-Math.floor(before*retained);
+  const cap=Math.floor(stableGain()*ORDINARY_QI_LOSS_YEARS*12);
+  const loss=Math.min(before,Math.round(Math.min(uncapped,cap)*100)/100);
+  S.qi=Math.max(0,before-loss);
+  return fmtDecimal(loss);
+}
 const EVENTS=[
  ()=>{const q=grantLegacyQi(6);say("Ngươi hấp thụ linh khí từ dược thảo."+qiGainText(q),"g")},
  ()=>{const n=1+rnd(3);S.stone+=n;say("Nhặt được "+n+" khối linh thạch bên khe suối.","g")},
- ()=>{if(Math.random()<.5+S.realm*.05){S.stone+=2;say("Chém giết yêu thú, thu được 2 linh thạch.","g")}else{S.qi=Math.floor(S.qi*.8);hurtUp(1);say("Bị yêu thú đánh trọng thương, hao tổn 20% tu vi và bị thương nhẹ.","b")}},
+ ()=>{if(Math.random()<.5+S.realm*.05){S.stone+=2;say("Chém giết yêu thú, thu được 2 linh thạch.","g")}else{const lost=ordinaryQiLoss(.8);hurtUp(1);say("Bị yêu thú đánh trọng thương, mất "+lost+" tu vi và bị thương nhẹ.","b")}},
  ()=>{explorationLongevity(10,'Gặp cao nhân chỉ điểm')},
  ()=>{const q=grantLegacyQi(20);say("Ngươi khám phá một bí cảnh."+qiGainText(q),"y")},
  ()=>{if(S.stone>0){S.stone--;say("Bị tu sĩ cướp đường, mất 1 linh thạch.","b")}else{S.m+=12;say("Bị truy sát, phải ẩn náu suốt một năm.","b")}},
  ()=>say("Đi cả tháng trời, chỉ thấy núi non trùng điệp."),
  ()=>{const n=1+rnd(2);addHerb(n,1);say(LinhDuoc.reward(S,Math.random()<.5?'seed':'wild'),'g','herb');say("Phát hiện linh thảo mọc trên vách núi, hái được "+n+" gốc.","g")},
- ()=>{if(Math.random()<.75){S.stone+=3;say("Bắt gặp một tu sĩ lạc đơn, ra tay đoạt túi trữ vật: 3 linh thạch và 1 viên "+giveDan()+".","y")}else{S.qi=Math.floor(S.qi*.7);S.m+=12;say("Tưởng là con mồi, hóa ra là kẻ có chống lưng. Ngươi trốn chạy suốt một năm, mất 30% tu vi.","b")}}
+ ()=>{if(Math.random()<.75){S.stone+=3;say("Bắt gặp một tu sĩ lạc đơn, ra tay đoạt túi trữ vật: 3 linh thạch và 1 viên "+giveDan()+".","y")}else{const lost=ordinaryQiLoss(.7);S.m+=12;say("Tưởng là con mồi, hóa ra là kẻ có chống lưng. Ngươi trốn chạy suốt một năm, mất "+lost+" tu vi.","b")}}
 ];
 const EV=[
  {title:'Linh dược vách đá',t:'Ngươi phát hiện một gốc linh dược trăm năm mọc bên vách đá, nhưng có yêu thú canh giữ gần đó.',o:[
@@ -103,7 +112,7 @@ const nextEv=()=>Math.max(S.realm===0?24:6,Math.round(-Math.log(1-Math.random())
 const nextP=()=>Math.max(2,Math.round(-Math.log(1-Math.random())*30*STEP()));
 const PASS=[
  ()=>{const q=grantLegacyQi(3);say('Linh khí quanh núi bất chợt dồi dào.'+qiGainText(q),'g','cultivation')},
- ()=>{S.qi=Math.floor(S.qi*.97);say('Năm nay đại hạn, linh khí loãng đi, tu vi hao nhẹ.','b','adverse')},
+ ()=>{const lost=ordinaryQiLoss(.97);say('Năm nay đại hạn, linh khí loãng đi, mất '+lost+' tu vi.','b','adverse')},
  ()=>{S.stone++;say('Ngươi nhặt được 1 linh thạch bên đường.','g','treasure')},
  ()=>say('Nghe tin một tông môn nhỏ bị diệt môn, ngươi càng thêm cẩn trọng.','','encounter'),
  ()=>{if(!S.hurt){hurtUp(1);say('Trúng phải độc khí nơi đầm lầy, ngươi bị thương nhẹ.','b','injury')}else say('Trời đổ mưa suốt nửa tháng, thương thế của ngươi nhức nhối.','','injury')},
