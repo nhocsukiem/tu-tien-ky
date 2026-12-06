@@ -27,12 +27,16 @@ test('world exploration uses the shared overlay on desktop and mobile',async()=>
       assert.equal(await page.evaluate(()=>S.m),month+3);
       assert.equal(await page.evaluate(()=>S.ee.pending),'ee_world_coctu_spring_anomaly');
       assert.equal(await page.locator('#ev').isVisible(),true);
+      assert.equal(await page.locator('#ev').evaluate(el=>el.contains(document.activeElement)),true);
+      assert.match(await page.locator('#worldExploreFeedback').innerText(),/Gặp cơ duyên: Linh tuyền dị biến/);
       assert.equal(await page.locator('#worldExplore').isDisabled(),true);
       assert.equal(await page.evaluate(()=>WorldUI.back()),false);
       await page.getByRole('button',{name:/Rời khỏi tuyền nhãn/}).click();
       assert.equal(await page.evaluate(()=>S.ee.pending),null);
       assert.equal(await page.locator('#ev').isVisible(),false);
       assert.equal(await page.locator('#worldExplore').isEnabled(),true);
+      assert.equal(await page.locator('#worldExplore').evaluate(el=>document.activeElement===el),true);
+      assert.match(await page.locator('#worldExploreFeedback').innerText(),/Đã xử lý Linh tuyền dị biến/);
       await page.getByRole('button',{name:'Chọn vị trí Sơn Môn',exact:true}).click();
       assert.equal(await page.evaluate(()=>S.world.currentLocationId),'location:sonmon');
       await page.evaluate(()=>{S.ee.queue=['ee_world_sonmon_fellow_cultivator']});

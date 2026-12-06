@@ -202,14 +202,19 @@ function exploreWorld(){
   if(!place||!WorldEngine.canAccess(S,place.id))return false;
   stopAuto();
   advance(3);
+  let found=null;
   if(!S.dead){
     const context={locationId:place.id};
     const eligible=EventEngine.isEnabled()&&EventEngine.hasEligibleEvent(S,'explore',context);
-    if(eligible&&Math.random()<0.5)EventEngine.trigger(S,'explore',context);
+    if(eligible&&Math.random()<0.5)found=EventEngine.trigger(S,'explore',context);
     if(!EventEngine.hasPending(S))say('Ngươi khám phá quanh '+place.name+' trong ba tháng, chưa gặp cơ duyên mới.','','ordinary');
   }
   render();
   WorldUI.render();
+  WorldUI.feedback(S.dead?'Kiếp tu hành đã kết thúc sau lượt khám phá.':found?
+    'Gặp cơ duyên: '+found.title+'. Hãy chọn cách ứng phó trước khi tiếp tục.':
+    'Đã khám phá '+place.name+' trong 3 tháng; chưa gặp cơ duyên mới.',found?'event':'quiet');
+  if(found)$("ev").focus();
   save();
   return true;
 }
@@ -447,7 +452,11 @@ function render(){
           if(result.ok&&result.summary)announceActivity(result.summary);
           if(result.ok&&!S.dead&&age()>=S.life)die();
           render();
-          if(ScreenManager.current()==='world')WorldUI.render();
+          if(ScreenManager.current()==='world'){
+            WorldUI.render();
+            if(result.ok)WorldUI.feedback('Đã xử lý '+eeEv.title+'. Lựa chọn đã được ghi vào hành trình.');
+            $("worldExplore").focus();
+          }
           save();startAuto();
         };
         box.appendChild(button);

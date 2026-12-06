@@ -4,13 +4,20 @@
   ScreenManager.registerWorldView(view);
   const byId=id=>document.getElementById(id);
   const worldRoot='world:phamtien';
+  function feedback(message,tone='quiet'){
+    const line=byId('worldExploreFeedback');
+    line.textContent=message||'';
+    line.dataset.tone=tone;
+    line.hidden=!message;
+  }
   function choose(place){
     if(S.ev!=null||EventEngine.hasPending(S))return;
     if(!WorldEngine.enter(S,place.id))return;
     const saved=save();
     render();
     byId('worldCurrentName').focus();
-    if(!saved)byId('worldCurrentHint').textContent='Chưa lưu được vị trí. Hãy thử lại khi bộ nhớ trình duyệt khả dụng.';
+    if(saved)feedback('Đã chọn '+place.name+'. Khám phá tiêu hao 3 tháng mỗi lượt.');
+    else feedback('Chưa lưu được vị trí. Hãy thử lại khi bộ nhớ trình duyệt khả dụng.','warning');
   }
   function render(){
     if(!S||S.rolling)return;
@@ -36,8 +43,15 @@
     const pending=S.ev!=null||EventEngine.hasPending(S);
     const explore=byId('worldExplore');
     explore.disabled=!location||pending||S.dead||S.rolling;
+    const eligible=location&&!pending&&!S.dead&&EventEngine.isEnabled()&&
+      EventEngine.hasEligibleEvent(S,'explore',{locationId:location.id});
+    const status=byId('worldExploreStatus');
+    status.textContent=pending?'Đang chờ cơ duyên':!location?'Chưa chọn vị trí':S.dead?'Kiếp đã kết thúc':
+      eligible?'Sẵn sàng khám phá':'Cơ duyên tạm lắng';
+    status.dataset.state=pending?'pending':eligible?'ready':'inactive';
+    byId('worldExploreCondition').textContent=location?'Yêu cầu: '+REALMS[location.requirements.realmMin||0]+' · 0 linh thạch cơ bản':'Chọn địa điểm trên bản đồ hoặc danh mục';
     byId('worldExploreHint').textContent=pending?'Hãy xử lý cơ duyên đang chờ trước khi khám phá hoặc đổi vị trí.':
-      location?'Khám phá 3 tháng · 50% cơ hội gặp sự kiện khi có cơ duyên phù hợp.':'Chọn một địa điểm để bắt đầu khám phá.';
+      location?(eligible?'Mỗi lượt 3 tháng; 50% cơ hội gặp event đủ điều kiện.':'Mỗi lượt vẫn trôi 3 tháng; hiện chưa có event đủ điều kiện.'):'Chọn một địa điểm để bắt đầu khám phá.';
     byId('worldThemeChoice').value=byId('themeChoice').value||'dark';
     const list=byId('worldLocations');
     list.replaceChildren();
@@ -69,7 +83,11 @@
         S.world?.visitedLocationIds?.includes(place.id)?'Đã ghé qua':'Chưa ghé qua';
       const title=document.createElement('h3');title.textContent=place.name;
       const note=document.createElement('p');note.textContent=place.summary||'Một địa điểm trên đạo lộ.';
-      copy.append(label,title,note);
+      const activity=document.createElement('p');
+      activity.className='world-location-activity';
+      activity.textContent=S.realm<(place.requirements.realmMin||0)?
+        'Cần cảnh giới '+REALMS[place.requirements.realmMin]:(place.explorationHint||'Khám phá địa điểm');
+      copy.append(label,title,note,activity);
       const button=document.createElement('button');
       button.textContent=location?.id===place.id?'Đang ở đây':'Chọn vị trí';
       button.disabled=pending||location?.id===place.id||!WorldEngine.canAccess(S,place.id);
@@ -96,6 +114,7 @@
   function open(){
     if(!ScreenManager.navigate('world',{focus:true}))return false;
     render();
+    feedback('');
     return true;
   }
   function back(){
@@ -110,5 +129,5 @@
     choice.value=byId('worldThemeChoice').value;
     choice.onchange();
   };
-  global.WorldUI={render,open,back};
+  global.WorldUI={render,open,back,feedback};
 })(typeof window!=='undefined'?window:globalThis);

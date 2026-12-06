@@ -17,12 +17,32 @@ function atCoc(game){
 test('world action costs exactly three months; miss makes no event and no basic stone charge',()=>{
   const game=session();
   atCoc(game);
+  assert.equal(game.el('worldExploreStatus').textContent,'Sẵn sàng khám phá');
+  assert.match(game.el('worldExploreCondition').textContent,/Luyện Khí.*0 linh thạch/);
+  assert.match(game.el('worldLocations').children[0].children[1].children[3].textContent,/Linh tuyền/);
   game.reseed(1); // First draw is above 0.5.
   game.click('worldExplore');
   assert.equal(game.run('S.m'),195);
   assert.equal(game.run('S.stone'),7);
   assert.equal(game.run('S.ee.pending'),null);
   assert.equal(game.el('worldExplore').disabled,false);
+  assert.match(game.el('worldExploreFeedback').textContent,/Đã khám phá Cốc Tụ Linh trong 3 tháng/);
+});
+
+test('location status explains availability without inventing an event',()=>{
+  const game=session();
+  game.click('openWorld');
+  assert.equal(game.el('worldExploreStatus').textContent,'Chưa chọn vị trí');
+  game.el('worldLocations').children[1].children[2].click();
+  assert.equal(game.el('worldCurrentName').textContent,'Sơn Môn');
+  assert.match(game.el('worldLocations').children[1].children[1].children[3].textContent,/Đạo hữu/);
+  game.run('EventEngine.clear();WorldUI.render()');
+  assert.equal(game.el('worldExploreStatus').textContent,'Cơ duyên tạm lắng');
+  assert.equal(game.el('worldExplore').disabled,false);
+  game.reseed(7);
+  game.click('worldExplore');
+  assert.equal(game.run('S.m'),195);
+  assert.equal(game.run('S.ee.pending'),null);
 });
 
 test('one successful encounter saves world context, locks actions, and resolves once after reload',()=>{
@@ -36,6 +56,8 @@ test('one successful encounter saves world context, locks actions, and resolves 
   assert.equal(game.run('S.ee.pendingContext.locationId'),'location:coctu');
   assert.equal(game.visible('ev'),true);
   assert.equal(game.el('worldExplore').disabled,true);
+  assert.equal(game.el('worldExploreStatus').textContent,'Đang chờ cơ duyên');
+  assert.match(game.el('worldExploreFeedback').textContent,/Gặp cơ duyên: Linh tuyền dị biến/);
   game.el('worldLocations').children[1].children[2].click();
   assert.equal(game.run('S.world.currentLocationId'),'location:coctu');
   const saved=JSON.parse(game.storage.get(key));
