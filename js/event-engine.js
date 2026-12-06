@@ -20,6 +20,7 @@
 
   let enabled=DEFAULT_ENABLED;
   const registry=new Map();
+  const worldAffinity=new Map();
   // One fixed magnitude per ID. Reapplication refreshes its expiry without stacking.
   const statusDefs=new Map([
     ['clear_flow',{name:'Công pháp thông suốt',description:'Tu vi nhận được khi bế quan tăng 10%.',kind:'buff',activity:'quan',percent:10,duration:6,policy:'refresh'}],
@@ -375,7 +376,12 @@
 
   function get(id){return typeof id==='string'?registry.get(id)||null:null}
   function list(){return Array.from(registry.values())}
-  function clear(){registry.clear()}
+  function clear(){registry.clear();worldAffinity.clear()}
+  function setWorldAffinity(id,locationId){
+    if(!registry.has(id)||!validWorldContext({locationId}))throw new Error('EventEngine.setWorldAffinity: unknown event or location');
+    if(!worldAffinity.has(id))worldAffinity.set(id,new Set());
+    worldAffinity.get(id).add(locationId);
+  }
 
   function getNeed(s){
     if(typeof need==='function')return need(s);
@@ -767,7 +773,7 @@
     return ev.choices.some(ch=>choiceAvailable(ch,s,ee));
   }
 
-  function pickWeighted(candidates,recent,activity){
+  function pickWeighted(candidates,recent,activity,context){
     if(!candidates.length)return null;
     const priority=Math.max(...candidates.map(ev=>ev.priority));
     const top=candidates.filter(ev=>ev.priority===priority);
@@ -778,7 +784,8 @@
     const weights=pool.map(ev=>{
       const repeats=groups.filter(group=>group===ev.group).length;
       const sourceWeight=ev.activity===activity?selection.activityWeight:selection.generalWeight;
-      return ev.weight*sourceWeight*Math.pow(selection.groupDecay,repeats);
+      const locationWeight=context&&(ev.world?.locationId===context.locationId||worldAffinity.get(ev.id)?.has(context.locationId))?2:1;
+      return ev.weight*sourceWeight*Math.pow(selection.groupDecay,repeats)*locationWeight;
     });
     let draw=Math.random()*weights.reduce((a,b)=>a+b,0);
     for(let i=0;i<pool.length;i++){
@@ -786,6 +793,26 @@
       if(draw<=0)return pool[i];
     }
     return pool[pool.length-1];
+  }
+
+  function worldCandidate(ev,context){
+    return !context||ev.activity==='explore'||worldAffinity.get(ev.id)?.has(context.locationId);
+  }
+
+  // Read-only eligibility check before the world encounter roll; selecting here would draw RNG twice.
+  function hasEligibleEvent(s,activity='general',context){
+    if(!s||s.dead||!activities.has(activity)||context!=null&&!validWorldContext(context))return false;
+    const ee=ensureState(s);
+    if(ee.pending)return true;
+    for(const id of ee.queue){
+      const ev=registry.get(id);
+      if(ev&&worldCandidate(ev,context)&&isEventEligible(ev,s,activity,context))return true;
+    }
+    for(const ev of registry.values()){
+      if(ev.chain&&!ev.chain.isStart&&ev.chain.step>1)continue;
+      if(worldCandidate(ev,context)&&isEventEligible(ev,s,activity,context))return true;
+    }
+    return false;
   }
 
   // A preview is read-only with respect to scheduling and draw clocks.
@@ -796,14 +823,14 @@
     if(context!=null&&!validWorldContext(context))return null;
     for(const id of ee.queue){
       const ev=registry.get(id);
-      if(isEventEligible(ev,s,activity,context))return ev;
+      if(ev&&worldCandidate(ev)&&isEventEligible(ev,s,activity,context))return ev;
     }
     const candidates=[];
     for(const ev of registry.values()){
       if(ev.chain&&!ev.chain.isStart&&ev.chain.step>1)continue;
-      if(isEventEligible(ev,s,activity,context))candidates.push(ev);
+      if(worldCandidate(ev)&&isEventEligible(ev,s,activity,context))candidates.push(ev);
     }
-    return pickWeighted(candidates,ee.recent,activity);
+    return pickWeighted(candidates,ee.recent,activity,context);
   }
 
   function trigger(s,activity='general',context){
@@ -819,7 +846,7 @@
     ee.queue=ee.queue.filter(id=>id!==ev.id);
     ee.pending=ev.id;
     ee.pendingActivity=activity;
-    ee.pendingContext=ev.world?{worldId:ev.world.worldId,locationId:ev.world.locationId}:null;
+    ee.pendingContext=context?{worldId:worldIdFor(context.locationId),locationId:context.locationId}:null;
     if(typeof stopAuto==='function')stopAuto();
     return ev;
   }
@@ -1105,6 +1132,7 @@
     isEnabled,
     setEnabled,
     register,
+    setWorldAffinity,
     get,
     list,
     clear,
@@ -1119,6 +1147,7 @@
     normalizeRealm,
     isEventEligible,
     selectNextEvent,
+    hasEligibleEvent,
     trigger,
     itemRows,itemDefinition,
     getChoicesFor,

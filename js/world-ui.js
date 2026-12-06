@@ -5,6 +5,7 @@
   const byId=id=>document.getElementById(id);
   const worldRoot='world:phamtien';
   function choose(place){
+    if(S.ev!=null||EventEngine.hasPending(S))return;
     if(!WorldEngine.enter(S,place.id))return;
     const saved=save();
     render();
@@ -32,6 +33,11 @@
       :'Chọn một địa điểm bên dưới để ghi dấu lộ trình.';
     byId('worldStone').textContent='Linh thạch '+fmtNum(S.stone||0);
     byId('worldTime').textContent='Thời gian '+fmtT(S.m-192);
+    const pending=S.ev!=null||EventEngine.hasPending(S);
+    const explore=byId('worldExplore');
+    explore.disabled=!location||pending||S.dead||S.rolling;
+    byId('worldExploreHint').textContent=pending?'Hãy xử lý cơ duyên đang chờ trước khi khám phá hoặc đổi vị trí.':
+      location?'Khám phá 3 tháng · 50% cơ hội gặp sự kiện khi có cơ duyên phù hợp.':'Chọn một địa điểm để bắt đầu khám phá.';
     byId('worldThemeChoice').value=byId('themeChoice').value||'dark';
     const list=byId('worldLocations');
     list.replaceChildren();
@@ -66,7 +72,7 @@
       copy.append(label,title,note);
       const button=document.createElement('button');
       button.textContent=location?.id===place.id?'Đang ở đây':'Chọn vị trí';
-      button.disabled=location?.id===place.id||!WorldEngine.canAccess(S,place.id);
+      button.disabled=pending||location?.id===place.id||!WorldEngine.canAccess(S,place.id);
       button.setAttribute('aria-label','Chọn vị trí '+place.name);
       button.onclick=()=>choose(place);
       card.append(thumbnail,copy,button);
@@ -81,7 +87,7 @@
         marker.style.top=point.y+'%';
         marker.textContent=place.name;
         marker.setAttribute('aria-label','Chọn vị trí '+place.name+' trên bản đồ');
-        marker.disabled=location?.id===place.id||!WorldEngine.canAccess(S,place.id);
+        marker.disabled=pending||location?.id===place.id||!WorldEngine.canAccess(S,place.id);
         marker.onclick=()=>choose(place);
         markers.append(marker);
       }
@@ -98,6 +104,7 @@
   byId('openWorld').onclick=open;
   byId('worldBack').onclick=back;
   byId('worldReturn').onclick=back;
+  byId('worldExplore').onclick=()=>exploreWorld();
   byId('worldThemeChoice').onchange=()=>{
     const choice=byId('themeChoice');
     choice.value=byId('worldThemeChoice').value;

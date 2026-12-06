@@ -196,6 +196,23 @@ function explore(){
   finishActivity('explore',opportunity);
   return outcomes;
 }
+function exploreWorld(){
+  if(ScreenManager.current()!=='world'||S.dead||S.rolling||pendingEncounter()||fxBusy||activeBatch)return false;
+  const place=WorldEngine.current(S);
+  if(!place||!WorldEngine.canAccess(S,place.id))return false;
+  stopAuto();
+  advance(3);
+  if(!S.dead){
+    const context={locationId:place.id};
+    const eligible=EventEngine.isEnabled()&&EventEngine.hasEligibleEvent(S,'explore',context);
+    if(eligible&&Math.random()<0.5)EventEngine.trigger(S,'explore',context);
+    if(!EventEngine.hasPending(S))say('Ngươi khám phá quanh '+place.name+' trong ba tháng, chưa gặp cơ duyên mới.','','ordinary');
+  }
+  render();
+  WorldUI.render();
+  save();
+  return true;
+}
 function useStone(){
   const c=ptCost();
   if(S.dead||S.realm>=TOP||S.stone<c||S.boost>=3)return;
@@ -429,7 +446,9 @@ function render(){
           if(result.ok)recordBatchEncounter(choice.label,prior);
           if(result.ok&&result.summary)announceActivity(result.summary);
           if(result.ok&&!S.dead&&age()>=S.life)die();
-          render();save();startAuto();
+          render();
+          if(ScreenManager.current()==='world')WorldUI.render();
+          save();startAuto();
         };
         box.appendChild(button);
       }

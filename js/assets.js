@@ -59,6 +59,8 @@ const IMG={
   dpFail:'img/dot-pha-that-bai.jpg',      // đột phá thất bại
   daoSpring:'img/dao-co/spring.webp',
   daoCave:'img/dao-co/cave.webp',
+  worldCoc:'img/world/coc-tu-linh.webp',
+  worldSon:'img/world/son-mon.webp',
   daoTruc:'img/dao-co/truc-co.webp',
   daoKim:'img/dao-co/kim-dan.webp',
   daoAnh:'img/dao-co/nguyen-anh.webp',
