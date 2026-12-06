@@ -1,6 +1,6 @@
 // ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
-const KEY="tutien_save_v2";
-const APP_VERSION="v2.4.2";
+const KEY=SaveManager.key;
+const APP_VERSION="v2.5.0";
 let S,auto=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -23,8 +23,7 @@ let unreadableSlot=false;
 function load(){
   unreadableSlot=false;
   try{
-    const v=localStorage.getItem(KEY);if(!v)return null;
-    const o=JSON.parse(v);if(!sane(o)){unreadableSlot=true;return null}
+    const o=SaveManager.read(sane);if(!o)return null;
     const s={...newLife(o.legacy||0,o.gen||1),...o};
     if(Object.hasOwn(o,'passiveCooldowns')){
       s.passiveCooldowns=o.passiveCooldowns&&typeof o.passiveCooldowns==='object'&&!Array.isArray(o.passiveCooldowns)
@@ -69,6 +68,7 @@ function load(){
     if(s.realm<TOP)s.qi=Math.min(s.qi,24*Math.pow(3,s.realm)*NEEDT[s.realm]);
     if(s.ev!=null&&!(Number.isInteger(s.ev)&&s.ev>=0&&s.ev<EV.length))s.ev=null;
     if(typeof EventEngine!=='undefined')EventEngine.restoreState(s);
+    SaveManager.restoreWorld(s);
     return s;
   }catch(e){unreadableSlot=true;return null}
 }
@@ -76,7 +76,7 @@ function load(){
 let previewingNewLife=false;
 function save(){
   if(previewingNewLife||unreadableSlot)return false;
-  try{DanDao.settle(S);localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}
+  try{return SaveManager.write(S,()=>DanDao.settle(S))}catch(e){return false}
 }
 function say(t,c,source){
   S.log.unshift({t:t,c:c||"",kind:journalKind(source,c,t)});
@@ -133,6 +133,7 @@ function reborn(){
   const L=S.legacy,G=S.gen+1;
   const previous=S;
   S=newLife(L,G);S.name=previous.name;S.gender=previous.gender;
+  SaveManager.restoreWorld(S);
   $("nameIn").value=S.name;
   S.previousMonths=(previous.previousMonths||0)+previous.m-192;
   S.totalFailures=previous.totalFailures||0;
@@ -306,14 +307,14 @@ function startLife(){
   if(!S.rolling||!S.rolled)return;
   const name=$("nameIn").value.trim().slice(0,20);
   if(!name)return;
-  S.name=name;stopRoll();S.rolling=false;setTimeout(startAuto,0);
+  S.name=name;stopRoll();S.rolling=false;ScreenManager.navigate('cultivation',{force:true});setTimeout(startAuto,0);
   say("Năm 16 tuổi, "+S.name+" mang "+S.root+", thể chất "+S.tname+" (×"+fmtDecimal(S.mult)+"), bước lên đường tu hành. Trong tay có chiếc bình xanh kỳ lạ, có thể thúc linh thảo mau lớn.","y",'cultivation');
   render();save();
 }
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}
 function pendingEncounter(){return S.ev!=null||EventEngine.isEnabled()&&EventEngine.hasPending(S)}
 function canAuto(){
-  return (typeof activeBatch==="undefined"||!activeBatch)&&!S.paused&&!S.dead&&!S.rolling&&S.realm<TOP&&S.qi<need()&&!pendingEncounter()&&
+  return ScreenManager.current()==='cultivation'&&(typeof activeBatch==="undefined"||!activeBatch)&&!S.paused&&!S.dead&&!S.rolling&&S.realm<TOP&&S.qi<need()&&!pendingEncounter()&&
     !gardenOpen&&!journalOpen&&$("ddPanel").hidden&&$("cf").hidden&&!fxBusy&&!bagOpen&&!tribuOn;
 }
 function startAuto(){
@@ -352,7 +353,7 @@ function render(){
   LinhDuoc.sync(S);
   const dead=S.dead,max=S.realm<TOP?need():1;
   let eeEv=(typeof EventEngine!=='undefined'&&EventEngine.isEnabled()&&EventEngine.hasPending(S))?EventEngine.get(S.ee.pending):null;
-  if(eeEv&&!EventEngine.isEventEligible(eeEv,S,S.ee.pendingActivity||undefined)){
+  if(eeEv&&!EventEngine.isEventEligible(eeEv,S,S.ee.pendingActivity||undefined,S.ee.pendingContext)){
     EventEngine.clearPending(S);
     eeEv=null;
   }
@@ -434,7 +435,7 @@ function render(){
       }
     }
   }
-  $("roll").hidden=!S.rolling;
+  ScreenManager.render(S);
   if(S.rolling){
     $("genderMale").checked=S.gender==="male";
     $("genderFemale").checked=S.gender==="female";
@@ -1115,6 +1116,7 @@ function showMenu(){
   previewingNewLife=!!playable;
   S=saved&&(saved.rolling||saved.dead)?saved:newLife(0,1);
   $("nameIn").value=S.name||"";
+  ScreenManager.navigate('start',{force:true});
   render();
   if(S.dead&&!S.ascensionReviewed){S.deathShown=false;deathCard()}
 }
@@ -1122,10 +1124,7 @@ for(const button of document.querySelectorAll('[data-saved-gender]'))button.oncl
   const saved=load();
   if(!isResumableSave(saved)||saved.gender){showMenu();return}
   try{
-    const raw=JSON.parse(localStorage.getItem(KEY));
-    if(!sane(raw))throw new Error('invalid save');
-    raw.gender=button.dataset.savedGender;
-    localStorage.setItem(KEY,JSON.stringify(raw));
+    SaveManager.patchStored(sane,raw=>{raw.gender=button.dataset.savedGender});
     showMenu();
   }catch(e){$("savedPortraitStatus").textContent="Chưa lưu được chân dung. Hãy thử lại."}
 };
@@ -1143,6 +1142,7 @@ $("continueGame").onclick=()=>{
   previewingNewLife=false;
   S=saved;
   $("nameIn").value=S.name;
+  ScreenManager.navigate('cultivation',{force:true});
   render();startAuto();
 };
 $("backToMenu").onclick=()=>{
@@ -1201,7 +1201,13 @@ for(const [id,kind] of [["journalAll","all"],["journalProgress","g"],["journalNo
     renderJournal();
   };
 }
-$("verBadge").textContent=APP_VERSION;
+$("verBadge").textContent=APP_VERSION.replace(/\.0$/,"");
+ScreenManager.configure({
+  canNavigate:(_from,to)=>to!=='start'&&!!S&&!S.rolling&&!pendingEncounter()&&!fxBusy&&!gardenOpen&&!journalOpen&&!bagOpen&&!tribuOn&&
+    (typeof activeBatch==='undefined'||!activeBatch),
+  leave:()=>stopAuto(),
+  enter:to=>{if(to==='cultivation')setTimeout(startAuto,0)}
+});
 addEventListener("pagehide",save);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
 showMenu();

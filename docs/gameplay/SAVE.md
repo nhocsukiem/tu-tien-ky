@@ -28,3 +28,19 @@ Hạn chế hiện tại: chưa có chức năng xuất/nhập bản lưu. Đây
 Khóa LocalStorage vẫn là `tutien_save_v2`. `milestones` là lịch sử dấu mốc riêng của kiếp hiện tại; khi tải save cũ thiếu trường này, hệ thống tạo mảng rỗng và không suy diễn từ nhật ký tối đa 120 dòng. Các bản ghi không hợp lệ hoặc khác số kiếp bị lọc. `completedLives` vẫn là lịch sử kiếp đã kết thúc.
 
 Lô Linh Dược nhận cờ `locked` mặc định `false`; bộ chọn nguyên liệu `ingredientPreference` có thể là `auto`, `generic` hoặc `lot:<khóa lô>`. Lô không tồn tại/đã khóa không được chọn khi dựng giao diện. `passiveCooldowns` lưu tháng cuối của từng sự kiện thụ động; dữ liệu sai kiểu, chỉ số ngoài bảng hoặc tháng vượt thời gian hiện tại bị lọc khi tải. `daoCo.spent` thiếu trong save cũ nhận 0. QA-07 và các test migration V2.4.1 xác nhận lưu/tải không tạo lịch sử giả hoặc mất tài nguyên.
+
+## Bổ sung V2.5.0 — World Foundation
+
+Khóa LocalStorage vẫn là `tutien_save_v2`; các trường V2.4.2 giữ nguyên. `SaveManager` trong `js/save-manager.js` dùng chung đường đọc/ghi của game và thêm nhánh **theo từng kiếp**:
+
+```json
+{"world":{"v":1,"lifeGen":1,"currentLocationId":null,"discoveredLocationIds":[],"visitedLocationIds":[],"progress":{}}}
+```
+
+Save V2.4.2 thiếu `world` được thêm default khi tải, không suy diễn địa điểm từ nhật ký hoặc sự kiện cũ và không cấp thưởng. `reborn()` tạo `world` mới theo số kiếp, giữ lineage hiện có. ID địa điểm theo dạng `location:slug`, được đối chiếu Content Registry; ID trùng, sai kiểu hoặc không còn trong registry bị lọc. `visitedLocationIds` phải nằm trong `discoveredLocationIds`; vị trí hiện tại không hợp lệ trở về `null`. `progress` được giới hạn độ sâu 4, tối đa 128 mục ở mỗi object/array và 16.384 ký tự JSON; phần không hợp lệ trở về object rỗng. Các trường lạ hợp lệ ngoài phần chuẩn hóa của save hiện hành vẫn được giữ khi round trip.
+
+`world.v` khác 1 hoặc nhánh world sai kiểu bị xem là slot chưa đọc được; pagehide/autosave và preview tạo nhân vật không ghi đè slot đó. Người chơi phải xác nhận thay thế khi bắt đầu kiếp mới. Ghi chân dung của slot lưu đi qua cùng kiểm tra đọc trước khi ghi. Lỗi ghi LocalStorage được trả về qua `save()` để UI báo không lưu được.
+
+Event Engine vẫn dùng một `S.ee`; sự kiện có world context lưu `ee.pendingContext` để pending → reload → chọn tiếp đúng một lần. Context địa điểm đã mất khỏi registry khiến pending không hợp lệ bị dọn, không phát lại phần thưởng. Màn hình đang mở là UI state tạm và **không lưu**; tải trang mở Khởi đầu, Continue vào Tu hành. Chọn địa điểm trên Thiên Địa chỉ cập nhật `S.world`, không tăng tháng, trừ tài nguyên hoặc tự kích hoạt sự kiện.
+
+Kiểm chứng: `dev/save-manager.test.js`, `dev/world-foundation.test.js`, `dev/world-events.test.js`, `dev/save.test.js` và browser trong [nghiệm thu V2.5.0](../releases/V2.5.0-ACCEPTANCE.md). V2.5.0 chưa thêm xuất/nhập save.

@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="css/bag.css">
 <link rel="stylesheet" href="css/field-guide.css">
 <link rel="stylesheet" href="css/garden.css">
-<meta name="application-name" content="Tu Tiên Ký V2.4.2 · Gameplay Balance">
+<link rel="stylesheet" href="css/world.css">
+<meta name="application-name" content="Tu Tiên Ký V2.5.0 · World Foundation">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Tu Tiên Ký.">
 <meta property="og:image" content="https://nhocsukiem.github.io/tu-tien-ky/img/bi-canh.jpg">
 <link rel="icon" href="img/bicanh-icon.png" type="image/png" sizes="32x32"><link rel="manifest" href="manifest.webmanifest">
@@ -226,6 +227,7 @@
       </div>
     </details>
     <button id="backToMenu" title="Lưu và về menu chính">Menu</button>
+    <button id="openWorld" type="button" title="Mở Thiên Địa">Thiên Địa</button>
     <output class="save-status" id="saveStatus" aria-live="polite"></output>
   </div>
 </header>
@@ -419,8 +421,61 @@
   <a href="#cultivationPanel">Tu hành</a><a href="#explorePanel">Ngoại du</a><a href="#nurturePanel">Dưỡng linh</a><a id="mobileTrial" href="#trialPanel">Đột phá</a>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
-<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="Gameplay Balance" aria-label="Phiên bản v2.4.2">v2.4.2</span></footer>
+<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="World Foundation" aria-label="Phiên bản v2.5">v2.5</span></footer>
 </main>
+<section id="worldScreen" class="world-screen" tabindex="-1" aria-labelledby="worldTitle" hidden>
+  <header class="world-topbar">
+    <div class="world-brand"><span class="world-seal" aria-hidden="true">天地</span><span>Tu Tiên Ký <small>Thế giới tu hành</small></span></div>
+    <div class="world-top-actions">
+      <label class="world-theme-label" for="worldThemeChoice">Giao diện
+        <select id="worldThemeChoice"><option value="dark">Huyền Mặc</option><option value="light">Thanh Mặc</option><option value="auto">Theo thiết bị</option></select>
+      </label>
+      <button id="worldBack" type="button">Về Tu hành</button>
+    </div>
+  </header>
+  <div class="world-shell">
+    <section class="world-hero" aria-labelledby="worldTitle">
+      <div class="world-hero-art" aria-hidden="true"></div>
+      <div class="world-hero-copy">
+        <span class="world-kicker">Thiên địa · Vạn nẻo đạo đồ</span>
+        <h1 id="worldTitle">Một thế giới đang mở</h1>
+        <p>Nhìn lại nơi ngươi đang đứng, chọn một địa điểm và tiếp tục con đường tu hành.</p>
+      </div>
+      <div class="world-traveler" aria-label="Nhân vật hiện tại">
+        <span class="world-traveler-label">Hành giả</span>
+        <strong id="worldCharacter"></strong>
+        <span id="worldRealm"></span>
+        <span id="worldAge"></span>
+      </div>
+    </section>
+    <nav class="world-breadcrumb" aria-label="Đường đi trong thế giới" id="worldBreadcrumb"></nav>
+    <div class="world-grid">
+      <section class="world-map-panel" aria-labelledby="worldMapTitle">
+        <div class="world-section-heading"><span>01 / Thế giới</span><h2 id="worldMapTitle">Bản đồ Nhân Giới</h2></div>
+        <div class="world-map-art">
+          <img src="img/world/dong-chau-thanh-son.webp" width="1448" height="1086" alt="Đông Châu – Thanh Sơn: núi ngọc, thác nước, linh cốc và sơn môn giữa mây" fetchpriority="high">
+          <div id="worldMapMarkers" class="world-map-markers" aria-label="Địa điểm trên bản đồ"></div>
+          <span class="world-map-caption">Đông Châu <i></i> Thanh Sơn</span>
+        </div>
+        <div class="world-map-foot"><span>Nhân Giới / Đông Châu / Thanh Sơn</span><span id="worldMapCount"></span></div>
+      </section>
+      <div class="world-side">
+        <section class="world-current" aria-labelledby="worldCurrentTitle">
+          <div class="world-section-heading"><span>02 / Vị trí</span><h2 id="worldCurrentTitle">Nơi hiện tại</h2></div>
+          <strong id="worldCurrentName" tabindex="-1"></strong>
+          <p id="worldCurrentHint"></p>
+          <div class="world-resources"><span id="worldStone"></span><span id="worldTime"></span></div>
+        </section>
+        <section class="world-catalog" aria-labelledby="worldCatalogTitle">
+          <div class="world-section-heading"><span>03 / Lộ trình</span><h2 id="worldCatalogTitle">Địa điểm</h2></div>
+          <p class="world-catalog-intro">Chọn nơi muốn ghi dấu. Các hoạt động tu hành vẫn ở màn Tu hành.</p>
+          <div id="worldLocations" class="world-locations"></div>
+        </section>
+      </div>
+    </div>
+    <footer class="world-footer"><span>Đạo lộ mở dần theo từng kiếp.</span><button id="worldReturn" type="button">Tiếp tục Tu hành</button></footer>
+  </div>
+</section>
 <script src="js/linh-duoc.js"></script>
 <script src="js/dao-co.js"></script>
 <script src="js/character.js"></script>
@@ -437,8 +492,14 @@
 <script src="js/activity-cards.js"></script>
 <script src="js/event-engine.js"></script>
 <script src="js/events-v2.js"></script>
+<script src="js/content-registry.js"></script>
+<script src="js/world-data.js"></script>
+<script src="js/world-engine.js"></script>
+<script src="js/screen-manager.js"></script>
+<script src="js/save-manager.js"></script>
 <script src="js/game.js"></script>
 <script src="js/garden-ui.js"></script>
 <script src="js/dialogs.js"></script>
+<script src="js/world-ui.js"></script>
 </body>
 </html>

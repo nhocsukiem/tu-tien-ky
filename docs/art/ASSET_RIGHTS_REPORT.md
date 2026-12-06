@@ -155,3 +155,16 @@ Trong cuộc trò chuyện Codex ngày 05/12/2026, chủ dự án xác nhận: *
 Không còn tệp nào trong 108 cần hỏi thêm **về quyền sử dụng**, theo lời xác nhận hiện tại của chủ dự án. Asset Rights Gate chuyển sang **GO** và V2.4.1 đạt **Public Release GO** khi kết hợp với Technical GO đã nghiệm thu. Sổ không gán loại giấy phép mở cho người nhận tài sản; đây là quyền dự án sử dụng/phân phối được chủ dự án xác nhận, đặt trong điều khoản Output Business/Enterprise. Cần lưu cuộc trò chuyện xác nhận cùng hồ sơ phát hành. Mã phiên tạo, công cụ chính xác của 64 tệp và bản gốc ba PNG là thông tin truy vết còn thiếu, không bị điền suy đoán. Nếu có tranh chấp, bằng chứng về input bên thứ ba, hoặc điều khoản tổ chức riêng khác với điều khoản đã đối chiếu, rà lại từng dòng trước khi phát hành tiếp.
 
 Lượt audit quyền không chạy full QA vì chỉ thêm hồ sơ và script kiểm kê, không đổi mã runtime hay tài sản game. Hồ sơ này được đưa vào tag release local; không push hoặc deploy.
+
+## Bổ sung V2.5.0 · bốn asset Thiên Địa
+
+Ngày 06/12/2026 trong cuộc trò chuyện Codex, chủ dự án xác nhận bốn ảnh nguồn do ChatGPT ImageGen tạo và **cho phép sử dụng, chỉnh sửa, tối ưu, phát hành công khai** bốn WebP dưới đây. Đây là xác nhận quyền sử dụng/phân phối cho dự án; không gán giấy phép CC0/MIT và không tuyên bố độc quyền tuyệt đối. PNG nguồn do người dùng gửi, nằm ngoài repository; ảnh mockup tham chiếu không phải asset runtime. Sổ chi tiết và SHA-256 ở [ASSET_RIGHTS_REGISTER.csv](ASSET_RIGHTS_REGISTER.csv) và [GAME_ASSET_REGISTER.csv](GAME_ASSET_REGISTER.csv).
+
+| WebP runtime | PNG nguồn do người dùng cung cấp | Xử lý đã thực hiện |
+| --- | --- | --- |
+| `img/world/dong-chau-thanh-son.webp` | `Mystical Jade Mountain Sect Map-1.png` | Xuất WebP q0.88, giữ 1448×1086 (4:3), 462.562 byte. |
+| `img/world/world-hero.webp` | `Jade Mountains and Golden Cloud Ribbons.png` | Resize đồng tỷ lệ 2172×724 → 1920×640 (3:1), WebP q0.88, 178.858 byte. |
+| `img/world/coc-tu-linh.webp` | `Enchanted Teal Crystal Spring Grotto-1.png` | Resize đồng tỷ lệ 1448×1086 → 640×480 (4:3), WebP q0.82, 94.210 byte. |
+| `img/world/son-mon.webp` | `Emerald Mist Cultivation Realms-2.png` | Crop ô phải dưới x1445 y362 480×360, bỏ đường chia/chữ; resize đồng tỷ lệ 640×480 (4:3), WebP q0.88, 57.564 byte. |
+
+Các thao tác crop/chuyển WebP có thể tái tạo bằng `dev/optimize-world-map.cjs` và `dev/optimize-world-p9-assets.cjs` với PNG nguồn tương ứng. Không đưa PNG nguồn hoặc screenshot QA vào danh sách phát hành.

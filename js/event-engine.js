@@ -102,6 +102,7 @@
       flags:{},
       pending:null,
       pendingActivity:null,
+      pendingContext:null,
       recent:[],
       turns:0,
       history:{},
@@ -126,6 +127,7 @@
         .sort((a,b)=>st.history[a].lastTurn-st.history[b].lastTurn).slice(-selection.recentWindow);
     }
     if(!st.pending||!activities.has(st.pendingActivity))st.pendingActivity=null;
+    if(!st.pending||!validWorldContext(st.pendingContext))st.pendingContext=null;
     if(!st.choices||typeof st.choices!=='object'||Array.isArray(st.choices))st.choices={};
     if(!st.cooldowns||typeof st.cooldowns!=='object'||Array.isArray(st.cooldowns))st.cooldowns={};
     if(!st.chains||typeof st.chains!=='object'||Array.isArray(st.chains))st.chains={};
@@ -197,7 +199,7 @@
       const chain=ev.chain&&ee.chains[ev.chain.id];
       return !chain||!chain.ended&&(ev.chain.allowRepeat||!chain.visited.includes(id));
     }
-    if(!canRestore(ee.pending)||!isEventEligible(registry.get(ee.pending),s,ee.pendingActivity||undefined))clearPending(s);
+    if(!canRestore(ee.pending)||!isEventEligible(registry.get(ee.pending),s,ee.pendingActivity||undefined,ee.pendingContext))clearPending(s);
     ee.queue=[...new Set(ee.queue.filter(id=>id!==ee.pending&&canRestore(id)))];
     return ee;
   }
@@ -208,7 +210,7 @@
   }
 
   function clearPending(s){
-    if(s&&s.ee){s.ee.pending=null;s.ee.pendingActivity=null}
+    if(s&&s.ee){s.ee.pending=null;s.ee.pendingActivity=null;s.ee.pendingContext=null}
   }
 
   const isText=v=>typeof v==='string'&&!!v.trim();
@@ -297,8 +299,23 @@
     category:v=>['general','chain','comprehension','resonance','cultivation','explore','alchemy','plant','quan'].includes(v),
     conditions:validCondition,cooldown:fields({turns:isCount,months:isCount}),
     priority:Number.isFinite,weight:v=>Number.isFinite(v)&&v>0,
-    chain:v=>fields({id:isText,step:chainStep,isStart:isFlag,isEnd:isFlag,allowRepeat:isFlag})(v)&&isText(v.id)
+    chain:v=>fields({id:isText,step:chainStep,isStart:isFlag,isEnd:isFlag,allowRepeat:isFlag})(v)&&isText(v.id),
+    world:v=>fields({worldId:isText,locationId:isText})(v)&&isText(v.locationId)
   });
+
+  function worldIdFor(locationId){
+    const content=global.ContentRegistry;
+    let node=content?.get(locationId);
+    if(node?.type!=='location')return null;
+    while(node.parentId)node=content.get(node.parentId);
+    return node?.type==='world'?node.id:null;
+  }
+  function validWorldContext(context){
+    if(!context||typeof context!=='object'||Array.isArray(context)||
+      typeof context.locationId!=='string'||Object.keys(context).some(key=>key!=='locationId'&&key!=='worldId'))return false;
+    const worldId=worldIdFor(context.locationId);
+    return !!worldId&&(context.worldId===undefined||context.worldId===worldId);
+  }
 
   function validateEventDef(def){
     if(!def||typeof def!=='object')throw new Error('EventEngine.register: event definition must be an object');
@@ -309,6 +326,7 @@
     if(!Array.isArray(def.choices)||def.choices.length===0)throw new Error('EventEngine.register: event "'+id+'" must define at least one choice');
     const seenChoices=new Set();
     if(!validEventFields(def))throw new Error('EventEngine.register: invalid event fields in "'+id+'"');
+    if(def.world&&!validWorldContext(def.world))throw new Error('EventEngine.register: unknown world location in "'+id+'"');
     for(const ch of def.choices){
       if(!ch||typeof ch!=='object')throw new Error('EventEngine.register: invalid choice in "'+id+'"');
       if(!validChoiceFields(ch)||(ch.chance!==undefined)!==!!(ch.success||ch.failure)){
@@ -348,6 +366,7 @@
         isEnd:!!def.chain.isEnd,
         allowRepeat:!!def.chain.allowRepeat
       }:null,
+      world:def.world?{worldId:worldIdFor(def.world.locationId),locationId:def.world.locationId}:null,
       choices:def.choices.map(ch=>Object.assign({},ch))
     };
     registry.set(id,normalized);
@@ -734,9 +753,12 @@
     });
   }
 
-  function isEventEligible(ev,s,activity){
+  function isEventEligible(ev,s,activity,context){
     if(!ev||!s||s.dead)return false;
     const ee=ensureState(s);
+    if(ev.world&&(!validWorldContext(context)||context.locationId!==ev.world.locationId||
+      (context.worldId&&context.worldId!==ev.world.worldId)))return false;
+    if(context!=null&&!validWorldContext(context))return false;
     if(activity!==undefined&&(!activities.has(activity)||(ev.activity!==activity&&ev.activity!=='general')))return false;
     if(ev.maxPerLife&&(ee.history[ev.id]?.count||0)>=ev.maxPerLife)return false;
     if(isOnCooldown(ev,s,ee))return false;
@@ -767,34 +789,37 @@
   }
 
   // A preview is read-only with respect to scheduling and draw clocks.
-  function selectNextEvent(s,activity='general'){
+  function selectNextEvent(s,activity='general',context){
     if(!s||s.dead||!activities.has(activity))return null;
     const ee=ensureState(s);
     if(ee.pending)return get(ee.pending);
+    if(context!=null&&!validWorldContext(context))return null;
     for(const id of ee.queue){
       const ev=registry.get(id);
-      if(isEventEligible(ev,s,activity))return ev;
+      if(isEventEligible(ev,s,activity,context))return ev;
     }
     const candidates=[];
     for(const ev of registry.values()){
       if(ev.chain&&!ev.chain.isStart&&ev.chain.step>1)continue;
-      if(isEventEligible(ev,s,activity))candidates.push(ev);
+      if(isEventEligible(ev,s,activity,context))candidates.push(ev);
     }
     return pickWeighted(candidates,ee.recent,activity);
   }
 
-  function trigger(s,activity='general'){
+  function trigger(s,activity='general',context){
     if(!enabled||!s||s.dead)return null;
     const ee=ensureState(s);
     if(ee.pending)return get(ee.pending);
     if(!activities.has(activity))return null;
-    const ev=selectNextEvent(s,activity);
+    if(context!=null&&!validWorldContext(context))return null;
+    const ev=selectNextEvent(s,activity,context);
     // Empty opportunities also move the draw clock so small pools can recover.
     ee.turns++;
     if(!ev)return null;
     ee.queue=ee.queue.filter(id=>id!==ev.id);
     ee.pending=ev.id;
     ee.pendingActivity=activity;
+    ee.pendingContext=ev.world?{worldId:ev.world.worldId,locationId:ev.world.locationId}:null;
     if(typeof stopAuto==='function')stopAuto();
     return ev;
   }
@@ -1024,7 +1049,7 @@
 
   function getChoicesFor(ev,s){
     const ee=ensureState(s);
-    const eligible=isEventEligible(ev,s,ee.pendingActivity||undefined);
+    const eligible=isEventEligible(ev,s,ee.pendingActivity||undefined,ee.pendingContext);
     return ev.choices.map(ch=>{
       const enabled=eligible&&choiceAvailable(ch,s,ee);
       return {id:ch.id,label:ch.label,enabled,def:ch,details:describeChoice(ch,s,ee,enabled)};
@@ -1040,7 +1065,7 @@
 
     const ch=ev.choices.find(c=>c.id===choiceId);
     if(!ch)return {ok:false,reason:'unknown-choice'};
-    if(!isEventEligible(ev,s,ee.pendingActivity||undefined)||!choiceAvailable(ch,s,ee))return {ok:false,reason:'condition-failed'};
+    if(!isEventEligible(ev,s,ee.pendingActivity||undefined,ee.pendingContext)||!choiceAvailable(ch,s,ee))return {ok:false,reason:'condition-failed'};
 
     clearPending(s);
 

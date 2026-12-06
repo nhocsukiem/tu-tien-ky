@@ -87,7 +87,7 @@ test('Phase 7: Ngụy linh căn chuẩn bị được khi còn thọ, khóa đú
     await page.evaluate(()=>{
       stopAuto();S.rolling=false;S.paused=true;S.name='Ngụy linh căn kiểm thử';
       S.root='Ngụy linh căn';S.mult=.6;S.life=120;S.m=16*12;
-      S.qi=need()*.76;S.evT=1e9;S.pT=1e9;render();
+      S.qi=need()*.76;S.evT=1e9;S.pT=1e9;ScreenManager.navigate('cultivation',{force:true});render();
     });
     assert.equal(await page.locator('#daoCoPurity').isEnabled(),true);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

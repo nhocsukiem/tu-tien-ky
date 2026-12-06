@@ -1,5 +1,12 @@
 # Lịch sử cập nhật Tu Tiên Ký
 
+## V2.5.0 · World Foundation — được duyệt phát hành
+
+- Thêm ba màn Khởi đầu, Tu hành và Thiên Địa trên cùng nhân vật, game state, timer, Event Engine và khóa save `tutien_save_v2`. Thiên Địa có breadcrumb, vị trí hiện tại và hai địa điểm mẫu; chuyển màn/chọn vị trí không tiêu thời gian hoặc tài nguyên.
+- Thêm Screen Manager, Save Manager, Content Registry và World Engine với phân cấp World → Plane/Realm → Continent → Region → Location; `world.v=1` lưu tiến trình theo kiếp và đọc được save V2.4.2. Event Engine hỗ trợ world context tùy chọn mà không đổi catalog sự kiện cũ.
+- P9 hoàn thiện Thiên Địa với bốn WebP ChatGPT ImageGen: bản đồ Đông Châu – Thanh Sơn, hero và thumbnail Cốc Tụ Linh/Sơn Môn. Marker và thumbnail lấy từ dữ liệu địa điểm; chữ, breadcrumb và nút vẫn là HTML/CSS. Chỉnh header, hai cột và lớp phủ ảnh cho desktop/mobile, Huyền Mặc/Thanh Mặc. Không thêm gameplay bí cảnh/chiến đấu. [Asset và screenshot](docs/releases/V2.5.0-ASSET-NEEDS.md) · [hợp đồng nội dung](docs/releases/V2.5.0-CONTENT-CONTRACT.md).
+- Nhãn phiên bản trong game hiển thị `v2.5`; metadata, `APP_VERSION` và tag phát hành là `v2.5.0`. Chủ dự án phê duyệt quyền công khai cho bốn ảnh P9 và chấp nhận [Technical GO có giới hạn bằng chứng](docs/releases/V2.5.0-ACCEPTANCE.md). Full QA/Node P7 được giữ nguyên; các lỗi lịch sử được kiểm lại theo phạm vi, không coi đó là lượt full xanh mới.
+
 ## V2.4.2 · Gameplay Balance — phát hành
 
 - Giới hạn mất tu vi từ ba sự kiện thông thường ở mức tối đa 120 năm tu luyện cơ bản tương đương; nhật ký ghi lượng mất thực tế. Cơ duyên rủi ro, đột phá thất bại và thiên kiếp giữ nguyên.

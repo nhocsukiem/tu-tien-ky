@@ -44,7 +44,7 @@ R(`globalThis.TRAP={d:0,reads:0,writes:0};
 })();
 globalThis.mkState=function(st){
   fxBusy=false;tribuOn=false;bagOpen=false;
-  S=newLife(0,1);S.rolling=false;S.rolled=true;S.name='x';S.realm=st.r;S.life=LIFE[st.r];S.m=Math.floor(LIFE[st.r]*0.4)*12;S.qi=need()*0.5;
+  S=newLife(0,1);SaveManager.restoreWorld(S);S.rolling=false;S.rolled=true;S.name='x';S.realm=st.r;S.life=LIFE[st.r];S.m=Math.floor(LIFE[st.r]*0.4)*12;S.qi=need()*0.5;
   EventEngine.pruneStatuses(S);
   S.stone=st.stone;S.heal=st.heal;S.pill=st.pill;S.herb=st.herb;S.hqs=st.herb;S.hurt=st.hurt;S.fails=st.fails;S.mult=1;S.legacy=0;
   S.evT=1e12;S.pT=1e12;S.ev=null;S.bdp={[st.r]:1};S.boost=1;

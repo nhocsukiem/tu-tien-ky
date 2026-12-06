@@ -7,14 +7,14 @@ let pass=0,fail=0;const problems=[];
 const ok=(name,cond,extra)=>{cond?pass++:(fail++,problems.push(name));console.log('  ['+(cond?'OK':'FAIL')+'] '+name+(extra?'  '+extra:''))};
 const t0=Date.now();
 
-const g=loadGame({seed:101}),R=g.run,V=g.val;
-R('toggleRoll();startLife();stopAuto();');
+const g=loadGame({seed:101,search:'?events=legacy'}),R=g.run,V=g.val;
+R("toggleRoll();$('nameIn').value='Tester';startLife();stopAuto();");
 
-console.log('1. Feature flag default OFF & sample registration');
-ok('EventEngine is defined and defaults to OFF',V('typeof EventEngine==="object"&&EventEngine.isEnabled()===false'));
+console.log('1. Legacy feature flag OFF & sample registration');
+ok('EventEngine is defined and ?events=legacy starts OFF',V('typeof EventEngine==="object"&&EventEngine.isEnabled()===false'));
 ok('sample events from events-v2.js are registered (>= 7 events)',V('EventEngine.list().length>=7'));
 ok('when OFF, trigger(S) returns null and does not set S.ee.pending',V('EventEngine.trigger(S)===null&&S.ee.pending===null'));
-ok('when OFF, advance() uses legacy EV (S.ev) and leaves S.ee.pending null',V('(()=>{S.ev=null;S.evT=1;S.pT=1e12;advance(1);return S.ev!==null&&S.ee.pending===null})()'));
+ok('when OFF, completed activity uses legacy EV and leaves S.ee.pending null',V('(()=>{S.ev=null;S.evT=1;S.pT=1e12;advance(1);finishActivity("cultivation");return S.ev!==null&&S.ee.pending===null})()'));
 
 console.log('2. Registration validation & duplicate ID rejection');
 ok('rejects duplicate event ID with an Error',V(`(()=>{try{EventEngine.register({id:'ee_dao_scroll',title:'dup',choices:[{id:'a',label:'a'}]});return false}catch(e){return /duplicate/i.test(e.message)}})()`));
@@ -27,7 +27,7 @@ ok('rejects missing id, empty choices, or duplicate choice IDs',V(`(()=>{
   return bad.every(d=>{try{EventEngine.register(d);return false}catch(e){return true}})
 })()`));
 ok('registers a custom event without modifying engine code',V(`(()=>{
-  EventEngine.register({id:'test_custom_1',category:'test',title:'Custom',conditions:{realm:{min:0}},weight:5,choices:[{id:'c1',label:'Go',effects:{stone:2,noBonus:true}}]});
+  EventEngine.register({id:'test_custom_1',category:'general',title:'Custom',conditions:{realm:{min:0}},weight:5,choices:[{id:'c1',label:'Go',effects:{stone:2,noBonus:true}}]});
   return EventEngine.get('test_custom_1')!==null;
 })()`));
 
@@ -53,8 +53,8 @@ ok('setEnabled(true) activates EventEngine; URL ?events=v2 also defaults ON',(()
   const g2=loadGame({seed:5,search:'?events=v2'});
   return g2.val('EventEngine.isEnabled()===true') && V('EventEngine.setEnabled(true)===true');
 })());
-ok('when ON, advance() triggers EventEngine and does NOT set legacy S.ev',(()=>{
-  R('S.dead=false;S.life=1000;S.m=100*12;S.ev=null;S.ee.pending=null;S.evT=1;S.pT=1e12;S.realm=2;S.stone=5;S.herb=3;advance(1);');
+ok('when ON, completed activity triggers EventEngine and does NOT set legacy S.ev',(()=>{
+  R('S.dead=false;S.life=1000;S.m=100*12;S.ev=null;S.ee.pending=null;S.evT=1;S.pT=1e12;S.realm=2;S.stone=5;S.herb=3;advance(1);finishActivity("cultivation");');
   const r=V('({ev:S.ev,pending:S.ee.pending,has:EventEngine.hasPending(S),en:EventEngine.isEnabled(),dead:S.dead,evT:S.evT,trig:EventEngine.trigger(S)})');
   if(!r.has)console.log('    DEBUG test1:',JSON.stringify(r));
   return r.ev===null && typeof r.pending==='string' && r.has;
@@ -90,11 +90,11 @@ ok('branch A (unblock) unlocks step 2a -> step 3 -> remembers choice and ends ch
   g3.run('toggleRoll();startLife();stopAuto();S.realm=2;S.life=1000;S.m=100*12;S.stone=10;S.herb=5;S.evT=1e12;S.pT=1e12;');
   g3.run("S.ee.pending='ee_linh_tuyen_1';EventEngine.choose(S,'unblock_vein');");
   const q1=g3.val('S.ee.queue.slice()');
-  const ev2=g3.val('EventEngine.trigger(S).id');
+  const ev2=g3.val("EventEngine.trigger(S,'cultivation').id");
   g3.run("EventEngine.choose(S,'condense_stones');");
   const eeBefore3=g3.val('S.ee');
   const elig3=g3.val("EventEngine.isEventEligible(EventEngine.get('ee_linh_tuyen_3'),S)");
-  const ev3=g3.val('EventEngine.trigger(S).id');
+  const ev3=g3.val("EventEngine.trigger(S,'general').id");
   const ch3=g3.val("EventEngine.getChoicesFor(EventEngine.get('ee_linh_tuyen_3'),S).map(c=>({id:c.id,en:c.enabled}))");
   g3.run("EventEngine.choose(S,'engrave_unblock');");
   const st=g3.val("({ended:S.ee.chains.linh_tuyen.ended,branch:S.ee.chains.linh_tuyen.branch,reelig:EventEngine.isEventEligible(EventEngine.get('ee_linh_tuyen_1'),S)})");
@@ -107,7 +107,7 @@ ok('branch B (nurture) unlocks step 2b instead of 2a',(()=>{
   const g4=loadGame({seed:99,search:'?events=v2'});
   g4.run('toggleRoll();startLife();stopAuto();S.realm=2;S.life=1000;S.m=100*12;S.stone=10;S.herb=5;S.evT=1e12;S.pT=1e12;');
   g4.run("S.ee.pending='ee_linh_tuyen_1';EventEngine.choose(S,'water_herbs');");
-  return g4.val('EventEngine.trigger(S).id')==='ee_linh_tuyen_2b';
+  return g4.val("EventEngine.trigger(S,'plant').id")==='ee_linh_tuyen_2b';
 })());
 ok('infinite-loop prevention blocks self-loops and repeated non-repeatable chain steps',V(`(()=>{
   EventEngine.register({
@@ -127,8 +127,9 @@ ok('infinite-loop prevention blocks self-loops and repeated non-repeatable chain
 })()`));
 
 console.log('7. Save/load persistence & legacy save compatibility');
-ok('save/load preserves S.ee (pending, history, cooldowns, chains, choices)',V(`(()=>{
-  S.ee.pending='ee_dao_scroll';S.ee.turns=7;
+ok('save/load preserves eligible S.ee pending, history, cooldowns, chains, choices',V(`(()=>{
+  S.ee.pending='ee_dao_scroll';S.ee.pendingActivity='general';S.ee.turns=7;
+  delete S.ee.cooldowns.ee_dao_scroll;
   S.ee.chains.sample={step:2,branch:'a',visited:['x'],ended:true};
   save();
   const loaded=load();
@@ -138,7 +139,7 @@ ok('save/load preserves S.ee (pending, history, cooldowns, chains, choices)',V(`
 ok('old save without S.ee loads cleanly with safe defaults and preserves all legacy fields',(()=>{
   const oldSave=JSON.stringify({m:2400,realm:2,qi:5000,stone:9,bdp:{},herb:3,pill:1,heal:1,alch:2,boost:0,root:'Chân linh căn (Hỏa, Mộc)',tname:'Phàm thể',mult:1.2,tl:false,rolling:false,rolled:true,rolls:1,legacy:0,gen:1,life:500,dead:false,log:[],name:'Tester',ev:2});
   const g5=loadGame({seed:1,storage:{tutien_save_v2:oldSave}});
-  return g5.val('S.ev===2 && S.stone===9 && S.ee && typeof S.ee.history==="object" && Array.isArray(S.ee.queue)');
+  return g5.val('(()=>{const s=load();return s.ev===2 && s.stone===9 && s.ee && typeof s.ee.history==="object" && Array.isArray(s.ee.queue)})()');
 })());
 ok('boot-time startAuto does not run while EventEngine has a pending event',(()=>{
   const pendSave=JSON.stringify({m:2400,realm:2,qi:0,stone:5,bdp:{},herb:3,pill:1,heal:1,alch:0,boost:0,root:'Chân linh căn (Hỏa, Mộc)',tname:'Phàm thể',mult:1.2,tl:false,rolling:false,rolled:true,rolls:1,legacy:0,gen:1,life:500,dead:false,log:[],name:'Tester',ev:null,ee:{pending:'ee_dao_scroll',turns:1,history:{},choices:{},cooldowns:{},chains:{},queue:[]}});

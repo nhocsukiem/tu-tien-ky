@@ -1,0 +1,57 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {loadGame}=require('./harness');
+
+const key='tutien_save_v2';
+const base={root:'Chân linh căn',m:192,qi:11,stone:7,life:120,realm:0,log:[],name:'An',paused:true,gen:2};
+const session=raw=>loadGame({storage:{[key]:JSON.stringify(raw)}});
+
+test('V2.4.2 save gets additive per-life world defaults without altering legacy fields',()=>{
+  const game=session({...base,extraFutureField:{keep:true}});
+  game.click('continueGame');
+  assert.equal(game.run('S.world.v'),1);
+  assert.equal(game.run('S.world.lifeGen'),2);
+  assert.equal(game.run('S.world.currentLocationId'),null);
+  assert.equal(game.run('S.m'),192);
+  assert.equal(game.run('S.stone'),7);
+  assert.equal(game.run('save()'),true);
+  const stored=JSON.parse(game.storage.get(key));
+  assert.deepEqual(stored.extraFutureField,{keep:true});
+  assert.equal(stored.world.v,1);
+});
+
+test('world progress round-trips, deduplicates IDs and resets on rebirth',()=>{
+  const game=session({...base,world:{v:1,lifeGen:2,currentLocationId:'location:coctu',
+    discoveredLocationIds:['location:coctu','location:coctu','bad id'],
+    visitedLocationIds:['location:coctu','location:unknown'],progress:{marker:3}}});
+  game.click('continueGame');
+  assert.deepEqual(game.val('S.world.discoveredLocationIds'),['location:coctu']);
+  assert.deepEqual(game.val('S.world.visitedLocationIds'),['location:coctu']);
+  assert.equal(game.run('S.world.currentLocationId'),'location:coctu');
+  assert.equal(game.run('save()'),true);
+  assert.equal(game.run('load().world.progress.marker'),3);
+  game.run('reborn()');
+  assert.equal(game.run('S.world.lifeGen'),3);
+  assert.deepEqual(game.val('S.world.discoveredLocationIds'),[]);
+  assert.equal(game.run('S.m'),192);
+});
+
+test('future world version is unreadable and cannot be overwritten by autosave',()=>{
+  const raw=JSON.stringify({...base,world:{v:2,lifeGen:2}});
+  const game=loadGame({storage:{[key]:raw}});
+  assert.equal(game.run('unreadableSlot'),true);
+  assert.equal(game.run('save()'),false);
+  game.fire('pagehide');
+  assert.equal(game.storage.get(key),raw);
+});
+
+test('portrait patch uses same validation gate and preserves pending event data',()=>{
+  const raw={...base,gender:null,ee:{pending:'ee_closed_smooth',pendingActivity:'quan',choices:{},history:{}}};
+  const game=session(raw);
+  const before=game.storage.get(key);
+  game.run("document.querySelectorAll('[data-saved-gender]')[0].onclick()");
+  const stored=JSON.parse(game.storage.get(key));
+  assert.equal(stored.gender,'male');
+  assert.deepEqual(stored.ee,JSON.parse(before).ee);
+});

@@ -1,6 +1,6 @@
 # Tài liệu Tu Tiên Ký
 
-Các đặc tả V2.3.1 được đối chiếu với mã ở mốc phát hành `b4e6f20`; các mục bổ sung V2.4.2 ở cuối đặc tả mô tả ứng viên hiện tại trên `main`. Tài liệu phát hành ghi kết quả và giới hạn **tại thời điểm** từng phiên bản; khi luật cũ khác mã hiện tại, dùng mục gameplay tương ứng.
+Các đặc tả V2.3.1 được đối chiếu với mã ở mốc phát hành `b4e6f20`; các mục bổ sung V2.4.2 mô tả baseline đã phát hành. V2.5.0 World Foundation đã triển khai local trên `main`, chưa commit/push/deploy. Tài liệu phát hành ghi kết quả và giới hạn **tại thời điểm** từng phiên bản; khi luật cũ khác mã hiện tại, dùng mục gameplay tương ứng.
 
 ## Gameplay
 
@@ -11,6 +11,7 @@ Các đặc tả V2.3.1 được đối chiếu với mã ở mốc phát hành 
 
 ## Phiên bản hiện tại và mốc trước
 
+- [Kế hoạch V2.5.0 — World Foundation](releases/V2.5.0-PLAN.md) · [Kiến trúc](releases/V2.5.0-ARCHITECTURE.md) · [Nghiệm thu](releases/V2.5.0-ACCEPTANCE.md) · [Nhật ký](releases/V2.5.0-WORKING.md) · [Nhu cầu ảnh](releases/V2.5.0-ASSET-NEEDS.md) — P0–P8 local hoàn tất, chờ chủ dự án phê duyệt phát hành.
 - [Release notes V2.4.2](releases/V2.4.2.md) · [Nghiệm thu](releases/V2.4.2-ACCEPTANCE.md) · [Nhật ký triển khai](releases/V2.4.2-WORKING.md) · [Quyết định cân bằng đã duyệt](releases/V2.4.2-BALANCE-DECISIONS.md).
 
 - [Release notes V2.4.1](releases/V2.4.1.md) — nội dung, tương thích, kết quả nghiệm thu và phạm vi tag local.

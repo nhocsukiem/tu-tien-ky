@@ -6,7 +6,7 @@ const ROOT=path.resolve(__dirname,'..');
 const MUT=[
  {name:'load() silently drops fields it does not know (items/flags/buffs)',file:'js/game.js',from:"if(!s.bdp||typeof s.bdp!=='object')s.bdp={};",to:"delete s.items;delete s.flags;delete s.buffs;if(!s.bdp||typeof s.bdp!=='object')s.bdp={};",test:'test-fixtures.js'},
  {name:'load() keeps an out-of-range pending event index',file:'js/game.js',from:"if(s.ev!=null&&!(Number.isInteger(s.ev)&&s.ev>=0&&s.ev<EV.length))s.ev=null;",to:"",test:'test-fixtures.js'},
- {name:'save() silently omits one field (hqs)',file:'js/game.js',from:"localStorage.setItem(KEY,JSON.stringify(S))",to:"localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='hqs'?undefined:v))",test:'test-fixtures.js'},
+ {name:'save() silently omits one field (hqs)',file:'js/save-manager.js',from:"localStorage.setItem(key,JSON.stringify(state));",to:"localStorage.setItem(key,JSON.stringify(state,(k,v)=>k==='hqs'?undefined:v));",test:'test-fixtures.js'},
  {name:'pick() ignores a disabled option',file:'js/events.js',from:"if(option.ok&&!option.ok())return;",to:"",test:'test-legacy-events.js'},
  {name:'a legacy event label is edited',file:'js/events.js',from:"Tiến vào thám hiểm",to:"Tiến vào thám hiểm!!",test:'test-legacy-events.js'},
  {name:'calmMind() stops reducing S.demon',file:'js/character.js',from:"S.demon--;",to:"",test:'test-legacy-mechanics.js'},

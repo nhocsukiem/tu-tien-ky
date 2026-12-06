@@ -16,7 +16,7 @@ test('200% effective browser viewport keeps Dao Co controls and breakthrough acc
       await page.goto(url);
       await page.evaluate(()=>{
         S.rolling=false;S.paused=true;S.life=5000;S.realm=0;S.qi=need()*.8;
-        S.evT=1e9;S.pT=1e9;render();
+        S.evT=1e9;S.pT=1e9;ScreenManager.navigate('cultivation',{force:true});render();
       });
       const metrics=await page.evaluate(()=>({horizontal:document.documentElement.scrollWidth-innerWidth,
         viewport:innerWidth,

@@ -19,7 +19,7 @@ function session(raw){
   });
   ctx.window=ctx;
   const run=code=>vm.runInContext(code,ctx);
-  for(const name of ['linh-duoc','dao-co','character','events','assets','fx','dan-dao','alchemy','inventory','bag','activity-cards','tribulation','event-engine','events-v2','game']){
+  for(const name of ['linh-duoc','dao-co','character','events','assets','fx','dan-dao','alchemy','inventory','bag','activity-cards','tribulation','event-engine','events-v2','content-registry','world-data','world-engine','screen-manager','save-manager','game']){
     run(fs.readFileSync(path.join(__dirname,'../js',name+'.js'),'utf8'));
   }
   return {run,element,raw:()=>raw,leave:()=>listeners.pagehide()};

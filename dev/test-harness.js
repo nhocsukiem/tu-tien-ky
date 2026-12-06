@@ -20,7 +20,13 @@ ok('no script is listed twice',new Set(scripts).size===scripts.length);
 const onDisk=fs.readdirSync(path.join(ROOT,'js')).filter(f=>f.endsWith('.js')).map(f=>'js/'+f).sort();
 ok('every js/*.js file on disk is loaded by index.html (nothing orphaned)',JSON.stringify(onDisk)===JSON.stringify([...scripts].sort()),'('+onDisk.length+' files)');
 ok('every listed script file exists',scripts.every(s=>fs.existsSync(path.join(ROOT,s))));
-ok('Linh Dược and Đạo Cơ load before character, game initializes before garden UI and dialogs',scripts[0]==='js/linh-duoc.js'&&scripts[1]==='js/dao-co.js'&&scripts[2]==='js/character.js'&&scripts.at(-3)==='js/game.js'&&scripts.at(-2)==='js/garden-ui.js'&&scripts.at(-1)==='js/dialogs.js');
+const before=(a,b)=>scripts.indexOf(a)>=0&&scripts.indexOf(b)>=0&&scripts.indexOf(a)<scripts.indexOf(b);
+ok('domain and world dependencies load before game; game initializes before garden, dialogs and world UI',
+  scripts[0]==='js/linh-duoc.js'&&scripts[1]==='js/dao-co.js'&&scripts[2]==='js/character.js'&&
+  [['js/content-registry.js','js/world-data.js'],['js/world-data.js','js/world-engine.js'],
+    ['js/world-engine.js','js/save-manager.js'],['js/screen-manager.js','js/game.js'],
+    ['js/save-manager.js','js/game.js'],['js/game.js','js/garden-ui.js'],
+    ['js/game.js','js/dialogs.js'],['js/dialogs.js','js/world-ui.js']].every(([a,b])=>before(a,b)));
 const EXPECT={'js/character.js':['newLife','need','gain','calmMind','restTrack','healPill','healStone','canBreak','hurtUp'],'js/events.js':['EV','EVENTS','PASS','raiseEvent','pick','nextEv','nextP','passive','kyngo','giveDan'],
   'js/assets.js':['IMG'],'js/fx.js':['fxCard','fxShow','fxClose','deathCard'],'js/alchemy.js':['plant','alchemy','alchemyOnce'],'js/tribulation.js':['tribulation','KIEP'],
   'js/bag.js':['openBag','closeBag'],'js/confirm.js':['askConfirm'],'js/activity-cards.js':['bequan'],'js/game.js':['render','advance','cult','explore','breakthrough','die','reborn','startAuto','save','load']};

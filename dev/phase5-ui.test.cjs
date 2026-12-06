@@ -14,7 +14,7 @@ async function pageAt(width,height,theme='dark',motion='no-preference'){
   const errors=[];page.on('pageerror',e=>errors.push(e.stack));
   page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
   await page.goto(url);
-  await page.evaluate(theme=>{document.documentElement.dataset.theme=theme;S.rolling=false;S.paused=true;S.realm=0;S.life=5000;S.qi=need()*.76;S.evT=1e9;S.pT=1e9;render()},theme);
+  await page.evaluate(theme=>{document.documentElement.dataset.theme=theme;S.rolling=false;S.paused=true;S.realm=0;S.life=5000;S.qi=need()*.76;S.evT=1e9;S.pT=1e9;ScreenManager.navigate('cultivation',{force:true});render()},theme);
   return {page,errors};
 }
 test('Dao Co help closes other hints, outside click and Escape on desktop/mobile',async()=>{
@@ -98,7 +98,7 @@ test('mobile journal responds to a real touch swipe',async()=>{
     await page.goto(url);
     await page.evaluate(()=>{
       stopAuto();S.rolling=false;S.paused=true;S.life=5000;
-      S.log=Array.from({length:20},(_,i)=>({t:'Ghi chép vuốt '+i,c:'g',kind:'cultivation'}));render();
+      S.log=Array.from({length:20},(_,i)=>({t:'Ghi chép vuốt '+i,c:'g',kind:'cultivation'}));ScreenManager.navigate('cultivation',{force:true});render();
     });
     const log=page.locator('#log');
     await log.scrollIntoViewIfNeeded();
