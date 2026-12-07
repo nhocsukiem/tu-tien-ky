@@ -1,0 +1,38 @@
+[
+  {
+    "contentHeight": 330,
+    "gap": "normal",
+    "height": 332,
+    "paddingBottom": "12px",
+    "paddingTop": "12px",
+    "selector": "world-map-panel",
+    "width": 353
+  },
+  {
+    "contentHeight": 476,
+    "gap": "10px",
+    "height": 476,
+    "paddingBottom": "0px",
+    "paddingTop": "0px",
+    "selector": "world-side",
+    "width": 353
+  },
+  {
+    "contentHeight": 154,
+    "gap": "normal",
+    "height": 156,
+    "paddingBottom": "12px",
+    "paddingTop": "12px",
+    "selector": "world-current",
+    "width": 353
+  },
+  {
+    "contentHeight": 307,
+    "gap": "normal",
+    "height": 309,
+    "paddingBottom": "12px",
+    "paddingTop": "12px",
+    "selector": "world-catalog",
+    "width": 353
+  }
+]

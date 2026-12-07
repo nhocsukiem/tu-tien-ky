@@ -1,0 +1,48 @@
+{
+  "url": "https://nhocsukiem.github.io/tu-tien-ky/",
+  "viewport": "390x844",
+  "cold": {
+    "loadMs": 708.5,
+    "domContentLoadedMs": 708.5,
+    "resources": 70,
+    "transferBytes": 1664717,
+    "decodedBytes": 1975715,
+    "domNodes": 625,
+    "jsHeap": 10000000
+  },
+  "warm": {
+    "loadMs": 139.10000002384186,
+    "domContentLoadedMs": 138.29999995231628,
+    "resources": 70,
+    "transferBytes": 0,
+    "decodedBytes": 1975715,
+    "domNodes": 625,
+    "jsHeap": 10000000
+  },
+  "before": {
+    "loadMs": 139.10000002384186,
+    "domContentLoadedMs": 138.29999995231628,
+    "resources": 71,
+    "transferBytes": 552,
+    "decodedBytes": 1976057,
+    "domNodes": 629,
+    "jsHeap": 10000000
+  },
+  "after": {
+    "loadMs": 139.10000002384186,
+    "domContentLoadedMs": 138.29999995231628,
+    "resources": 74,
+    "transferBytes": 332084,
+    "decodedBytes": 2306689,
+    "domNodes": 662,
+    "jsHeap": 10000000
+  },
+  "interactions": {
+    "worldRoundTrips": 50,
+    "bagOpenClose": 20,
+    "durationMs": 9342
+  },
+  "errors": [],
+  "failedRequests": [],
+  "httpErrors": []
+}

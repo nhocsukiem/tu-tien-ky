@@ -1,0 +1,1387 @@
+TAP version 13
+# Subtest: rescue requires a pill at display and execution without partial changes
+ok 1 - rescue requires a pill at display and execution without partial changes
+  ---
+  duration_ms: 80.165
+  type: 'test'
+  ...
+# Subtest: rescue → decline_friend (roll 0)
+ok 2 - rescue → decline_friend (roll 0)
+  ---
+  duration_ms: 21.5498
+  type: 'test'
+  ...
+# Subtest: rescue → accept_friend → stay_secret (roll 0)
+ok 3 - rescue → accept_friend → stay_secret (roll 0)
+  ---
+  duration_ms: 14.0319
+  type: 'test'
+  ...
+# Subtest: rescue → accept_friend → go_secret → learn_legacy (roll 0)
+ok 4 - rescue → accept_friend → go_secret → learn_legacy (roll 0)
+  ---
+  duration_ms: 17.5894
+  type: 'test'
+  ...
+# Subtest: rescue → accept_friend → go_secret → sell_legacy (roll 0)
+ok 5 - rescue → accept_friend → go_secret → sell_legacy (roll 0)
+  ---
+  duration_ms: 17.1201
+  type: 'test'
+  ...
+# Subtest: leave_seed (roll 0)
+ok 6 - leave_seed (roll 0)
+  ---
+  duration_ms: 17.4237
+  type: 'test'
+  ...
+# Subtest: take_seed → sell_seed (roll 0)
+ok 7 - take_seed → sell_seed (roll 0)
+  ---
+  duration_ms: 15.7812
+  type: 'test'
+  ...
+# Subtest: take_seed → plant_seed → pick_early (roll 0)
+ok 8 - take_seed → plant_seed → pick_early (roll 0)
+  ---
+  duration_ms: 16.3365
+  type: 'test'
+  ...
+# Subtest: take_seed → plant_seed → wait_flower → sell_flower (roll 0)
+ok 9 - take_seed → plant_seed → wait_flower → sell_flower (roll 0)
+  ---
+  duration_ms: 16.7518
+  type: 'test'
+  ...
+# Subtest: take_seed → plant_seed → wait_flower → make_pill → use_pill_cult (roll 0)
+ok 10 - take_seed → plant_seed → wait_flower → make_pill → use_pill_cult (roll 0)
+  ---
+  duration_ms: 30.5122
+  type: 'test'
+  ...
+# Subtest: take_seed → plant_seed → wait_flower → make_pill → save_pill_cult (roll 0)
+ok 11 - take_seed → plant_seed → wait_flower → make_pill → save_pill_cult (roll 0)
+  ---
+  duration_ms: 18.4732
+  type: 'test'
+  ...
+# Subtest: seal_vein (roll 0)
+ok 12 - seal_vein (roll 0)
+  ---
+  duration_ms: 18.3318
+  type: 'test'
+  ...
+# Subtest: unblock_vein → absorb_surge → engrave_unblock (roll 0)
+ok 13 - unblock_vein → absorb_surge → engrave_unblock (roll 0)
+  ---
+  duration_ms: 20.6068
+  type: 'test'
+  ...
+# Subtest: unblock_vein → absorb_surge → engrave_unblock (roll 0.99)
+ok 14 - unblock_vein → absorb_surge → engrave_unblock (roll 0.99)
+  ---
+  duration_ms: 19.3455
+  type: 'test'
+  ...
+# Subtest: unblock_vein → absorb_surge → meditate_close (roll 0)
+ok 15 - unblock_vein → absorb_surge → meditate_close (roll 0)
+  ---
+  duration_ms: 24.3856
+  type: 'test'
+  ...
+# Subtest: unblock_vein → absorb_surge → meditate_close (roll 0.99)
+ok 16 - unblock_vein → absorb_surge → meditate_close (roll 0.99)
+  ---
+  duration_ms: 17.4886
+  type: 'test'
+  ...
+# Subtest: unblock_vein → condense_stones → engrave_unblock (roll 0)
+ok 17 - unblock_vein → condense_stones → engrave_unblock (roll 0)
+  ---
+  duration_ms: 19.0088
+  type: 'test'
+  ...
+# Subtest: unblock_vein → condense_stones → meditate_close (roll 0)
+ok 18 - unblock_vein → condense_stones → meditate_close (roll 0)
+  ---
+  duration_ms: 23.4505
+  type: 'test'
+  ...
+# Subtest: water_herbs → harvest_mutated → plant_garden (roll 0)
+ok 19 - water_herbs → harvest_mutated → plant_garden (roll 0)
+  ---
+  duration_ms: 22.2519
+  type: 'test'
+  ...
+# Subtest: water_herbs → harvest_mutated → meditate_close (roll 0)
+ok 20 - water_herbs → harvest_mutated → meditate_close (roll 0)
+  ---
+  duration_ms: 13.2067
+  type: 'test'
+  ...
+# Subtest: water_herbs → brew_tonic → plant_garden (roll 0)
+ok 21 - water_herbs → brew_tonic → plant_garden (roll 0)
+  ---
+  duration_ms: 17.9339
+  type: 'test'
+  ...
+# Subtest: water_herbs → brew_tonic → meditate_close (roll 0)
+ok 22 - water_herbs → brew_tonic → meditate_close (roll 0)
+  ---
+  duration_ms: 30.104
+  type: 'test'
+  ...
+# Subtest: beast failure journals actual cultivation loss from 100
+ok 23 - beast failure journals actual cultivation loss from 100
+  ---
+  duration_ms: 14.4754
+  type: 'test'
+  ...
+# Subtest: beast failure journals actual cultivation loss from 0
+ok 24 - beast failure journals actual cultivation loss from 0
+  ---
+  duration_ms: 12.5281
+  type: 'test'
+  ...
+# Subtest: beast failure journals actual cultivation loss from 1
+ok 25 - beast failure journals actual cultivation loss from 1
+  ---
+  duration_ms: 10.899
+  type: 'test'
+  ...
+# Subtest: pay one stone then receive two in the dispute
+ok 26 - pay one stone then receive two in the dispute
+  ---
+  duration_ms: 15.6821
+  type: 'test'
+  ...
+# Subtest: wandering cultivator encounter without rescue: ask, roll 0
+ok 27 - wandering cultivator encounter without rescue: ask, roll 0
+  ---
+  duration_ms: 16.0249
+  type: 'test'
+  ...
+# Subtest: wandering cultivator encounter without rescue: leave, roll 0
+ok 28 - wandering cultivator encounter without rescue: leave, roll 0
+  ---
+  duration_ms: 13.6121
+  type: 'test'
+  ...
+# Subtest: wandering cultivator encounter without rescue: check_bag, roll 0
+ok 29 - wandering cultivator encounter without rescue: check_bag, roll 0
+  ---
+  duration_ms: 11.6087
+  type: 'test'
+  ...
+# Subtest: wandering cultivator encounter without rescue: check_bag, roll 0.99
+ok 30 - wandering cultivator encounter without rescue: check_bag, roll 0.99
+  ---
+  duration_ms: 22.2629
+  type: 'test'
+  ...
+# Subtest: helping the commoner never queues the wandering cultivator
+ok 31 - helping the commoner never queues the wandering cultivator
+  ---
+  duration_ms: 10.461
+  type: 'test'
+  ...
+# Subtest: rescuing again after the relationship starts cannot grant a second reward
+ok 32 - rescuing again after the relationship starts cannot grant a second reward
+  ---
+  duration_ms: 15.8238
+  type: 'test'
+  ...
+# Subtest: unique item and insufficient outcome costs reject the entire choice
+ok 33 - unique item and insufficient outcome costs reject the entire choice
+  ---
+  duration_ms: 17.0544
+  type: 'test'
+  ...
+# Subtest: old seed and flower appointments restore their unique item only once
+ok 34 - old seed and flower appointments restore their unique item only once
+  ---
+  duration_ms: 38.5951
+  type: 'test'
+  ...
+# Subtest: stacked fragments and outcome-specific guidance survive save restoration
+ok 35 - stacked fragments and outcome-specific guidance survive save restoration
+  ---
+  duration_ms: 15.9921
+  type: 'test'
+  ...
+# Subtest: Đan Đạo · nút luyện, điều kiện hiển thị và thao tác dùng cùng luật
+ok 36 - Đan Đạo · nút luyện, điều kiện hiển thị và thao tác dùng cùng luật
+  ---
+  duration_ms: 127.8574
+  type: 'test'
+  ...
+# Subtest: DD1 · đan phương dùng đúng loài, tuổi, dược lực, phẩm chất và biến dị
+ok 37 - DD1 · đan phương dùng đúng loài, tuổi, dược lực, phẩm chất và biến dị
+  ---
+  duration_ms: 42.595
+  type: 'test'
+  ...
+# Subtest: DD1 · thiếu hoặc chưa đủ dược lực, đan phương, cảnh giới và nguyên liệu không ghi nợ
+ok 38 - DD1 · thiếu hoặc chưa đủ dược lực, đan phương, cảnh giới và nguyên liệu không ghi nợ
+  ---
+  duration_ms: 38.3078
+  type: 'test'
+  ...
+# Subtest: DD1/DD3 · lô công thức riêng cập nhật hỏa hầu sau cơ duyên, tiếp tục không trả trùng
+ok 39 - DD1/DD3 · lô công thức riêng cập nhật hỏa hầu sau cơ duyên, tiếp tục không trả trùng
+  ---
+  duration_ms: 93.1837
+  type: 'test'
+  ...
+# Subtest: DD2 · tu vi, phẩm chất, độc, kháng tính chung và chặn liều không có tác dụng
+ok 40 - DD2 · tu vi, phẩm chất, độc, kháng tính chung và chặn liều không có tác dụng
+  ---
+  duration_ms: 40.81
+  type: 'test'
+  ...
+# Subtest: DD2 · phục hồi có ngưỡng, theo hoạt động và không lặp khi xem hoặc lưu
+ok 41 - DD2 · phục hồi có ngưỡng, theo hoạt động và không lặp khi xem hoặc lưu
+  ---
+  duration_ms: 54.6938
+  type: 'test'
+  ...
+# Subtest: DD2 · độc và cơ duyên chỉ chồng trong thời gian giao nhau, bế quan ngộ đạo dùng đúng mức hồi
+ok 42 - DD2 · độc và cơ duyên chỉ chồng trong thời gian giao nhau, bế quan ngộ đạo dùng đúng mức hồi
+  ---
+  duration_ms: 42.496
+  type: 'test'
+  ...
+# Subtest: DD2 · thuốc giải độc, thương nặng và xác suất đột phá dùng đúng bản xem trước
+ok 43 - DD2 · thuốc giải độc, thương nặng và xác suất đột phá dùng đúng bản xem trước
+  ---
+  duration_ms: 51.7776
+  type: 'test'
+  ...
+# Subtest: DD3 · cơ duyên mở đan phương, ngưỡng kinh nghiệm là đường dự phòng, đan cũ lưu nguyên
+ok 44 - DD3 · cơ duyên mở đan phương, ngưỡng kinh nghiệm là đường dự phòng, đan cũ lưu nguyên
+  ---
+  duration_ms: 39.117
+  type: 'test'
+  ...
+# Subtest: DD5 · số đan, độc và hỏa hầu bắt đầu lại đúng một lần khi chuyển kiếp
+ok 45 - DD5 · số đan, độc và hỏa hầu bắt đầu lại đúng một lần khi chuyển kiếp
+  ---
+  duration_ms: 46.3397
+  type: 'test'
+  ...
+# Subtest: four actions change only approved points and months, with exact boundaries
+ok 46 - four actions change only approved points and months, with exact boundaries
+  ---
+  duration_ms: 134.6231
+  type: 'test'
+  ...
+# Subtest: caps and repeated actions cannot overflow or grant extra time or points
+ok 47 - caps and repeated actions cannot overflow or grant extra time or points
+  ---
+  duration_ms: 37.6174
+  type: 'test'
+  ...
+# Subtest: eligibility follows exact 75 percent, lifespan, and busy states
+ok 48 - eligibility follows exact 75 percent, lifespan, and busy states
+  ---
+  duration_ms: 30.2915
+  type: 'test'
+  ...
+# Subtest: legacy save, three aptitude groups and reload preserve points and cultivation
+ok 49 - legacy save, three aptitude groups and reload preserve points and cultivation
+  ---
+  duration_ms: 135.5637
+  type: 'test'
+  ...
+# Subtest: legacy save gains defaults while existing progress and inventory survive two round trips
+ok 50 - legacy save gains defaults while existing progress and inventory survive two round trips
+  ---
+  duration_ms: 129.4914
+  type: 'test'
+  ...
+# Subtest: invalid preparation values, mismatched realm and milestone grades normalize safely
+ok 51 - invalid preparation values, mismatched realm and milestone grades normalize safely
+  ---
+  duration_ms: 125.9792
+  type: 'test'
+  ...
+# Subtest: unsupported Dao Co version and corrupt core leave original save unreadable and protected
+ok 52 - unsupported Dao Co version and corrupt core leave original save unreadable and protected
+  ---
+  duration_ms: 102.163
+  type: 'test'
+  ...
+# Subtest: new life and reincarnation receive a fresh Dao Co record
+ok 53 - new life and reincarnation receive a fresh Dao Co record
+  ---
+  duration_ms: 34.5355
+  type: 'test'
+  ...
+# Subtest: eligibility, exact 75 percent, realm, room, and activity restrictions
+ok 54 - eligibility, exact 75 percent, realm, room, and activity restrictions
+  ---
+  duration_ms: 149.32
+  type: 'test'
+  ...
+# Subtest: reward clamps, records actual receipt and cannot be claimed twice
+ok 55 - reward clamps, records actual receipt and cannot be claimed twice
+  ---
+  duration_ms: 76.7395
+  type: 'test'
+  ...
+# Subtest: leaving and pending reload remain safe when reward eligibility changes
+ok 56 - leaving and pending reload remain safe when reward eligibility changes
+  ---
+  duration_ms: 42.0877
+  type: 'test'
+  ...
+# Subtest: save/load, reincarnation, and DanDao stock remain independent
+ok 57 - save/load, reincarnation, and DanDao stock remain independent
+  ---
+  duration_ms: 39.868
+  type: 'test'
+  ...
+# Subtest: every Kim Đan threshold has inclusive lower bound and ±1 boundary
+ok 58 - every Kim Đan threshold has inclusive lower bound and ±1 boundary
+  ---
+  duration_ms: 224.9806
+  type: 'test'
+  ...
+# Subtest: Trúc Cơ and Nguyên Anh hard requirements, score limits and instability
+ok 59 - Trúc Cơ and Nguyên Anh hard requirements, score limits and instability
+  ---
+  duration_ms: 50.7959
+  type: 'test'
+  ...
+# Subtest: success commits each milestone once; failure keeps preparation and old failure rules
+ok 60 - success commits each milestone once; failure keeps preparation and old failure rules
+  ---
+  duration_ms: 41.4689
+  type: 'test'
+  ...
+# Subtest: approved diminishing bonus, all cultivation previews and save/rebirth
+ok 61 - approved diminishing bonus, all cultivation previews and save/rebirth
+  ---
+  duration_ms: 60.4902
+  type: 'test'
+  ...
+# Subtest: all approved grades are reachable with preparation actions alone
+ok 62 - all approved grades are reachable with preparation actions alone
+  ---
+  duration_ms: 231.8768
+  type: 'test'
+  ...
+# Subtest: prediction and quality commit consume no RNG; breakthrough retains one draw
+ok 63 - prediction and quality commit consume no RNG; breakthrough retains one draw
+  ---
+  duration_ms: 70.127
+  type: 'test'
+  ...
+# Subtest: future content types register as data without changing core modules
+ok 64 - future content types register as data without changing core modules
+  ---
+  duration_ms: 178.354
+  type: 'test'
+  ...
+# Subtest: duplicate ID and missing reference are rejected before use
+ok 65 - duplicate ID and missing reference are rejected before use
+  ---
+  duration_ms: 77.5011
+  type: 'test'
+  ...
+# Subtest: All registered ordinary and ancient seeds are obtainable at their first eligible realm
+ok 66 - All registered ordinary and ancient seeds are obtainable at their first eligible realm
+  ---
+  duration_ms: 129.9286
+  type: 'test'
+  ...
+# Subtest: Nurture near cap previews net growth, consumes the displayed cost only once
+ok 67 - Nurture near cap previews net growth, consumes the displayed cost only once
+  ---
+  duration_ms: 3.7877
+  type: 'test'
+  ...
+# Subtest: Mixed stock recipe chance and deduction follow actual FIFO ingredients, pure legacy retains original rate
+ok 68 - Mixed stock recipe chance and deduction follow actual FIFO ingredients, pure legacy retains original rate
+  ---
+  duration_ms: 9.7242
+  type: 'test'
+  ...
+# Subtest: Mutation and quality rolls are independent, potency rises with quality, mutation and age
+ok 69 - Mutation and quality rolls are independent, potency rises with quality, mutation and age
+  ---
+  duration_ms: 38.7743
+  type: 'test'
+  ...
+# Subtest: Quick collection is common-only, affordable in all realms, and preserves old stock
+ok 70 - Quick collection is common-only, affordable in all realms, and preserves old stock
+  ---
+  duration_ms: 40.9482
+  type: 'test'
+  ...
+# Subtest: Mature herb persists at cap; weighted potency works only on lots used in that brew
+ok 71 - Mature herb persists at cap; weighted potency works only on lots used in that brew
+  ---
+  duration_ms: 13.2337
+  type: 'test'
+  ...
+# Subtest: At the success ceiling, high potency can produce a higher pill grade
+ok 72 - At the success ceiling, high potency can produce a higher pill grade
+  ---
+  duration_ms: 17.3306
+  type: 'test'
+  ...
+# Subtest: merchant checks price, grants seed once, leaves quest inventory alone
+ok 73 - merchant checks price, grants seed once, leaves quest inventory alone
+  ---
+  duration_ms: 173.1032
+  type: 'test'
+  ...
+# Subtest: cave chance precedes species roll and failure yields no ancient seed
+ok 74 - cave chance precedes species roll and failure yields no ancient seed
+  ---
+  duration_ms: 62.0172
+  type: 'test'
+  ...
+# Subtest: spring adds actual elapsed months and never overfills or replays
+ok 75 - spring adds actual elapsed months and never overfills or replays
+  ---
+  duration_ms: 30.6016
+  type: 'test'
+  ...
+# Subtest: a full bottle does not roll a new spring; saved pending spring still has an exit
+ok 76 - a full bottle does not roll a new spring; saved pending spring still has an exit
+  ---
+  duration_ms: 33.5094
+  type: 'test'
+  ...
+# Subtest: Migration preserves legacy stocks, tolerates missing schema and is idempotent
+ok 77 - Migration preserves legacy stocks, tolerates missing schema and is idempotent
+  ---
+  duration_ms: 3.4324
+  type: 'test'
+  ...
+# Subtest: Only identical lots merge and consumption respects aggregate points
+ok 78 - Only identical lots merge and consumption respects aggregate points
+  ---
+  duration_ms: 9.776
+  type: 'test'
+  ...
+# Subtest: Growth uses game months, gates locked slots, caps liquid and harvests once
+ok 79 - Growth uses game months, gates locked slots, caps liquid and harvests once
+  ---
+  duration_ms: 1.1912
+  type: 'test'
+  ...
+# Subtest: Invalid lots are excluded and future schemas are rejected
+ok 80 - Invalid lots are excluded and future schemas are rejected
+  ---
+  duration_ms: 2.2883
+  type: 'test'
+  ...
+# Subtest: locked lots survive reload and ingredient preference selects an exact lot
+ok 81 - locked lots survive reload and ingredient preference selects an exact lot
+  ---
+  duration_ms: 1.0373
+  type: 'test'
+  ...
+# Subtest: harvesting at the 500-year stage returns one seed
+ok 82 - harvesting at the 500-year stage returns one seed
+  ---
+  duration_ms: 0.4261
+  type: 'test'
+  ...
+# Subtest: bốn mốc đan luyện giữ nguyên lượng thưởng và ghi phẩm cấp
+ok 83 - bốn mốc đan luyện giữ nguyên lượng thưởng và ghi phẩm cấp
+  ---
+  duration_ms: 432.358
+  type: 'test'
+  ...
+# Subtest: đan cũ và phần thưởng chưa phân phẩm được tách khỏi phẩm cấp có thật, giữ qua lưu/tải
+ok 84 - đan cũ và phần thưởng chưa phân phẩm được tách khỏi phẩm cấp có thật, giữ qua lưu/tải
+  ---
+  duration_ms: 197.3395
+  type: 'test'
+  ...
+# Subtest: dữ liệu phẩm cấp sai được dọn mà không đổi số đan hay ngăn Tiếp tục
+ok 85 - dữ liệu phẩm cấp sai được dọn mà không đổi số đan hay ngăn Tiếp tục
+  ---
+  duration_ms: 126.1342
+  type: 'test'
+  ...
+# Subtest: chi phí sự kiện và đột phá đồng bộ phẩm cấp, luân hồi xóa dữ liệu theo kiếp
+ok 86 - chi phí sự kiện và đột phá đồng bộ phẩm cấp, luân hồi xóa dữ liệu theo kiếp
+  ---
+  duration_ms: 147.9999
+  type: 'test'
+  ...
+# Subtest: chữa thương, trấn tâm ma và bán đan legacy không làm lệch phẩm cấp
+ok 87 - chữa thương, trấn tâm ma và bán đan legacy không làm lệch phẩm cấp
+  ---
+  duration_ms: 56.161
+  type: 'test'
+  ...
+# Subtest: phần thưởng Đan văn ghi đúng phẩm cấp hiện trong lời sự kiện
+ok 88 - phần thưởng Đan văn ghi đúng phẩm cấp hiện trong lời sự kiện
+  ---
+  duration_ms: 54.6313
+  type: 'test'
+  ...
+# Subtest: tạm dừng và chờ đột phá chặn nhịp tự động, thao tác chủ động vẫn tính thời gian
+ok 89 - tạm dừng và chờ đột phá chặn nhịp tự động, thao tác chủ động vẫn tính thời gian
+  ---
+  duration_ms: 279.5375
+  type: 'test'
+  ...
+# Subtest: bắt đầu kiếp mới chỉ ghi một lời mở đầu
+ok 90 - bắt đầu kiếp mới chỉ ghi một lời mở đầu
+  ---
+  duration_ms: 89.8925
+  type: 'test'
+  ...
+# Subtest: cơ duyên ghi đúng lượng tu vi nhận được khi sắp đầy
+ok 91 - cơ duyên ghi đúng lượng tu vi nhận được khi sắp đầy
+  ---
+  duration_ms: 44.5621
+  type: 'test'
+  ...
+# Subtest: đan gần viên mãn giữ tu vi thật và ghi số nguyên
+ok 92 - đan gần viên mãn giữ tu vi thật và ghi số nguyên
+  ---
+  duration_ms: 64.4806
+  type: 'test'
+  ...
+# Subtest: mỗi mẻ trong lô có cùng chi phí, xác suất và tiến trình như luyện lần lượt
+ok 93 - mỗi mẻ trong lô có cùng chi phí, xác suất và tiến trình như luyện lần lượt
+  ---
+  duration_ms: 239.3825
+  type: 'test'
+  ...
+# Subtest: lô dừng ở cơ duyên, nổ lò và cạn thọ nguyên
+ok 94 - lô dừng ở cơ duyên, nổ lò và cạn thọ nguyên
+  ---
+  duration_ms: 199.0081
+  type: 'test'
+  ...
+# Subtest: thời lượng lớn dùng dấu hàng nghìn và dấu thập phân tiếng Việt
+ok 95 - thời lượng lớn dùng dấu hàng nghìn và dấu thập phân tiếng Việt
+  ---
+  duration_ms: 65.3337
+  type: 'test'
+  ...
+# Subtest: sự kiện trong cửa sổ gần nhất nhường lượt khi có ứng viên phù hợp
+ok 96 - sự kiện trong cửa sổ gần nhất nhường lượt khi có ứng viên phù hợp
+  ---
+  duration_ms: 58.056
+  type: 'test'
+  ...
+# Subtest: danh mục giữ 72 ID gốc, hai cơ duyên Đạo Cơ và hai event Thiên Địa
+ok 97 - danh mục giữ 72 ID gốc, hai cơ duyên Đạo Cơ và hai event Thiên Địa
+  ---
+  duration_ms: 250.2629
+  type: 'test'
+  ...
+# Subtest: danh mục túi dùng số lượng hiện có, gồm đan cũ và vật phẩm duy nhất
+ok 98 - danh mục túi dùng số lượng hiện có, gồm đan cũ và vật phẩm duy nhất
+  ---
+  duration_ms: 88.1408
+  type: 'test'
+  ...
+# Subtest: chi phí và thưởng tách riêng, thiếu thạch giữ nguyên trạng thái
+ok 99 - chi phí và thưởng tách riêng, thiếu thạch giữ nguyên trạng thái
+  ---
+  duration_ms: 59.5469
+  type: 'test'
+  ...
+# Subtest: chi phí nhiều loại và hai kết quả được kiểm tra trước khi quay ngẫu nhiên
+ok 100 - chi phí nhiều loại và hai kết quả được kiểm tra trước khi quay ngẫu nhiên
+  ---
+  duration_ms: 100.8265
+  type: 'test'
+  ...
+# Subtest: save cũ giữ NPC và chuỗi, bỏ dữ liệu tùy chọn lỗi, luân hồi xóa theo kiếp
+ok 101 - save cũ giữ NPC và chuỗi, bỏ dữ liệu tùy chọn lỗi, luân hồi xóa theo kiếp
+  ---
+  duration_ms: 163.224
+  type: 'test'
+  ...
+# Subtest: hiệu ứng giữ mức cũ, làm mới không cộng dồn, áp dụng một phần kỳ bế quan
+ok 102 - hiệu ứng giữ mức cũ, làm mới không cộng dồn, áp dụng một phần kỳ bế quan
+  ---
+  duration_ms: 72.6213
+  type: 'test'
+  ...
+# Subtest: chuỗi đang chờ sau tải tiếp tục đúng bước và không thưởng lặp
+ok 103 - chuỗi đang chờ sau tải tiếp tục đúng bước và không thưởng lặp
+  ---
+  duration_ms: 114.1611
+  type: 'test'
+  ...
+# Subtest: bất lợi của sự kiện thật giữ nguồn, giảm tu luyện và hết hạn bằng thời gian game
+ok 104 - bất lợi của sự kiện thật giữ nguồn, giảm tu luyện và hết hạn bằng thời gian game
+  ---
+  duration_ms: 80.8763
+  type: 'test'
+  ...
+# Subtest: tóm tắt lựa chọn render được trên toàn danh mục với lượng tài nguyên khác nhau
+ok 105 - tóm tắt lựa chọn render được trên toàn danh mục với lượng tài nguyên khác nhau
+  ---
+  duration_ms: 216.3503
+  type: 'test'
+  ...
+# Subtest: lựa chọn làm hết thọ nguyên đi qua tử vong và chỉ thưởng một lần
+ok 106 - lựa chọn làm hết thọ nguyên đi qua tử vong và chỉ thưởng một lần
+  ---
+  duration_ms: 86.948
+  type: 'test'
+  ...
+# node:internal/modules/cjs/loader:1386
+#   throw err;
+#   ^
+# Error: Cannot find module 'playwright'
+# Require stack:
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\phase5-ui.test.cjs
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+#     at Function.resolve (node:internal/modules/helpers:157:19)
+#     at Object.<anonymous> (E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs:8:34)
+#     at Module._compile (node:internal/modules/cjs/loader:1706:14)
+#     at Object..js (node:internal/modules/cjs/loader:1839:10)
+#     at Module.load (node:internal/modules/cjs/loader:1441:32)
+#     at Function._load (node:internal/modules/cjs/loader:1263:12)
+#     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+#     at Module.require (node:internal/modules/cjs/loader:1463:12) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\browser-playwright.cjs',
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\phase5-ui.test.cjs'
+#   ]
+# }
+# Node.js v22.21.1
+# Subtest: dev\\phase5-ui.test.cjs
+not ok 14 - dev\\phase5-ui.test.cjs
+  ---
+  duration_ms: 489.4582
+  type: 'test'
+  location: 'E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\phase5-ui.test.cjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/cjs/loader:1386
+#   throw err;
+#   ^
+# Error: Cannot find module 'playwright'
+# Require stack:
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\phase6-zoom.test.cjs
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+#     at Function.resolve (node:internal/modules/helpers:157:19)
+#     at Object.<anonymous> (E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs:8:34)
+#     at Module._compile (node:internal/modules/cjs/loader:1706:14)
+#     at Object..js (node:internal/modules/cjs/loader:1839:10)
+#     at Module.load (node:internal/modules/cjs/loader:1441:32)
+#     at Function._load (node:internal/modules/cjs/loader:1263:12)
+#     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+#     at Module.require (node:internal/modules/cjs/loader:1463:12) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\browser-playwright.cjs',
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\phase6-zoom.test.cjs'
+#   ]
+# }
+# Node.js v22.21.1
+# Subtest: dev\\phase6-zoom.test.cjs
+not ok 15 - dev\\phase6-zoom.test.cjs
+  ---
+  duration_ms: 405.2974
+  type: 'test'
+  location: 'E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\phase6-zoom.test.cjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/cjs/loader:1386
+#   throw err;
+#   ^
+# Error: Cannot find module 'playwright'
+# Require stack:
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\phase7-e2e.test.cjs
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+#     at Function.resolve (node:internal/modules/helpers:157:19)
+#     at Object.<anonymous> (E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs:8:34)
+#     at Module._compile (node:internal/modules/cjs/loader:1706:14)
+#     at Object..js (node:internal/modules/cjs/loader:1839:10)
+#     at Module.load (node:internal/modules/cjs/loader:1441:32)
+#     at Function._load (node:internal/modules/cjs/loader:1263:12)
+#     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+#     at Module.require (node:internal/modules/cjs/loader:1463:12) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\browser-playwright.cjs',
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\phase7-e2e.test.cjs'
+#   ]
+# }
+# Node.js v22.21.1
+# Subtest: dev\\phase7-e2e.test.cjs
+not ok 16 - dev\\phase7-e2e.test.cjs
+  ---
+  duration_ms: 409.0648
+  type: 'test'
+  location: 'E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\phase7-e2e.test.cjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: V2.4.2 save gets additive per-life world defaults without altering legacy fields
+ok 110 - V2.4.2 save gets additive per-life world defaults without altering legacy fields
+  ---
+  duration_ms: 228.1253
+  type: 'test'
+  ...
+# Subtest: world progress round-trips, deduplicates IDs and resets on rebirth
+ok 111 - world progress round-trips, deduplicates IDs and resets on rebirth
+  ---
+  duration_ms: 50.9501
+  type: 'test'
+  ...
+# Subtest: future world version is unreadable and cannot be overwritten by autosave
+ok 112 - future world version is unreadable and cannot be overwritten by autosave
+  ---
+  duration_ms: 63.773
+  type: 'test'
+  ...
+# Subtest: portrait patch uses same validation gate and preserves pending event data
+ok 113 - portrait patch uses same validation gate and preserves pending event data
+  ---
+  duration_ms: 56.6324
+  type: 'test'
+  ...
+# Subtest: old saves keep milestone history empty and new breakthroughs persist per life
+ok 114 - old saves keep milestone history empty and new breakthroughs persist per life
+  ---
+  duration_ms: 272.9804
+  type: 'test'
+  ...
+# Subtest: resuming a resolved effect preserves expiry and reward; rebirth clears effects
+ok 115 - resuming a resolved effect preserves expiry and reward; rebirth clears effects
+  ---
+  duration_ms: 120.5179
+  type: 'test'
+  ...
+# Subtest: existing injury clock and protection layers survive save/load and expire normally
+ok 116 - existing injury clock and protection layers survive save/load and expire normally
+  ---
+  duration_ms: 100.061
+  type: 'test'
+  ...
+# Subtest: Continue is hidden for empty, corrupt and fractional legacy event saves
+ok 117 - Continue is hidden for empty, corrupt and fractional legacy event saves
+  ---
+  duration_ms: 217.8731
+  type: 'test'
+  ...
+# Subtest: legacy preview protects storage on exit and loads defaults on Continue
+ok 118 - legacy preview protects storage on exit and loads defaults on Continue
+  ---
+  duration_ms: 57.7476
+  type: 'test'
+  ...
+# Subtest: unknown pending and queue IDs are cleared on load
+ok 119 - unknown pending and queue IDs are cleared on load
+  ---
+  duration_ms: 62.0295
+  type: 'test'
+  ...
+# Subtest: old rescue restores continuation without paying a second reward
+ok 120 - old rescue restores continuation without paying a second reward
+  ---
+  duration_ms: 36.4813
+  type: 'test'
+  ...
+# Subtest: old early harvest closes the chain and discards incompatible pending and queue
+ok 121 - old early harvest closes the chain and discards incompatible pending and queue
+  ---
+  duration_ms: 61.4665
+  type: 'test'
+  ...
+# Subtest: refresh preserves pending choice, payment, history and cooldown exactly once
+ok 122 - refresh preserves pending choice, payment, history and cooldown exactly once
+  ---
+  duration_ms: 251.3692
+  type: 'test'
+  ...
+# Subtest: rebirth preserves lineage and clears per-life inventory and events
+ok 123 - rebirth preserves lineage and clears per-life inventory and events
+  ---
+  duration_ms: 88.0761
+  type: 'test'
+  ...
+# Subtest: stale pending clears on load and when activity changes eligibility before render
+ok 124 - stale pending clears on load and when activity changes eligibility before render
+  ---
+  duration_ms: 117.2212
+  type: 'test'
+  ...
+# Subtest: an old commoner rescue does not turn into a wandering cultivator rescue
+ok 125 - an old commoner rescue does not turn into a wandering cultivator rescue
+  ---
+  duration_ms: 69.5594
+  type: 'test'
+  ...
+# Subtest: event descriptions render and unavailable images leave no broken element
+ok 126 - event descriptions render and unavailable images leave no broken element
+  ---
+  duration_ms: 76.7765
+  type: 'test'
+  ...
+# Subtest: empty parchment is informational and only visible before first-life play
+ok 127 - empty parchment is informational and only visible before first-life play
+  ---
+  duration_ms: 44.9657
+  type: 'test'
+  ...
+# Subtest: confirmed new journey replaces old inventory, history and pending event
+ok 128 - confirmed new journey replaces old inventory, history and pending event
+  ---
+  duration_ms: 60.5534
+  type: 'test'
+  ...
+# Subtest: encounter rewards and injury apply to the resolved character
+ok 129 - encounter rewards and injury apply to the resolved character
+  ---
+  duration_ms: 83.3464
+  type: 'test'
+  ...
+# Subtest: legacy victory reports the quality actually granted to herb stock
+ok 130 - legacy victory reports the quality actually granted to herb stock
+  ---
+  duration_ms: 52.3526
+  type: 'test'
+  ...
+# Subtest: unreadable garden save survives menu, roll, cancellation and pagehide until confirmed replacement
+ok 131 - unreadable garden save survives menu, roll, cancellation and pagehide until confirmed replacement
+  ---
+  duration_ms: 121.4513
+  type: 'test'
+  ...
+# Subtest: merchant seed, unidentified herbs, registered lots and event payment survive save/reload without replay
+ok 132 - merchant seed, unidentified herbs, registered lots and event payment survive save/reload without replay
+  ---
+  duration_ms: 192.7339
+  type: 'test'
+  ...
+# Subtest: V221 failure limit, independent demon recovery and save migration
+ok 133 - V221 failure limit, independent demon recovery and save migration
+  ---
+  duration_ms: 47.2526
+  type: 'test'
+  ...
+# Subtest: V221 injury recovery carries elapsed months and matches monthly steps
+ok 134 - V221 injury recovery carries elapsed months and matches monthly steps
+  ---
+  duration_ms: 250.6456
+  type: 'test'
+  ...
+# Subtest: V221 repeatable longevity has per-realm cap; current and future pills protected
+ok 135 - V221 repeatable longevity has per-realm cap; current and future pills protected
+  ---
+  duration_ms: 69.1555
+  type: 'test'
+  ...
+# Subtest: V221 reincarnation shows combined multiplier; result and tribulation freeze auto
+ok 136 - V221 reincarnation shows combined multiplier; result and tribulation freeze auto
+  ---
+  duration_ms: 96.8658
+  type: 'test'
+  ...
+# Subtest: nested unsupported effect
+ok 137 - nested unsupported effect
+  ---
+  duration_ms: 4.0992
+  type: 'test'
+  ...
+# Subtest: malformed numeric effect
+ok 138 - malformed numeric effect
+  ---
+  duration_ms: 0.4137
+  type: 'test'
+  ...
+# Subtest: unknown condition
+ok 139 - unknown condition
+  ---
+  duration_ms: 0.4935
+  type: 'test'
+  ...
+# Subtest: unknown item
+ok 140 - unknown item
+  ---
+  duration_ms: 0.361
+  type: 'test'
+  ...
+# Subtest: negative cooldown
+ok 141 - negative cooldown
+  ---
+  duration_ms: 0.4342
+  type: 'test'
+  ...
+# Subtest: unrecognized termination flag
+ok 142 - unrecognized termination flag
+  ---
+  duration_ms: 0.4731
+  type: 'test'
+  ...
+# Subtest: invalid activity
+ok 143 - invalid activity
+  ---
+  duration_ms: 1.1043
+  type: 'test'
+  ...
+# Subtest: impossible chance
+ok 144 - impossible chance
+  ---
+  duration_ms: 0.3578
+  type: 'test'
+  ...
+# Subtest: registered content, forward references, and image assets
+ok 145 - registered content, forward references, and image assets
+  ---
+  duration_ms: 126.6751
+  type: 'test'
+  ...
+# Subtest: start, continue, and menu use one state without changing time or resources
+ok 146 - start, continue, and menu use one state without changing time or resources
+  ---
+  duration_ms: 293.4473
+  type: 'test'
+  ...
+# Subtest: rebirth returns to character selection and world route needs a registered view
+ok 147 - rebirth returns to character selection and world route needs a registered view
+  ---
+  duration_ms: 97.1729
+  type: 'test'
+  ...
+# Subtest: pending event blocks a screen transition and stays in the shared state
+ok 148 - pending event blocks a screen transition and stays in the shared state
+  ---
+  duration_ms: 74.6832
+  type: 'test'
+  ...
+# Subtest: Legacy switch and real catalogue share stable identifiers
+ok 149 - Legacy switch and real catalogue share stable identifiers
+  ---
+  duration_ms: 160.2012
+  type: 'test'
+  ...
+# Subtest: Timed effects refresh once, survive reload and affect only overlapping activity months
+ok 150 - Timed effects refresh once, survive reload and affect only overlapping activity months
+  ---
+  duration_ms: 39.9779
+  type: 'test'
+  ...
+# Subtest: Selector handles empty pool, highest priority and weighted boundaries
+ok 151 - Selector handles empty pool, highest priority and weighted boundaries
+  ---
+  duration_ms: 20.7853
+  type: 'test'
+  ...
+# Subtest: Both cooldown clocks must elapse; pending event draws only once
+ok 152 - Both cooldown clocks must elapse; pending event draws only once
+  ---
+  duration_ms: 49.8008
+  type: 'test'
+  ...
+# Subtest: History guards a once-per-life event; empty replacement pool is safe
+ok 153 - History guards a once-per-life event; empty replacement pool is safe
+  ---
+  duration_ms: 17.6923
+  type: 'test'
+  ...
+# Subtest: Rank, realm alias, age, aptitude, injury and remaining lifespan use actual character fields
+ok 154 - Rank, realm alias, age, aptitude, injury and remaining lifespan use actual character fields
+  ---
+  duration_ms: 33.871
+  type: 'test'
+  ...
+# Subtest: A stale pending event cannot bypass its inventory or chain prerequisites
+ok 155 - A stale pending event cannot bypass its inventory or chain prerequisites
+  ---
+  duration_ms: 64.0264
+  type: 'test'
+  ...
+# Subtest: lô thường trả từng lượt và khóa tự tu luyện, tải lại chỉ giữ lượt đã trả
+ok 156 - lô thường trả từng lượt và khóa tự tu luyện, tải lại chỉ giữ lượt đã trả
+  ---
+  duration_ms: 432.4164
+  type: 'test'
+  ...
+# Subtest: giảm hiệu ứng trả ngay và giữ đúng tổng mẻ đã xác nhận cho ×10
+ok 157 - giảm hiệu ứng trả ngay và giữ đúng tổng mẻ đã xác nhận cho ×10
+  ---
+  duration_ms: 344.5231
+  type: 'test'
+  ...
+# Subtest: cơ duyên cũ giữ lượt, ghi lựa chọn vào dòng đúng rồi tiếp tục chính xác
+ok 158 - cơ duyên cũ giữ lượt, ghi lựa chọn vào dòng đúng rồi tiếp tục chính xác
+  ---
+  duration_ms: 189.81
+  type: 'test'
+  ...
+# Subtest: lượt Ngoại du ghi kết quả hành động, còn biến cố thụ động giữ riêng trong nhật ký
+ok 159 - lượt Ngoại du ghi kết quả hành động, còn biến cố thụ động giữ riêng trong nhật ký
+  ---
+  duration_ms: 108.0422
+  type: 'test'
+  ...
+# Subtest: luyện đan dừng ở nổ lò, cạn nguyên liệu giữa lô và thọ nguyên
+ok 160 - luyện đan dừng ở nổ lò, cạn nguyên liệu giữa lô và thọ nguyên
+  ---
+  duration_ms: 273.1784
+  type: 'test'
+  ...
+# Subtest: tử vong do kết quả chuyến đi hoặc lựa chọn không tiếp tục lô
+ok 161 - tử vong do kết quả chuyến đi hoặc lựa chọn không tiếp tục lô
+  ---
+  duration_ms: 206.767
+  type: 'test'
+  ...
+# Subtest: cơ duyên khi luyện đan giữ nguyên mẻ đã tính và cộng đúng thời gian xử lý
+ok 162 - cơ duyên khi luyện đan giữ nguyên mẻ đã tính và cộng đúng thời gian xử lý
+  ---
+  duration_ms: 193.4885
+  type: 'test'
+  ...
+# Subtest: early choice events wait at least 24 months while later realms retain their timer
+ok 163 - early choice events wait at least 24 months while later realms retain their timer
+  ---
+  duration_ms: 352.8371
+  type: 'test'
+  ...
+# Subtest: passive event cooldown survives save and prevents an immediate repeat
+ok 164 - passive event cooldown survives save and prevents an immediate repeat
+  ---
+  duration_ms: 218.9879
+  type: 'test'
+  ...
+# P1 ordinary penalty, stable rate, exact journal, risky-opportunity boundary PASS
+# P2 diminishing bonus, milestone UI, save reload PASS
+# P3 growth milestones, seed invariants, forage RNG/batch, save reload PASS
+# Subtest: dev\\v242-balance.test.js
+ok 24 - dev\\v242-balance.test.js
+  ---
+  duration_ms: 2393.4975
+  type: 'test'
+  ...
+# Subtest: location and action registries validate explicit pools, cost and load order
+ok 166 - location and action registries validate explicit pools, cost and load order
+  ---
+  duration_ms: 309.1522
+  type: 'test'
+  ...
+# Subtest: location and action intersection prevents cross-location queue, global event and empty fallback
+ok 167 - location and action intersection prevents cross-location queue, global event and empty fallback
+  ---
+  duration_ms: 147.9229
+  type: 'test'
+  ...
+# Subtest: P5 location-only pending save remains valid, invalid P6 action context is discarded
+ok 168 - P5 location-only pending save remains valid, invalid P6 action context is discarded
+  ---
+  duration_ms: 169.9149
+  type: 'test'
+  ...
+# Subtest: world catalog loads after locations and preserves all 107 existing entries
+ok 169 - world catalog loads after locations and preserves all 107 existing entries
+  ---
+  duration_ms: 290.4918
+  type: 'test'
+  ...
+# Subtest: new world events are only eligible at their own location
+ok 170 - new world events are only eligible at their own location
+  ---
+  duration_ms: 95.4818
+  type: 'test'
+  ...
+# node:internal/modules/cjs/loader:1386
+#   throw err;
+#   ^
+# Error: Cannot find module 'playwright'
+# Require stack:
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\v251-world-exploration.browser.test.cjs
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+#     at Function.resolve (node:internal/modules/helpers:157:19)
+#     at Object.<anonymous> (E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs:8:34)
+#     at Module._compile (node:internal/modules/cjs/loader:1706:14)
+#     at Object..js (node:internal/modules/cjs/loader:1839:10)
+#     at Module.load (node:internal/modules/cjs/loader:1441:32)
+#     at Function._load (node:internal/modules/cjs/loader:1263:12)
+#     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+#     at Module.require (node:internal/modules/cjs/loader:1463:12) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\browser-playwright.cjs',
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\v251-world-exploration.browser.test.cjs'
+#   ]
+# }
+# Node.js v22.21.1
+# Subtest: dev\\v251-world-exploration.browser.test.cjs
+not ok 27 - dev\\v251-world-exploration.browser.test.cjs
+  ---
+  duration_ms: 1265.8509
+  type: 'test'
+  location: 'E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\v251-world-exploration.browser.test.cjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: map opens a separate location view with exactly three configured actions at Cốc
+ok 172 - map opens a separate location view with exactly three configured actions at Cốc
+  ---
+  duration_ms: 267.4044
+  type: 'test'
+  ...
+# Subtest: Sơn Môn shows its own image and three different actions without travel cost
+ok 173 - Sơn Môn shows its own image and three different actions without travel cost
+  ---
+  duration_ms: 85.0653
+  type: 'test'
+  ...
+# Subtest: action costs three months, no stone, and miss gives clear feedback
+ok 174 - action costs three months, no stone, and miss gives clear feedback
+  ---
+  duration_ms: 69.7071
+  type: 'test'
+  ...
+# Subtest: empty eligible action pool has no fallback or encounter draw
+ok 175 - empty eligible action pool has no fallback or encounter draw
+  ---
+  duration_ms: 44.7997
+  type: 'test'
+  ...
+# Subtest: strict location and action filtering excludes other pools and unassigned events
+ok 176 - strict location and action filtering excludes other pools and unassigned events
+  ---
+  duration_ms: 53.3469
+  type: 'test'
+  ...
+# Subtest: one encounter gate roll, one pending event, action context and pending lock survive reload
+ok 177 - one encounter gate roll, one pending event, action context and pending lock survive reload
+  ---
+  duration_ms: 161.6829
+  type: 'test'
+  ...
+# Subtest: wrong-location action is rejected without time, event or state change
+ok 178 - wrong-location action is rejected without time, event or state change
+  ---
+  duration_ms: 58.2087
+  type: 'test'
+  ...
+# Subtest: rebirth clears per-life location progress
+ok 179 - rebirth clears per-life location progress
+  ---
+  duration_ms: 50.4613
+  type: 'test'
+  ...
+# Subtest: no-context Tu hành and Ngoại du selections match the old catalog
+ok 180 - no-context Tu hành and Ngoại du selections match the old catalog
+  ---
+  duration_ms: 297.1868
+  type: 'test'
+  ...
+# node:internal/modules/cjs/loader:1386
+#   throw err;
+#   ^
+# Error: Cannot find module 'playwright'
+# Require stack:
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\v251-world-polish.browser.test.cjs
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+#     at Function.resolve (node:internal/modules/helpers:157:19)
+#     at Object.<anonymous> (E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs:8:34)
+#     at Module._compile (node:internal/modules/cjs/loader:1706:14)
+#     at Object..js (node:internal/modules/cjs/loader:1839:10)
+#     at Module.load (node:internal/modules/cjs/loader:1441:32)
+#     at Function._load (node:internal/modules/cjs/loader:1263:12)
+#     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+#     at Module.require (node:internal/modules/cjs/loader:1463:12) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\browser-playwright.cjs',
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\v251-world-polish.browser.test.cjs'
+#   ]
+# }
+# Node.js v22.21.1
+# Subtest: dev\\v251-world-polish.browser.test.cjs
+not ok 29 - dev\\v251-world-polish.browser.test.cjs
+  ---
+  duration_ms: 901.6336
+  type: 'test'
+  location: 'E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\v251-world-polish.browser.test.cjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: unassigned event stays outside strict world pool while old calls keep baseline selection
+ok 182 - unassigned event stays outside strict world pool while old calls keep baseline selection
+  ---
+  duration_ms: 194.78
+  type: 'test'
+  ...
+# Subtest: pending world context survives save/reload and choice pays once
+ok 183 - pending world context survives save/reload and choice pays once
+  ---
+  duration_ms: 155.9294
+  type: 'test'
+  ...
+# Subtest: invalid saved location context clears pending without reward
+ok 184 - invalid saved location context clears pending without reward
+  ---
+  duration_ms: 54.1574
+  type: 'test'
+  ...
+# Subtest: world hierarchy has stable IDs, parents and breadcrumb
+ok 185 - world hierarchy has stable IDs, parents and breadcrumb
+  ---
+  duration_ms: 179.3943
+  type: 'test'
+  ...
+# Subtest: registry accepts a data-only location and rejects bad hierarchy and references
+ok 186 - registry accepts a data-only location and rejects bad hierarchy and references
+  ---
+  duration_ms: 42.8515
+  type: 'test'
+  ...
+# Subtest: entering a location changes only per-life world progress
+ok 187 - entering a location changes only per-life world progress
+  ---
+  duration_ms: 54.7994
+  type: 'test'
+  ...
+# Subtest: save restore filters unknown locations and bounds progress without discarding legacy state
+ok 188 - save restore filters unknown locations and bounds progress without discarding legacy state
+  ---
+  duration_ms: 96.5142
+  type: 'test'
+  ...
+# node:internal/modules/cjs/loader:1386
+#   throw err;
+#   ^
+# Error: Cannot find module 'playwright'
+# Require stack:
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\world-p9.browser.test.cjs
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+#     at Function.resolve (node:internal/modules/helpers:157:19)
+#     at Object.<anonymous> (E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs:8:34)
+#     at Module._compile (node:internal/modules/cjs/loader:1706:14)
+#     at Object..js (node:internal/modules/cjs/loader:1839:10)
+#     at Module.load (node:internal/modules/cjs/loader:1441:32)
+#     at Function._load (node:internal/modules/cjs/loader:1263:12)
+#     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+#     at Module.require (node:internal/modules/cjs/loader:1463:12) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\browser-playwright.cjs',
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\world-p9.browser.test.cjs'
+#   ]
+# }
+# Node.js v22.21.1
+# Subtest: dev\\world-p9.browser.test.cjs
+not ok 32 - dev\\world-p9.browser.test.cjs
+  ---
+  duration_ms: 234.4692
+  type: 'test'
+  location: 'E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\world-p9.browser.test.cjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/cjs/loader:1386
+#   throw err;
+#   ^
+# Error: Cannot find module 'playwright'
+# Require stack:
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs
+# - E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\world-ui.browser.test.cjs
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+#     at Function.resolve (node:internal/modules/helpers:157:19)
+#     at Object.<anonymous> (E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\browser-playwright.cjs:8:34)
+#     at Module._compile (node:internal/modules/cjs/loader:1706:14)
+#     at Object..js (node:internal/modules/cjs/loader:1839:10)
+#     at Module.load (node:internal/modules/cjs/loader:1441:32)
+#     at Function._load (node:internal/modules/cjs/loader:1263:12)
+#     at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+#     at Module.require (node:internal/modules/cjs/loader:1463:12) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\browser-playwright.cjs',
+#     'E:\\\\New folder\\\\AAAAA\\\\tu-tien-ky\\\\dev\\\\world-ui.browser.test.cjs'
+#   ]
+# }
+# Node.js v22.21.1
+# Subtest: dev\\world-ui.browser.test.cjs
+not ok 33 - dev\\world-ui.browser.test.cjs
+  ---
+  duration_ms: 255.6093
+  type: 'test'
+  location: 'E:\\New folder\\AAAAA\\tu-tien-ky\\dev\\world-ui.browser.test.cjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: world screen uses the same state and navigation costs no time or resources
+ok 191 - world screen uses the same state and navigation costs no time or resources
+  ---
+  duration_ms: 253.7189
+  type: 'test'
+  ...
+# Subtest: pending event blocks world navigation without changing its pending choice
+ok 192 - pending event blocks world navigation without changing its pending choice
+  ---
+  duration_ms: 76.9504
+  type: 'test'
+  ...
+# Subtest: world theme control updates shared theme preference
+ok 193 - world theme control updates shared theme preference
+  ---
+  duration_ms: 52.7012
+  type: 'test'
+  ...
+# Subtest: local candidate labels identify V2.5.0 World Foundation
+ok 194 - local candidate labels identify V2.5.0 World Foundation
+  ---
+  duration_ms: 56.7689
+  type: 'test'
+  ...
+1..194
+# tests 194
+# suites 0
+# pass 187
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12559.2475

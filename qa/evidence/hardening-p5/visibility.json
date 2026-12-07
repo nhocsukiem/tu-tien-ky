@@ -1,0 +1,12 @@
+{
+  "first": {
+    "a": "visible",
+    "b": "visible"
+  },
+  "second": {
+    "a": "visible",
+    "b": "visible"
+  },
+  "status": "BLOCKED",
+  "reason": "headless tab visibility behavior"
+}

@@ -1,0 +1,1135 @@
+TAP version 13
+# Subtest: rescue requires a pill at display and execution without partial changes
+ok 1 - rescue requires a pill at display and execution without partial changes
+  ---
+  duration_ms: 261.232
+  type: 'test'
+  ...
+# Subtest: rescue → decline_friend (roll 0)
+ok 2 - rescue → decline_friend (roll 0)
+  ---
+  duration_ms: 16
+  type: 'test'
+  ...
+# Subtest: rescue → accept_friend → stay_secret (roll 0)
+ok 3 - rescue → accept_friend → stay_secret (roll 0)
+  ---
+  duration_ms: 11.9129
+  type: 'test'
+  ...
+# Subtest: rescue → accept_friend → go_secret → learn_legacy (roll 0)
+ok 4 - rescue → accept_friend → go_secret → learn_legacy (roll 0)
+  ---
+  duration_ms: 17.8244
+  type: 'test'
+  ...
+# Subtest: rescue → accept_friend → go_secret → sell_legacy (roll 0)
+ok 5 - rescue → accept_friend → go_secret → sell_legacy (roll 0)
+  ---
+  duration_ms: 12.8395
+  type: 'test'
+  ...
+# Subtest: leave_seed (roll 0)
+ok 6 - leave_seed (roll 0)
+  ---
+  duration_ms: 21.2536
+  type: 'test'
+  ...
+# Subtest: take_seed → sell_seed (roll 0)
+ok 7 - take_seed → sell_seed (roll 0)
+  ---
+  duration_ms: 15.7938
+  type: 'test'
+  ...
+# Subtest: take_seed → plant_seed → pick_early (roll 0)
+ok 8 - take_seed → plant_seed → pick_early (roll 0)
+  ---
+  duration_ms: 28.0337
+  type: 'test'
+  ...
+# Subtest: take_seed → plant_seed → wait_flower → sell_flower (roll 0)
+ok 9 - take_seed → plant_seed → wait_flower → sell_flower (roll 0)
+  ---
+  duration_ms: 14.6003
+  type: 'test'
+  ...
+# Subtest: take_seed → plant_seed → wait_flower → make_pill → use_pill_cult (roll 0)
+ok 10 - take_seed → plant_seed → wait_flower → make_pill → use_pill_cult (roll 0)
+  ---
+  duration_ms: 19.4929
+  type: 'test'
+  ...
+# Subtest: take_seed → plant_seed → wait_flower → make_pill → save_pill_cult (roll 0)
+ok 11 - take_seed → plant_seed → wait_flower → make_pill → save_pill_cult (roll 0)
+  ---
+  duration_ms: 14.4679
+  type: 'test'
+  ...
+# Subtest: seal_vein (roll 0)
+ok 12 - seal_vein (roll 0)
+  ---
+  duration_ms: 11.0658
+  type: 'test'
+  ...
+# Subtest: unblock_vein → absorb_surge → engrave_unblock (roll 0)
+ok 13 - unblock_vein → absorb_surge → engrave_unblock (roll 0)
+  ---
+  duration_ms: 15.3915
+  type: 'test'
+  ...
+# Subtest: unblock_vein → absorb_surge → engrave_unblock (roll 0.99)
+ok 14 - unblock_vein → absorb_surge → engrave_unblock (roll 0.99)
+  ---
+  duration_ms: 26.9101
+  type: 'test'
+  ...
+# Subtest: unblock_vein → absorb_surge → meditate_close (roll 0)
+ok 15 - unblock_vein → absorb_surge → meditate_close (roll 0)
+  ---
+  duration_ms: 14.0364
+  type: 'test'
+  ...
+# Subtest: unblock_vein → absorb_surge → meditate_close (roll 0.99)
+ok 16 - unblock_vein → absorb_surge → meditate_close (roll 0.99)
+  ---
+  duration_ms: 14.4238
+  type: 'test'
+  ...
+# Subtest: unblock_vein → condense_stones → engrave_unblock (roll 0)
+ok 17 - unblock_vein → condense_stones → engrave_unblock (roll 0)
+  ---
+  duration_ms: 14.2473
+  type: 'test'
+  ...
+# Subtest: unblock_vein → condense_stones → meditate_close (roll 0)
+ok 18 - unblock_vein → condense_stones → meditate_close (roll 0)
+  ---
+  duration_ms: 15.3302
+  type: 'test'
+  ...
+# Subtest: water_herbs → harvest_mutated → plant_garden (roll 0)
+ok 19 - water_herbs → harvest_mutated → plant_garden (roll 0)
+  ---
+  duration_ms: 14.6288
+  type: 'test'
+  ...
+# Subtest: water_herbs → harvest_mutated → meditate_close (roll 0)
+ok 20 - water_herbs → harvest_mutated → meditate_close (roll 0)
+  ---
+  duration_ms: 11.4321
+  type: 'test'
+  ...
+# Subtest: water_herbs → brew_tonic → plant_garden (roll 0)
+ok 21 - water_herbs → brew_tonic → plant_garden (roll 0)
+  ---
+  duration_ms: 13.5727
+  type: 'test'
+  ...
+# Subtest: water_herbs → brew_tonic → meditate_close (roll 0)
+ok 22 - water_herbs → brew_tonic → meditate_close (roll 0)
+  ---
+  duration_ms: 12.0945
+  type: 'test'
+  ...
+# Subtest: beast failure journals actual cultivation loss from 100
+ok 23 - beast failure journals actual cultivation loss from 100
+  ---
+  duration_ms: 16.5048
+  type: 'test'
+  ...
+# Subtest: beast failure journals actual cultivation loss from 0
+ok 24 - beast failure journals actual cultivation loss from 0
+  ---
+  duration_ms: 13.4613
+  type: 'test'
+  ...
+# Subtest: beast failure journals actual cultivation loss from 1
+ok 25 - beast failure journals actual cultivation loss from 1
+  ---
+  duration_ms: 10.5293
+  type: 'test'
+  ...
+# Subtest: pay one stone then receive two in the dispute
+ok 26 - pay one stone then receive two in the dispute
+  ---
+  duration_ms: 9.4116
+  type: 'test'
+  ...
+# Subtest: wandering cultivator encounter without rescue: ask, roll 0
+ok 27 - wandering cultivator encounter without rescue: ask, roll 0
+  ---
+  duration_ms: 19.816
+  type: 'test'
+  ...
+# Subtest: wandering cultivator encounter without rescue: leave, roll 0
+ok 28 - wandering cultivator encounter without rescue: leave, roll 0
+  ---
+  duration_ms: 13.4323
+  type: 'test'
+  ...
+# Subtest: wandering cultivator encounter without rescue: check_bag, roll 0
+ok 29 - wandering cultivator encounter without rescue: check_bag, roll 0
+  ---
+  duration_ms: 13.525
+  type: 'test'
+  ...
+# Subtest: wandering cultivator encounter without rescue: check_bag, roll 0.99
+ok 30 - wandering cultivator encounter without rescue: check_bag, roll 0.99
+  ---
+  duration_ms: 17.3039
+  type: 'test'
+  ...
+# Subtest: helping the commoner never queues the wandering cultivator
+ok 31 - helping the commoner never queues the wandering cultivator
+  ---
+  duration_ms: 26.9236
+  type: 'test'
+  ...
+# Subtest: rescuing again after the relationship starts cannot grant a second reward
+ok 32 - rescuing again after the relationship starts cannot grant a second reward
+  ---
+  duration_ms: 23.935
+  type: 'test'
+  ...
+# Subtest: unique item and insufficient outcome costs reject the entire choice
+ok 33 - unique item and insufficient outcome costs reject the entire choice
+  ---
+  duration_ms: 20.3328
+  type: 'test'
+  ...
+# Subtest: old seed and flower appointments restore their unique item only once
+ok 34 - old seed and flower appointments restore their unique item only once
+  ---
+  duration_ms: 43.3028
+  type: 'test'
+  ...
+# Subtest: stacked fragments and outcome-specific guidance survive save restoration
+ok 35 - stacked fragments and outcome-specific guidance survive save restoration
+  ---
+  duration_ms: 21.9943
+  type: 'test'
+  ...
+# Subtest: Đan Đạo · nút luyện, điều kiện hiển thị và thao tác dùng cùng luật
+ok 36 - Đan Đạo · nút luyện, điều kiện hiển thị và thao tác dùng cùng luật
+  ---
+  duration_ms: 661.7688
+  type: 'test'
+  ...
+# Subtest: DD1 · đan phương dùng đúng loài, tuổi, dược lực, phẩm chất và biến dị
+ok 37 - DD1 · đan phương dùng đúng loài, tuổi, dược lực, phẩm chất và biến dị
+  ---
+  duration_ms: 71.5072
+  type: 'test'
+  ...
+# Subtest: DD1 · thiếu hoặc chưa đủ dược lực, đan phương, cảnh giới và nguyên liệu không ghi nợ
+ok 38 - DD1 · thiếu hoặc chưa đủ dược lực, đan phương, cảnh giới và nguyên liệu không ghi nợ
+  ---
+  duration_ms: 46.0576
+  type: 'test'
+  ...
+# Subtest: DD1/DD3 · lô công thức riêng cập nhật hỏa hầu sau cơ duyên, tiếp tục không trả trùng
+ok 39 - DD1/DD3 · lô công thức riêng cập nhật hỏa hầu sau cơ duyên, tiếp tục không trả trùng
+  ---
+  duration_ms: 90.4829
+  type: 'test'
+  ...
+# Subtest: DD2 · tu vi, phẩm chất, độc, kháng tính chung và chặn liều không có tác dụng
+ok 40 - DD2 · tu vi, phẩm chất, độc, kháng tính chung và chặn liều không có tác dụng
+  ---
+  duration_ms: 111.8305
+  type: 'test'
+  ...
+# Subtest: DD2 · phục hồi có ngưỡng, theo hoạt động và không lặp khi xem hoặc lưu
+ok 41 - DD2 · phục hồi có ngưỡng, theo hoạt động và không lặp khi xem hoặc lưu
+  ---
+  duration_ms: 99.9226
+  type: 'test'
+  ...
+# Subtest: DD2 · độc và cơ duyên chỉ chồng trong thời gian giao nhau, bế quan ngộ đạo dùng đúng mức hồi
+ok 42 - DD2 · độc và cơ duyên chỉ chồng trong thời gian giao nhau, bế quan ngộ đạo dùng đúng mức hồi
+  ---
+  duration_ms: 66.7168
+  type: 'test'
+  ...
+# Subtest: DD2 · thuốc giải độc, thương nặng và xác suất đột phá dùng đúng bản xem trước
+ok 43 - DD2 · thuốc giải độc, thương nặng và xác suất đột phá dùng đúng bản xem trước
+  ---
+  duration_ms: 89.8697
+  type: 'test'
+  ...
+# Subtest: DD3 · cơ duyên mở đan phương, ngưỡng kinh nghiệm là đường dự phòng, đan cũ lưu nguyên
+ok 44 - DD3 · cơ duyên mở đan phương, ngưỡng kinh nghiệm là đường dự phòng, đan cũ lưu nguyên
+  ---
+  duration_ms: 48.5592
+  type: 'test'
+  ...
+# Subtest: DD5 · số đan, độc và hỏa hầu bắt đầu lại đúng một lần khi chuyển kiếp
+ok 45 - DD5 · số đan, độc và hỏa hầu bắt đầu lại đúng một lần khi chuyển kiếp
+  ---
+  duration_ms: 54.7878
+  type: 'test'
+  ...
+# Subtest: four actions change only approved points and months, with exact boundaries
+ok 46 - four actions change only approved points and months, with exact boundaries
+  ---
+  duration_ms: 646.7954
+  type: 'test'
+  ...
+# Subtest: caps and repeated actions cannot overflow or grant extra time or points
+ok 47 - caps and repeated actions cannot overflow or grant extra time or points
+  ---
+  duration_ms: 51.3154
+  type: 'test'
+  ...
+# Subtest: eligibility follows exact 75 percent, lifespan, and busy states
+ok 48 - eligibility follows exact 75 percent, lifespan, and busy states
+  ---
+  duration_ms: 38.9409
+  type: 'test'
+  ...
+# Subtest: legacy save, three aptitude groups and reload preserve points and cultivation
+ok 49 - legacy save, three aptitude groups and reload preserve points and cultivation
+  ---
+  duration_ms: 233.3693
+  type: 'test'
+  ...
+# Subtest: legacy save gains defaults while existing progress and inventory survive two round trips
+ok 50 - legacy save gains defaults while existing progress and inventory survive two round trips
+  ---
+  duration_ms: 173.7342
+  type: 'test'
+  ...
+# Subtest: invalid preparation values, mismatched realm and milestone grades normalize safely
+ok 51 - invalid preparation values, mismatched realm and milestone grades normalize safely
+  ---
+  duration_ms: 130.6857
+  type: 'test'
+  ...
+# Subtest: unsupported Dao Co version and corrupt core leave original save unreadable and protected
+ok 52 - unsupported Dao Co version and corrupt core leave original save unreadable and protected
+  ---
+  duration_ms: 88.831
+  type: 'test'
+  ...
+# Subtest: new life and reincarnation receive a fresh Dao Co record
+ok 53 - new life and reincarnation receive a fresh Dao Co record
+  ---
+  duration_ms: 50.244
+  type: 'test'
+  ...
+# Subtest: eligibility, exact 75 percent, realm, room, and activity restrictions
+ok 54 - eligibility, exact 75 percent, realm, room, and activity restrictions
+  ---
+  duration_ms: 179.1602
+  type: 'test'
+  ...
+# Subtest: reward clamps, records actual receipt and cannot be claimed twice
+ok 55 - reward clamps, records actual receipt and cannot be claimed twice
+  ---
+  duration_ms: 53.4149
+  type: 'test'
+  ...
+# Subtest: leaving and pending reload remain safe when reward eligibility changes
+ok 56 - leaving and pending reload remain safe when reward eligibility changes
+  ---
+  duration_ms: 52.9586
+  type: 'test'
+  ...
+# Subtest: save/load, reincarnation, and DanDao stock remain independent
+ok 57 - save/load, reincarnation, and DanDao stock remain independent
+  ---
+  duration_ms: 68.6061
+  type: 'test'
+  ...
+# Subtest: every Kim Đan threshold has inclusive lower bound and ±1 boundary
+ok 58 - every Kim Đan threshold has inclusive lower bound and ±1 boundary
+  ---
+  duration_ms: 172.223
+  type: 'test'
+  ...
+# Subtest: Trúc Cơ and Nguyên Anh hard requirements, score limits and instability
+ok 59 - Trúc Cơ and Nguyên Anh hard requirements, score limits and instability
+  ---
+  duration_ms: 61.4901
+  type: 'test'
+  ...
+# Subtest: success commits each milestone once; failure keeps preparation and old failure rules
+ok 60 - success commits each milestone once; failure keeps preparation and old failure rules
+  ---
+  duration_ms: 54.9733
+  type: 'test'
+  ...
+# Subtest: approved diminishing bonus, all cultivation previews and save/rebirth
+ok 61 - approved diminishing bonus, all cultivation previews and save/rebirth
+  ---
+  duration_ms: 70.2787
+  type: 'test'
+  ...
+# Subtest: all approved grades are reachable with preparation actions alone
+ok 62 - all approved grades are reachable with preparation actions alone
+  ---
+  duration_ms: 234.7681
+  type: 'test'
+  ...
+# Subtest: prediction and quality commit consume no RNG; breakthrough retains one draw
+ok 63 - prediction and quality commit consume no RNG; breakthrough retains one draw
+  ---
+  duration_ms: 74.5147
+  type: 'test'
+  ...
+# Subtest: future content types register as data without changing core modules
+ok 64 - future content types register as data without changing core modules
+  ---
+  duration_ms: 288.5184
+  type: 'test'
+  ...
+# Subtest: duplicate ID and missing reference are rejected before use
+ok 65 - duplicate ID and missing reference are rejected before use
+  ---
+  duration_ms: 48.523
+  type: 'test'
+  ...
+# Subtest: All registered ordinary and ancient seeds are obtainable at their first eligible realm
+ok 66 - All registered ordinary and ancient seeds are obtainable at their first eligible realm
+  ---
+  duration_ms: 117.1394
+  type: 'test'
+  ...
+# Subtest: Nurture near cap previews net growth, consumes the displayed cost only once
+ok 67 - Nurture near cap previews net growth, consumes the displayed cost only once
+  ---
+  duration_ms: 7.3375
+  type: 'test'
+  ...
+# Subtest: Mixed stock recipe chance and deduction follow actual FIFO ingredients, pure legacy retains original rate
+ok 68 - Mixed stock recipe chance and deduction follow actual FIFO ingredients, pure legacy retains original rate
+  ---
+  duration_ms: 17.3826
+  type: 'test'
+  ...
+# Subtest: Mutation and quality rolls are independent, potency rises with quality, mutation and age
+ok 69 - Mutation and quality rolls are independent, potency rises with quality, mutation and age
+  ---
+  duration_ms: 64.1731
+  type: 'test'
+  ...
+# Subtest: Quick collection is common-only, affordable in all realms, and preserves old stock
+ok 70 - Quick collection is common-only, affordable in all realms, and preserves old stock
+  ---
+  duration_ms: 56.9496
+  type: 'test'
+  ...
+# Subtest: Mature herb persists at cap; weighted potency works only on lots used in that brew
+ok 71 - Mature herb persists at cap; weighted potency works only on lots used in that brew
+  ---
+  duration_ms: 17.0132
+  type: 'test'
+  ...
+# Subtest: At the success ceiling, high potency can produce a higher pill grade
+ok 72 - At the success ceiling, high potency can produce a higher pill grade
+  ---
+  duration_ms: 9.0339
+  type: 'test'
+  ...
+# Subtest: merchant checks price, grants seed once, leaves quest inventory alone
+ok 73 - merchant checks price, grants seed once, leaves quest inventory alone
+  ---
+  duration_ms: 176.0272
+  type: 'test'
+  ...
+# Subtest: cave chance precedes species roll and failure yields no ancient seed
+ok 74 - cave chance precedes species roll and failure yields no ancient seed
+  ---
+  duration_ms: 74.9441
+  type: 'test'
+  ...
+# Subtest: spring adds actual elapsed months and never overfills or replays
+ok 75 - spring adds actual elapsed months and never overfills or replays
+  ---
+  duration_ms: 25.4973
+  type: 'test'
+  ...
+# Subtest: a full bottle does not roll a new spring; saved pending spring still has an exit
+ok 76 - a full bottle does not roll a new spring; saved pending spring still has an exit
+  ---
+  duration_ms: 33.0524
+  type: 'test'
+  ...
+# Subtest: Migration preserves legacy stocks, tolerates missing schema and is idempotent
+ok 77 - Migration preserves legacy stocks, tolerates missing schema and is idempotent
+  ---
+  duration_ms: 7.1316
+  type: 'test'
+  ...
+# Subtest: Only identical lots merge and consumption respects aggregate points
+ok 78 - Only identical lots merge and consumption respects aggregate points
+  ---
+  duration_ms: 2.0682
+  type: 'test'
+  ...
+# Subtest: Growth uses game months, gates locked slots, caps liquid and harvests once
+ok 79 - Growth uses game months, gates locked slots, caps liquid and harvests once
+  ---
+  duration_ms: 1.1861
+  type: 'test'
+  ...
+# Subtest: Invalid lots are excluded and future schemas are rejected
+ok 80 - Invalid lots are excluded and future schemas are rejected
+  ---
+  duration_ms: 2.2461
+  type: 'test'
+  ...
+# Subtest: locked lots survive reload and ingredient preference selects an exact lot
+ok 81 - locked lots survive reload and ingredient preference selects an exact lot
+  ---
+  duration_ms: 0.9846
+  type: 'test'
+  ...
+# Subtest: harvesting at the 500-year stage returns one seed
+ok 82 - harvesting at the 500-year stage returns one seed
+  ---
+  duration_ms: 0.413
+  type: 'test'
+  ...
+# Subtest: bốn mốc đan luyện giữ nguyên lượng thưởng và ghi phẩm cấp
+ok 83 - bốn mốc đan luyện giữ nguyên lượng thưởng và ghi phẩm cấp
+  ---
+  duration_ms: 546.9181
+  type: 'test'
+  ...
+# Subtest: đan cũ và phần thưởng chưa phân phẩm được tách khỏi phẩm cấp có thật, giữ qua lưu/tải
+ok 84 - đan cũ và phần thưởng chưa phân phẩm được tách khỏi phẩm cấp có thật, giữ qua lưu/tải
+  ---
+  duration_ms: 374.5435
+  type: 'test'
+  ...
+# Subtest: dữ liệu phẩm cấp sai được dọn mà không đổi số đan hay ngăn Tiếp tục
+ok 85 - dữ liệu phẩm cấp sai được dọn mà không đổi số đan hay ngăn Tiếp tục
+  ---
+  duration_ms: 187.2184
+  type: 'test'
+  ...
+# Subtest: chi phí sự kiện và đột phá đồng bộ phẩm cấp, luân hồi xóa dữ liệu theo kiếp
+ok 86 - chi phí sự kiện và đột phá đồng bộ phẩm cấp, luân hồi xóa dữ liệu theo kiếp
+  ---
+  duration_ms: 71.4316
+  type: 'test'
+  ...
+# Subtest: chữa thương, trấn tâm ma và bán đan legacy không làm lệch phẩm cấp
+ok 87 - chữa thương, trấn tâm ma và bán đan legacy không làm lệch phẩm cấp
+  ---
+  duration_ms: 75.6707
+  type: 'test'
+  ...
+# Subtest: phần thưởng Đan văn ghi đúng phẩm cấp hiện trong lời sự kiện
+ok 88 - phần thưởng Đan văn ghi đúng phẩm cấp hiện trong lời sự kiện
+  ---
+  duration_ms: 60.1371
+  type: 'test'
+  ...
+# Subtest: tạm dừng và chờ đột phá chặn nhịp tự động, thao tác chủ động vẫn tính thời gian
+ok 89 - tạm dừng và chờ đột phá chặn nhịp tự động, thao tác chủ động vẫn tính thời gian
+  ---
+  duration_ms: 236.0002
+  type: 'test'
+  ...
+# Subtest: bắt đầu kiếp mới chỉ ghi một lời mở đầu
+ok 90 - bắt đầu kiếp mới chỉ ghi một lời mở đầu
+  ---
+  duration_ms: 87.6358
+  type: 'test'
+  ...
+# Subtest: cơ duyên ghi đúng lượng tu vi nhận được khi sắp đầy
+ok 91 - cơ duyên ghi đúng lượng tu vi nhận được khi sắp đầy
+  ---
+  duration_ms: 61.147
+  type: 'test'
+  ...
+# Subtest: đan gần viên mãn giữ tu vi thật và ghi số nguyên
+ok 92 - đan gần viên mãn giữ tu vi thật và ghi số nguyên
+  ---
+  duration_ms: 50.2016
+  type: 'test'
+  ...
+# Subtest: mỗi mẻ trong lô có cùng chi phí, xác suất và tiến trình như luyện lần lượt
+ok 93 - mỗi mẻ trong lô có cùng chi phí, xác suất và tiến trình như luyện lần lượt
+  ---
+  duration_ms: 256.6605
+  type: 'test'
+  ...
+# Subtest: lô dừng ở cơ duyên, nổ lò và cạn thọ nguyên
+ok 94 - lô dừng ở cơ duyên, nổ lò và cạn thọ nguyên
+  ---
+  duration_ms: 190.9269
+  type: 'test'
+  ...
+# Subtest: thời lượng lớn dùng dấu hàng nghìn và dấu thập phân tiếng Việt
+ok 95 - thời lượng lớn dùng dấu hàng nghìn và dấu thập phân tiếng Việt
+  ---
+  duration_ms: 57.0607
+  type: 'test'
+  ...
+# Subtest: sự kiện trong cửa sổ gần nhất nhường lượt khi có ứng viên phù hợp
+ok 96 - sự kiện trong cửa sổ gần nhất nhường lượt khi có ứng viên phù hợp
+  ---
+  duration_ms: 42.9943
+  type: 'test'
+  ...
+# Subtest: danh mục giữ 72 ID gốc, hai cơ duyên Đạo Cơ và hai event Thiên Địa
+ok 97 - danh mục giữ 72 ID gốc, hai cơ duyên Đạo Cơ và hai event Thiên Địa
+  ---
+  duration_ms: 266.8627
+  type: 'test'
+  ...
+# Subtest: danh mục túi dùng số lượng hiện có, gồm đan cũ và vật phẩm duy nhất
+ok 98 - danh mục túi dùng số lượng hiện có, gồm đan cũ và vật phẩm duy nhất
+  ---
+  duration_ms: 61.137
+  type: 'test'
+  ...
+# Subtest: chi phí và thưởng tách riêng, thiếu thạch giữ nguyên trạng thái
+ok 99 - chi phí và thưởng tách riêng, thiếu thạch giữ nguyên trạng thái
+  ---
+  duration_ms: 58.6626
+  type: 'test'
+  ...
+# Subtest: chi phí nhiều loại và hai kết quả được kiểm tra trước khi quay ngẫu nhiên
+ok 100 - chi phí nhiều loại và hai kết quả được kiểm tra trước khi quay ngẫu nhiên
+  ---
+  duration_ms: 79.0832
+  type: 'test'
+  ...
+# Subtest: save cũ giữ NPC và chuỗi, bỏ dữ liệu tùy chọn lỗi, luân hồi xóa theo kiếp
+ok 101 - save cũ giữ NPC và chuỗi, bỏ dữ liệu tùy chọn lỗi, luân hồi xóa theo kiếp
+  ---
+  duration_ms: 187.1766
+  type: 'test'
+  ...
+# Subtest: hiệu ứng giữ mức cũ, làm mới không cộng dồn, áp dụng một phần kỳ bế quan
+ok 102 - hiệu ứng giữ mức cũ, làm mới không cộng dồn, áp dụng một phần kỳ bế quan
+  ---
+  duration_ms: 76.8171
+  type: 'test'
+  ...
+# Subtest: chuỗi đang chờ sau tải tiếp tục đúng bước và không thưởng lặp
+ok 103 - chuỗi đang chờ sau tải tiếp tục đúng bước và không thưởng lặp
+  ---
+  duration_ms: 97.4472
+  type: 'test'
+  ...
+# Subtest: bất lợi của sự kiện thật giữ nguồn, giảm tu luyện và hết hạn bằng thời gian game
+ok 104 - bất lợi của sự kiện thật giữ nguồn, giảm tu luyện và hết hạn bằng thời gian game
+  ---
+  duration_ms: 66.2534
+  type: 'test'
+  ...
+# Subtest: tóm tắt lựa chọn render được trên toàn danh mục với lượng tài nguyên khác nhau
+ok 105 - tóm tắt lựa chọn render được trên toàn danh mục với lượng tài nguyên khác nhau
+  ---
+  duration_ms: 191.8994
+  type: 'test'
+  ...
+# Subtest: lựa chọn làm hết thọ nguyên đi qua tử vong và chỉ thưởng một lần
+ok 106 - lựa chọn làm hết thọ nguyên đi qua tử vong và chỉ thưởng một lần
+  ---
+  duration_ms: 50.5191
+  type: 'test'
+  ...
+# Subtest: V2.4.2 save gets additive per-life world defaults without altering legacy fields
+ok 107 - V2.4.2 save gets additive per-life world defaults without altering legacy fields
+  ---
+  duration_ms: 192.291
+  type: 'test'
+  ...
+# Subtest: world progress round-trips, deduplicates IDs and resets on rebirth
+ok 108 - world progress round-trips, deduplicates IDs and resets on rebirth
+  ---
+  duration_ms: 70.0353
+  type: 'test'
+  ...
+# Subtest: future world version is unreadable and cannot be overwritten by autosave
+ok 109 - future world version is unreadable and cannot be overwritten by autosave
+  ---
+  duration_ms: 60.4858
+  type: 'test'
+  ...
+# Subtest: portrait patch uses same validation gate and preserves pending event data
+ok 110 - portrait patch uses same validation gate and preserves pending event data
+  ---
+  duration_ms: 38.7356
+  type: 'test'
+  ...
+# Subtest: old saves keep milestone history empty and new breakthroughs persist per life
+ok 111 - old saves keep milestone history empty and new breakthroughs persist per life
+  ---
+  duration_ms: 239.7451
+  type: 'test'
+  ...
+# Subtest: resuming a resolved effect preserves expiry and reward; rebirth clears effects
+ok 112 - resuming a resolved effect preserves expiry and reward; rebirth clears effects
+  ---
+  duration_ms: 123.0278
+  type: 'test'
+  ...
+# Subtest: existing injury clock and protection layers survive save/load and expire normally
+ok 113 - existing injury clock and protection layers survive save/load and expire normally
+  ---
+  duration_ms: 115.7624
+  type: 'test'
+  ...
+# Subtest: Continue is hidden for empty, corrupt and fractional legacy event saves
+ok 114 - Continue is hidden for empty, corrupt and fractional legacy event saves
+  ---
+  duration_ms: 238.6094
+  type: 'test'
+  ...
+# Subtest: legacy preview protects storage on exit and loads defaults on Continue
+ok 115 - legacy preview protects storage on exit and loads defaults on Continue
+  ---
+  duration_ms: 120.6928
+  type: 'test'
+  ...
+# Subtest: unknown pending and queue IDs are cleared on load
+ok 116 - unknown pending and queue IDs are cleared on load
+  ---
+  duration_ms: 65.4445
+  type: 'test'
+  ...
+# Subtest: old rescue restores continuation without paying a second reward
+ok 117 - old rescue restores continuation without paying a second reward
+  ---
+  duration_ms: 164.1264
+  type: 'test'
+  ...
+# Subtest: old early harvest closes the chain and discards incompatible pending and queue
+ok 118 - old early harvest closes the chain and discards incompatible pending and queue
+  ---
+  duration_ms: 95.2204
+  type: 'test'
+  ...
+# Subtest: refresh preserves pending choice, payment, history and cooldown exactly once
+ok 119 - refresh preserves pending choice, payment, history and cooldown exactly once
+  ---
+  duration_ms: 286.944
+  type: 'test'
+  ...
+# Subtest: rebirth preserves lineage and clears per-life inventory and events
+ok 120 - rebirth preserves lineage and clears per-life inventory and events
+  ---
+  duration_ms: 51.9974
+  type: 'test'
+  ...
+# Subtest: stale pending clears on load and when activity changes eligibility before render
+ok 121 - stale pending clears on load and when activity changes eligibility before render
+  ---
+  duration_ms: 74.5826
+  type: 'test'
+  ...
+# Subtest: an old commoner rescue does not turn into a wandering cultivator rescue
+ok 122 - an old commoner rescue does not turn into a wandering cultivator rescue
+  ---
+  duration_ms: 54.871
+  type: 'test'
+  ...
+# Subtest: event descriptions render and unavailable images leave no broken element
+ok 123 - event descriptions render and unavailable images leave no broken element
+  ---
+  duration_ms: 100.0628
+  type: 'test'
+  ...
+# Subtest: empty parchment is informational and only visible before first-life play
+ok 124 - empty parchment is informational and only visible before first-life play
+  ---
+  duration_ms: 58.7052
+  type: 'test'
+  ...
+# Subtest: confirmed new journey replaces old inventory, history and pending event
+ok 125 - confirmed new journey replaces old inventory, history and pending event
+  ---
+  duration_ms: 77.3713
+  type: 'test'
+  ...
+# Subtest: encounter rewards and injury apply to the resolved character
+ok 126 - encounter rewards and injury apply to the resolved character
+  ---
+  duration_ms: 76.613
+  type: 'test'
+  ...
+# Subtest: legacy victory reports the quality actually granted to herb stock
+ok 127 - legacy victory reports the quality actually granted to herb stock
+  ---
+  duration_ms: 69.9485
+  type: 'test'
+  ...
+# Subtest: unreadable garden save survives menu, roll, cancellation and pagehide until confirmed replacement
+ok 128 - unreadable garden save survives menu, roll, cancellation and pagehide until confirmed replacement
+  ---
+  duration_ms: 130.0696
+  type: 'test'
+  ...
+# Subtest: merchant seed, unidentified herbs, registered lots and event payment survive save/reload without replay
+ok 129 - merchant seed, unidentified herbs, registered lots and event payment survive save/reload without replay
+  ---
+  duration_ms: 152.3046
+  type: 'test'
+  ...
+# Subtest: V221 failure limit, independent demon recovery and save migration
+ok 130 - V221 failure limit, independent demon recovery and save migration
+  ---
+  duration_ms: 84.0644
+  type: 'test'
+  ...
+# Subtest: V221 injury recovery carries elapsed months and matches monthly steps
+ok 131 - V221 injury recovery carries elapsed months and matches monthly steps
+  ---
+  duration_ms: 264.2367
+  type: 'test'
+  ...
+# Subtest: V221 repeatable longevity has per-realm cap; current and future pills protected
+ok 132 - V221 repeatable longevity has per-realm cap; current and future pills protected
+  ---
+  duration_ms: 129.8692
+  type: 'test'
+  ...
+# Subtest: V221 reincarnation shows combined multiplier; result and tribulation freeze auto
+ok 133 - V221 reincarnation shows combined multiplier; result and tribulation freeze auto
+  ---
+  duration_ms: 72.6268
+  type: 'test'
+  ...
+# Subtest: nested unsupported effect
+ok 134 - nested unsupported effect
+  ---
+  duration_ms: 3.7483
+  type: 'test'
+  ...
+# Subtest: malformed numeric effect
+ok 135 - malformed numeric effect
+  ---
+  duration_ms: 0.5153
+  type: 'test'
+  ...
+# Subtest: unknown condition
+ok 136 - unknown condition
+  ---
+  duration_ms: 0.4649
+  type: 'test'
+  ...
+# Subtest: unknown item
+ok 137 - unknown item
+  ---
+  duration_ms: 0.3518
+  type: 'test'
+  ...
+# Subtest: negative cooldown
+ok 138 - negative cooldown
+  ---
+  duration_ms: 0.5114
+  type: 'test'
+  ...
+# Subtest: unrecognized termination flag
+ok 139 - unrecognized termination flag
+  ---
+  duration_ms: 0.415
+  type: 'test'
+  ...
+# Subtest: invalid activity
+ok 140 - invalid activity
+  ---
+  duration_ms: 0.5027
+  type: 'test'
+  ...
+# Subtest: impossible chance
+ok 141 - impossible chance
+  ---
+  duration_ms: 0.4222
+  type: 'test'
+  ...
+# Subtest: registered content, forward references, and image assets
+ok 142 - registered content, forward references, and image assets
+  ---
+  duration_ms: 172.9494
+  type: 'test'
+  ...
+# Subtest: start, continue, and menu use one state without changing time or resources
+ok 143 - start, continue, and menu use one state without changing time or resources
+  ---
+  duration_ms: 202.0998
+  type: 'test'
+  ...
+# Subtest: rebirth returns to character selection and world route needs a registered view
+ok 144 - rebirth returns to character selection and world route needs a registered view
+  ---
+  duration_ms: 146.0781
+  type: 'test'
+  ...
+# Subtest: pending event blocks a screen transition and stays in the shared state
+ok 145 - pending event blocks a screen transition and stays in the shared state
+  ---
+  duration_ms: 67.3784
+  type: 'test'
+  ...
+# Subtest: Legacy switch and real catalogue share stable identifiers
+ok 146 - Legacy switch and real catalogue share stable identifiers
+  ---
+  duration_ms: 298.0879
+  type: 'test'
+  ...
+# Subtest: Timed effects refresh once, survive reload and affect only overlapping activity months
+ok 147 - Timed effects refresh once, survive reload and affect only overlapping activity months
+  ---
+  duration_ms: 46.7011
+  type: 'test'
+  ...
+# Subtest: Selector handles empty pool, highest priority and weighted boundaries
+ok 148 - Selector handles empty pool, highest priority and weighted boundaries
+  ---
+  duration_ms: 55.1541
+  type: 'test'
+  ...
+# Subtest: Both cooldown clocks must elapse; pending event draws only once
+ok 149 - Both cooldown clocks must elapse; pending event draws only once
+  ---
+  duration_ms: 38.942
+  type: 'test'
+  ...
+# Subtest: History guards a once-per-life event; empty replacement pool is safe
+ok 150 - History guards a once-per-life event; empty replacement pool is safe
+  ---
+  duration_ms: 38.0696
+  type: 'test'
+  ...
+# Subtest: Rank, realm alias, age, aptitude, injury and remaining lifespan use actual character fields
+ok 151 - Rank, realm alias, age, aptitude, injury and remaining lifespan use actual character fields
+  ---
+  duration_ms: 26.4139
+  type: 'test'
+  ...
+# Subtest: A stale pending event cannot bypass its inventory or chain prerequisites
+ok 152 - A stale pending event cannot bypass its inventory or chain prerequisites
+  ---
+  duration_ms: 42.5796
+  type: 'test'
+  ...
+# Subtest: lô thường trả từng lượt và khóa tự tu luyện, tải lại chỉ giữ lượt đã trả
+ok 153 - lô thường trả từng lượt và khóa tự tu luyện, tải lại chỉ giữ lượt đã trả
+  ---
+  duration_ms: 454.0056
+  type: 'test'
+  ...
+# Subtest: giảm hiệu ứng trả ngay và giữ đúng tổng mẻ đã xác nhận cho ×10
+ok 154 - giảm hiệu ứng trả ngay và giữ đúng tổng mẻ đã xác nhận cho ×10
+  ---
+  duration_ms: 408.2462
+  type: 'test'
+  ...
+# Subtest: cơ duyên cũ giữ lượt, ghi lựa chọn vào dòng đúng rồi tiếp tục chính xác
+ok 155 - cơ duyên cũ giữ lượt, ghi lựa chọn vào dòng đúng rồi tiếp tục chính xác
+  ---
+  duration_ms: 151.9177
+  type: 'test'
+  ...
+# Subtest: lượt Ngoại du ghi kết quả hành động, còn biến cố thụ động giữ riêng trong nhật ký
+ok 156 - lượt Ngoại du ghi kết quả hành động, còn biến cố thụ động giữ riêng trong nhật ký
+  ---
+  duration_ms: 117.2709
+  type: 'test'
+  ...
+# Subtest: luyện đan dừng ở nổ lò, cạn nguyên liệu giữa lô và thọ nguyên
+ok 157 - luyện đan dừng ở nổ lò, cạn nguyên liệu giữa lô và thọ nguyên
+  ---
+  duration_ms: 333.9211
+  type: 'test'
+  ...
+# Subtest: tử vong do kết quả chuyến đi hoặc lựa chọn không tiếp tục lô
+ok 158 - tử vong do kết quả chuyến đi hoặc lựa chọn không tiếp tục lô
+  ---
+  duration_ms: 217.7998
+  type: 'test'
+  ...
+# Subtest: cơ duyên khi luyện đan giữ nguyên mẻ đã tính và cộng đúng thời gian xử lý
+ok 159 - cơ duyên khi luyện đan giữ nguyên mẻ đã tính và cộng đúng thời gian xử lý
+  ---
+  duration_ms: 178.1639
+  type: 'test'
+  ...
+# Subtest: early choice events wait at least 24 months while later realms retain their timer
+ok 160 - early choice events wait at least 24 months while later realms retain their timer
+  ---
+  duration_ms: 305.7804
+  type: 'test'
+  ...
+# Subtest: passive event cooldown survives save and prevents an immediate repeat
+ok 161 - passive event cooldown survives save and prevents an immediate repeat
+  ---
+  duration_ms: 297.6821
+  type: 'test'
+  ...
+# P1 ordinary penalty, stable rate, exact journal, risky-opportunity boundary PASS
+# P2 diminishing bonus, milestone UI, save reload PASS
+# P3 growth milestones, seed invariants, forage RNG/batch, save reload PASS
+# Subtest: dev\\v242-balance.test.js
+ok 21 - dev\\v242-balance.test.js
+  ---
+  duration_ms: 1805.3896
+  type: 'test'
+  ...
+# Subtest: location and action registries validate explicit pools, cost and load order
+ok 163 - location and action registries validate explicit pools, cost and load order
+  ---
+  duration_ms: 260.6897
+  type: 'test'
+  ...
+# Subtest: location and action intersection prevents cross-location queue, global event and empty fallback
+ok 164 - location and action intersection prevents cross-location queue, global event and empty fallback
+  ---
+  duration_ms: 136.8772
+  type: 'test'
+  ...
+# Subtest: P5 location-only pending save remains valid, invalid P6 action context is discarded
+ok 165 - P5 location-only pending save remains valid, invalid P6 action context is discarded
+  ---
+  duration_ms: 145.347
+  type: 'test'
+  ...
+# Subtest: world catalog loads after locations and preserves all 107 existing entries
+ok 166 - world catalog loads after locations and preserves all 107 existing entries
+  ---
+  duration_ms: 264.2328
+  type: 'test'
+  ...
+# Subtest: new world events are only eligible at their own location
+ok 167 - new world events are only eligible at their own location
+  ---
+  duration_ms: 69.8294
+  type: 'test'
+  ...
+# Subtest: map opens a separate location view with exactly three configured actions at Cốc
+ok 168 - map opens a separate location view with exactly three configured actions at Cốc
+  ---
+  duration_ms: 218.8058
+  type: 'test'
+  ...
+# Subtest: Sơn Môn shows its own image and three different actions without travel cost
+ok 169 - Sơn Môn shows its own image and three different actions without travel cost
+  ---
+  duration_ms: 88.8341
+  type: 'test'
+  ...
+# Subtest: action costs three months, no stone, and miss gives clear feedback
+ok 170 - action costs three months, no stone, and miss gives clear feedback
+  ---
+  duration_ms: 113.8277
+  type: 'test'
+  ...
+# Subtest: empty eligible action pool has no fallback or encounter draw
+ok 171 - empty eligible action pool has no fallback or encounter draw
+  ---
+  duration_ms: 103.1298
+  type: 'test'
+  ...
+# Subtest: strict location and action filtering excludes other pools and unassigned events
+ok 172 - strict location and action filtering excludes other pools and unassigned events
+  ---
+  duration_ms: 77.5121
+  type: 'test'
+  ...
+# Subtest: one encounter gate roll, one pending event, action context and pending lock survive reload
+ok 173 - one encounter gate roll, one pending event, action context and pending lock survive reload
+  ---
+  duration_ms: 335.7887
+  type: 'test'
+  ...
+# Subtest: wrong-location action is rejected without time, event or state change
+ok 174 - wrong-location action is rejected without time, event or state change
+  ---
+  duration_ms: 79.0864
+  type: 'test'
+  ...
+# Subtest: rebirth clears per-life location progress
+ok 175 - rebirth clears per-life location progress
+  ---
+  duration_ms: 84.176
+  type: 'test'
+  ...
+# Subtest: no-context Tu hành and Ngoại du selections match the old catalog
+ok 176 - no-context Tu hành and Ngoại du selections match the old catalog
+  ---
+  duration_ms: 504.7822
+  type: 'test'
+  ...
+# Subtest: unassigned event stays outside strict world pool while old calls keep baseline selection
+ok 177 - unassigned event stays outside strict world pool while old calls keep baseline selection
+  ---
+  duration_ms: 353.534
+  type: 'test'
+  ...
+# Subtest: pending world context survives save/reload and choice pays once
+ok 178 - pending world context survives save/reload and choice pays once
+  ---
+  duration_ms: 256.2851
+  type: 'test'
+  ...
+# Subtest: invalid saved location context clears pending without reward
+ok 179 - invalid saved location context clears pending without reward
+  ---
+  duration_ms: 109.8519
+  type: 'test'
+  ...
+# Subtest: world hierarchy has stable IDs, parents and breadcrumb
+ok 180 - world hierarchy has stable IDs, parents and breadcrumb
+  ---
+  duration_ms: 281.4979
+  type: 'test'
+  ...
+# Subtest: registry accepts a data-only location and rejects bad hierarchy and references
+ok 181 - registry accepts a data-only location and rejects bad hierarchy and references
+  ---
+  duration_ms: 104.6814
+  type: 'test'
+  ...
+# Subtest: entering a location changes only per-life world progress
+ok 182 - entering a location changes only per-life world progress
+  ---
+  duration_ms: 75.5896
+  type: 'test'
+  ...
+# Subtest: save restore filters unknown locations and bounds progress without discarding legacy state
+ok 183 - save restore filters unknown locations and bounds progress without discarding legacy state
+  ---
+  duration_ms: 64.5543
+  type: 'test'
+  ...
+# Subtest: world screen uses the same state and navigation costs no time or resources
+ok 184 - world screen uses the same state and navigation costs no time or resources
+  ---
+  duration_ms: 310.9183
+  type: 'test'
+  ...
+# Subtest: pending event blocks world navigation without changing its pending choice
+ok 185 - pending event blocks world navigation without changing its pending choice
+  ---
+  duration_ms: 49.8947
+  type: 'test'
+  ...
+# Subtest: world theme control updates shared theme preference
+ok 186 - world theme control updates shared theme preference
+  ---
+  duration_ms: 48.7913
+  type: 'test'
+  ...
+# Subtest: local candidate labels identify V2.5.0 World Foundation
+ok 187 - local candidate labels identify V2.5.0 World Foundation
+  ---
+  duration_ms: 58.271
+  type: 'test'
+  ...
+1..187
+# tests 187
+# suites 0
+# pass 187
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13653.2359

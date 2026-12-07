@@ -44,10 +44,12 @@ function tribulation(){
   }
   frame();
   const t=setInterval(()=>{
+    if(!freshSession()){clearInterval(t);run=false;return}
     if(i<n){i++;tx.textContent=K.n+' giáng xuống! Đạo '+i+'/'+n;strike()}
     else{clearInterval(t);setTimeout(()=>resolve(true),500)}
   },Math.max(380,650-r*30));
   function resolve(animated){
+    if(!freshSession())return;
     const before=S.realm;breakthrough();const ok=S.realm>before;
     // Ghi kết quả ngay (tuổi, tu vi, số lần thất bại) để màn hình và dữ liệu luôn khớp, kể cả khi tải lại trang lúc thẻ đang mở.
     render();save();

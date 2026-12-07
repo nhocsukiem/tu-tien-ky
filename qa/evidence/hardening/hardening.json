@@ -1,0 +1,148 @@
+[
+  {
+    "case": "multi-tab 1280x800",
+    "status": "PASS",
+    "before": {
+      "m": 192,
+      "qi": 0,
+      "herb": 0,
+      "revision": 3,
+      "paused": true
+    },
+    "afterA": {
+      "m": 193,
+      "qi": 1.2,
+      "herb": 0,
+      "revision": 4,
+      "paused": true
+    },
+    "staleAfter": {
+      "m": 193,
+      "qi": 1.2,
+      "herb": 0,
+      "revision": 4,
+      "paused": true
+    },
+    "afterB": {
+      "m": 194,
+      "qi": 1.2,
+      "herb": 1,
+      "revision": 5,
+      "paused": true
+    },
+    "restored": {
+      "m": 194,
+      "qi": 1.2,
+      "herb": 1,
+      "revision": 5,
+      "paused": true
+    },
+    "conflictLayout": {
+      "x": 420,
+      "y": 292.609375,
+      "width": 440,
+      "height": 214.78125,
+      "viewportWidth": 1280,
+      "viewportHeight": 800,
+      "horizontalOverflow": false
+    },
+    "errors": []
+  },
+  {
+    "case": "multi-tab 390x844",
+    "status": "PASS",
+    "before": {
+      "m": 192,
+      "qi": 0,
+      "herb": 0,
+      "revision": 3,
+      "paused": true
+    },
+    "afterA": {
+      "m": 193,
+      "qi": 1.2,
+      "herb": 0,
+      "revision": 4,
+      "paused": true
+    },
+    "staleAfter": {
+      "m": 193,
+      "qi": 1.2,
+      "herb": 0,
+      "revision": 4,
+      "paused": true
+    },
+    "afterB": {
+      "m": 194,
+      "qi": 1.2,
+      "herb": 1,
+      "revision": 5,
+      "paused": true
+    },
+    "restored": {
+      "m": 194,
+      "qi": 1.2,
+      "herb": 1,
+      "revision": 5,
+      "paused": true
+    },
+    "conflictLayout": {
+      "x": 20,
+      "y": 314.609375,
+      "width": 350,
+      "height": 214.78125,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "horizontalOverflow": false
+    },
+    "errors": []
+  },
+  {
+    "case": "rapid cultivation 390x844",
+    "status": "PASS",
+    "before": {
+      "m": 192,
+      "qi": 0,
+      "herb": 0,
+      "revision": 3,
+      "paused": true
+    },
+    "after": {
+      "m": 222,
+      "qi": 36,
+      "herb": 0,
+      "revision": 33,
+      "paused": true
+    },
+    "doubleAfter": {
+      "m": 224,
+      "qi": 38.400000000000006,
+      "herb": 0,
+      "revision": 35,
+      "paused": true
+    },
+    "runtime": {
+      "m": 222,
+      "qi": 36,
+      "rev": 33
+    }
+  },
+  {
+    "case": "background stale auto timer",
+    "status": "PASS",
+    "before": {
+      "m": 192,
+      "qi": 0,
+      "herb": 0,
+      "revision": 6,
+      "paused": false
+    },
+    "after": {
+      "m": 192,
+      "qi": 0,
+      "herb": 0,
+      "revision": 6,
+      "paused": false
+    }
+  }
+]

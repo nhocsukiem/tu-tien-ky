@@ -1,0 +1,24 @@
+[INFO] Chromium 159.0.8154.6
+[AUDIT] action 1440x900 bCult
+[AUDIT] after bCult {"month":193,"qi":1.2,"fx":true,"fxres":true,"batch":true}
+[AUDIT] action 1440x900 bYear
+[AUDIT] after bYear {"month":205,"qi":15.599999999999998,"fx":true,"fxres":true,"batch":true}
+[AUDIT] action 1440x900 bExp
+[AUDIT] after bExp {"month":208,"qi":15.599999999999998,"fx":false,"fxres":false,"batch":true}
+[AUDIT] action 1440x900 bPlant
+[AUDIT] after bPlant {"month":212,"qi":25.599999999999998,"fx":false,"fxres":true,"batch":true}
+[AUDIT] action 1440x900 bAlch
+[AUDIT] after bAlch {"month":214,"qi":25.599999999999998,"fx":false,"fxres":true,"batch":true}
+[PASS] desktop gameplay and UI | 1440x900, 5 activities, bag, keyboard focus and decoded result images
+[AUDIT] action 360x740 bCult
+[AUDIT] after bCult {"month":193,"qi":1.2,"fx":true,"fxres":true,"batch":true}
+[AUDIT] action 360x740 bYear
+[AUDIT] after bYear {"month":205,"qi":15.599999999999998,"fx":true,"fxres":true,"batch":true}
+[AUDIT] action 360x740 bExp
+[AUDIT] after bExp {"month":208,"qi":15.599999999999998,"fx":false,"fxres":false,"batch":true}
+[AUDIT] action 360x740 bPlant
+[AUDIT] after bPlant {"month":212,"qi":25.599999999999998,"fx":false,"fxres":true,"batch":true}
+[AUDIT] action 360x740 bAlch
+[AUDIT] after bAlch {"month":214,"qi":25.599999999999998,"fx":false,"fxres":true,"batch":true}
+[PASS] mobile gameplay and UI | 360x740, 5 activities, bag, keyboard focus and decoded result images
+PHASE0_COUNTS {"PASS":2,"FAIL":0,"BLOCKED":0,"NOT RUN":0}

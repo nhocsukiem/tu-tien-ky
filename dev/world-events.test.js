@@ -9,18 +9,20 @@ const scripts=htmlInfo().scripts.flatMap(file=>file==='js/game.js'
   ?['dev/fixtures/world-event-catalog.js',file]:[file]);
 const session=raw=>{const game=loadGame({scripts,storage:{[key]:JSON.stringify(raw)}});game.click('continueGame');return game};
 
-test('world event is scoped to a registered location, while old calls keep baseline selection',()=>{
+test('unassigned event stays outside strict world pool while old calls keep baseline selection',()=>{
   const game=session(base);
   assert.equal(game.run("EventEngine.isEventEligible(EventEngine.get('qa_world_location'),S,'explore')"),false);
   assert.equal(game.run("EventEngine.selectNextEvent(S,'explore')?.id==='qa_world_location'"),false);
-  assert.equal(game.run("EventEngine.selectNextEvent(S,'explore',{locationId:'location:coctu'}).id"),'qa_world_location');
+  assert.notEqual(game.run("EventEngine.selectNextEvent(S,'explore',{locationId:'location:coctu'})?.id"),'qa_world_location');
+  assert.notEqual(game.run("EventEngine.selectNextEvent(S,'explore',{locationId:'location:coctu',actionId:'action:coctu-spring'})?.id"),'qa_world_location');
   assert.equal(game.run("EventEngine.selectNextEvent(S,'explore',{locationId:'location:missing'})"),null);
   assert.throws(()=>game.run("EventEngine.register({id:'qa_bad_world',title:'Sai',world:{locationId:'location:missing'},choices:[{id:'x',label:'X'}]})"),/world location/);
 });
 
 test('pending world context survives save/reload and choice pays once',()=>{
   const game=session(base);
-  assert.equal(game.run("EventEngine.trigger(S,'explore',{locationId:'location:coctu'}).id"),'qa_world_location');
+  game.run("S.ee.pending='qa_world_location';S.ee.pendingActivity='explore';S.ee.pendingContext={worldId:'world:phamtien',locationId:'location:coctu'}");
+  assert.equal(game.run('S.ee.pending'),'qa_world_location');
   assert.equal(game.run('S.ee.pendingContext.worldId'),'world:phamtien');
   assert.equal(game.run('save()'),true);
   const reloaded=session(JSON.parse(game.storage.get(key)));

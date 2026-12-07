@@ -1,0 +1,49 @@
+- generic [active] [ref=e1]:
+  - dialog "Chọn nhân vật" [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e5]:
+        - generic [ref=e6]: Kiếp 1
+        - heading "Tu Tiên Ký" [level=1] [ref=e7]
+      - generic [ref=e8]:
+        - heading "Nhập đạo" [level=2] [ref=e9]
+        - generic [ref=e10]: Danh xưng
+        - textbox "Danh xưng" [ref=e11]:
+          - /placeholder: Nhập tên nhân vật
+          - text: Manual QA
+        - group "Giới tính nhân vật (tùy chọn)" [ref=e12]:
+          - generic [ref=e14]:
+            - generic [ref=e15] [cursor=pointer]:
+              - radio "Nam" [ref=e16]
+              - generic [ref=e17]: Nam
+            - generic [ref=e18] [cursor=pointer]:
+              - radio "Nữ" [ref=e19]
+              - generic [ref=e20]: Nữ
+        - generic [ref=e21]:
+          - generic [ref=e22]: Ngụy linh căn
+          - generic [ref=e27]:
+            - generic [ref=e28]:
+              - term [ref=e29]: Ngũ hành
+              - definition [ref=e30]: Mộc, Kim, Thủy, Hỏa
+            - generic [ref=e31]:
+              - term [ref=e32]: Thể chất
+              - definition [ref=e33]: Phàm thể
+            - generic [ref=e34]:
+              - term [ref=e35]: Hệ số tu luyện
+              - definition [ref=e36]: ×0,6
+            - generic [ref=e37]:
+              - term [ref=e38]: Tỉ lệ thức tỉnh linh căn này
+              - definition [ref=e39]: 60%
+          - generic [ref=e23]: Tiến độ kiếp đầu thường dừng ở Luyện Khí hoặc Trúc Cơ. Đạo duyên giúp kiếp sau tu luyện nhanh hơn.
+        - generic [ref=e24]:
+          - button "Đã thức tỉnh" [disabled] [ref=e40]
+          - button "Bắt đầu tu tiên" [ref=e26] [cursor=pointer]
+          - generic: Chưa có lưu game
+  - option "Theo thiết bị"
+  - option "Thanh Mặc"
+  - option "Huyền Mặc" [selected]
+  - option "1 lượt" [selected]
+  - option "×5 lượt"
+  - option "×10 lượt"
+  - option "×1 lần" [selected]
+  - option "×5 lần"
+  - option "×10 lần"

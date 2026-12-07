@@ -1,0 +1,4 @@
+[INFO] Chromium 159.0.8154.6
+[PASS] desktop gameplay and UI | 1440x900, 5 activities, bag, keyboard focus and decoded result images
+[PASS] mobile gameplay and UI | 360x740, 5 activities, bag, keyboard focus and decoded result images
+PHASE0_COUNTS {"PASS":2,"FAIL":0,"BLOCKED":0,"NOT RUN":0}

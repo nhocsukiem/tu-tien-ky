@@ -16,6 +16,11 @@
 <link rel="icon" href="img/bicanh-icon.png" type="image/png" sizes="32x32"><link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
+<div id="saveConflict" class="save-conflict" role="alertdialog" aria-modal="true" aria-labelledby="saveConflictTitle" aria-describedby="saveConflictText" hidden>
+  <div class="save-conflict-card"><h2 id="saveConflictTitle">Phiên chơi đã thay đổi</h2>
+  <p id="saveConflictText">Một tab khác đã lưu tiến trình mới hơn. Tab này đã dừng để tránh ghi đè dữ liệu.</p>
+  <button id="reloadLatestSave" type="button">Tải tiến trình mới nhất</button></div>
+</div>
 
 <div id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" tabindex="-1" hidden>
   <div class="card">
@@ -434,12 +439,12 @@
     </div>
   </header>
   <div class="world-shell">
-    <section class="world-hero" aria-labelledby="worldTitle">
+    <section id="worldHero" class="world-hero" aria-labelledby="worldTitle">
       <div class="world-hero-art" aria-hidden="true"></div>
       <div class="world-hero-copy">
         <span class="world-kicker">Thiên địa · Vạn nẻo đạo đồ</span>
         <h1 id="worldTitle">Một thế giới đang mở</h1>
-        <p>Nhìn lại nơi ngươi đang đứng, chọn một địa điểm và tiếp tục con đường tu hành.</p>
+        <p id="worldHeroDescription">Nhìn lại nơi ngươi đang đứng, chọn một địa điểm và tiếp tục con đường tu hành.</p>
       </div>
       <div class="world-traveler" aria-label="Nhân vật hiện tại">
         <span class="world-traveler-label">Hành giả</span>
@@ -449,7 +454,7 @@
       </div>
     </section>
     <nav class="world-breadcrumb" aria-label="Đường đi trong thế giới" id="worldBreadcrumb"></nav>
-    <div class="world-grid">
+    <div id="worldMapView" class="world-grid" tabindex="-1">
       <section class="world-map-panel" aria-labelledby="worldMapTitle">
         <div class="world-section-heading"><span>01 / Thế giới</span><h2 id="worldMapTitle">Bản đồ Nhân Giới</h2></div>
         <div class="world-map-art">
@@ -460,21 +465,32 @@
         <div class="world-map-foot"><span>Nhân Giới / Đông Châu / Thanh Sơn</span><span id="worldMapCount"></span></div>
       </section>
       <div class="world-side">
-        <section class="world-current" aria-labelledby="worldCurrentTitle">
-          <div class="world-section-heading"><span>02 / Vị trí</span><h2 id="worldCurrentTitle">Nơi hiện tại</h2></div>
-          <strong id="worldCurrentName" tabindex="-1"></strong>
-          <p id="worldCurrentHint"></p>
-          <div class="world-resources"><span id="worldStone"></span><span id="worldTime"></span></div>
-          <div class="world-explore-meta"><span id="worldExploreStatus" class="world-explore-status"></span><span id="worldExploreCondition"></span></div>
-          <div class="world-explore-action"><button id="worldExplore" type="button" disabled>Khám phá Thiên Địa · 3 tháng</button><small id="worldExploreHint"></small></div>
-          <p id="worldExploreFeedback" class="world-explore-feedback" role="status" hidden></p>
-        </section>
         <section class="world-catalog" aria-labelledby="worldCatalogTitle">
-          <div class="world-section-heading"><span>03 / Lộ trình</span><h2 id="worldCatalogTitle">Địa điểm</h2></div>
-          <p class="world-catalog-intro">Chọn vị trí để khám phá. Các hoạt động tu hành vẫn ở màn Tu hành.</p>
+          <div class="world-section-heading"><span>02 / Lộ trình</span><h2 id="worldCatalogTitle">Địa điểm</h2></div>
+          <p class="world-catalog-intro">Tiến vào một địa điểm để xem các hoạt động khám phá riêng của nơi đó.</p>
           <div id="worldLocations" class="world-locations"></div>
         </section>
       </div>
+    </div>
+    <div id="worldPlaceView" class="world-place" hidden>
+      <div class="world-place-visual">
+        <img id="worldPlaceImage" src="img/world/world-hero.webp" width="640" height="480" alt="" loading="lazy">
+        <button id="worldMapBack" class="world-map-back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Quay lại bản đồ</button>
+        <div class="world-place-visual-caption">
+          <span>Thiên Địa · Thanh Sơn</span>
+          <h1 id="worldCurrentName" tabindex="-1"></h1>
+          <p id="worldCurrentHint"></p>
+        </div>
+      </div>
+      <section class="world-current" aria-labelledby="worldActionTitle">
+        <div id="worldActionSection" class="world-action-section">
+          <h2 id="worldActionTitle">Hoạt động khám phá</h2>
+          <p id="worldActionIntro">Chọn một hướng để tiếp tục hành trình.</p>
+          <div id="worldActionList" class="world-action-list" aria-labelledby="worldActionTitle"></div>
+        </div>
+        <div class="world-explore-meta"><span id="worldExploreStatus" class="world-explore-status"></span></div>
+        <p id="worldExploreFeedback" class="world-explore-feedback" role="status" hidden></p>
+      </section>
     </div>
     <footer class="world-footer"><span>Đạo lộ mở dần theo từng kiếp.</span><button id="worldReturn" type="button">Tiếp tục Tu hành</button></footer>
   </div>
@@ -499,6 +515,7 @@
 <script src="js/world-data.js"></script>
 <script src="js/world-engine.js"></script>
 <script src="js/world-events.js"></script>
+<script src="js/world-actions.js"></script>
 <script src="js/screen-manager.js"></script>
 <script src="js/save-manager.js"></script>
 <script src="js/game.js"></script>

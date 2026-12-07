@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: V2.4.2 save gets additive per-life world defaults without altering legacy fields
+ok 1 - V2.4.2 save gets additive per-life world defaults without altering legacy fields
+  ---
+  duration_ms: 274.4079
+  type: 'test'
+  ...
+# Subtest: world progress round-trips, deduplicates IDs and resets on rebirth
+ok 2 - world progress round-trips, deduplicates IDs and resets on rebirth
+  ---
+  duration_ms: 140.234
+  type: 'test'
+  ...
+# Subtest: future world version is unreadable and cannot be overwritten by autosave
+ok 3 - future world version is unreadable and cannot be overwritten by autosave
+  ---
+  duration_ms: 65.0715
+  type: 'test'
+  ...
+# Subtest: portrait patch uses same validation gate and preserves pending event data
+ok 4 - portrait patch uses same validation gate and preserves pending event data
+  ---
+  duration_ms: 110.8052
+  type: 'test'
+  ...
+# Subtest: stale full save and portrait patch cannot overwrite a newer revision
+ok 5 - stale full save and portrait patch cannot overwrite a newer revision
+  ---
+  duration_ms: 102.3785
+  type: 'test'
+  ...
+# Subtest: legacy save gains a revision without changing its gameplay fields
+ok 6 - legacy save gains a revision without changing its gameplay fields
+  ---
+  duration_ms: 105.2502
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1392.7712

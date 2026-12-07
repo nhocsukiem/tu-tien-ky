@@ -1,0 +1,25 @@
+
+QA 09 Hồi quy, mô phỏng và hiệu năng
+  FAIL test-integration.js {"PASS":0,"FAIL":1,"BLOCKED":0,"NOT RUN":0} (1.09 s)
+    E:\New folder\AAAAA\tu-tien-ky\dev\results\phase0-rebuild\group-09-09-test-integration.js.txt
+  FAIL test-mutations.js {"PASS":16,"FAIL":30,"BLOCKED":0,"NOT RUN":0} (9.29 s)
+    [FAIL] f13-pending-string-id / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+    [FAIL] f13-pending-string-id / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+    [FAIL] f14-future-fields / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+    [FAIL] f14-future-fields / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+    [FAIL] f15-old-v1-key / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+    [FAIL] f16-pending-event-numeric-string / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+    [FAIL] f16-pending-event-numeric-string / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+    E:\New folder\AAAAA\tu-tien-ky\dev\results\phase0-rebuild\group-09-09-test-mutations.js.txt
+  FAIL phase0-simulation.js {"PASS":0,"FAIL":6,"BLOCKED":1,"NOT RUN":0} (1.15 s)
+    [FAIL] Mô phỏng seed=101 | E:\New folder\AAAAA\tu-tien-ky\dev\harness.js:45
+    [FAIL] Mô phỏng seed=211 | E:\New folder\AAAAA\tu-tien-ky\dev\harness.js:45
+    [FAIL] Mô phỏng seed=307 | E:\New folder\AAAAA\tu-tien-ky\dev\harness.js:45
+    [FAIL] Mô phỏng seed=401 | E:\New folder\AAAAA\tu-tien-ky\dev\harness.js:45
+    [FAIL] Mô phỏng seed=20261130 | E:\New folder\AAAAA\tu-tien-ky\dev\harness.js:45
+    [FAIL] Mô phỏng seed=8675309 | E:\New folder\AAAAA\tu-tien-ky\dev\harness.js:45
+    [BLOCKED] Độ phủ tự nhiên | yêu cầu hoàn thành tất cả seed
+    E:\New folder\AAAAA\tu-tien-ky\dev\results\phase0-rebuild\group-09-09-phase0-simulation.js.txt
+  PASS browser-performance {"PASS":1,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (9.87 s)
+
+FAIL {"PASS":17,"FAIL":37,"BLOCKED":1,"NOT RUN":0} (21.41 s)

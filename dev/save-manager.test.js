@@ -55,3 +55,26 @@ test('portrait patch uses same validation gate and preserves pending event data'
   assert.equal(stored.gender,'male');
   assert.deepEqual(stored.ee,JSON.parse(before).ee);
 });
+
+test('stale full save and portrait patch cannot overwrite a newer revision',()=>{
+  const game=session({...base,_saveRevision:7});
+  game.click('continueGame');
+  const newer={...base,qi:99,_saveRevision:8};
+  const raw=JSON.stringify(newer);
+  game.storage.set(key,raw);
+  assert.equal(game.run('SaveManager.isCurrent()'),false);
+  assert.equal(game.run("(()=>{try{SaveManager.write(S);return 'wrote'}catch(e){return e.code}})()"),'SAVE_CONFLICT');
+  assert.equal(game.run("(()=>{try{SaveManager.patchStored(sane,s=>s.gender='male');return 'wrote'}catch(e){return e.code}})()"),'SAVE_CONFLICT');
+  assert.equal(game.storage.get(key),raw);
+});
+
+test('legacy save gains a revision without changing its gameplay fields',()=>{
+  const game=session(base);
+  game.click('continueGame');
+  assert.equal(game.run('SaveManager.isCurrent()'),true);
+  assert.equal(game.run('save()'),true);
+  const stored=JSON.parse(game.storage.get(key));
+  assert.equal(stored._saveRevision,1);
+  assert.equal(stored.qi,base.qi);
+  assert.equal(stored.stone,base.stone);
+});

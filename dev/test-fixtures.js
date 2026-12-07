@@ -65,13 +65,19 @@ for (const entry of catalog) {
         }
       }
       g.fire('pagehide');
-      assert.deepEqual(JSON.parse(g.storage.get(key)), first);
+      const saved=JSON.parse(g.storage.get(key));
+      assert.equal(saved._saveRevision,(first._saveRevision||0)+1,'first save revision');
+      assert.deepEqual(Object.fromEntries(Object.entries(saved).filter(([field])=>field!=='_saveRevision')),
+        Object.fromEntries(Object.entries(first).filter(([field])=>field!=='_saveRevision')));
       const second = loadGame({seed: 8, storage: Object.fromEntries(g.storage)});
       second.click('continueGame');
-      assert.deepEqual(second.val('S'), first);
+      assert.deepEqual(second.val('S'), saved);
       second.ctx.document.hidden = true;
       second.fire('visibilitychange');
-      assert.deepEqual(JSON.parse(second.storage.get(key)), first);
+      const savedAgain=JSON.parse(second.storage.get(key));
+      assert.equal(savedAgain._saveRevision,saved._saveRevision+1,'second save revision');
+      assert.deepEqual(Object.fromEntries(Object.entries(savedAgain).filter(([field])=>field!=='_saveRevision')),
+        Object.fromEntries(Object.entries(saved).filter(([field])=>field!=='_saveRevision')));
     });
   }
   if (expected.pendingEvent === true) {

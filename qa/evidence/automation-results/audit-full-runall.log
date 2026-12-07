@@ -1,0 +1,19 @@
+Tu Tien Ky, Phase 0 test suite   (node v22.21.1, 2026-12-07T05:35:18.115Z)
+Reading results:  [OK] check passed   [FAIL] check failed   [INFO] a recorded observation (never a pass/fail)
+
+01 harness          PASS    exit 0   34 passed, 0 failed   Node VM, strict stub DOM
+02 legacy-events    PASS    exit 0   25 passed, 0 failed   Node VM, strict stub DOM
+03 legacy-mechanics PASS    exit 0   15 passed, 0 failed   Node VM, strict stub DOM
+04 fixtures         PASS    exit 0   46 passed, 0 failed   Node VM, strict stub DOM
+05 static           PASS    exit 0   8 passed, 0 failed    static source scan
+06 snapshot         FAIL    exit 1                         Node VM, golden snapshot
+     [FAIL] source fingerprint: 28 runtime file(s) differ from the baseline: README.md, css/bag.css, css/effects.css, css/style.css, img/be-quan-tu-luyen.jpg, img/bi-canh.jpg,
+     [FAIL] same seed: 132 differences (exact mode)
+     [FAIL] seed 777: 79 differences beyond 5 sigma (structure must match exactly, statistics within tolerance)
+     legacy snapshot test: FAILED in 211.4s
+07 mutations        PASS    exit 0   8/8 caught            Node VM, on temporary copies
+08 event-engine     PASS    exit 0   25 passed, 0 failed   Node VM, Phase 1 Event Engine
+09 browser          NOT RUN exit -                         Browser automation (Playwright)
+
+SUMMARY  7 passed | 1 failed | 1 NOT RUN | 0 SKIPPED  in 351s
+EXIT CODE: 1

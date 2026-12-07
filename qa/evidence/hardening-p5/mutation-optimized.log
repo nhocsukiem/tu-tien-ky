@@ -1,0 +1,26 @@
+Control: each test must PASS on an unmodified copy (otherwise "caught" would mean nothing)
+  [OK] test-fixtures.js passes on a clean copy (exit 0)
+  [OK] test-legacy-events.js passes on a clean copy (exit 0)
+  [OK] test-legacy-mechanics.js passes on a clean copy (exit 0)
+  [OK] test-static.js passes on a clean copy (exit 0)
+
+Mutations (each is applied to a fresh copy; the matching test MUST fail):
+  [CAUGHT] load() silently drops fields it does not know (items/flags/buffs)
+           by test-fixtures.js (exit 1)  first failure: [FAIL] f14-future-fields / Tiếp tục và vòng lưu-tải-lưu | items
+  [CAUGHT] load() keeps an out-of-range pending event index
+           by test-fixtures.js (exit 1)  first failure: [FAIL] f12-pending-out-of-range / menu và kiểm tra dữ liệu | ev
+  [CAUGHT] save() silently omits one field (hqs)
+           by test-fixtures.js (exit 1)  first failure: [FAIL] f02-early-life / Tiếp tục và vòng lưu-tải-lưu | Expected values to be strictly deep-equal:
+  [CAUGHT] pick() ignores a disabled option
+           by test-legacy-events.js (exit 1)  first failure: [FAIL] event source matches the reviewed V2.4.2 ordinary-loss checkpoint
+  [CAUGHT] a legacy event label is edited
+           by test-legacy-events.js (exit 1)  first failure: [FAIL] event source matches the reviewed V2.4.2 ordinary-loss checkpoint
+  [CAUGHT] calmMind() stops reducing S.demon
+           by test-legacy-mechanics.js (exit 1)  first failure: [FAIL] calmMind removes one demon, keeps breakthrough failures | AssertionError [ERR_ASSERTION]: Expected valu
+  [CAUGHT] a failed breakthrough no longer adds to S.fails
+           by test-legacy-mechanics.js (exit 1)  first failure: [FAIL] breakthrough failures accumulate independently of demon recovery | AssertionError [ERR_ASSERTION]: Expe
+  [CAUGHT] Event Engine touches S.fails
+           by test-static.js (exit 1)  first failure: [FAIL] event-engine.js respects the restrictions  S.fails / fails (never read or write)
+
+mutation tests: 8/8 mutations caught, 0 problem(s) in 187.9s
+PHASE0_COUNTS {"PASS":8,"FAIL":0,"BLOCKED":0,"NOT RUN":0}

@@ -49,4 +49,5 @@
     ['ee_explore_merchant','location:sonmon'],
     ['ee_explore_ruins','location:sonmon']
   ])EE.setWorldAffinity(id,locationId);
+
 })(typeof window!=='undefined'?window:globalThis);

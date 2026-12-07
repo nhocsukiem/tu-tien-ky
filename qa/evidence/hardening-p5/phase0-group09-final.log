@@ -1,0 +1,8 @@
+
+QA 09 Hồi quy, mô phỏng và hiệu năng
+  PASS test-integration.js {"PASS":46,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.87 s)
+  PASS test-mutations.js {"PASS":8,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (206.83 s)
+  PASS phase0-simulation.js {"PASS":7,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (66.8 s)
+  PASS browser-performance {"PASS":1,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (33.77 s)
+
+PASS {"PASS":62,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (308.28 s)

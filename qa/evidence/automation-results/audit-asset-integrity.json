@@ -1,0 +1,61 @@
+{
+  "command": "python dev/phase7-asset-audit.py",
+  "actual_files": 112,
+  "registered_files": 112,
+  "total_bytes": 7598628,
+  "missing_registered": [],
+  "unregistered": [],
+  "size_mismatch": [],
+  "not_explicitly_referenced": [
+    "img/bicanh-icon.webp",
+    "img/cinema/furnace.webp",
+    "img/cinema/herb.webp",
+    "img/cinema/lid.webp",
+    "img/cultivator-portrait-female.webp",
+    "img/cultivator-portrait.webp",
+    "img/dan-that-bai.jpg",
+    "img/dao-co/compression-motion.webp",
+    "img/dao-co/meridians-motion.webp",
+    "img/dao-co/purity-motion.webp",
+    "img/dao-co/stability-motion.webp",
+    "img/healing-pill.webp",
+    "img/icons/journal/adverse.svg",
+    "img/icons/journal/alchemy.svg",
+    "img/icons/journal/breakthrough.svg",
+    "img/icons/journal/cultivation.svg",
+    "img/icons/journal/drought.svg",
+    "img/icons/journal/encounter.svg",
+    "img/icons/journal/fortune.svg",
+    "img/icons/journal/healing.svg",
+    "img/icons/journal/herb.svg",
+    "img/icons/journal/injury.svg",
+    "img/icons/journal/ordinary.svg",
+    "img/icons/journal/treasure.svg",
+    "img/icons/journal/tribulation.svg",
+    "img/jade/bottle.jpg",
+    "img/linh-duoc/bang-tam.webp",
+    "img/linh-duoc/garden.webp",
+    "img/linh-duoc/hoa-linh-chi.webp",
+    "img/linh-duoc/huyen-tam.webp",
+    "img/linh-duoc/kim-quang.webp",
+    "img/linh-duoc/ngoc-sam.webp",
+    "img/linh-duoc/thien-huong.webp",
+    "img/linh-duoc/tu-linh.webp",
+    "img/qi-pill.webp",
+    "img/spirit-gourd.webp",
+    "img/spirit-herb.webp",
+    "img/thu-hoach-ky-ngo.jpg"
+  ],
+  "not_explicitly_referenced_note": "Potentially used through runtime-composed paths or CSS; review manually before removal.",
+  "over_500kb": [
+    {
+      "path": "img/cinema/jade-cauldron-awakening.gif",
+      "bytes": 1030775
+    },
+    {
+      "path": "img/cinema/jade-cauldron-explosion.gif",
+      "bytes": 956740
+    }
+  ],
+  "unverified_redistribution_rights": 97
+}

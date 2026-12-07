@@ -1,0 +1,11 @@
+phase1–5 node: PASS
+# tests 150 · # pass 150 · # fail 0 · # skipped 0
+fixture stability 1: PASS
+# tests 17 · # pass 17 · # fail 0 · # skipped 0
+fixture stability 2: PASS
+# tests 17 · # pass 17 · # fail 0 · # skipped 0
+fixture stability 3: PASS
+# tests 17 · # pass 17 · # fail 0 · # skipped 0
+200 percent viewport: PASS
+# tests 1 · # pass 1 · # fail 0 · # skipped 0
+Log: E:\New folder\AAAAA\tu-tien-ky\dev\results\local\phase6-targeted.tap

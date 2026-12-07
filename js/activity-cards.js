@@ -127,6 +127,7 @@ function appendBatchRow(b,month,message,state){
 }
 function stepBatch(b){
   if(activeBatch!==b||b.phase!=='running')return;
+  if(!freshSession())return;
   if(S!==b.owner||S.dead){closeBatch(b);return}
   if(pendingEncounter()){b.phase='encounter';render();return}
   const quote=b.trip?null:DanDao.quote(S,b.kind);

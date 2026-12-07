@@ -1,0 +1,128 @@
+{
+  "browser": "Chromium headless",
+  "url": "http://127.0.0.1:8765/index.html",
+  "passed": 6,
+  "failed": 2,
+  "results": [
+    {
+      "name": "corrupt save is preserved and Continue blocked",
+      "status": "FAIL",
+      "detail": {
+        "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   'Failed to load resource: net::ERR_CONNECTION_REFUSED'\n+ ]\n- []\n\n    at noErrors (C:\\Users\\ADMIN\\Documents\\Codex\\2026-12-07\\files-pasted-by-the-user-master\\work\\release-audit.cjs:47:10)\n    at C:\\Users\\ADMIN\\Documents\\Codex\\2026-12-07\\files-pasted-by-the-user-master\\work\\release-audit.cjs:67:9\n    at async checked (C:\\Users\\ADMIN\\Documents\\Codex\\2026-12-07\\files-pasted-by-the-user-master\\work\\release-audit.cjs:19:28)\n    at async C:\\Users\\ADMIN\\Documents\\Codex\\2026-12-07\\files-pasted-by-the-user-master\\work\\release-audit.cjs:54:5"
+      }
+    },
+    {
+      "name": "future world schema is preserved and Continue blocked",
+      "status": "PASS",
+      "detail": {
+        "preservedBytes": 704,
+        "continueHidden": true
+      }
+    },
+    {
+      "name": "storage write error is shown to player",
+      "status": "PASS",
+      "detail": {
+        "message": "Chưa thể lưu"
+      }
+    },
+    {
+      "name": "two tabs retain both manual actions",
+      "status": "FAIL",
+      "detail": {
+        "error": "Error: Latest save lost an acknowledged action: {\"before\":{\"m\":192,\"qi\":0,\"herb\":0},\"afterA\":{\"m\":193,\"qi\":1.2,\"herb\":0},\"afterB\":{\"m\":193,\"qi\":0,\"herb\":1},\"stored\":{\"m\":193,\"qi\":0,\"herb\":1}}\n    at C:\\Users\\ADMIN\\Documents\\Codex\\2026-12-07\\files-pasted-by-the-user-master\\work\\release-audit.cjs:118:26\n    at async checked (C:\\Users\\ADMIN\\Documents\\Codex\\2026-12-07\\files-pasted-by-the-user-master\\work\\release-audit.cjs:19:28)\n    at async C:\\Users\\ADMIN\\Documents\\Codex\\2026-12-07\\files-pasted-by-the-user-master\\work\\release-audit.cjs:102:5"
+      }
+    },
+    {
+      "name": "100 manual cultivation actions keep finite persisted state",
+      "status": "PASS",
+      "detail": {
+        "before": {
+          "m": 192,
+          "qi": 0
+        },
+        "after": {
+          "m": 292,
+          "qi": 120.0000000000002,
+          "storedM": 292,
+          "storedQi": 120.0000000000002,
+          "pending": null
+        },
+        "durationMs": 7856,
+        "fixture": "suppressed random event timers"
+      }
+    },
+    {
+      "name": "responsive world and dialogs 320x568",
+      "status": "PASS",
+      "detail": {
+        "world": {
+          "width": 320,
+          "scrollWidth": 320,
+          "hero": {
+            "x": 10,
+            "y": 31,
+            "width": 300,
+            "height": 524.734375,
+            "top": 31,
+            "right": 310,
+            "bottom": 555.734375,
+            "left": 10
+          }
+        },
+        "garden": {
+          "width": 320,
+          "scrollWidth": 320
+        }
+      }
+    },
+    {
+      "name": "responsive world and dialogs 768x1024",
+      "status": "PASS",
+      "detail": {
+        "world": {
+          "width": 768,
+          "scrollWidth": 768,
+          "hero": {
+            "x": 14,
+            "y": 78,
+            "width": 740,
+            "height": 909.578125,
+            "top": 78,
+            "right": 754,
+            "bottom": 987.578125,
+            "left": 14
+          }
+        },
+        "garden": {
+          "width": 768,
+          "scrollWidth": 768
+        }
+      }
+    },
+    {
+      "name": "responsive world and dialogs 1920x1080",
+      "status": "PASS",
+      "detail": {
+        "world": {
+          "width": 1920,
+          "scrollWidth": 1920,
+          "hero": {
+            "x": 14,
+            "y": 78,
+            "width": 1892,
+            "height": 988,
+            "top": 78,
+            "right": 1906,
+            "bottom": 1066,
+            "left": 14
+          }
+        },
+        "garden": {
+          "width": 1920,
+          "scrollWidth": 1920
+        }
+      }
+    }
+  ]
+}

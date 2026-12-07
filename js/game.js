@@ -74,9 +74,92 @@ function load(){
 }
 // While previewing a new character, the existing journey owns the save slot.
 let previewingNewLife=false;
+let saveConflict=false;
+let conflictReason='stale';
+let replacingUnreadableRaw=null;
+const writerChannel=typeof BroadcastChannel==='function'?new BroadcastChannel(KEY+'-writer'):null;
+function blockStaleSession(reason='stale'){
+  if(!SaveManager.supportsWriterLock())reason='unsupported';
+  conflictReason=reason;
+  if(saveConflict)return;
+  saveConflict=true;
+  stopAuto();
+  if(typeof activeBatch!=='undefined'&&activeBatch)closeBatch(activeBatch);
+  const panel=$("saveConflict");
+  $("saveConflictText").textContent=reason==='stale'
+    ?'Một tab khác đã lưu tiến trình mới hơn. Tab này đã dừng để tránh ghi đè dữ liệu.'
+    :reason==='unsupported'?'Trình duyệt này không hỗ trợ khóa phiên lưu an toàn. Hãy mở game bằng trình duyệt có Web Locks để bảo vệ tiến trình.'
+    :'Một tab khác đang giữ quyền lưu. Tab này đã dừng để bảo vệ tiến trình.';
+  $("reloadLatestSave").textContent=SaveManager.supportsWriterLock()?'Yêu cầu chuyển quyền':'Không thể lưu an toàn';
+  $("reloadLatestSave").disabled=!SaveManager.supportsWriterLock();
+  panel.hidden=false;
+  document.querySelector("main").inert=true;
+  if($( "reloadLatestSave").disabled){panel.tabIndex=-1;panel.focus()}
+  else $("reloadLatestSave").focus();
+  if(reason==='stale')SaveManager.relinquishWriter();
+}
+function clearSaveConflict(){
+  saveConflict=false;
+  $("saveConflict").hidden=true;
+  if(typeof syncDialogs==='function')syncDialogs();
+  else document.querySelector('main').inert=false;
+}
+function freshSession(){
+  if(saveConflict)return false;
+  if(!SaveManager.hasWriter()){
+    blockStaleSession(SaveManager.supportsWriterLock()?'occupied':'unsupported');return false;
+  }
+  if(S&&!S.rolling&&!previewingNewLife&&!SaveManager.isCurrent()){
+    blockStaleSession();return false;
+  }
+  return true;
+}
+$("reloadLatestSave").onclick=async()=>{
+  if(!SaveManager.supportsWriterLock())return;
+  $("saveConflictText").textContent='Đang chờ tab đang chơi nhường quyền lưu. Nếu tab đó đã đóng, quyền sẽ tự chuyển.';
+  $("reloadLatestSave").disabled=true;
+  writerChannel?.postMessage({type:'request-writer'});
+  const acquired=await SaveManager.claimWriter(true);
+  if(!acquired){$("reloadLatestSave").disabled=false;return}
+  clearSaveConflict();
+  showMenu();
+};
+if(writerChannel)writerChannel.onmessage=event=>{
+  if(event.data?.type!=='request-writer'||!SaveManager.hasWriter()||saveConflict)return;
+  if(S&&!S.rolling&&!previewingNewLife&&!save())return;
+  blockStaleSession('transferred');
+  SaveManager.relinquishWriter();
+};
+addEventListener('storage',event=>{
+  if(event.key===KEY&&S&&!S.rolling&&!previewingNewLife&&!SaveManager.isCurrent())blockStaleSession();
+});
+addEventListener('click',event=>{
+  if(event.target===$("reloadLatestSave")||$("reloadLatestSave").contains(event.target))return;
+  if(!freshSession()){
+    event.preventDefault();event.stopImmediatePropagation();
+  }
+},true);
+addEventListener('keydown',event=>{
+  if(!saveConflict)return;
+  if(event.key==='Tab'||event.key==='Enter'||event.key===' '||event.key==='Escape'){
+    if(event.key==='Tab'||event.key==='Escape'||event.target!==$("reloadLatestSave"))event.preventDefault();
+    event.stopImmediatePropagation();
+    $("reloadLatestSave").focus();
+  }
+},true);
 function save(){
   if(previewingNewLife||unreadableSlot)return false;
-  try{return SaveManager.write(S,()=>DanDao.settle(S))}catch(e){return false}
+  if(replacingUnreadableRaw!==null){
+    if(!SaveManager.hasWriter()){blockStaleSession('occupied');return false}
+    try{
+      const result=SaveManager.replaceUnreadable(S,()=>DanDao.settle(S),replacingUnreadableRaw);
+      replacingUnreadableRaw=null;
+      return result;
+    }catch(e){if(e.code==='SAVE_CONFLICT')blockStaleSession();return false}
+  }
+  if(!freshSession())return false;
+  try{return SaveManager.write(S,()=>DanDao.settle(S))}
+  catch(e){if(e.code==='SAVE_CONFLICT')blockStaleSession();if(e.code==='SAVE_LOCKED')blockStaleSession('occupied');return false}
 }
 function say(t,c,source){
   S.log.unshift({t:t,c:c||"",kind:journalKind(source,c,t)});
@@ -196,24 +279,26 @@ function explore(){
   finishActivity('explore',opportunity);
   return outcomes;
 }
-function exploreWorld(){
+function exploreWorld(actionId){
   if(ScreenManager.current()!=='world'||S.dead||S.rolling||pendingEncounter()||fxBusy||activeBatch)return false;
   const place=WorldEngine.current(S);
   if(!place||!WorldEngine.canAccess(S,place.id))return false;
+  const action=WorldActionRegistry.get(actionId);
+  if(!action||action.locationId!==place.id||!WorldActionRegistry.isEligible(S,action))return false;
+  const context={locationId:place.id,actionId:action.id};
   stopAuto();
-  advance(3);
+  advance(action.cost.months);
   let found=null;
   if(!S.dead){
-    const context={locationId:place.id};
     const eligible=EventEngine.isEnabled()&&EventEngine.hasEligibleEvent(S,'explore',context);
     if(eligible&&Math.random()<0.5)found=EventEngine.trigger(S,'explore',context);
-    if(!EventEngine.hasPending(S))say('Ngươi khám phá quanh '+place.name+' trong ba tháng, chưa gặp cơ duyên mới.','','ordinary');
+    if(!EventEngine.hasPending(S))say('Ngươi '+action.label.toLowerCase()+' tại '+place.name+' trong ba tháng, chưa gặp cơ duyên mới.','','ordinary');
   }
   render();
   WorldUI.render();
   WorldUI.feedback(S.dead?'Kiếp tu hành đã kết thúc sau lượt khám phá.':found?
     'Gặp cơ duyên: '+found.title+'. Hãy chọn cách ứng phó trước khi tiếp tục.':
-    'Đã khám phá '+place.name+' trong 3 tháng; chưa gặp cơ duyên mới.',found?'event':'quiet');
+    'Đã '+action.label.toLowerCase()+' tại '+place.name+' trong 3 tháng; chưa gặp cơ duyên mới.',found?'event':'quiet');
   if(found)$("ev").focus();
   save();
   return true;
@@ -336,7 +421,7 @@ function startLife(){
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}
 function pendingEncounter(){return S.ev!=null||EventEngine.isEnabled()&&EventEngine.hasPending(S)}
 function canAuto(){
-  return ScreenManager.current()==='cultivation'&&(typeof activeBatch==="undefined"||!activeBatch)&&!S.paused&&!S.dead&&!S.rolling&&S.realm<TOP&&S.qi<need()&&!pendingEncounter()&&
+  return freshSession()&&ScreenManager.current()==='cultivation'&&(typeof activeBatch==="undefined"||!activeBatch)&&!S.paused&&!S.dead&&!S.rolling&&S.realm<TOP&&S.qi<need()&&!pendingEncounter()&&
     !gardenOpen&&!journalOpen&&$("ddPanel").hidden&&$("cf").hidden&&!fxBusy&&!bagOpen&&!tribuOn;
 }
 function startAuto(){
@@ -446,6 +531,7 @@ function render(){
         }
         button.onclick=()=>{
           if(S.ee?.pending!==eeEv.id)return;
+          const worldActionId=S.ee?.pendingContext?.actionId;
           const prior=S.log[0];
           const result=EventEngine.choose(S,choice.id);
           if(result.ok)recordBatchEncounter(choice.label,prior);
@@ -455,7 +541,7 @@ function render(){
           if(ScreenManager.current()==='world'){
             WorldUI.render();
             if(result.ok)WorldUI.feedback('Đã xử lý '+eeEv.title+'. Lựa chọn đã được ghi vào hành trình.');
-            $("worldExplore").focus();
+            WorldUI.focusAction(worldActionId);
           }
           save();startAuto();
         };
@@ -1159,7 +1245,10 @@ for(const button of document.querySelectorAll('[data-saved-gender]'))button.oncl
 function requestStart(){
   if(!S.rolling||$("rGo").disabled||!$("cf").hidden)return;
   const saved=previewingNewLife&&load();
-  const begin=()=>{unreadableSlot=false;previewingNewLife=false;startLife()};
+  const begin=()=>{
+    if(unreadableSlot)replacingUnreadableRaw=localStorage.getItem(KEY);
+    unreadableSlot=false;previewingNewLife=false;startLife();
+  };
   if(saved)askConfirm("Thay thế bản lưu của "+saved.name+" để bắt đầu từ kiếp 1?",begin,"Thay thế","Hủy");
   else if(unreadableSlot)askConfirm("Bản lưu hiện có chưa thể đọc. Thay thế bản lưu này để bắt đầu từ kiếp 1?",begin,"Thay thế","Hủy");
   else begin();
@@ -1236,6 +1325,13 @@ ScreenManager.configure({
   leave:()=>stopAuto(),
   enter:to=>{if(to==='cultivation')setTimeout(startAuto,0)}
 });
-addEventListener("pagehide",save);
+addEventListener("pagehide",()=>{save();SaveManager.relinquishWriter()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
 showMenu();
+if(SaveManager.supportsWriterLock()){
+  SaveManager.claimWriter().then(acquired=>{
+    if(!acquired){blockStaleSession('occupied');return}
+    if(saveConflict)clearSaveConflict();
+  });
+}
+else if(typeof navigator!=='undefined')blockStaleSession('unsupported');

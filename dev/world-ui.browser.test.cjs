@@ -39,8 +39,12 @@ test('Thiên Địa desktop/mobile, themes, focus, save/reload and pending gate'
       await page.screenshot({path:path.join(OUT,'world-light-'+width+'.png'),fullPage:true});
       await page.getByRole('button',{name:'Chọn vị trí Cốc Tụ Linh',exact:true}).click();
       assert.equal(await page.evaluate(()=>S.world.currentLocationId),'location:coctu');
+      assert.equal(await page.locator('#worldMapView').isVisible(),false);
+      assert.equal(await page.locator('#worldPlaceView').isVisible(),true);
       assert.equal(await page.locator('#worldCurrentName').evaluate(el=>document.activeElement===el),true);
       assert.deepEqual(await page.evaluate(()=>({m:S.m,qi:S.qi,stone:S.stone,ee:JSON.stringify(S.ee)})),before);
+      await page.locator('#worldMapBack').click();
+      assert.equal(await page.locator('#worldMapView').isVisible(),true);
       await page.locator('#worldBack').click();
       assert.equal(await page.evaluate(()=>ScreenManager.current()),'cultivation');
       assert.equal(await page.locator('#cultivationPanel').evaluate(el=>document.activeElement===el),true);

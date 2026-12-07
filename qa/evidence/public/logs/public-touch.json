@@ -1,0 +1,13 @@
+{
+  "started": true,
+  "portrait": {
+    "width": 390,
+    "scrollWidth": 390,
+    "location": "location:sonmon"
+  },
+  "landscape": {
+    "width": 844,
+    "scrollWidth": 844,
+    "height": 390
+  }
+}

@@ -1,0 +1,42 @@
+
+QA 01 Nền tảng và kiến trúc
+  PASS test-harness.js {"PASS":34,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (1.31 s)
+  PASS test-static.js {"PASS":8,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.3 s)
+
+QA 02 Gameplay chính
+  PASS phase0-game.js {"PASS":6,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.94 s)
+
+QA 03 Event Engine
+  PASS phase0-game.js {"PASS":4,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (1.59 s)
+  PASS test-legacy-events.js {"PASS":25,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (98.97 s)
+
+QA 04 Tu luyện và vòng đời
+  PASS test-legacy-mechanics.js {"PASS":15,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.48 s)
+  PASS phase0-game.js {"PASS":2,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.65 s)
+
+QA 05 Túi đồ, tài nguyên và hiệu ứng
+  PASS phase0-game.js {"PASS":2,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.71 s)
+
+QA 06 Chuỗi sự kiện
+  PASS phase0-game.js {"PASS":5,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (1.19 s)
+
+QA 07 Lưu, tải và LocalStorage
+  PASS test-fixtures.js {"PASS":46,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (3.84 s)
+  PASS phase0-game.js {"PASS":3,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (1.07 s)
+
+QA 08 UI/UX và hình ảnh
+  PASS browser-ui {"PASS":7,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (53.47 s)
+
+QA 09 Hồi quy, mô phỏng và hiệu năng
+  PASS test-integration.js {"PASS":46,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.56 s)
+  BLOCKED test-mutations.js {"PASS":0,"FAIL":0,"BLOCKED":1,"NOT RUN":0} (300.39 s)
+    [BLOCKED] Hết thời gian chạy tiến trình kiểm thử.
+    by test-fixtures.js (exit 1)  first failure: [FAIL] f14-future-fields / Tiếp tục và vòng lưu-tải-lưu | items
+    by test-fixtures.js (exit 1)  first failure: [FAIL] f12-pending-out-of-range / menu và kiểm tra dữ liệu | ev
+    by test-fixtures.js (exit 1)  first failure: [FAIL] f02-early-life / Tiếp tục và vòng lưu-tải-lưu | Expected values to be strictly deep-equal:
+    by test-legacy-events.js (exit 1)  first failure: [FAIL] event source matches the reviewed V2.4.2 ordinary-loss checkpoint
+    E:\New folder\AAAAA\tu-tien-ky\dev\results\phase0-rebuild\09-test-mutations.js.txt
+  PASS phase0-simulation.js {"PASS":7,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (119.38 s)
+  PASS browser-performance {"PASS":1,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (35.98 s)
+
+BLOCKED {"PASS":211,"FAIL":0,"BLOCKED":1,"NOT RUN":0} (620.87 s)

@@ -1,0 +1,107 @@
+{
+  "n": 1008,
+  "baseSeed": 893120,
+  "reps": 21,
+  "byRoot": {
+    "nguy": {
+      "n": 252,
+      "reached3": 76,
+      "premature": 176,
+      "meanAge": 462.89219576719535,
+      "medianAge": 250.91666666666666,
+      "p90Age": 1000
+    },
+    "chan": {
+      "n": 252,
+      "reached3": 198,
+      "premature": 54,
+      "meanAge": 839.6001984126984,
+      "medianAge": 960,
+      "p90Age": 1000
+    },
+    "bien-di": {
+      "n": 252,
+      "reached3": 221,
+      "premature": 31,
+      "meanAge": 883.1994047619048,
+      "medianAge": 960,
+      "p90Age": 1000
+    },
+    "thien": {
+      "n": 252,
+      "reached3": 240,
+      "premature": 12,
+      "meanAge": 942.6061507936508,
+      "medianAge": 960,
+      "p90Age": 1000
+    }
+  },
+  "byPolicy": {
+    "fast": {
+      "n": 168,
+      "reached3": 122,
+      "premature": 46,
+      "meanAge": 780.9236111111112,
+      "medianAge": 960,
+      "p90Age": 1000
+    },
+    "balanced": {
+      "n": 168,
+      "reached3": 123,
+      "premature": 45,
+      "meanAge": 784.0163690476189,
+      "medianAge": 960,
+      "p90Age": 1000
+    },
+    "maximum": {
+      "n": 168,
+      "reached3": 123,
+      "premature": 45,
+      "meanAge": 781.6706349206347,
+      "medianAge": 960,
+      "p90Age": 1000
+    },
+    "opportunity": {
+      "n": 168,
+      "reached3": 123,
+      "premature": 45,
+      "meanAge": 783.9890873015872,
+      "medianAge": 960,
+      "p90Age": 1000
+    },
+    "legacy-save": {
+      "n": 168,
+      "reached3": 122,
+      "premature": 46,
+      "meanAge": 780.9236111111112,
+      "medianAge": 960,
+      "p90Age": 1000
+    },
+    "legacy-no-bonus": {
+      "n": 168,
+      "reached3": 122,
+      "premature": 46,
+      "meanAge": 780.9236111111112,
+      "medianAge": 960,
+      "p90Age": 1000
+    }
+  },
+  "byTight": {
+    "normal": {
+      "n": 504,
+      "reached3": 388,
+      "premature": 116,
+      "meanAge": 840.4532076719571,
+      "medianAge": 1000,
+      "p90Age": 1000
+    },
+    "tight": {
+      "n": 504,
+      "reached3": 347,
+      "premature": 157,
+      "meanAge": 723.6957671957675,
+      "medianAge": 960,
+      "p90Age": 960
+    }
+  }
+}

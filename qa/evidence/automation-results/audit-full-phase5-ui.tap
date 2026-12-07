@@ -1,0 +1,119 @@
+Reproduce: node --test --test-reporter=tap dev/phase5-ui.test.cjs
+Node: v22.21.1
+RNG seed: browser UI fixtures set explicit Dao Co state; no outcome RNG is invoked
+Chromium: chromium_headless_shell-1255 installed locally
+Exit: 0
+
+TAP version 13
+# Subtest: Dao Co help closes other hints, outside click and Escape on desktop/mobile
+ok 1 - Dao Co help closes other hints, outside click and Escape on desktop/mobile
+  ---
+  duration_ms: 4489.9833
+  type: 'test'
+  ...
+# Subtest: mobile journal stays compact, scrolls in place and opens the complete reader
+ok 2 - mobile journal stays compact, scrolls in place and opens the complete reader
+  ---
+  duration_ms: 3504.5938
+  type: 'test'
+  ...
+# Subtest: compact lifespan card keeps hourglass clear of age on narrow screens
+ok 3 - compact lifespan card keeps hourglass clear of age on narrow screens
+  ---
+  duration_ms: 2077.0447
+  type: 'test'
+  ...
+# Subtest: mobile journal responds to a real touch swipe
+ok 4 - mobile journal responds to a real touch swipe
+  ---
+  duration_ms: 1307.7846
+  type: 'test'
+  ...
+# Subtest: desktop/mobile: compact Dao Co, both themes, quality distinct from probability
+ok 5 - desktop/mobile: compact Dao Co, both themes, quality distinct from probability
+  ---
+  duration_ms: 5452.84
+  type: 'test'
+  ...
+# Subtest: light theme cultivation and Dao Co surfaces match parchment panels
+ok 6 - light theme cultivation and Dao Co surfaces match parchment panels
+  ---
+  duration_ms: 2665.9183
+  type: 'test'
+  ...
+# Subtest: nurture controls use the panel surface without a second frame in both themes
+ok 7 - nurture controls use the panel surface without a second frame in both themes
+  ---
+  duration_ms: 3588.6311
+  type: 'test'
+  ...
+# Subtest: disabled reasons, instability warning, and action feedback with reduced motion
+ok 8 - disabled reasons, instability warning, and action feedback with reduced motion
+  ---
+  duration_ms: 745.7135
+  type: 'test'
+  ...
+# Subtest: all four Dao Co actions update state inline and persist once on desktop and mobile
+ok 9 - all four Dao Co actions update state inline and persist once on desktop and mobile
+  ---
+  duration_ms: 3362.3924
+  type: 'test'
+  ...
+# Subtest: legacy Dao Co entries are translated in both journal views without changing stored text
+ok 10 - legacy Dao Co entries are translated in both journal views without changing stored text
+  ---
+  duration_ms: 840.3164
+  type: 'test'
+  ...
+# Subtest: opportunity art, pending event overlay, and three milestone illustrations
+ok 11 - opportunity art, pending event overlay, and three milestone illustrations
+  ---
+  duration_ms: 1855.9465
+  type: 'test'
+  ...
+# Subtest: four animated WebPs decode at the full cinematic resolution of 540 by 324
+ok 12 - four animated WebPs decode at the full cinematic resolution of 540 by 324
+  ---
+  duration_ms: 1977.3719
+  type: 'test'
+  ...
+# Subtest: milestone result screen shows art and achieved quality separately
+ok 13 - milestone result screen shows art and achieved quality separately
+  ---
+  duration_ms: 1080.4432
+  type: 'test'
+  ...
+# Subtest: keyboard skips locked actions and 375 CSS px keeps controls visible
+ok 14 - keyboard skips locked actions and 375 CSS px keeps controls visible
+  ---
+  duration_ms: 635.9299
+  type: 'test'
+  ...
+# Subtest: breakthrough preview keeps grade together and mobile action spans row
+ok 15 - breakthrough preview keeps grade together and mobile action spans row
+  ---
+  duration_ms: 1362.1992
+  type: 'test'
+  ...
+# Subtest: empty quality history adds no gap before breakthrough tools
+ok 16 - empty quality history adds no gap before breakthrough tools
+  ---
+  duration_ms: 681.372
+  type: 'test'
+  ...
+# Subtest: restored panel order keeps preparation actions visible and breakthrough last
+ok 17 - restored panel order keeps preparation actions visible and breakthrough last
+  ---
+  duration_ms: 11336.6994
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 48660.8383
+

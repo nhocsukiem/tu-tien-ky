@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: V2.4.2 save gets additive per-life world defaults without altering legacy fields
+ok 1 - V2.4.2 save gets additive per-life world defaults without altering legacy fields
+  ---
+  duration_ms: 858.7781
+  type: 'test'
+  ...
+# Subtest: world progress round-trips, deduplicates IDs and resets on rebirth
+ok 2 - world progress round-trips, deduplicates IDs and resets on rebirth
+  ---
+  duration_ms: 304.5715
+  type: 'test'
+  ...
+# Subtest: future world version is unreadable and cannot be overwritten by autosave
+ok 3 - future world version is unreadable and cannot be overwritten by autosave
+  ---
+  duration_ms: 262.0102
+  type: 'test'
+  ...
+# Subtest: portrait patch uses same validation gate and preserves pending event data
+ok 4 - portrait patch uses same validation gate and preserves pending event data
+  ---
+  duration_ms: 198.2497
+  type: 'test'
+  ...
+# Subtest: stale full save and portrait patch cannot overwrite a newer revision
+ok 5 - stale full save and portrait patch cannot overwrite a newer revision
+  ---
+  duration_ms: 123.9105
+  type: 'test'
+  ...
+# Subtest: legacy save gains a revision without changing its gameplay fields
+ok 6 - legacy save gains a revision without changing its gameplay fields
+  ---
+  duration_ms: 168.5219
+  type: 'test'
+  ...
+# Subtest: old saves keep milestone history empty and new breakthroughs persist per life
+ok 7 - old saves keep milestone history empty and new breakthroughs persist per life
+  ---
+  duration_ms: 930.1083
+  type: 'test'
+  ...
+# Subtest: resuming a resolved effect preserves expiry and reward; rebirth clears effects
+ok 8 - resuming a resolved effect preserves expiry and reward; rebirth clears effects
+  ---
+  duration_ms: 600.7323
+  type: 'test'
+  ...
+# Subtest: existing injury clock and protection layers survive save/load and expire normally
+ok 9 - existing injury clock and protection layers survive save/load and expire normally
+  ---
+  duration_ms: 297.2651
+  type: 'test'
+  ...
+# Subtest: Continue is hidden for empty, corrupt and fractional legacy event saves
+ok 10 - Continue is hidden for empty, corrupt and fractional legacy event saves
+  ---
+  duration_ms: 1031.5252
+  type: 'test'
+  ...
+# Subtest: legacy preview protects storage on exit and loads defaults on Continue
+ok 11 - legacy preview protects storage on exit and loads defaults on Continue
+  ---
+  duration_ms: 78.4787
+  type: 'test'
+  ...
+# Subtest: unknown pending and queue IDs are cleared on load
+ok 12 - unknown pending and queue IDs are cleared on load
+  ---
+  duration_ms: 78.9288
+  type: 'test'
+  ...
+# Subtest: old rescue restores continuation without paying a second reward
+ok 13 - old rescue restores continuation without paying a second reward
+  ---
+  duration_ms: 70.2252
+  type: 'test'
+  ...
+# Subtest: old early harvest closes the chain and discards incompatible pending and queue
+ok 14 - old early harvest closes the chain and discards incompatible pending and queue
+  ---
+  duration_ms: 66.8373
+  type: 'test'
+  ...
+# Subtest: refresh preserves pending choice, payment, history and cooldown exactly once
+ok 15 - refresh preserves pending choice, payment, history and cooldown exactly once
+  ---
+  duration_ms: 436.0134
+  type: 'test'
+  ...
+# Subtest: rebirth preserves lineage and clears per-life inventory and events
+ok 16 - rebirth preserves lineage and clears per-life inventory and events
+  ---
+  duration_ms: 111.582
+  type: 'test'
+  ...
+# Subtest: stale pending clears on load and when activity changes eligibility before render
+ok 17 - stale pending clears on load and when activity changes eligibility before render
+  ---
+  duration_ms: 254.4604
+  type: 'test'
+  ...
+# Subtest: an old commoner rescue does not turn into a wandering cultivator rescue
+ok 18 - an old commoner rescue does not turn into a wandering cultivator rescue
+  ---
+  duration_ms: 100.0329
+  type: 'test'
+  ...
+# Subtest: event descriptions render and unavailable images leave no broken element
+ok 19 - event descriptions render and unavailable images leave no broken element
+  ---
+  duration_ms: 184.6545
+  type: 'test'
+  ...
+# Subtest: empty parchment is informational and only visible before first-life play
+ok 20 - empty parchment is informational and only visible before first-life play
+  ---
+  duration_ms: 104.811
+  type: 'test'
+  ...
+# Subtest: confirmed new journey replaces old inventory, history and pending event
+ok 21 - confirmed new journey replaces old inventory, history and pending event
+  ---
+  duration_ms: 178.1615
+  type: 'test'
+  ...
+# Subtest: encounter rewards and injury apply to the resolved character
+ok 22 - encounter rewards and injury apply to the resolved character
+  ---
+  duration_ms: 148.9481
+  type: 'test'
+  ...
+# Subtest: legacy victory reports the quality actually granted to herb stock
+ok 23 - legacy victory reports the quality actually granted to herb stock
+  ---
+  duration_ms: 133.5663
+  type: 'test'
+  ...
+# Subtest: unreadable garden save survives menu, roll, cancellation and pagehide until confirmed replacement
+ok 24 - unreadable garden save survives menu, roll, cancellation and pagehide until confirmed replacement
+  ---
+  duration_ms: 273.4146
+  type: 'test'
+  ...
+# Subtest: merchant seed, unidentified herbs, registered lots and event payment survive save/reload without replay
+ok 25 - merchant seed, unidentified herbs, registered lots and event payment survive save/reload without replay
+  ---
+  duration_ms: 443.1773
+  type: 'test'
+  ...
+# Subtest: V221 failure limit, independent demon recovery and save migration
+ok 26 - V221 failure limit, independent demon recovery and save migration
+  ---
+  duration_ms: 155.6818
+  type: 'test'
+  ...
+# Subtest: V221 injury recovery carries elapsed months and matches monthly steps
+ok 27 - V221 injury recovery carries elapsed months and matches monthly steps
+  ---
+  duration_ms: 502.3892
+  type: 'test'
+  ...
+# Subtest: V221 repeatable longevity has per-realm cap; current and future pills protected
+ok 28 - V221 repeatable longevity has per-realm cap; current and future pills protected
+  ---
+  duration_ms: 203.409
+  type: 'test'
+  ...
+# Subtest: V221 reincarnation shows combined multiplier; result and tribulation freeze auto
+ok 29 - V221 reincarnation shows combined multiplier; result and tribulation freeze auto
+  ---
+  duration_ms: 195.959
+  type: 'test'
+  ...
+# Subtest: unassigned event stays outside strict world pool while old calls keep baseline selection
+ok 30 - unassigned event stays outside strict world pool while old calls keep baseline selection
+  ---
+  duration_ms: 1056.5963
+  type: 'test'
+  ...
+# Subtest: pending world context survives save/reload and choice pays once
+ok 31 - pending world context survives save/reload and choice pays once
+  ---
+  duration_ms: 834.3339
+  type: 'test'
+  ...
+# Subtest: invalid saved location context clears pending without reward
+ok 32 - invalid saved location context clears pending without reward
+  ---
+  duration_ms: 253.3627
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8316.3498

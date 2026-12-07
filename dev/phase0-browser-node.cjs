@@ -43,9 +43,17 @@ async function visual(browser,width,height){
     assert.equal(await pg.locator('#emptyInventory').isVisible(),true);
     for(const button of ['bCult','bYear','bExp','bPlant','bAlch']){
       if(button==='bAlch')await pg.evaluate(()=>{S.herb=5;S.hqs=5;render()});
+      const retreatBefore=button==='bYear'?await pg.evaluate(()=>({month:S.m,qi:S.qi})):null;
       await pg.locator('#'+button).click();
       if(button==='bAlch')await pg.locator('#cfy').click();
-      if(button!=='bCult'){
+      if(button==='bYear'){
+        const after=await pg.evaluate(()=>({month:S.m,qi:S.qi,summary:S.log[0]?.t||''}));
+        assert.ok(after.month>retreatBefore.month,'retreat must spend time');
+        assert.ok(after.qi>retreatBefore.qi,'retreat must grant cultivation');
+        assert.match(after.summary,/Bế quan/);
+        assert.equal(await pg.locator('#fx').isHidden(),true,'short retreat reports inline');
+      }
+      if(button!=='bCult'&&button!=='bYear'){
         await pg.locator('#fxres').waitFor({state:'visible',timeout:6000});
         assert.ok(await pg.locator('#fxl').innerText());
         assert.equal(await pg.locator('#fxim').evaluate(im=>im.decode().then(()=>im.naturalWidth>0)),true);

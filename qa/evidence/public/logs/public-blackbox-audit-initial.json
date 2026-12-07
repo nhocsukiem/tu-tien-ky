@@ -1,0 +1,851 @@
+{
+  "url": "https://nhocsukiem.github.io/tu-tien-ky/",
+  "browser": "Chromium headless",
+  "pass": 5,
+  "fail": 1,
+  "results": [
+    {
+      "name": "public clean entry and first action",
+      "status": "PASS",
+      "detail": {
+        "initial": {
+          "width": 1440,
+          "height": 900,
+          "scrollWidth": 1440,
+          "scrollHeight": 948,
+          "buttons": 47,
+          "brokenImages": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        "firstActionMs": 4857,
+        "clicksToFirstMeaningfulAction": 3,
+        "before": {
+          "m": 192,
+          "qi": 0
+        },
+        "after": {
+          "m": 193,
+          "qi": 2.4
+        },
+        "observedVersion": "v2.5"
+      }
+    },
+    {
+      "name": "public responsive viewport matrix",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1235,
+          "buttons": 47,
+          "brokenImages": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "scrollWidth": 1440,
+          "scrollHeight": 1036,
+          "buttons": 47,
+          "brokenImages": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "width": 1366,
+          "height": 768,
+          "scrollWidth": 1366,
+          "scrollHeight": 887,
+          "buttons": 47,
+          "brokenImages": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "width": 1280,
+          "height": 800,
+          "scrollWidth": 1280,
+          "scrollHeight": 875,
+          "buttons": 47,
+          "brokenImages": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "scrollWidth": 1024,
+          "scrollHeight": 944,
+          "buttons": 47,
+          "brokenImages": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "width": 768,
+          "height": 1024,
+          "scrollWidth": 768,
+          "scrollHeight": 1922,
+          "buttons": 47,
+          "brokenImages": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "width": 430,
+          "height": 932,
+          "scrollWidth": 430,
+          "scrollHeight": 2401,
+          "buttons": 47,
+          "brokenImages": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 2446,
+          "buttons": 47,
+          "brokenImages": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "width": 375,
+          "height": 812,
+          "scrollWidth": 375,
+          "scrollHeight": 2463,
+          "buttons": 47,
+          "brokenImages": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "width": 360,
+          "height": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 2487,
+          "buttons": 47,
+          "brokenImages": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "width": 320,
+          "height": 568,
+          "scrollWidth": 320,
+          "scrollHeight": 2726,
+          "buttons": 47,
+          "brokenImages": [
+            "",
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "name": "public world selection, navigation and save reload",
+      "status": "PASS",
+      "detail": {
+        "beforeMonth": 193,
+        "selectedMonth": 193,
+        "restoredMonth": 193,
+        "location": "location:coctu",
+        "viewport": "390x844"
+      }
+    },
+    {
+      "name": "public mobile bag garden alchemy and settings screens",
+      "status": "PASS",
+      "detail": {
+        "screens": [
+          "mobile/blackbox-bag-390x844.png",
+          "mobile/blackbox-garden-390x844.png",
+          "mobile/blackbox-alchemy-390x844.png"
+        ],
+        "viewport": "390x844",
+        "layout": {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 2446,
+          "buttons": 50,
+          "brokenImages": [
+            "",
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "public corrupt save recovery in isolated profile",
+      "status": "PASS",
+      "detail": {
+        "rawPreserved": true,
+        "continueHidden": true,
+        "notice": "Bản lưu hiện có chưa thể đọc bằng phiên bản này."
+      }
+    },
+    {
+      "name": "public load, request and image telemetry",
+      "status": "FAIL",
+      "detail": {
+        "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   '',\n+   '',\n+   ''\n+ ]\n- []\n\n    at C:\\Users\\ADMIN\\Documents\\Codex\\2026-12-07\\files-pasted-by-the-user-master\\work\\public-blackbox-audit.cjs:149:14\n    at async check (C:\\Users\\ADMIN\\Documents\\Codex\\2026-12-07\\files-pasted-by-the-user-master\\work\\public-blackbox-audit.cjs:19:28)\n    at async C:\\Users\\ADMIN\\Documents\\Codex\\2026-12-07\\files-pasted-by-the-user-master\\work\\public-blackbox-audit.cjs:138:5"
+      }
+    }
+  ],
+  "telemetry": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/world/coc-tu-linh.webp",
+        "error": "net::ERR_ABORTED"
+      }
+    ],
+    "httpErrors": [],
+    "requests": [
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/",
+        "type": "document"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/css/style.css",
+        "type": "stylesheet"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/css/effects.css?v=231204b",
+        "type": "stylesheet"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/css/bag.css",
+        "type": "stylesheet"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/css/field-guide.css",
+        "type": "stylesheet"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/css/garden.css",
+        "type": "stylesheet"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/css/world.css",
+        "type": "stylesheet"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/mountain-retreat-profile.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/dao-si.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/nu-dao-si.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/rank.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/detox.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/cinema/jade-cauldron-poster.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/recipe.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/moon.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/dao-co/purity.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/dao-co/compression.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/dao-co/meridians.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/dao-co/stability.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/tham-hiem-bi-canh.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/herb.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/qi.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/heal.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/break.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/formation.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-swords.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/stone.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/world/dong-chau-thanh-son.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/linh-duoc.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/dao-co.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/character.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/events.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/assets.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/fx.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/dan-dao.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/alchemy.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/tribulation.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/inventory.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/bag.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/ui-effects.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/confirm.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/activity-cards.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/event-engine.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/events-v2.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/content-registry.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/world-data.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/world-engine.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/screen-manager.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/save-manager.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/game.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/garden-ui.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/dialogs.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/world-ui.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/cloud.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-spark.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-leaf.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-lotus.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-yin.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-hourglass.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-spiral.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-bag.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/bag.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-mountain.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-sprout.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-cauldron.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-scroll.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/be-quan-tu-luyen.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/cult.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/retreat-cave.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-flame.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/dao-co/truc-co.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/nhap-dao.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/icons/journal/cultivation.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/world/world-hero.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/world/coc-tu-linh.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/world/son-mon.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/",
+        "type": "document"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/css/style.css",
+        "type": "stylesheet"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/css/effects.css?v=231204b",
+        "type": "stylesheet"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/css/bag.css",
+        "type": "stylesheet"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/css/field-guide.css",
+        "type": "stylesheet"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/css/garden.css",
+        "type": "stylesheet"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/css/world.css",
+        "type": "stylesheet"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/mountain-retreat-profile.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/dao-si.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/nu-dao-si.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/rank.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/detox.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/cinema/jade-cauldron-poster.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/recipe.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/moon.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/dao-co/purity.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/dao-co/compression.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/dao-co/meridians.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/dao-co/stability.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/tham-hiem-bi-canh.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/herb.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/qi.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/heal.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/break.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/formation.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-swords.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/stone.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/world/dong-chau-thanh-son.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/linh-duoc.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/dao-co.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/character.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/events.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/assets.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/fx.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/dan-dao.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/alchemy.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/tribulation.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/inventory.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/bag.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/ui-effects.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/confirm.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/activity-cards.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/event-engine.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/events-v2.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/content-registry.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/world-data.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/world-engine.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/screen-manager.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/save-manager.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/game.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/garden-ui.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/dialogs.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/js/world-ui.js",
+        "type": "script"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-spark.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-leaf.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-lotus.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-yin.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-hourglass.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-spiral.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-bag.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/bag.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-mountain.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-sprout.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-cauldron.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-scroll.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/be-quan-tu-luyen.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/cult.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/retreat-cave.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/jade/mark-flame.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/dao-co/truc-co.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/nhap-dao.jpg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/icons/journal/cultivation.svg",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/linh-duoc/garden-banner.webp",
+        "type": "image"
+      },
+      {
+        "url": "https://nhocsukiem.github.io/tu-tien-ky/img/linh-duoc/thanh-nguyen.webp",
+        "type": "image"
+      }
+    ]
+  }
+}

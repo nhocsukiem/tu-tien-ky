@@ -83,6 +83,9 @@ const statusOf = counts => counts.FAIL ? 'FAIL' : counts.BLOCKED ? 'BLOCKED' : c
 const totals = empty();
 const results = [];
 const opts = {cwd: root, encoding: 'utf8', timeout: 300000, maxBuffer: 2 * 1024 * 1024};
+// The isolated eight-mutation run measured 262 s on this machine and twice hit
+// the aggregate runner's 300 s child limit under load. Keep other gates at 300 s.
+const mutationOpts = {...opts, timeout: 480000};
 
 function findPython() {
   const windowsRoot = process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Python');
@@ -117,7 +120,7 @@ function run(task, python, nodeBrowser) {
   }
   const child = task.browser ? python ? browserRun(task, python)
     : spawnSync(process.execPath, [path.join(dev, 'phase0-browser-node.cjs'), ...task.args], opts)
-    : spawnSync(task.program, task.args, opts);
+    : spawnSync(task.program, task.args, task.label === 'test-mutations.js' ? mutationOpts : opts);
   const out = (child.stdout || '') + (child.stderr || '') + (child.error ? '\n' + child.error.stack : '');
   const structured = /^PHASE0_COUNTS (.+)$/m.exec(out);
   const legacy = /(\d+) passed, (\d+) failed/.exec(out);

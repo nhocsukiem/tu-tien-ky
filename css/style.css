@@ -30,6 +30,7 @@
 }
 *{box-sizing:border-box}
 html,body{width:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+html.modal-open,html.modal-open body{overflow:hidden;overscroll-behavior:none}
 body{
   margin:0;min-height:100vh;overflow-x:hidden;
   background:radial-gradient(circle at 50% 0%,var(--bg) 0%,var(--bg2) 100%);
@@ -226,3 +227,9 @@ html.reduced-motion *,html.reduced-motion *::after{animation:none!important;tran
 
 #roll{justify-content:safe center}
 #continueGame{margin:0;justify-content:center}
+#saveConflict[hidden]{display:none}
+.save-conflict{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:#071c18db}
+.save-conflict-card{width:min(100%,440px);padding:24px;border:2px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 16px 64px #0008}
+.save-conflict-card h2{margin:0 0 12px;color:var(--field-heading)}
+.save-conflict-card p{line-height:1.55}
+.save-conflict-card button{min-height:44px;padding:10px 16px}

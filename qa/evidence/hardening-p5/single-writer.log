@@ -1,0 +1,5 @@
+[{"case":"single-writer 1280x800","status":"FAIL","error":"page.waitForFunction: Timeout 30000ms exceeded.\n    at newGame (E:\\New folder\\AAAAA\\tu-tien-ky\\qa\\automation\\single-writer.cjs:14:14)\n    at async caseRun (E:\\New folder\\AAAAA\\tu-tien-ky\\qa\\automation\\single-writer.cjs:31:37)\n    at async E:\\New folder\\AAAAA\\tu-tien-ky\\qa\\automation\\single-writer.cjs:73:7"}]
+page.waitForFunction: Timeout 30000ms exceeded.
+    at newGame (E:\New folder\AAAAA\tu-tien-ky\qa\automation\single-writer.cjs:14:14)
+    at async caseRun (E:\New folder\AAAAA\tu-tien-ky\qa\automation\single-writer.cjs:31:37)
+    at async E:\New folder\AAAAA\tu-tien-ky\qa\automation\single-writer.cjs:73:7

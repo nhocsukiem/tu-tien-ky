@@ -1,0 +1,24 @@
+[INFO] Chromium 159.0.8154.6
+[AUDIT] action 1440x900 bCult
+[AUDIT] action 1440x900 bYear
+[AUDIT] timeout state {"fx":true,"fxres":true,"batch":true,"ev":true,"cf":true,"screen":"cultivation"}
+[FAIL] desktop gameplay and UI | locator.waitFor: Timeout 6000ms exceeded.
+Call log:
+[2m  - waiting for locator('#fxres') to be visible[22m
+[2m    15 × locator resolved to hidden <div hidden="" id="fxres" class="story-panel">…</div>[22m
+
+    at visual (E:\New folder\AAAAA\tu-tien-ky\qa\automation\phase0-browser-diagnostic.cjs:50:40)
+    at async check (E:\New folder\AAAAA\tu-tien-ky\qa\automation\phase0-browser-diagnostic.cjs:13:20)
+    at async main (E:\New folder\AAAAA\tu-tien-ky\qa\automation\phase0-browser-diagnostic.cjs:203:29)
+[AUDIT] action 360x740 bCult
+[AUDIT] action 360x740 bYear
+[AUDIT] timeout state {"fx":true,"fxres":true,"batch":true,"ev":true,"cf":true,"screen":"cultivation"}
+[FAIL] mobile gameplay and UI | locator.waitFor: Timeout 6000ms exceeded.
+Call log:
+[2m  - waiting for locator('#fxres') to be visible[22m
+[2m    15 × locator resolved to hidden <div hidden="" id="fxres" class="story-panel">…</div>[22m
+
+    at visual (E:\New folder\AAAAA\tu-tien-ky\qa\automation\phase0-browser-diagnostic.cjs:50:40)
+    at async check (E:\New folder\AAAAA\tu-tien-ky\qa\automation\phase0-browser-diagnostic.cjs:13:20)
+    at async main (E:\New folder\AAAAA\tu-tien-ky\qa\automation\phase0-browser-diagnostic.cjs:203:29)
+PHASE0_COUNTS {"PASS":0,"FAIL":2,"BLOCKED":0,"NOT RUN":0}

@@ -313,9 +313,14 @@
   }
   function validWorldContext(context){
     if(!context||typeof context!=='object'||Array.isArray(context)||
-      typeof context.locationId!=='string'||Object.keys(context).some(key=>key!=='locationId'&&key!=='worldId'))return false;
+      typeof context.locationId!=='string'||Object.keys(context).some(key=>key!=='locationId'&&key!=='worldId'&&key!=='actionId'))return false;
     const worldId=worldIdFor(context.locationId);
-    return !!worldId&&(context.worldId===undefined||context.worldId===worldId);
+    if(!worldId||context.worldId!==undefined&&context.worldId!==worldId)return false;
+    if(context.actionId!==undefined){
+      const action=global.WorldActionRegistry?.get(context.actionId);
+      if(!action||action.locationId!==context.locationId)return false;
+    }
+    return true;
   }
 
   function validateEventDef(def){
@@ -762,6 +767,7 @@
   function isEventEligible(ev,s,activity,context){
     if(!ev||!s||s.dead)return false;
     const ee=ensureState(s);
+    if(context?.actionId&&!worldCandidate(ev,context))return false;
     if(ev.world&&(!validWorldContext(context)||context.locationId!==ev.world.locationId||
       (context.worldId&&context.worldId!==ev.world.worldId)))return false;
     if(context!=null&&!validWorldContext(context))return false;
@@ -795,58 +801,72 @@
     return pool[pool.length-1];
   }
 
-  function worldCandidate(ev,context){
-    return !context||ev.activity==='explore'||worldAffinity.get(ev.id)?.has(context.locationId);
+  function worldCandidate(ev,context,targetId){
+    if(!ev)return false;
+    if(targetId&&ev.id!==targetId)return false;
+    if(!context)return true;
+    const location=global.ContentRegistry?.get(context.locationId);
+    if(!location?.eventPool?.includes(ev.id))return false;
+    if(context.actionId&&!global.WorldActionRegistry?.get(context.actionId)?.eventIds.includes(ev.id))return false;
+    return !ev.world||ev.world.locationId===context.locationId;
   }
 
   // Read-only eligibility check before the world encounter roll; selecting here would draw RNG twice.
-  function hasEligibleEvent(s,activity='general',context){
+  function hasEligibleEvent(s,activity='general',context,targetId){
     if(!s||s.dead||!activities.has(activity)||context!=null&&!validWorldContext(context))return false;
     const ee=ensureState(s);
-    if(ee.pending)return true;
+    if(ee.pending)return !context||worldCandidate(registry.get(ee.pending),context,targetId);
     for(const id of ee.queue){
       const ev=registry.get(id);
-      if(ev&&worldCandidate(ev,context)&&isEventEligible(ev,s,activity,context))return true;
+      if(ev&&worldCandidate(ev,context,targetId)&&isEventEligible(ev,s,activity,context))return true;
     }
     for(const ev of registry.values()){
       if(ev.chain&&!ev.chain.isStart&&ev.chain.step>1)continue;
-      if(worldCandidate(ev,context)&&isEventEligible(ev,s,activity,context))return true;
+      if(worldCandidate(ev,context,targetId)&&isEventEligible(ev,s,activity,context))return true;
     }
     return false;
   }
 
   // A preview is read-only with respect to scheduling and draw clocks.
-  function selectNextEvent(s,activity='general',context){
+  function selectNextEvent(s,activity='general',context,targetId){
     if(!s||s.dead||!activities.has(activity))return null;
     const ee=ensureState(s);
-    if(ee.pending)return get(ee.pending);
+    if(ee.pending){
+      const pending=get(ee.pending);
+      return context&&!worldCandidate(pending,context,targetId)?null:pending;
+    }
     if(context!=null&&!validWorldContext(context))return null;
+    if(targetId){
+      const target=registry.get(targetId);
+      return target&&worldCandidate(target,context,targetId)&&isEventEligible(target,s,activity,context)?target:null;
+    }
     for(const id of ee.queue){
       const ev=registry.get(id);
-      if(ev&&worldCandidate(ev)&&isEventEligible(ev,s,activity,context))return ev;
+      if(ev&&worldCandidate(ev,context)&&isEventEligible(ev,s,activity,context))return ev;
     }
     const candidates=[];
     for(const ev of registry.values()){
       if(ev.chain&&!ev.chain.isStart&&ev.chain.step>1)continue;
-      if(worldCandidate(ev)&&isEventEligible(ev,s,activity,context))candidates.push(ev);
+      if(worldCandidate(ev,context)&&isEventEligible(ev,s,activity,context))candidates.push(ev);
     }
     return pickWeighted(candidates,ee.recent,activity,context);
   }
 
-  function trigger(s,activity='general',context){
+  function trigger(s,activity='general',context,targetId){
     if(!enabled||!s||s.dead)return null;
     const ee=ensureState(s);
     if(ee.pending)return get(ee.pending);
     if(!activities.has(activity))return null;
     if(context!=null&&!validWorldContext(context))return null;
-    const ev=selectNextEvent(s,activity,context);
+    const ev=selectNextEvent(s,activity,context,targetId);
     // Empty opportunities also move the draw clock so small pools can recover.
     ee.turns++;
     if(!ev)return null;
     ee.queue=ee.queue.filter(id=>id!==ev.id);
     ee.pending=ev.id;
     ee.pendingActivity=activity;
-    ee.pendingContext=context?{worldId:worldIdFor(context.locationId),locationId:context.locationId}:null;
+    ee.pendingContext=context?{worldId:worldIdFor(context.locationId),locationId:context.locationId,
+      ...(context.actionId?{actionId:context.actionId}:{})}:null;
     if(typeof stopAuto==='function')stopAuto();
     return ev;
   }

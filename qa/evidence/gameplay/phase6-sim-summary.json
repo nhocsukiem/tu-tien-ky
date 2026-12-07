@@ -1,0 +1,350 @@
+{
+  "assumptions": [
+    "Four fixed root multipliers from production rollTraits, Phàm thể",
+    "Half of matched seeds start with 0 legacy/gen 1; half with 20 legacy/gen 5 via production newLife",
+    "Normal life=120, constrained life=80 at birth; later lifespan gains use production breakthrough",
+    "Initial stone=50, herb=90; alchemy consumes real herbs and time, stone formation consumes real stone",
+    "One-year meditation for cultivation; scripted opportunity case is an upper bound, not natural spawn frequency",
+    "Observation ends at Nguyên Anh or premature death; survivors age out through production advance/die"
+  ],
+  "baseSeed": 893120,
+  "reps": 21,
+  "groups": [
+    {
+      "group": "fast/nguy/normal",
+      "n": 21,
+      "reach3": 7,
+      "premature": 14,
+      "meanAge": 529.3333333333334
+    },
+    {
+      "group": "fast/nguy/tight",
+      "n": 21,
+      "reach3": 5,
+      "premature": 16,
+      "meanAge": 380.1507936507937
+    },
+    {
+      "group": "fast/chan/normal",
+      "n": 21,
+      "reach3": 17,
+      "premature": 4,
+      "meanAge": 892.9126984126984
+    },
+    {
+      "group": "fast/chan/tight",
+      "n": 21,
+      "reach3": 16,
+      "premature": 5,
+      "meanAge": 786.3015873015875
+    },
+    {
+      "group": "fast/bien-di/normal",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 956.325396825397
+    },
+    {
+      "group": "fast/bien-di/tight",
+      "n": 21,
+      "reach3": 17,
+      "premature": 4,
+      "meanAge": 817.1269841269842
+    },
+    {
+      "group": "fast/thien/normal",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 967.1349206349206
+    },
+    {
+      "group": "fast/thien/tight",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 918.1031746031747
+    },
+    {
+      "group": "balanced/nguy/normal",
+      "n": 21,
+      "reach3": 8,
+      "premature": 13,
+      "meanAge": 553.7261904761905
+    },
+    {
+      "group": "balanced/nguy/tight",
+      "n": 21,
+      "reach3": 5,
+      "premature": 16,
+      "meanAge": 380.5079365079365
+    },
+    {
+      "group": "balanced/chan/normal",
+      "n": 21,
+      "reach3": 17,
+      "premature": 4,
+      "meanAge": 892.9801587301588
+    },
+    {
+      "group": "balanced/chan/tight",
+      "n": 21,
+      "reach3": 16,
+      "premature": 5,
+      "meanAge": 786.2936507936508
+    },
+    {
+      "group": "balanced/bien-di/normal",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 956.4007936507935
+    },
+    {
+      "group": "balanced/bien-di/tight",
+      "n": 21,
+      "reach3": 17,
+      "premature": 4,
+      "meanAge": 817.0158730158731
+    },
+    {
+      "group": "balanced/thien/normal",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 967.0277777777777
+    },
+    {
+      "group": "balanced/thien/tight",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 918.1785714285714
+    },
+    {
+      "group": "maximum/nguy/normal",
+      "n": 21,
+      "reach3": 9,
+      "premature": 12,
+      "meanAge": 577.2460317460317
+    },
+    {
+      "group": "maximum/nguy/tight",
+      "n": 21,
+      "reach3": 5,
+      "premature": 16,
+      "meanAge": 380.5674603174603
+    },
+    {
+      "group": "maximum/chan/normal",
+      "n": 21,
+      "reach3": 17,
+      "premature": 4,
+      "meanAge": 892.9325396825398
+    },
+    {
+      "group": "maximum/chan/tight",
+      "n": 21,
+      "reach3": 16,
+      "premature": 5,
+      "meanAge": 786.186507936508
+    },
+    {
+      "group": "maximum/bien-di/normal",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 956.4484126984125
+    },
+    {
+      "group": "maximum/bien-di/tight",
+      "n": 21,
+      "reach3": 16,
+      "premature": 5,
+      "meanAge": 774.813492063492
+    },
+    {
+      "group": "maximum/thien/normal",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 966.9444444444443
+    },
+    {
+      "group": "maximum/thien/tight",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 918.2261904761905
+    },
+    {
+      "group": "opportunity/nguy/normal",
+      "n": 21,
+      "reach3": 8,
+      "premature": 13,
+      "meanAge": 553.7142857142857
+    },
+    {
+      "group": "opportunity/nguy/tight",
+      "n": 21,
+      "reach3": 5,
+      "premature": 16,
+      "meanAge": 380.4920634920635
+    },
+    {
+      "group": "opportunity/chan/normal",
+      "n": 21,
+      "reach3": 17,
+      "premature": 4,
+      "meanAge": 892.9325396825398
+    },
+    {
+      "group": "opportunity/chan/tight",
+      "n": 21,
+      "reach3": 16,
+      "premature": 5,
+      "meanAge": 786.234126984127
+    },
+    {
+      "group": "opportunity/bien-di/normal",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 956.3888888888888
+    },
+    {
+      "group": "opportunity/bien-di/tight",
+      "n": 21,
+      "reach3": 17,
+      "premature": 4,
+      "meanAge": 816.9682539682541
+    },
+    {
+      "group": "opportunity/thien/normal",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 967.015873015873
+    },
+    {
+      "group": "opportunity/thien/tight",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 918.1666666666666
+    },
+    {
+      "group": "legacy-save/nguy/normal",
+      "n": 21,
+      "reach3": 7,
+      "premature": 14,
+      "meanAge": 529.3333333333334
+    },
+    {
+      "group": "legacy-save/nguy/tight",
+      "n": 21,
+      "reach3": 5,
+      "premature": 16,
+      "meanAge": 380.1507936507937
+    },
+    {
+      "group": "legacy-save/chan/normal",
+      "n": 21,
+      "reach3": 17,
+      "premature": 4,
+      "meanAge": 892.9126984126984
+    },
+    {
+      "group": "legacy-save/chan/tight",
+      "n": 21,
+      "reach3": 16,
+      "premature": 5,
+      "meanAge": 786.3015873015875
+    },
+    {
+      "group": "legacy-save/bien-di/normal",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 956.325396825397
+    },
+    {
+      "group": "legacy-save/bien-di/tight",
+      "n": 21,
+      "reach3": 17,
+      "premature": 4,
+      "meanAge": 817.1269841269842
+    },
+    {
+      "group": "legacy-save/thien/normal",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 967.1349206349206
+    },
+    {
+      "group": "legacy-save/thien/tight",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 918.1031746031747
+    },
+    {
+      "group": "legacy-no-bonus/nguy/normal",
+      "n": 21,
+      "reach3": 7,
+      "premature": 14,
+      "meanAge": 529.3333333333334
+    },
+    {
+      "group": "legacy-no-bonus/nguy/tight",
+      "n": 21,
+      "reach3": 5,
+      "premature": 16,
+      "meanAge": 380.1507936507937
+    },
+    {
+      "group": "legacy-no-bonus/chan/normal",
+      "n": 21,
+      "reach3": 17,
+      "premature": 4,
+      "meanAge": 892.9126984126984
+    },
+    {
+      "group": "legacy-no-bonus/chan/tight",
+      "n": 21,
+      "reach3": 16,
+      "premature": 5,
+      "meanAge": 786.3015873015875
+    },
+    {
+      "group": "legacy-no-bonus/bien-di/normal",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 956.325396825397
+    },
+    {
+      "group": "legacy-no-bonus/bien-di/tight",
+      "n": 21,
+      "reach3": 17,
+      "premature": 4,
+      "meanAge": 817.1269841269842
+    },
+    {
+      "group": "legacy-no-bonus/thien/normal",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 967.1349206349206
+    },
+    {
+      "group": "legacy-no-bonus/thien/tight",
+      "n": 21,
+      "reach3": 20,
+      "premature": 1,
+      "meanAge": 918.1031746031747
+    }
+  ]
+}

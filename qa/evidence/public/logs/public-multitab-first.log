@@ -1,0 +1,6 @@
+{"url":"https://nhocsukiem.github.io/tu-tien-ky/","viewport":"1280x800","beforeA":{"m":192,"qi":0,"herb":0},"afterA":{"m":193,"qi":1.2,"herb":0},"afterB":{"m":193,"qi":0,"herb":1},"restored":{"m":193,"qi":0,"herb":1},"lostA":true}
+AssertionError [ERR_ASSERTION]: saved action from tab A was overwritten
+
+true !== false
+
+    at C:\Users\ADMIN\Documents\Codex\2026-12-07\files-pasted-by-the-user-master\work\public-multitab.cjs:38:12

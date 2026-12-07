@@ -4,6 +4,55 @@
   const maxLocations=512;
   const idPattern=/^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$/;
   const isObject=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+  let expectedRevision=0;
+  const supportsWriterLock=()=>typeof navigator!=='undefined'&&!!navigator.locks?.request;
+  let writerHeld=false,releaseWriter=null,claiming=null;
+  function claimWriter(wait=false){
+    if(!supportsWriterLock())return Promise.resolve(typeof navigator==='undefined');
+    if(writerHeld)return Promise.resolve(true);
+    if(claiming)return claiming;
+    claiming=new Promise(resolve=>{
+      const options=wait?{}:{ifAvailable:true};
+      navigator.locks.request(key+'-writer',options,lock=>{
+        if(!lock){resolve(false);return}
+        writerHeld=true;
+        resolve(true);
+        return new Promise(done=>{releaseWriter=done});
+      }).catch(()=>resolve(false));
+    }).finally(()=>{claiming=null});
+    return claiming;
+  }
+  function relinquishWriter(){
+    if(!writerHeld)return;
+    writerHeld=false;
+    const release=releaseWriter;
+    releaseWriter=null;
+    release?.();
+  }
+  function assertWriter(){
+    if(typeof navigator!=='undefined'&&!supportsWriterLock()){
+      const error=new Error('exclusive save writer is unavailable');
+      error.code='SAVE_LOCK_UNAVAILABLE';
+      throw error;
+    }
+    if(supportsWriterLock()&&!writerHeld){
+      const error=new Error('save writer is held by another tab');
+      error.code='SAVE_LOCKED';
+      throw error;
+    }
+  }
+  const revision=raw=>Number.isSafeInteger(raw?._saveRevision)&&raw._saveRevision>=0?raw._saveRevision:0;
+  function currentRevision(){
+    const value=localStorage.getItem(key);
+    return value?revision(JSON.parse(value)):0;
+  }
+  function assertCurrent(){
+    if(currentRevision()!==expectedRevision){
+      const error=new Error('save conflict');
+      error.code='SAVE_CONFLICT';
+      throw error;
+    }
+  }
   function freshWorld(gen){
     return {v:1,lifeGen:gen,currentLocationId:null,discoveredLocationIds:[],visitedLocationIds:[],progress:{}};
   }
@@ -13,10 +62,11 @@
   }
   function read(validate){
     const value=localStorage.getItem(key);
-    if(!value)return null;
+    if(!value){expectedRevision=0;return null}
     const raw=JSON.parse(value);
     if(!validate(raw))throw new Error('invalid save');
     assertSupportedWorld(raw);
+    expectedRevision=revision(raw);
     return raw;
   }
   function normalizeIds(value){
@@ -61,18 +111,41 @@
     return world;
   }
   function write(state,prepare){
+    assertWriter();
+    assertCurrent();
     restoreWorld(state);
     prepare?.();
+    state._saveRevision=expectedRevision+1;
     localStorage.setItem(key,JSON.stringify(state));
+    expectedRevision=state._saveRevision;
+    return true;
+  }
+  function replaceUnreadable(state,prepare,expectedRaw){
+    assertWriter();
+    if(localStorage.getItem(key)!==expectedRaw){
+      const error=new Error('save conflict');error.code='SAVE_CONFLICT';throw error;
+    }
+    restoreWorld(state);
+    prepare?.();
+    state._saveRevision=1;
+    const replacement=JSON.stringify(state);
+    localStorage.setItem(key,replacement);
+    expectedRevision=1;
     return true;
   }
   function patchStored(validate,mutate){
+    assertWriter();
+    assertCurrent();
     const raw=read(validate);
     if(!raw)return false;
     mutate(raw);
     if(!validate(raw))throw new Error('invalid patched save');
+    raw._saveRevision=expectedRevision+1;
     localStorage.setItem(key,JSON.stringify(raw));
+    expectedRevision=raw._saveRevision;
     return true;
   }
-  global.SaveManager={key,read,write,patchStored,freshWorld,restoreWorld};
+  global.SaveManager={key,read,write,replaceUnreadable,patchStored,freshWorld,restoreWorld,
+    supportsWriterLock,claimWriter,relinquishWriter,hasWriter:()=>typeof navigator==='undefined'||supportsWriterLock()&&writerHeld,
+    isCurrent:()=>{try{return currentRevision()===expectedRevision}catch(e){return false}}};
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,0 +1,47 @@
+[OK] f01-choose-screen / checksum
+[OK] f01-choose-screen / menu và kiểm tra dữ liệu
+[OK] f02-early-life / checksum
+[OK] f02-early-life / menu và kiểm tra dữ liệu
+[OK] f02-early-life / Tiếp tục và vòng lưu-tải-lưu
+[OK] f03-pending-event-numeric / checksum
+[OK] f03-pending-event-numeric / menu và kiểm tra dữ liệu
+[OK] f03-pending-event-numeric / Tiếp tục và vòng lưu-tải-lưu
+[OK] f03-pending-event-numeric / tiêu đề và tất cả lựa chọn khả dụng của sự kiện legacy
+[OK] f04-pending-event-gated / checksum
+[OK] f04-pending-event-gated / menu và kiểm tra dữ liệu
+[OK] f04-pending-event-gated / Tiếp tục và vòng lưu-tải-lưu
+[OK] f04-pending-event-gated / tiêu đề và tất cả lựa chọn khả dụng của sự kiện legacy
+[OK] f05-injured-tam-ma / checksum
+[OK] f05-injured-tam-ma / menu và kiểm tra dữ liệu
+[OK] f05-injured-tam-ma / Tiếp tục và vòng lưu-tải-lưu
+[OK] f06-inventory / checksum
+[OK] f06-inventory / menu và kiểm tra dữ liệu
+[OK] f06-inventory / Tiếp tục và vòng lưu-tải-lưu
+[OK] f07-late-game / checksum
+[OK] f07-late-game / menu và kiểm tra dữ liệu
+[OK] f07-late-game / Tiếp tục và vòng lưu-tải-lưu
+[OK] f08-dead-pending-reincarnation / checksum
+[OK] f08-dead-pending-reincarnation / menu và kiểm tra dữ liệu
+[OK] f08-dead-pending-reincarnation / chuyển kiếp từ thẻ tử vong
+[OK] f09-old-partial-save / checksum
+[OK] f09-old-partial-save / menu và kiểm tra dữ liệu
+[OK] f09-old-partial-save / Tiếp tục và vòng lưu-tải-lưu
+[OK] f10-corrupt-json / checksum
+[OK] f10-corrupt-json / menu và kiểm tra dữ liệu
+[OK] f11-invalid-realm / checksum
+[OK] f11-invalid-realm / menu và kiểm tra dữ liệu
+[OK] f12-pending-out-of-range / checksum
+[OK] f12-pending-out-of-range / menu và kiểm tra dữ liệu
+[OK] f12-pending-out-of-range / Tiếp tục và vòng lưu-tải-lưu
+[OK] f13-pending-string-id / checksum
+[OK] f13-pending-string-id / menu và kiểm tra dữ liệu
+[OK] f13-pending-string-id / Tiếp tục và vòng lưu-tải-lưu
+[OK] f14-future-fields / checksum
+[OK] f14-future-fields / menu và kiểm tra dữ liệu
+[OK] f14-future-fields / Tiếp tục và vòng lưu-tải-lưu
+[OK] f15-old-v1-key / checksum
+[OK] f15-old-v1-key / menu và kiểm tra dữ liệu
+[OK] f16-pending-event-numeric-string / checksum
+[OK] f16-pending-event-numeric-string / menu và kiểm tra dữ liệu
+[OK] f16-pending-event-numeric-string / Tiếp tục và vòng lưu-tải-lưu
+fixture tests: 46 passed, 0 failed

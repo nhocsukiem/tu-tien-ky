@@ -1,0 +1,5273 @@
+[
+  {
+    "stage": "before",
+    "label": "entry-unrolled",
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "metrics": {
+      "scrollY": 0,
+      "scrollHeight": 2541,
+      "scrollWidth": 320,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 31,
+          "y": 389.171875,
+          "width": 258,
+          "height": 250,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 31,
+          "y": 650.171875,
+          "width": 258,
+          "height": 46,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 31,
+          "y": 705.171875,
+          "width": 258,
+          "height": 46,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 15,
+          "y": 147,
+          "width": 290,
+          "height": 651.3125,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 18,
+          "y": 167.296875,
+          "width": 284,
+          "height": 406.625,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 19,
+          "y": 168.296875,
+          "width": 282,
+          "height": 182,
+          "padding": "14px 8px 12px 68px",
+          "margin": "0px",
+          "gap": "6px 5px",
+          "minHeight": "182px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 26,
+          "y": 447.796875,
+          "width": 85.328125,
+          "height": 118.125,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 30,
+          "y": 663.5625,
+          "width": 126,
+          "height": 100.5,
+          "padding": "11px 4px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 164,
+          "y": 663.5625,
+          "width": 126,
+          "height": 100.5,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 30,
+          "y": 1332.953125,
+          "width": 127,
+          "height": 82.375,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 176.796875,
+          "y": 1204,
+          "width": 113.203125,
+          "height": 53.125,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 219.578125,
+          "y": 1474.828125,
+          "width": 70.421875,
+          "height": 44,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "entry-rolled",
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "metrics": {
+      "scrollY": 0,
+      "scrollHeight": 2541,
+      "scrollWidth": 320,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 31,
+          "y": 144.171875,
+          "width": 258,
+          "height": 291.453125,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 31,
+          "y": 446.625,
+          "width": 258,
+          "height": 46,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 31,
+          "y": 501.625,
+          "width": 258,
+          "height": 46,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 15,
+          "y": -98,
+          "width": 290,
+          "height": 692.765625,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 18,
+          "y": 167.296875,
+          "width": 284,
+          "height": 406.625,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 19,
+          "y": 168.296875,
+          "width": 282,
+          "height": 182,
+          "padding": "14px 8px 12px 68px",
+          "margin": "0px",
+          "gap": "6px 5px",
+          "minHeight": "182px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 26,
+          "y": 447.796875,
+          "width": 85.328125,
+          "height": 118.125,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 30,
+          "y": 663.5625,
+          "width": 126,
+          "height": 100.5,
+          "padding": "11px 4px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 164,
+          "y": 663.5625,
+          "width": 126,
+          "height": 100.5,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 30,
+          "y": 1332.953125,
+          "width": 127,
+          "height": 82.375,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 176.796875,
+          "y": 1204,
+          "width": 113.203125,
+          "height": 53.125,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 219.578125,
+          "y": 1474.828125,
+          "width": 70.421875,
+          "height": 44,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "cultivation",
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "metrics": {
+      "scrollY": 520,
+      "scrollHeight": 2748,
+      "scrollWidth": 320,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 18,
+          "y": -352.703125,
+          "width": 284,
+          "height": 406.625,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 19,
+          "y": -351.703125,
+          "width": 282,
+          "height": 182,
+          "padding": "14px 8px 12px 68px",
+          "margin": "0px",
+          "gap": "6px 5px",
+          "minHeight": "182px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 26,
+          "y": -72.203125,
+          "width": 85.328125,
+          "height": 118.125,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 30,
+          "y": 143.5625,
+          "width": 126,
+          "height": 100.5,
+          "padding": "11px 4px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 164,
+          "y": 143.5625,
+          "width": 126,
+          "height": 100.5,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 30,
+          "y": 915.84375,
+          "width": 127,
+          "height": 82.375,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 176.796875,
+          "y": 786.890625,
+          "width": 113.203125,
+          "height": 53.125,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 219.578125,
+          "y": 1057.71875,
+          "width": 70.421875,
+          "height": 44,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "bag",
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "metrics": {
+      "scrollY": 500,
+      "scrollHeight": 2748,
+      "scrollWidth": 320,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 18,
+          "y": -332.703125,
+          "width": 284,
+          "height": 406.625,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 19,
+          "y": -331.703125,
+          "width": 282,
+          "height": 182,
+          "padding": "14px 8px 12px 68px",
+          "margin": "0px",
+          "gap": "6px 5px",
+          "minHeight": "182px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 26,
+          "y": -52.203125,
+          "width": 85.328125,
+          "height": 118.125,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 30,
+          "y": 163.5625,
+          "width": 126,
+          "height": 100.5,
+          "padding": "11px 4px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 164,
+          "y": 163.5625,
+          "width": 126,
+          "height": 100.5,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 30,
+          "y": 935.84375,
+          "width": 127,
+          "height": 82.375,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 176.796875,
+          "y": 806.890625,
+          "width": 113.203125,
+          "height": 53.125,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 219.578125,
+          "y": 1077.71875,
+          "width": 70.421875,
+          "height": 44,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 12,
+          "y": 156.765625,
+          "width": 296,
+          "height": 254.453125,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 25,
+          "y": 286.765625,
+          "width": 270,
+          "height": 24.796875,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "bag-wheel",
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "before": 500,
+    "after": 500,
+    "delta": 0
+  },
+  {
+    "stage": "before",
+    "label": "garden",
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "metrics": {
+      "scrollY": 1049,
+      "scrollHeight": 2748,
+      "scrollWidth": 320,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 18,
+          "y": -881.703125,
+          "width": 284,
+          "height": 406.625,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 19,
+          "y": -880.703125,
+          "width": 282,
+          "height": 182,
+          "padding": "14px 8px 12px 68px",
+          "margin": "0px",
+          "gap": "6px 5px",
+          "minHeight": "182px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 26,
+          "y": -601.203125,
+          "width": 85.328125,
+          "height": 118.125,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 30,
+          "y": -385.4375,
+          "width": 126,
+          "height": 100.5,
+          "padding": "11px 4px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 164,
+          "y": -385.4375,
+          "width": 126,
+          "height": 100.5,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 30,
+          "y": 386.84375,
+          "width": 127,
+          "height": 82.375,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 176.796875,
+          "y": 257.890625,
+          "width": 113.203125,
+          "height": 53.125,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 219.578125,
+          "y": 528.71875,
+          "width": 70.421875,
+          "height": 44,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 10,
+          "y": 13.625,
+          "width": 300,
+          "height": 540.75,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "alchemy",
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "metrics": {
+      "scrollY": 1316,
+      "scrollHeight": 2748,
+      "scrollWidth": 320,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 18,
+          "y": -1148.703125,
+          "width": 284,
+          "height": 406.625,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 19,
+          "y": -1147.703125,
+          "width": 282,
+          "height": 182,
+          "padding": "14px 8px 12px 68px",
+          "margin": "0px",
+          "gap": "6px 5px",
+          "minHeight": "182px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 26,
+          "y": -868.203125,
+          "width": 85.328125,
+          "height": 118.125,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 30,
+          "y": -652.4375,
+          "width": 126,
+          "height": 100.5,
+          "padding": "11px 4px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 164,
+          "y": -652.4375,
+          "width": 126,
+          "height": 100.5,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 30,
+          "y": 119.84375,
+          "width": 127,
+          "height": 82.375,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 176.796875,
+          "y": -9.109375,
+          "width": 113.203125,
+          "height": 53.125,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 219.578125,
+          "y": 261.71875,
+          "width": 70.421875,
+          "height": 44,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 10,
+          "y": 13.625,
+          "width": 300,
+          "height": 540.75,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "world-map",
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "metrics": {
+      "scrollY": 0,
+      "scrollHeight": 1300,
+      "scrollWidth": 320,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "14px 8px 12px 68px",
+          "margin": "0px",
+          "gap": "6px 5px",
+          "minHeight": "182px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 11,
+          "y": 123.296875,
+          "width": 298,
+          "height": 284.296875,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "world-place",
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "metrics": {
+      "scrollY": 27,
+      "scrollHeight": 595,
+      "scrollWidth": 320,
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "14px 8px 12px 68px",
+          "margin": "0px",
+          "gap": "6px 5px",
+          "minHeight": "182px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldPlaceView": {
+          "x": 10,
+          "y": 31,
+          "width": 300,
+          "height": 524.734375,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "16px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#worldActionList": {
+          "x": 23,
+          "y": 296.6875,
+          "width": 274,
+          "height": 210,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "6px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "errors",
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "errors": [],
+    "failedRequests": []
+  },
+  {
+    "stage": "before",
+    "label": "entry-unrolled",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "scrollY": 0,
+      "scrollHeight": 2297,
+      "scrollWidth": 390,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 31,
+          "y": 404.515625,
+          "width": 328,
+          "height": 250,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 31,
+          "y": 665.515625,
+          "width": 328,
+          "height": 46,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 31,
+          "y": 720.515625,
+          "width": 328,
+          "height": 46,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 15,
+          "y": 162.34375,
+          "width": 360,
+          "height": 651.3125,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 18,
+          "y": 161.296875,
+          "width": 354,
+          "height": 387.796875,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 19,
+          "y": 162.296875,
+          "width": 352,
+          "height": 185.671875,
+          "padding": "14px 10px 12px 101px",
+          "margin": "0px",
+          "gap": "6px",
+          "minHeight": "185.68px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 26,
+          "y": 422.96875,
+          "width": 108.65625,
+          "height": 118.125,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 30,
+          "y": 638.734375,
+          "width": 161,
+          "height": 100.5,
+          "padding": "11px 4px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 199,
+          "y": 638.734375,
+          "width": 161,
+          "height": 100.5,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 30,
+          "y": 1246,
+          "width": 162,
+          "height": 62.8125,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 240.609375,
+          "y": 1126.171875,
+          "width": 119.390625,
+          "height": 44,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 289.578125,
+          "y": 1368.3125,
+          "width": 70.421875,
+          "height": 44,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "entry-rolled",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "scrollY": 0,
+      "scrollHeight": 2297,
+      "scrollWidth": 390,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 31,
+          "y": 404.515625,
+          "width": 328,
+          "height": 250,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 31,
+          "y": 665.515625,
+          "width": 328,
+          "height": 46,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 31,
+          "y": 720.515625,
+          "width": 328,
+          "height": 46,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 15,
+          "y": 162.34375,
+          "width": 360,
+          "height": 651.3125,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 18,
+          "y": 161.296875,
+          "width": 354,
+          "height": 387.796875,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 19,
+          "y": 162.296875,
+          "width": 352,
+          "height": 185.671875,
+          "padding": "14px 10px 12px 101px",
+          "margin": "0px",
+          "gap": "6px",
+          "minHeight": "185.68px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 26,
+          "y": 422.96875,
+          "width": 108.65625,
+          "height": 118.125,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 30,
+          "y": 638.734375,
+          "width": 161,
+          "height": 100.5,
+          "padding": "11px 4px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 199,
+          "y": 638.734375,
+          "width": 161,
+          "height": 100.5,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 30,
+          "y": 1246,
+          "width": 162,
+          "height": 62.8125,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 240.609375,
+          "y": 1126.171875,
+          "width": 119.390625,
+          "height": 44,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 289.578125,
+          "y": 1368.3125,
+          "width": 70.421875,
+          "height": 44,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "cultivation",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "scrollY": 0,
+      "scrollHeight": 2466,
+      "scrollWidth": 390,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 18,
+          "y": 161.296875,
+          "width": 354,
+          "height": 387.796875,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 19,
+          "y": 162.296875,
+          "width": 352,
+          "height": 185.671875,
+          "padding": "14px 10px 12px 101px",
+          "margin": "0px",
+          "gap": "6px",
+          "minHeight": "185.68px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 26,
+          "y": 422.96875,
+          "width": 108.65625,
+          "height": 118.125,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 30,
+          "y": 638.734375,
+          "width": 161,
+          "height": 100.5,
+          "padding": "11px 4px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 199,
+          "y": 638.734375,
+          "width": 161,
+          "height": 100.5,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 30,
+          "y": 1331.34375,
+          "width": 162,
+          "height": 62.8125,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 240.609375,
+          "y": 1211.515625,
+          "width": 119.390625,
+          "height": 44,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 289.578125,
+          "y": 1453.65625,
+          "width": 70.421875,
+          "height": 44,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "bag",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "scrollY": 500,
+      "scrollHeight": 2466,
+      "scrollWidth": 390,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 18,
+          "y": -338.703125,
+          "width": 354,
+          "height": 387.796875,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 19,
+          "y": -337.703125,
+          "width": 352,
+          "height": 185.671875,
+          "padding": "14px 10px 12px 101px",
+          "margin": "0px",
+          "gap": "6px",
+          "minHeight": "185.68px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 26,
+          "y": -77.03125,
+          "width": 108.65625,
+          "height": 118.125,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 30,
+          "y": 138.734375,
+          "width": 161,
+          "height": 100.5,
+          "padding": "11px 4px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 199,
+          "y": 138.734375,
+          "width": 161,
+          "height": 100.5,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 30,
+          "y": 831.34375,
+          "width": 162,
+          "height": 62.8125,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 240.609375,
+          "y": 711.515625,
+          "width": 119.390625,
+          "height": 44,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 289.578125,
+          "y": 953.65625,
+          "width": 70.421875,
+          "height": 44,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 12,
+          "y": 294.765625,
+          "width": 366,
+          "height": 254.453125,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 25,
+          "y": 424.765625,
+          "width": 340,
+          "height": 24.796875,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "bag-wheel",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "before": 500,
+    "after": 500,
+    "delta": 0
+  },
+  {
+    "stage": "before",
+    "label": "garden",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "scrollY": 483,
+      "scrollHeight": 2466,
+      "scrollWidth": 390,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 18,
+          "y": -321.703125,
+          "width": 354,
+          "height": 387.796875,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 19,
+          "y": -320.703125,
+          "width": 352,
+          "height": 185.671875,
+          "padding": "14px 10px 12px 101px",
+          "margin": "0px",
+          "gap": "6px",
+          "minHeight": "185.68px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 26,
+          "y": -60.03125,
+          "width": 108.65625,
+          "height": 118.125,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 30,
+          "y": 155.734375,
+          "width": 161,
+          "height": 100.5,
+          "padding": "11px 4px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 199,
+          "y": 155.734375,
+          "width": 161,
+          "height": 100.5,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 30,
+          "y": 848.34375,
+          "width": 162,
+          "height": 62.8125,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 240.609375,
+          "y": 728.515625,
+          "width": 119.390625,
+          "height": 44,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 289.578125,
+          "y": 970.65625,
+          "width": 70.421875,
+          "height": 44,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 10,
+          "y": 20.25,
+          "width": 370,
+          "height": 803.5,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "alchemy",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "scrollY": 1054,
+      "scrollHeight": 2466,
+      "scrollWidth": 390,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 18,
+          "y": -892.703125,
+          "width": 354,
+          "height": 387.796875,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 19,
+          "y": -891.703125,
+          "width": 352,
+          "height": 185.671875,
+          "padding": "14px 10px 12px 101px",
+          "margin": "0px",
+          "gap": "6px",
+          "minHeight": "185.68px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 26,
+          "y": -631.03125,
+          "width": 108.65625,
+          "height": 118.125,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 30,
+          "y": -415.265625,
+          "width": 161,
+          "height": 100.5,
+          "padding": "11px 4px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 199,
+          "y": -415.265625,
+          "width": 161,
+          "height": 100.5,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 30,
+          "y": 277.34375,
+          "width": 162,
+          "height": 62.8125,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 240.609375,
+          "y": 157.515625,
+          "width": 119.390625,
+          "height": 44,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 289.578125,
+          "y": 399.65625,
+          "width": 70.421875,
+          "height": 44,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 10,
+          "y": 20.25,
+          "width": 370,
+          "height": 803.5,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "world-map",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "scrollY": 0,
+      "scrollHeight": 1220,
+      "scrollWidth": 390,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "14px 10px 12px 101px",
+          "margin": "0px",
+          "gap": "6px",
+          "minHeight": "185.68px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 11,
+          "y": 123.296875,
+          "width": 368,
+          "height": 209.21875,
+          "padding": "18px 16px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "world-place",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "metrics": {
+      "scrollY": 0,
+      "scrollHeight": 844,
+      "scrollWidth": 390,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "250px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "16px",
+          "margin": "0px",
+          "gap": "7px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "14px 10px 12px 101px",
+          "margin": "0px",
+          "gap": "6px",
+          "minHeight": "185.68px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "7px 4px",
+          "margin": "0px",
+          "gap": "2px 6px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "7px 5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "12px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldPlaceView": {
+          "x": 10,
+          "y": 58,
+          "width": 370,
+          "height": 524.734375,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "16px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#worldActionList": {
+          "x": 23,
+          "y": 323.6875,
+          "width": 344,
+          "height": 210,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "6px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "errors",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "errors": [],
+    "failedRequests": []
+  },
+  {
+    "stage": "before",
+    "label": "entry-unrolled",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "metrics": {
+      "scrollY": 0,
+      "scrollHeight": 948,
+      "scrollWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 788.84375,
+          "y": 465.4375,
+          "width": 395.71875,
+          "height": 74.140625,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 788.84375,
+          "y": 552.578125,
+          "width": 395.71875,
+          "height": 46,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 788.84375,
+          "y": 607.578125,
+          "width": 395.71875,
+          "height": 46,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 748.40625,
+          "y": 177.828125,
+          "width": 473.59375,
+          "height": 544.328125,
+          "padding": "37.44px",
+          "margin": "0px",
+          "gap": "9px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 41.234375,
+          "y": 103,
+          "width": 613.125,
+          "height": 338.25,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 42.234375,
+          "y": 104,
+          "width": 611.125,
+          "height": 198,
+          "padding": "14px 16px 12px 250.8px",
+          "margin": "0px",
+          "gap": "10px 31.68px",
+          "minHeight": "198px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 49.234375,
+          "y": 347.5,
+          "width": 195.03125,
+          "height": 85.75,
+          "padding": "8px 10px",
+          "margin": "0px",
+          "gap": "2px 9px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 674.359375,
+          "y": 182.0625,
+          "width": 232.796875,
+          "height": 62.265625,
+          "padding": "5px 12px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 915.15625,
+          "y": 182.0625,
+          "width": 232.796875,
+          "height": 62.265625,
+          "padding": "5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 1008.5625,
+          "y": 430.59375,
+          "width": 187.09375,
+          "height": 63.078125,
+          "padding": "5px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 1269.375,
+          "y": 382.59375,
+          "width": 119.390625,
+          "height": 44,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 1318.34375,
+          "y": 512.671875,
+          "width": 70.421875,
+          "height": 34,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "34px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "22px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "25px 32px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "170px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "entry-rolled",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "metrics": {
+      "scrollY": 0,
+      "scrollHeight": 948,
+      "scrollWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 788.84375,
+          "y": 387.5,
+          "width": 395.71875,
+          "height": 230.03125,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 788.84375,
+          "y": 630.53125,
+          "width": 395.71875,
+          "height": 46,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 788.84375,
+          "y": 685.53125,
+          "width": 395.71875,
+          "height": 46,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 748.40625,
+          "y": 99.890625,
+          "width": 473.59375,
+          "height": 700.21875,
+          "padding": "37.44px",
+          "margin": "0px",
+          "gap": "9px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 41.234375,
+          "y": 103,
+          "width": 613.125,
+          "height": 338.25,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 42.234375,
+          "y": 104,
+          "width": 611.125,
+          "height": 198,
+          "padding": "14px 16px 12px 250.8px",
+          "margin": "0px",
+          "gap": "10px 31.68px",
+          "minHeight": "198px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 49.234375,
+          "y": 347.5,
+          "width": 195.03125,
+          "height": 85.75,
+          "padding": "8px 10px",
+          "margin": "0px",
+          "gap": "2px 9px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 674.359375,
+          "y": 182.0625,
+          "width": 232.796875,
+          "height": 62.265625,
+          "padding": "5px 12px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 915.15625,
+          "y": 182.0625,
+          "width": 232.796875,
+          "height": 62.265625,
+          "padding": "5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 1008.5625,
+          "y": 430.59375,
+          "width": 187.09375,
+          "height": 63.078125,
+          "padding": "5px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 1269.375,
+          "y": 382.59375,
+          "width": 119.390625,
+          "height": 44,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 1318.34375,
+          "y": 512.671875,
+          "width": 70.421875,
+          "height": 34,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "34px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "22px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "25px 32px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "170px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "cultivation",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "metrics": {
+      "scrollY": 0,
+      "scrollHeight": 1036,
+      "scrollWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "37.44px",
+          "margin": "0px",
+          "gap": "9px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 41.234375,
+          "y": 103,
+          "width": 613.125,
+          "height": 338.25,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 42.234375,
+          "y": 104,
+          "width": 611.125,
+          "height": 198,
+          "padding": "14px 16px 12px 250.8px",
+          "margin": "0px",
+          "gap": "10px 31.68px",
+          "minHeight": "198px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 49.234375,
+          "y": 347.5,
+          "width": 195.03125,
+          "height": 85.75,
+          "padding": "8px 10px",
+          "margin": "0px",
+          "gap": "2px 9px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 674.359375,
+          "y": 182.0625,
+          "width": 232.796875,
+          "height": 76.265625,
+          "padding": "5px 12px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 915.15625,
+          "y": 182.0625,
+          "width": 232.796875,
+          "height": 76.265625,
+          "padding": "5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 1008.5625,
+          "y": 518.65625,
+          "width": 187.09375,
+          "height": 63.078125,
+          "padding": "5px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 1269.375,
+          "y": 470.65625,
+          "width": 119.390625,
+          "height": 44,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 1318.34375,
+          "y": 600.734375,
+          "width": 70.421875,
+          "height": 34,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "34px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "22px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "25px 32px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "170px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "bag",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "metrics": {
+      "scrollY": 136,
+      "scrollHeight": 1036,
+      "scrollWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "37.44px",
+          "margin": "0px",
+          "gap": "9px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 41.234375,
+          "y": -33,
+          "width": 613.125,
+          "height": 338.25,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 42.234375,
+          "y": -32,
+          "width": 611.125,
+          "height": 198,
+          "padding": "14px 16px 12px 250.8px",
+          "margin": "0px",
+          "gap": "10px 31.68px",
+          "minHeight": "198px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 49.234375,
+          "y": 211.5,
+          "width": 195.03125,
+          "height": 85.75,
+          "padding": "8px 10px",
+          "margin": "0px",
+          "gap": "2px 9px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 674.359375,
+          "y": 46.0625,
+          "width": 232.796875,
+          "height": 76.265625,
+          "padding": "5px 12px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 915.15625,
+          "y": 46.0625,
+          "width": 232.796875,
+          "height": 76.265625,
+          "padding": "5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 1008.5625,
+          "y": 382.65625,
+          "width": 187.09375,
+          "height": 63.078125,
+          "padding": "5px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 1269.375,
+          "y": 334.65625,
+          "width": 119.390625,
+          "height": 44,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 1318.34375,
+          "y": 464.734375,
+          "width": 70.421875,
+          "height": 34,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "34px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 350,
+          "y": 312.765625,
+          "width": 740,
+          "height": 274.453125,
+          "padding": "22px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 373,
+          "y": 452.765625,
+          "width": 694,
+          "height": 24.796875,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "25px 32px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "170px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "bag-wheel",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "before": 136,
+    "after": 136,
+    "delta": 0
+  },
+  {
+    "stage": "before",
+    "label": "garden",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "metrics": {
+      "scrollY": 136,
+      "scrollHeight": 1036,
+      "scrollWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "37.44px",
+          "margin": "0px",
+          "gap": "9px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 41.234375,
+          "y": -33,
+          "width": 613.125,
+          "height": 338.25,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 42.234375,
+          "y": -32,
+          "width": 611.125,
+          "height": 198,
+          "padding": "14px 16px 12px 250.8px",
+          "margin": "0px",
+          "gap": "10px 31.68px",
+          "minHeight": "198px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 49.234375,
+          "y": 211.5,
+          "width": 195.03125,
+          "height": 85.75,
+          "padding": "8px 10px",
+          "margin": "0px",
+          "gap": "2px 9px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 674.359375,
+          "y": 46.0625,
+          "width": 232.796875,
+          "height": 76.265625,
+          "padding": "5px 12px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 915.15625,
+          "y": 46.0625,
+          "width": 232.796875,
+          "height": 76.265625,
+          "padding": "5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 1008.5625,
+          "y": 382.65625,
+          "width": 187.09375,
+          "height": 63.078125,
+          "padding": "5px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 1269.375,
+          "y": 334.65625,
+          "width": 119.390625,
+          "height": 44,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 1318.34375,
+          "y": 464.734375,
+          "width": 70.421875,
+          "height": 34,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "34px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "22px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 195,
+          "y": 40,
+          "width": 1050,
+          "height": 820,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "25px 32px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "170px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "alchemy",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "metrics": {
+      "scrollY": 136,
+      "scrollHeight": 1036,
+      "scrollWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "37.44px",
+          "margin": "0px",
+          "gap": "9px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 41.234375,
+          "y": -33,
+          "width": 613.125,
+          "height": 338.25,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "auto",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 42.234375,
+          "y": -32,
+          "width": 611.125,
+          "height": 198,
+          "padding": "14px 16px 12px 250.8px",
+          "margin": "0px",
+          "gap": "10px 31.68px",
+          "minHeight": "198px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 49.234375,
+          "y": 211.5,
+          "width": 195.03125,
+          "height": 85.75,
+          "padding": "8px 10px",
+          "margin": "0px",
+          "gap": "2px 9px",
+          "minHeight": "auto",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 674.359375,
+          "y": 46.0625,
+          "width": 232.796875,
+          "height": 76.265625,
+          "padding": "5px 12px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 915.15625,
+          "y": 46.0625,
+          "width": 232.796875,
+          "height": 76.265625,
+          "padding": "5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 1008.5625,
+          "y": 382.65625,
+          "width": 187.09375,
+          "height": 63.078125,
+          "padding": "5px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 1269.375,
+          "y": 334.65625,
+          "width": 119.390625,
+          "height": 44,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 1318.34375,
+          "y": 464.734375,
+          "width": 70.421875,
+          "height": 34,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "34px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "22px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 80,
+          "y": 21.59375,
+          "width": 1280,
+          "height": 856.8125,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "25px 32px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "170px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "world-map",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "metrics": {
+      "scrollY": 0,
+      "scrollHeight": 976,
+      "scrollWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "37.44px",
+          "margin": "0px",
+          "gap": "9px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "14px 16px 12px 250.8px",
+          "margin": "0px",
+          "gap": "10px 31.68px",
+          "minHeight": "198px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "8px 10px",
+          "margin": "0px",
+          "gap": "2px 9px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "5px 12px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "5px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "34px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "22px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldHero": {
+          "x": 110,
+          "y": 88,
+          "width": 1220,
+          "height": 181.765625,
+          "padding": "25px 32px",
+          "margin": "0px",
+          "gap": "26px",
+          "minHeight": "170px",
+          "overflowY": "hidden"
+        },
+        "#worldActionList": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "8px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "world-place",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "metrics": {
+      "scrollY": 0,
+      "scrollHeight": 900,
+      "scrollWidth": 1440,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "rects": {
+        "#roll .entry-talents": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "10px 14px",
+          "margin": "4px 0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#rAuto": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        "#rGo": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "11px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "46px",
+          "overflowY": "hidden"
+        },
+        ".entry-page": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "37.44px",
+          "margin": "0px",
+          "gap": "9px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        ".profile": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        ".profile-hero": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "14px 16px 12px 250.8px",
+          "margin": "0px",
+          "gap": "10px 31.68px",
+          "minHeight": "198px",
+          "overflowY": "visible"
+        },
+        ".profile .stat": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "8px 10px",
+          "margin": "0px",
+          "gap": "2px 9px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#bCult": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "5px 12px",
+          "margin": "0px",
+          "gap": "3px 10px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bYear": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "5px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#bPlant": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "5px 7px",
+          "margin": "0px",
+          "gap": "3px",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#openGarden": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "6px 12px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "44px",
+          "overflowY": "hidden"
+        },
+        "#ddOpen": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "3px 8px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "34px",
+          "overflowY": "hidden"
+        },
+        "#bag .card": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "22px",
+          "margin": "0px",
+          "gap": "10px",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#bagl": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#gardenDialog .garden-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "hidden"
+        },
+        "#ddPanel .dd-shell": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "normal",
+          "minHeight": "0px",
+          "overflowY": "auto"
+        },
+        "#worldPlaceView": {
+          "x": 14,
+          "y": 78,
+          "width": 1412,
+          "height": 808,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "16px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        },
+        "#worldActionList": {
+          "x": 1027,
+          "y": 173.984375,
+          "width": 362,
+          "height": 252,
+          "padding": "0px",
+          "margin": "0px",
+          "gap": "9px",
+          "minHeight": "0px",
+          "overflowY": "visible"
+        }
+      }
+    }
+  },
+  {
+    "stage": "before",
+    "label": "errors",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "errors": [],
+    "failedRequests": []
+  }
+]

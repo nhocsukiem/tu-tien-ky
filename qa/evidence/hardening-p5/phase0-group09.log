@@ -1,0 +1,14 @@
+
+QA 09 Hồi quy, mô phỏng và hiệu năng
+  PASS test-integration.js {"PASS":46,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (1.5 s)
+  BLOCKED test-mutations.js {"PASS":0,"FAIL":0,"BLOCKED":1,"NOT RUN":0} (480.11 s)
+    [BLOCKED] Hết thời gian chạy tiến trình kiểm thử.
+    by test-fixtures.js (exit 1)  first failure: [FAIL] f14-future-fields / Tiếp tục và vòng lưu-tải-lưu | items
+    by test-fixtures.js (exit 1)  first failure: [FAIL] f12-pending-out-of-range / menu và kiểm tra dữ liệu | ev
+    by test-fixtures.js (exit 1)  first failure: [FAIL] f02-early-life / Tiếp tục và vòng lưu-tải-lưu | Expected values to be strictly deep-equal:
+    by test-legacy-events.js (exit null)  first failure: [FAIL] event source matches the reviewed V2.4.2 ordinary-loss checkpoint
+    E:\New folder\AAAAA\tu-tien-ky\dev\results\phase0-rebuild\group-09-09-test-mutations.js.txt
+  PASS phase0-simulation.js {"PASS":7,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (97.63 s)
+  PASS browser-performance {"PASS":1,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (14.35 s)
+
+BLOCKED {"PASS":54,"FAIL":0,"BLOCKED":1,"NOT RUN":0} (593.61 s)

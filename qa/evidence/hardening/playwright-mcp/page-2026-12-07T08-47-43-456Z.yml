@@ -1,0 +1,188 @@
+- main [ref=e41]:
+  - generic [ref=e42]:
+    - generic [ref=e43]:
+      - generic [ref=e44]: Đạo ký · Kiếp 1
+      - heading "Tu Tiên Ký" [level=1] [ref=e45]
+    - group "Tiện ích" [ref=e46]:
+      - button "Lưu" [ref=e47] [cursor=pointer]
+      - group [ref=e48]:
+        - generic "Cài đặt" [ref=e49] [cursor=pointer]
+        - option "Theo thiết bị"
+        - option "Thanh Mặc"
+        - option "Huyền Mặc" [selected]
+      - button "Menu" [ref=e50] [cursor=pointer]
+      - button "Thiên Địa" [ref=e51] [cursor=pointer]
+      - status
+  - generic [ref=e52]:
+    - generic [ref=e53]:
+      - region "Manual QA" [ref=e54]:
+        - generic [ref=e55]:
+          - generic [ref=e56]:
+            - heading "Manual QA" [level=2] [ref=e57]
+            - generic [ref=e58]:
+              - strong [ref=e59]: Luyện Khí
+              - generic [ref=e60]: ·Tầng 1
+            - paragraph [ref=e61]: Tu vi 57 / 1.200
+            - paragraph [ref=e62]: +1 tu vi/tháng
+          - generic [ref=e64]:
+            - strong [ref=e65]: 4%
+            - generic [ref=e66]: Tu vi
+        - generic [ref=e67]:
+          - generic [ref=e68]: Ngụy linh căn (Mộc, Kim, Thủy, Hỏa)
+          - generic [ref=e69]: "Thể chất: Phàm thể"
+        - generic [ref=e70]:
+          - generic [ref=e71]:
+            - generic [ref=e72]: Thọ nguyên
+            - generic [ref=e73]: 20 / 120
+            - generic [ref=e74]: Còn 100 năm
+          - generic [ref=e77]:
+            - generic [ref=e78]: Linh thạch
+            - generic [ref=e79]: "0"
+          - generic "Đạo duyên tăng tốc độ tu luyện ở kiếp sau" [ref=e80]:
+            - generic [ref=e81]: Đạo duyên
+            - generic [ref=e82]: "0"
+      - region "Hành trang" [ref=e83]:
+        - generic [ref=e84]:
+          - heading "Hành trang" [level=2] [ref=e85]
+          - generic [ref=e86]: "KN luyện đan: 0"
+        - generic [ref=e87]:
+          - generic [ref=e88]:
+            - paragraph [ref=e89]: Chưa có vật phẩm.
+            - generic [ref=e90]: "Thương thế: Không bị thương"
+          - button "Túi trữ vật" [ref=e91] [cursor=pointer]:
+            - text: Túi trữ vật
+            - generic [aria-hidden] [ref=e92]: ›
+    - generic [ref=e93]:
+      - region "Tu hành" [ref=e94]:
+        - heading "Tu hành" [level=2] [ref=e96]
+        - paragraph [ref=e97]: Tiếp tục tu luyện để tăng tu vi.
+        - generic [ref=e98]:
+          - button "Tu luyện 1 tháng" [ref=e99] [cursor=pointer]:
+            - strong [ref=e100]: Tu luyện
+            - generic [ref=e101]: 1 tháng
+          - button "Bế quan 1 năm" [ref=e103] [cursor=pointer]:
+            - strong [ref=e104]: Bế quan
+            - generic [ref=e105]: 1 năm
+          - button "Bật tự tu luyện Đã tạm dừng · tuổi đứng yên" [active] [ref=e239] [cursor=pointer]:
+            - strong [ref=e107]: Bật tự tu luyện
+            - generic [ref=e108]: Đã tạm dừng · tuổi đứng yên
+      - region "Chuẩn bị Đạo Cơ" [ref=e109]:
+        - heading "Chuẩn bị Đạo Cơ" [level=2] [ref=e110]
+        - paragraph [ref=e111]: Tu vi hiện tại 4%. Mở chuẩn bị Đạo Cơ ở 75%.
+      - region "Ngoại du" [ref=e112]:
+        - generic [ref=e113]:
+          - heading "Ngoại du" [level=2] [ref=e114]
+          - generic [ref=e115]:
+            - generic [ref=e116]: Số lượt
+            - combobox "Số lượt" [ref=e117]:
+              - option "1 lượt" [selected]
+              - option "×5 lượt"
+              - option "×10 lượt"
+        - figure [ref=e118]
+        - button "Thám hiểm 3 tháng/lượt" [ref=e119] [cursor=pointer]:
+          - strong [ref=e120]: Thám hiểm
+          - generic [ref=e121]: 3 tháng/lượt
+      - region "Dưỡng linh" [ref=e122]:
+        - generic [ref=e123]:
+          - heading "Dưỡng linh" [level=2] [ref=e124]
+          - button "Vào Linh Điền ›" [ref=e125] [cursor=pointer]
+        - generic [ref=e126]:
+          - generic [ref=e127]:
+            - strong [ref=e128]: Thu hái ven núi
+            - generic [ref=e129]: Linh thảo chung · Hạ phẩm
+            - generic [ref=e130]: Thu 1 gốc · nguyên liệu luyện đan
+          - generic [ref=e131]:
+            - button "Thu nhanh linh thảo 1 gốc · 1 tháng" [ref=e132] [cursor=pointer]:
+              - strong [ref=e133]: Thu nhanh linh thảo
+              - generic [ref=e134]: 1 gốc · 1 tháng
+            - button "Thu nhanh ×5 5 tháng · ít nhất 5 gốc" [ref=e135] [cursor=pointer]:
+              - strong [ref=e136]: Thu nhanh ×5
+              - generic [ref=e137]: 5 tháng · ít nhất 5 gốc
+      - region "Luyện đan" [ref=e138]:
+        - generic [ref=e139]:
+          - heading "Luyện đan" [level=2] [ref=e140]
+          - generic [ref=e141]:
+            - generic [ref=e142]: Số lần
+            - combobox "Số lần" [ref=e143]:
+              - option "×1 lần" [selected]
+              - option "×5 lần"
+              - option "×10 lần"
+            - button "Đan Đạo" [ref=e144] [cursor=pointer]
+        - generic [ref=e145]:
+          - button "Luyện Tụ Linh Đan · Thiếu 3 linh thảo." [disabled] [ref=e146]:
+            - strong [ref=e147]: Tụ Linh Đan
+            - generic [ref=e148]: 3 linh thảo
+          - button "Luyện Hồi Thương Đan · Thiếu 3 linh thảo." [disabled] [ref=e149]:
+            - strong [ref=e150]: Hồi Thương Đan
+            - generic [ref=e151]: 3 linh thảo
+          - button "Luyện Trúc Cơ Đan · Thiếu 3 linh thảo." [disabled] [ref=e152]:
+            - strong [ref=e153]: Trúc Cơ Đan
+            - generic [ref=e154]: 3 linh thảo
+        - paragraph [ref=e155]: Chưa có linh thảo để luyện đan.
+      - region "Đột phá cảnh giới" [ref=e156]:
+        - heading "Đột phá cảnh giới" [level=2] [ref=e158]
+        - generic [ref=e159]:
+          - img "Minh họa mốc Trúc Cơ" [ref=e161]
+          - generic [ref=e162]:
+            - paragraph [ref=e163]:
+              - text: Luyện Khí
+              - img "đến" [ref=e164]
+              - text: Trúc Cơ
+            - generic [ref=e165]: Điều kiện đột phá
+            - list [ref=e166]:
+              - listitem "57 / 1.200" [ref=e240]: "× Tu vi: 57 / 1.200"
+              - listitem [ref=e168]: × Trúc Cơ Đan · 0/1
+              - listitem [ref=e169]: ◇ Hộ Pháp Trận · tùy chọn
+              - text: ✓
+            - generic [ref=e170]: "Thương thế: không"
+          - generic [ref=e171]:
+            - generic [ref=e172]:
+              - generic [ref=e173]: Tỉ lệ dự kiến
+              - strong [ref=e174]: 70%
+            - generic [ref=e175]:
+              - generic [ref=e176]: Phẩm dự kiến nếu thành công
+              - strong [ref=e177]: Phàm Đạo Trúc Cơ
+            - button "Chưa thể đột phá" [disabled] [ref=e178]
+        - generic [ref=e179]:
+          - button "Bày Hộ Pháp Trận 1 linh thạch/tầng · 0/3 · Thiếu 1 linh thạch" [disabled] [ref=e180]:
+            - strong [ref=e181]: Bày Hộ Pháp Trận
+            - generic [ref=e182]: 1 linh thạch/tầng · 0/3 · Thiếu 1 linh thạch
+          - button "Chữa thương Không có thương thế" [disabled] [ref=e183]:
+            - strong [ref=e184]: Chữa thương
+            - generic [ref=e185]: Không có thương thế
+    - region "Nhật ký tu hành" [ref=e186]:
+      - generic [ref=e187]:
+        - generic [ref=e188]:
+          - heading "Nhật ký tu hành" [level=2] [ref=e189]
+          - button "Mở rộng" [ref=e190] [cursor=pointer]
+        - group "Lọc nhật ký" [ref=e191]:
+          - generic [ref=e193] [cursor=pointer]:
+            - radio "Tất cả" [checked] [ref=e194]
+            - generic [ref=e195]: Tất cả
+          - generic [ref=e196] [cursor=pointer]:
+            - radio "Tiến triển" [ref=e197]
+            - generic [ref=e198]: Tiến triển
+          - generic [ref=e199] [cursor=pointer]:
+            - radio "Đáng chú ý" [ref=e200]
+            - generic [ref=e201]: Đáng chú ý
+          - generic [ref=e202] [cursor=pointer]:
+            - radio "Bất lợi" [ref=e203]
+            - generic [ref=e204]: Bất lợi
+      - status [ref=e205]: Một đạo hữu quen biết năm xưa đã qua đời, ngươi lặng người nhìn trời.
+      - generic "Các ghi chép tu hành" [ref=e206]:
+        - paragraph [ref=e241]:
+          - generic [ref=e242]: Một đạo hữu quen biết năm xưa đã qua đời, ngươi lặng người nhìn trời.
+        - paragraph [ref=e243]:
+          - generic [ref=e244]: Năm nay đại hạn, linh khí loãng đi, mất 2 tu vi.
+        - paragraph [ref=e245]:
+          - generic [ref=e246]: Nhìn sao băng vụt qua, tâm cảnh thông suốt. Tu vi tăng 3.
+        - paragraph [ref=e247]:
+          - generic [ref=e248]: Ngươi nghỉ ngơi, tâm thần dần bình phục.
+        - paragraph [ref=e249]:
+          - generic [ref=e250]: Nghe tin một tông môn nhỏ bị diệt môn, ngươi càng thêm cẩn trọng.
+        - paragraph [ref=e251]:
+          - generic [ref=e252]: Năm 16 tuổi, Manual QA mang Ngụy linh căn (Mộc, Kim, Thủy, Hỏa), thể chất Phàm thể (×0,6), bước lên đường tu hành. Trong tay có chiếc bình xanh kỳ lạ, có thể thúc linh thảo mau lớn.
+  - status
+  - generic [ref=e209]:
+    - generic [ref=e210]: "Tác giả: Lam Ngo · Góp ý: Dat Trinh"
+    - generic "Phiên bản v2.5" [ref=e211]: v2.5

@@ -1,0 +1,34 @@
+  golden snapshot: E:\New folder\AAAAA\tu-tien-ky\dev\golden\legacy-snapshot.json
+  [FAIL] source fingerprint: 28 runtime file(s) differ from the baseline: README.md, css/bag.css, css/effects.css, css/style.css, img/be-quan-tu-luyen.jpg, img/bi-canh.jpg, img/dan-thanh-cong.jpg, img/dan-that-bai.jpg, img/dot-pha-thanh-cong.jpg, img/dot-pha-that-bai.jpg, img/linh-thao-truong-thanh.jpg, img/linh-thao.jpg, img/luyen-dan-thanh-cong.jpg, img/luyen-dan-that-bai.jpg, img/tham-hiem-bi-canh.jpg, img/thu-hoach-ky-ngo.jpg, index.html, js/activity-cards.js, js/alchemy.js, js/assets.js, js/bag.js, js/character.js, js/confirm.js, js/events.js, js/fx.js, js/game.js, js/tribulation.js, js/ui-effects.js
+  [OK] build seed 12345: console errors/warnings=0, missing-element lookups=0, saves written=93600 (valid JSON: true)
+        exercised: 14447397 element lookups, 3240948 DOM reads, 12887918 DOM writes, 2400 deferred timers run
+  [FAIL] same seed: 132 differences (exact mode)
+    - protectedSource.breakthrough  gold="049e42649feef282"  now="7ff508ca4094351c"
+    - protectedSource.tribulation  gold="d85aeb5313cde10e"  now="2cb5a5022a8b6be7"
+    - protectedSource.die  gold="22bcbe5037ecc122"  now="9ea453d5251bf444"
+    - protectedSource.reborn  gold="7049f66a10d1cda0"  now="7d7c48c6c173e3f2"
+    - protectedSource.calmMind  gold="dd07effd1d4d7aae"  now="0934f0ee4fddd256"
+    - protectedSource.restTrack  gold="902df19d42e4288c"  now="102d22e315f2487b"
+    - protectedSource.canBreak  gold="f02625cd0ed0a0bc"  now="6f8b389537391e8c"
+    - protectedSource.healPill  gold="89c599ae69621965"  now="e461f0c2d17d0f48"
+    - protectedSource.startAuto  gold="6ff66a04c6eba58d"  now="015b8b9c6572b26b"
+    - protectedSource.need  gold="7458102ad6d49d3f"  now="e00e6914db304863"
+    - protectedSource.useStone  gold="96a3ad770e8cb525"  now="8232d9cac84ef87e"
+    - protectedSource.eatPill  gold="0e7c92425e60a458"  now="d5efb10e1b852a55"
+  [OK] build seed 777: console errors/warnings=0, missing-element lookups=0, saves written=93600 (valid JSON: true)
+        exercised: 14460587 element lookups, 3243926 DOM reads, 12899552 DOM writes, 2400 deferred timers run
+  [FAIL] seed 777: 79 differences beyond 5 sigma (structure must match exactly, statistics within tolerance)
+    - protectedSource.breakthrough  gold="049e42649feef282"  now="7ff508ca4094351c"
+    - protectedSource.tribulation  gold="d85aeb5313cde10e"  now="2cb5a5022a8b6be7"
+    - protectedSource.die  gold="22bcbe5037ecc122"  now="9ea453d5251bf444"
+    - protectedSource.reborn  gold="7049f66a10d1cda0"  now="7d7c48c6c173e3f2"
+    - protectedSource.calmMind  gold="dd07effd1d4d7aae"  now="0934f0ee4fddd256"
+    - protectedSource.restTrack  gold="902df19d42e4288c"  now="102d22e315f2487b"
+    - protectedSource.canBreak  gold="f02625cd0ed0a0bc"  now="6f8b389537391e8c"
+    - protectedSource.healPill  gold="89c599ae69621965"  now="e461f0c2d17d0f48"
+    - protectedSource.startAuto  gold="6ff66a04c6eba58d"  now="015b8b9c6572b26b"
+    - protectedSource.need  gold="7458102ad6d49d3f"  now="e00e6914db304863"
+    - protectedSource.useStone  gold="96a3ad770e8cb525"  now="8232d9cac84ef87e"
+    - protectedSource.eatPill  gold="0e7c92425e60a458"  now="d5efb10e1b852a55"
+  [OK] builder is deterministic (two builds with the same seed are identical)
+legacy snapshot test: FAILED in 211.4s

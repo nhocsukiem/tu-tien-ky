@@ -109,7 +109,7 @@ nOpt.forEach((n,i)=>console.log('       '+String(i).padStart(2)+' '+titles[i].pa
 console.log('     fields the events actually changed: '+[...keysSeen].sort().join(', '));
 // V2.2.0 adds graded herbs, garden rewards and ingredient effects; V2.2.1 caps exploration longevity.
 const allowed=['qi','stone','herb','hqs','pill','heal','hurt','hm','m','life','mult','ev','evT','pT','log','herbGrades','garden','danDao','explorationYears'];
-const others=[...keysSeen].filter(k=>k!=='fails'&&allowed.indexOf(k)<0);
+const others=[...keysSeen].filter(k=>k!=='fails'&&k!=='_saveRevision'&&allowed.indexOf(k)<0);
 ok('baseline characterization: legacy events change only these fields (S.fails is deliberately not policed here): '+allowed.join(', '),others.length===0,others.join(','));
 if(keysSeen.has('fails'))info('a legacy event changed S.fails in this sample (allowed: calmMind-style mechanics are legitimate legacy gameplay)');
 
@@ -174,6 +174,7 @@ console.log('5. Plumbing facts the new engine must preserve');
   ok('giveDan(): 50% Hoi Thuong Dan, 50% Tu Linh Dan (+/- 0.03)',Math.abs(gd-0.5)<0.03,'('+gd.toFixed(3)+')');
   // pick() writes the save
   g.storage.delete('tutien_save_v2');
+  R('SaveManager.read(sane)'); // reset the revision expectation for this isolated empty-slot case
   R(`mkState({r:3,hurt:0,stone:60,heal:2,pill:2,herb:6,fails:0});S.ev=1;pick(2)`);
   const raw=g.storage.get('tutien_save_v2');
   ok('pick() saves the game (the saved JSON equals the live state)',!!raw&&JSON.stringify(JSON.parse(raw))===g.run('JSON.stringify(S)'));

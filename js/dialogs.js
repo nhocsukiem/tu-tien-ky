@@ -1,5 +1,14 @@
 // Keep keyboard navigation inside the uppermost visible overlay.
-const overlays=["cf","bag","journalDialog","fx","gardenDialog","tribu","ev","batchDialog","roll","ddPanel"].map($);
+const overlays=["saveConflict","cf","bag","journalDialog","fx","gardenDialog","tribu","ev","batchDialog","roll","ddPanel"].map($);
+function markUnavailableAsset(image){
+  if(image.id==="evim"||image.id==="fxim")return;
+  image.hidden=true;
+  image.parentElement?.classList.add("asset-unavailable");
+}
+document.addEventListener("error",event=>{
+  if(typeof HTMLImageElement!=='undefined'&&event.target instanceof HTMLImageElement)markUnavailableAsset(event.target);
+},true);
+for(const image of Array.from(document.images||[]))if(image.complete&&image.currentSrc&&!image.naturalWidth)markUnavailableAsset(image);
 const mainPanel=document.querySelector("main");
 const gameSettings=$("gameSettings");
 const daoCoHelp=[...$("daoCoStats").querySelectorAll(".dao-co-help")];
@@ -17,6 +26,7 @@ function syncDialogs(){
     returnFocus=top===$("fx")&&fxTransient?fxTransient.focusAfterClose:document.activeElement;
   }
   mainPanel.inert=!!top;
+  document.documentElement.classList.toggle("modal-open",!!top&&top!==$("roll"));
   overlays.forEach(panel=>panel.inert=panel!==top);
   if(top){
     gameSettings.open=false;

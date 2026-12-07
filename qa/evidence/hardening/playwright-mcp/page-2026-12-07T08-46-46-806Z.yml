@@ -1,0 +1,35 @@
+- generic [ref=e1]:
+  - dialog "Chọn nhân vật" [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e5]:
+        - generic [ref=e6]: Kiếp 1
+        - heading "Tu Tiên Ký" [level=1] [ref=e7]
+      - generic [ref=e8]:
+        - heading "Nhập đạo" [level=2] [ref=e9]
+        - generic [ref=e10]: Danh xưng
+        - textbox "Danh xưng" [active] [ref=e11]:
+          - /placeholder: Nhập tên nhân vật
+        - group "Giới tính nhân vật (tùy chọn)" [ref=e12]:
+          - generic [ref=e14]:
+            - generic [ref=e15] [cursor=pointer]:
+              - radio "Nam" [ref=e16]
+              - generic [ref=e17]: Nam
+            - generic [ref=e18] [cursor=pointer]:
+              - radio "Nữ" [ref=e19]
+              - generic [ref=e20]: Nữ
+        - generic [ref=e21]:
+          - generic [ref=e22]: Chưa thức tỉnh linh căn
+          - generic [ref=e23]: Mỗi kiếp chỉ được thức tỉnh linh căn và thể chất một lần.
+        - generic [ref=e24]:
+          - button "Thức tỉnh linh căn" [ref=e25] [cursor=pointer]
+          - button "Bắt đầu tu tiên" [disabled] [ref=e26]
+          - generic: Chưa có lưu game
+  - option "Theo thiết bị"
+  - option "Thanh Mặc"
+  - option "Huyền Mặc" [selected]
+  - option "1 lượt" [selected]
+  - option "×5 lượt"
+  - option "×10 lượt"
+  - option "×1 lần" [selected]
+  - option "×5 lần"
+  - option "×10 lần"

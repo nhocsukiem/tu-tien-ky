@@ -1,0 +1,5 @@
+node --test --test-reporter=tap dev\dao-co-data.test.js dev\dao-co-actions.test.js dev\dao-co-quality.test.js dev\dao-co-events.test.js dev\save.test.js dev\garden-encounters.test.js dev\dan-dao.test.js dev\phase3-stability.test.js
+Log: E:\New folder\AAAAA\tu-tien-ky\dev\results\local\phase4-targeted.tap
+# tests 63
+# pass 63
+# fail 0

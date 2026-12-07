@@ -1,0 +1,49 @@
+
+QA 01 Nền tảng và kiến trúc
+  PASS test-harness.js {"PASS":34,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.79 s)
+  PASS test-static.js {"PASS":8,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.17 s)
+
+QA 02 Gameplay chính
+  PASS phase0-game.js {"PASS":6,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.73 s)
+
+QA 03 Event Engine
+  PASS phase0-game.js {"PASS":4,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (1.34 s)
+  FAIL test-legacy-events.js {"PASS":23,"FAIL":2,"BLOCKED":0,"NOT RUN":0} (38.07 s)
+    [FAIL] baseline characterization: legacy events change only these fields (S.fails is deliberately not policed here): qi, stone, herb, hqs, pill, heal, hurt, hm, m, life, mult, ev, evT, pT, log, herbGrades, garden, danDao, explorationYears  _saveRevision
+    [FAIL] pick() saves the game (the saved JSON equals the live state)
+    E:\New folder\AAAAA\tu-tien-ky\dev\results\phase0-rebuild\03-test-legacy-events.js.txt
+
+QA 04 Tu luyện và vòng đời
+  PASS test-legacy-mechanics.js {"PASS":15,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.31 s)
+  PASS phase0-game.js {"PASS":2,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.38 s)
+
+QA 05 Túi đồ, tài nguyên và hiệu ứng
+  PASS phase0-game.js {"PASS":2,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.38 s)
+
+QA 06 Chuỗi sự kiện
+  PASS phase0-game.js {"PASS":5,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.47 s)
+
+QA 07 Lưu, tải và LocalStorage
+  FAIL test-fixtures.js {"PASS":35,"FAIL":11,"BLOCKED":0,"NOT RUN":0} (1.14 s)
+    [FAIL] f02-early-life / Tiếp tục và vòng lưu-tải-lưu | Expected values to be strictly deep-equal:
+    [FAIL] f03-pending-event-numeric / Tiếp tục và vòng lưu-tải-lưu | Expected values to be strictly deep-equal:
+    [FAIL] f04-pending-event-gated / Tiếp tục và vòng lưu-tải-lưu | Expected values to be strictly deep-equal:
+    [FAIL] f05-injured-tam-ma / Tiếp tục và vòng lưu-tải-lưu | Expected values to be strictly deep-equal:
+    [FAIL] f06-inventory / Tiếp tục và vòng lưu-tải-lưu | Expected values to be strictly deep-equal:
+    [FAIL] f07-late-game / Tiếp tục và vòng lưu-tải-lưu | Expected values to be strictly deep-equal:
+    [FAIL] f09-old-partial-save / Tiếp tục và vòng lưu-tải-lưu | Expected values to be strictly deep-equal:
+    [FAIL] f12-pending-out-of-range / Tiếp tục và vòng lưu-tải-lưu | Expected values to be strictly deep-equal:
+    E:\New folder\AAAAA\tu-tien-ky\dev\results\phase0-rebuild\07-test-fixtures.js.txt
+  PASS phase0-game.js {"PASS":3,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (0.58 s)
+
+QA 08 UI/UX và hình ảnh
+  PASS browser-ui {"PASS":7,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (73.19 s)
+
+QA 09 Hồi quy, mô phỏng và hiệu năng
+  PASS test-integration.js {"PASS":46,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (1.94 s)
+  FAIL test-mutations.js {"PASS":23,"FAIL":2,"BLOCKED":0,"NOT RUN":0} (102.65 s)
+    E:\New folder\AAAAA\tu-tien-ky\dev\results\phase0-rebuild\09-test-mutations.js.txt
+  PASS phase0-simulation.js {"PASS":7,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (38.23 s)
+  PASS browser-performance {"PASS":1,"FAIL":0,"BLOCKED":0,"NOT RUN":0} (4.26 s)
+
+FAIL {"PASS":221,"FAIL":15,"BLOCKED":0,"NOT RUN":0} (264.64 s)

@@ -1,0 +1,47 @@
+[OK] f01-choose-screen / checksum
+[FAIL] f01-choose-screen / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f02-early-life / checksum
+[FAIL] f02-early-life / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f02-early-life / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f03-pending-event-numeric / checksum
+[FAIL] f03-pending-event-numeric / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f03-pending-event-numeric / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f03-pending-event-numeric / tiêu đề và tất cả lựa chọn khả dụng của sự kiện legacy | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f04-pending-event-gated / checksum
+[FAIL] f04-pending-event-gated / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f04-pending-event-gated / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f04-pending-event-gated / tiêu đề và tất cả lựa chọn khả dụng của sự kiện legacy | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f05-injured-tam-ma / checksum
+[FAIL] f05-injured-tam-ma / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f05-injured-tam-ma / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f06-inventory / checksum
+[FAIL] f06-inventory / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f06-inventory / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f07-late-game / checksum
+[FAIL] f07-late-game / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f07-late-game / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f08-dead-pending-reincarnation / checksum
+[FAIL] f08-dead-pending-reincarnation / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f08-dead-pending-reincarnation / chuyển kiếp từ thẻ tử vong | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f09-old-partial-save / checksum
+[FAIL] f09-old-partial-save / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f09-old-partial-save / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f10-corrupt-json / checksum
+[FAIL] f10-corrupt-json / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f11-invalid-realm / checksum
+[FAIL] f11-invalid-realm / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f12-pending-out-of-range / checksum
+[FAIL] f12-pending-out-of-range / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f12-pending-out-of-range / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f13-pending-string-id / checksum
+[FAIL] f13-pending-string-id / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f13-pending-string-id / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f14-future-fields / checksum
+[FAIL] f14-future-fields / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f14-future-fields / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f15-old-v1-key / checksum
+[FAIL] f15-old-v1-key / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[OK] f16-pending-event-numeric-string / checksum
+[FAIL] f16-pending-event-numeric-string / menu và kiểm tra dữ liệu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+[FAIL] f16-pending-event-numeric-string / Tiếp tục và vòng lưu-tải-lưu | stub DOM: unsupported property 'tabIndex' (write) on #saveConflict
+fixture tests: 16 passed, 30 failed

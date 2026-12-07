@@ -1,0 +1,40 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const root=process.env.QA_ROOT;
+if(!root)throw Error('QA_ROOT required');
+const url='https://nhocsukiem.github.io/tu-tien-ky/';
+const out=path.join(root,'qa/evidence/public');
+(async()=>{
+  const browser=await chromium.launch({headless:true});
+  const context=await browser.newContext({viewport:{width:1280,height:800}});
+  try{
+    const a=await context.newPage();
+    await a.goto(url,{waitUntil:'load'});
+    await a.locator('#nameIn').fill('Public Tabs QA');
+    await a.locator('#rAuto').click();
+    await a.locator('#rGo').click();
+    await a.locator('#bAuto').click();
+    const b=await context.newPage();
+    await b.goto(url,{waitUntil:'load'});
+    await b.locator('#continueGame').click();
+    const beforeA=await a.evaluate(()=>{const x=JSON.parse(localStorage.getItem('tutien_save_v2'));return{m:x.m,qi:x.qi,herb:x.herb}});
+    await a.locator('#bCult').click();
+    const afterA=await a.evaluate(()=>{const x=JSON.parse(localStorage.getItem('tutien_save_v2'));return{m:x.m,qi:x.qi,herb:x.herb}});
+    await a.screenshot({path:path.join(out,'desktop/public-tabs-after-a-1280x800.png')});
+    await b.locator('#bPlant').click();
+    const afterB=await b.evaluate(()=>{const x=JSON.parse(localStorage.getItem('tutien_save_v2'));return{m:x.m,qi:x.qi,herb:x.herb}});
+    await b.screenshot({path:path.join(out,'desktop/public-tabs-after-b-1280x800.png')});
+    const c=await context.newPage();
+    await c.goto(url,{waitUntil:'load'});
+    await c.locator('#continueGame').click();
+    const restored=await c.evaluate(()=>{const x=JSON.parse(localStorage.getItem('tutien_save_v2'));return{m:x.m,qi:x.qi,herb:x.herb}});
+    const lostA=restored.qi<afterA.qi;
+    const result={url,viewport:'1280x800',beforeA,afterA,afterB,restored,lostA};
+    fs.writeFileSync(path.join(out,'logs/public-multitab.json'),JSON.stringify(result,null,2));
+    console.log(JSON.stringify(result));
+    assert.ok(afterA.qi>beforeA.qi);
+    assert.ok(afterB.herb>beforeA.herb);
+    assert.equal(lostA,false,'saved action from tab A was overwritten');
+  }finally{await context.close();await browser.close()}
+})().catch(e=>{console.error(e.stack||e);process.exitCode=1});
