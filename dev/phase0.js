@@ -37,7 +37,7 @@ for (const id of cases) selected.add(id === 'QA-07-01' ? '07' : '08');
 
 const root = path.resolve(__dirname, '..');
 const dev = fs.realpathSync(__dirname);
-const output = path.join(dev, 'results', 'phase0-rebuild');
+const output = process.env.PHASE0_OUTPUT ? path.resolve(process.env.PHASE0_OUTPUT) : path.join(dev, 'results', 'phase0-rebuild');
 const noBrowser = args.includes('--no-browser');
 const runName = cases.size ? [...cases].sort().join('_') : selected.size ? 'group-' + [...selected].sort().join('-') : 'summary';
 const resultName = runName + (noBrowser ? '-no-browser' : '');

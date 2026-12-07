@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="css/field-guide.css">
 <link rel="stylesheet" href="css/garden.css">
 <link rel="stylesheet" href="css/world.css">
-<meta name="application-name" content="Tu Tiên Ký V2.5.0 · World Foundation">
+<meta name="application-name" content="Tu Tiên Ký V2.5.1 · World Exploration">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Tu Tiên Ký.">
 <meta property="og:image" content="https://nhocsukiem.github.io/tu-tien-ky/img/bi-canh.jpg">
 <link rel="icon" href="img/bicanh-icon.png" type="image/png" sizes="32x32"><link rel="manifest" href="manifest.webmanifest">
@@ -98,12 +98,12 @@
 </div>
 <div class="acts">
 <button id="rAuto">Tự động roll</button>
-<button class="main" id="rGo">Bắt đầu tu tiên</button>
 <div id="emptySlot" class="save-slot save-slot-empty save-slot-disabled" hidden>
   <span id="emptySlotText" class="save-slot-sub">Chưa có lưu game</span>
 </div>
 </div>
 </div>
+<div class="entry-primary-action"><button class="main" id="rGo">Bắt đầu tu tiên</button></div>
 </div>
 </div>
 <div id="journalDialog" role="dialog" aria-modal="true" aria-labelledby="journalDialogTitle" tabindex="-1" hidden>
@@ -275,6 +275,20 @@
     <ul id="eventStatusList"></ul>
   </section>
 </section>
+<section class="field-panel journal" aria-labelledby="journalHeading">
+  <div class="journal-toolbar">
+  <div class="panel-heading"><h2 id="journalHeading">Nhật ký tu hành</h2><button id="expandJournal" aria-expanded="false" aria-controls="journalDialog" aria-haspopup="dialog">Mở rộng</button></div>
+  <fieldset class="journal-filters">
+    <legend class="visually-hidden">Lọc nhật ký</legend>
+    <label><input id="journalAll" type="radio" name="journal-filter" checked><span>Tất cả</span></label>
+    <label><input id="journalProgress" type="radio" name="journal-filter"><span>Tiến triển</span></label>
+    <label><input id="journalNotes" type="radio" name="journal-filter"><span>Đáng chú ý</span></label>
+    <label><input id="journalRisks" type="radio" name="journal-filter"><span>Bất lợi</span></label>
+  </fieldset>
+  </div>
+  <p class="visually-hidden" id="journalAnnouncement" role="status"></p>
+  <div id="log" tabindex="0" aria-label="Các ghi chép tu hành"></div>
+</section>
 </div>
 <div class="col-right">
 <section id="cultivationPanel" class="field-panel activity-panel" aria-labelledby="actionTitle" tabindex="-1">
@@ -407,26 +421,12 @@
   </section>
 </section>
 </div>
-<section class="field-panel journal" aria-labelledby="journalHeading">
-  <div class="journal-toolbar">
-  <div class="panel-heading"><h2 id="journalHeading">Nhật ký tu hành</h2><button id="expandJournal" aria-expanded="false" aria-controls="journalDialog" aria-haspopup="dialog">Mở rộng</button></div>
-  <fieldset class="journal-filters">
-    <legend class="visually-hidden">Lọc nhật ký</legend>
-    <label><input id="journalAll" type="radio" name="journal-filter" checked><span>Tất cả</span></label>
-    <label><input id="journalProgress" type="radio" name="journal-filter"><span>Tiến triển</span></label>
-    <label><input id="journalNotes" type="radio" name="journal-filter"><span>Đáng chú ý</span></label>
-    <label><input id="journalRisks" type="radio" name="journal-filter"><span>Bất lợi</span></label>
-  </fieldset>
-  </div>
-  <p class="visually-hidden" id="journalAnnouncement" role="status"></p>
-  <div id="log" tabindex="0" aria-label="Các ghi chép tu hành"></div>
-</section>
 </div>
 <nav id="mobileActions" class="mobile-actions" aria-label="Đi nhanh trong đạo ký">
   <a href="#cultivationPanel">Tu hành</a><a href="#explorePanel">Ngoại du</a><a href="#nurturePanel">Dưỡng linh</a><a id="mobileTrial" href="#trialPanel">Đột phá</a>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
-<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="World Foundation" aria-label="Phiên bản v2.5">v2.5</span></footer>
+<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="World Exploration" aria-label="Phiên bản v2.5.1">v2.5.1</span></footer>
 </main>
 <section id="worldScreen" class="world-screen" tabindex="-1" aria-labelledby="worldTitle" hidden>
   <header class="world-topbar">
@@ -522,5 +522,6 @@
 <script src="js/garden-ui.js"></script>
 <script src="js/dialogs.js"></script>
 <script src="js/world-ui.js"></script>
+<script src="js/layout.js"></script>
 </body>
 </html>

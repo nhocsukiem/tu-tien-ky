@@ -1,0 +1,206 @@
+# Tu Tiên Ký — Production acceptance checkpoint
+
+**Ngày:** 2026-12-07, Asia/Bangkok. **Quyết định:** **NO-GO** cho Public Production Release. Đây là nghiệm thu cây local tại branch `dev/v2.5.1-world-exploration`, HEAD ban đầu `7ac24d6`, có thay đổi chưa commit. Không có preview build tương ứng được kiểm. Không commit, tag hoặc deploy.
+
+## Executive summary
+
+P4.2 đưa CTA vào vùng riêng, cân hai bên và không che thiên phú tại mọi vị trí cuộn đã đo. P5.2 phóng ảnh Ngoại du và giữ nguyên asset. P6.1 Chromium/Chrome/Edge trên HTTP local PASS; Firefox/WebKit và thiết bị thật còn BLOCKED. P7.1 accelerated soak 60 chu kỳ/480 thao tác và phục hồi offline PASS. P8.1 mô phỏng 4.800 kiếp tái lập được nhưng chưa có baseline balance được duyệt. P9.1 sửa đường xuất evidence, test browser HTTP và hai fixture/expectation test cũ; full Node cuối **210/210 PASS**, Phase 0 **219/219 PASS**, gồm mutation **8/8**. Golden strict còn 27 fingerprint, 132 exact và 79 statistical delta. Release production vẫn **NO-GO**; xem phần P4.2–P9.2 cuối báo cáo cho kết quả mới nhất.
+
+## Release candidate, môi trường và công cụ
+
+Static HTML/CSS/JS, `localStorage`, Node v26.13.1, Windows, Chromium headless qua Playwright đã cài, HTTP local `127.0.0.1:8765`. Đã dùng `ui-ux-pro-max` để so layout/touch/accessibility; đọc Graphify skill và chọn targeted source lookup vì không có `graphify-out/graph.json`; PowerShell, Node và Playwright. Chrome và Edge headless được kiểm ở P6.1; Firefox, WebKit, thiết bị vật lý và screen reader chưa kiểm. Runtime metadata và badge hiện là V2.5.1; cây Git chưa đóng băng. Những thư mục `.agents/`, `.claude/`, file debug chưa tracked đã có trước lượt sửa và không được đưa vào bản phát hành.
+
+## P4.1 — Final layout & spacing
+
+| Viewport | Selector | Trước | Sau | Root cause / player impact / acceptance |
+|---|---|---:|---:|---|
+| 320×568 | `#roll .entry-talents`, `#rGo` | Talent y=389, h=291; CTA y=510, che 46 px | Talent tự cuộn lên trên CTA; overlap 0 px | CTA `position:fixed` phủ bảng thiên phú khi roll. Người chơi không đọc được đủ thông số ngay. Acceptance: đọc hết bảng và CTA vẫn bấm được. |
+| 360×640 | cùng selector | Talent y=389, h=270; CTA y=582, che 46 px | overlap 0 px | Cùng root cause. |
+| 390×844, 768×1024, 1440×900 | cùng selector | overlap 0 px | overlap 0 px | Không phát hiện lỗi này. |
+| 844×390 landscape | `#roll #rGo` | Click trong luồng test không vào game, `#roll.scrollTop=0`, nội dung cao 745 px | CTA được neo trong viewport, luồng test vào game | Entry hai cột cao hơn viewport nhưng không đưa CTA vào vùng thao tác. |
+
+Thay đổi: `js/game.js` cuộn `#roll` sau khi thức tỉnh theo `getBoundingClientRect()`; guard `requestAnimationFrame` cho Node harness. `css/field-guide.css` đưa CTA về flow khi ô tên focus, thêm bố cục màn thấp và nâng nút utility lên 44 px. Khả năng hoạt động với bàn phím ảo thiết bị thật vẫn chưa được xác minh. Ảnh [trước 320×568](evidence/production-acceptance/ui-before/entry-rolled-320x568.png) và [sau cùng seed/viewport](evidence/production-acceptance/ui-final/entry-rolled-320x568.png); vùng cần xem là hàng `Thể chất` dưới CTA trong ảnh trước. [DOM metrics trước](evidence/production-acceptance/ui-before/metrics.json), [sau](evidence/production-acceptance/ui-final/metrics.json).
+
+## P5.1 — Visual composition and assets
+
+Review runtime có thể tiếp cận: entry trước/sau roll, Tu hành, Linh Điền, Đan Đạo, bản đồ và Cốc Tụ Linh ở 320, 360, 390, 768, 1440 px. Desktop 1440×900 dùng hai cột, panel nhân vật/trang bị/nhật ký bên trái và hoạt động bên phải; ảnh hành động, CTA có hierarchy rõ. Mobile xếp một cột, hồ sơ ở trên, hành động sau đó, bottom navigation hiện tại vẫn truy cập được. Ảnh [desktop](evidence/production-acceptance/ui-final/cultivation-1440x900.png), [mobile](evidence/production-acceptance/ui-final/cultivation-390x844.png), [bản đồ](evidence/production-acceptance/ui-final/world-map-390x844.png), [địa điểm](evidence/production-acceptance/ui-final/world-place-390x844.png). Không chèn wireframe vào game.
+
+| Screen / action | Asset path | Original | Rendered 390 px | Container / ratio / fit | Finding, recommendation, priority |
+|---|---|---:|---:|---|---|
+| Tu hành / hồ sơ | `img/mountain-retreat-profile.webp` | 288×320 | 125×186 | Khung hero, `cover` | KEEP; chủ thể còn rõ; kiểm crop trên thiết bị thật P2 |
+| Ngoại du | `img/tham-hiem-bi-canh.jpg` | 960×717 | 198×62 | Banner cắt ngang, `cover` | IMPROVE nếu ảnh hoạt động phải nổi bật hơn; P2 |
+| Thiên Địa / bản đồ | `img/world/dong-chau-thanh-son.webp` | 1448×1086 | 340×255 | 4:3, `cover` | KEEP; không méo; P3 |
+| Cốc Tụ Linh | `img/world/coc-tu-linh.webp` | 640×480 | 368×208 | Hero ~16:9, `cover` | KEEP; chủ thể/CTA đọc được ở mobile; P3 |
+| Nhập đạo | `img/nhap-dao.jpg` | Chưa đo trong probe | cover banner | `.entry-cover` | KEEP; header tự cuộn sau roll để ưu tiên bảng thiên phú; P2 |
+
+Nguồn kích thước render và trạng thái loaded trong [audit DOM](evidence/production-acceptance/responsive/mobile-after.json). Đây là audit những ảnh xuất hiện trong các màn đã mở; chưa phải bảng mọi action/GIF/late-game. Không tạo asset mới. [Danh sách asset đề xuất đã có](../docs/releases/V2.5.1-ASSET-NEEDS.md) vẫn là đề xuất, không phải điều kiện tự động thay ảnh.
+
+## P6 — Responsive, browser và accessibility
+
+Playwright đo 1920×1080, 1440×900, 1366×768, 1280×800, 1024×768, 768×1024, 430×932, 390×844, 375×812, 360×640, 320×568 và landscape 844×390. 11 portrait × ba màn Tu hành/bản đồ/địa điểm không có horizontal overflow trong lượt audit; landscape sau sửa cũng không tràn. Lượt đầu landscape bị timeout và ảnh/lý do được giữ ở [landscape trước](evidence/production-acceptance/responsive/error-844x390.png). Trong năm mobile × ba màn, sau sửa không control hiện nào dưới 44×44 px. Trước sửa ở Thiên Địa: `#worldThemeChoice`/`#worldBack` h42; địa điểm `#worldBack` h38, `.world-map-back` h35. Sau sửa tối thiểu 44. [Audit trước](evidence/production-acceptance/responsive/audit.json), [audit mobile sau](evidence/production-acceptance/responsive/mobile-after.json), [landscape sau](evidence/production-acceptance/responsive/landscape.json).
+
+CSS selector sửa ở `css/world.css`: `.world-screen :is(.world-top-actions button,.world-theme-label select,.world-map-back)` và các override địa điểm. Chưa chạy Firefox/WebKit/Safari thực tế, zoom 125/150/200%, screen reader, kiểm tương phản toàn màn, bàn phím ảo thiết bị thật hoặc orientation change trên thiết bị. Các ca focus/Escape cũ và Phase 0 browser UI PASS nhưng không tương đương chứng nhận WCAG.
+
+## P7 — Performance, stability and recovery
+
+Ba context Chromium cold trên local HTTP 390×844: ready sau Web Lock **384/397/366 ms**, chuyển sang Thiên Địa **130/113/104 ms**, 77 request, 2,384,041 byte body mỗi lượt, 0 page error. Đây là phép đo máy local không throttling, không có target performance được duyệt. [Dữ liệu gốc](evidence/production-acceptance/performance/sample.json). Web Locks single-writer mới chạy lại PASS desktop 1280 và mobile 390: concurrent write trả một `ok`, một `SAVE_LOCKED`, chuyển quyền và reload khôi phục tiến trình; thiếu Web Locks chặn ghi. Bằng chứng lịch sử từ P5 vẫn nằm trong `evidence/hardening-p5/single-writer.json`.
+
+Không có phiên chơi tự nhiên 60 phút, accelerated soak riêng, CPU/memory trend nhiều điểm, throttling/offline, lỗi storage/script hay browser crash recovery toàn diện. P7 chỉ **PARTIAL**.
+
+## P8 — Gameplay balance and progression
+
+Seed `0xDA0C0` (893120), `PHASE6_REPS=3`: 144 kiếp = sáu policy × 24. Đạt Nguyên Anh: fast 19/24, balanced 20/24, maximum 20/24, opportunity 20/24, hai legacy 19/24 mỗi nhóm. Fixture cấp 50 linh thạch, 90 linh thảo, chia nhóm linh căn đều và theo script policy; đây không phải natural gameplay. Mẫu quá nhỏ để kết luận chênh lệch 1 kiếp có ý nghĩa. [Rows/seed/assumptions](evidence/production-acceptance/balance/seeded-144-lives.json). Baseline 10.080 kiếp và giới hạn của nó ở [báo cáo cũ](../dev/PHASE6-BALANCE.md). Không sửa luật/công thức/RNG. Late-game Phi Thăng và mục tiêu balance Product Owner vẫn **BLOCKED**.
+
+## P9 — Regression, golden và release acceptance
+
+| Check | Kết quả | Evidence / lý do |
+|---|---|---|
+| Phase 0 full sau thay đổi cuối | **219/219 PASS** | [summary](evidence/production-acceptance/regression/phase0-final/summary.json), gồm browser UI và 8/8 mutation |
+| Full Node trực tiếp 32 file, tuần tự | **197/210 PASS; 13 FAIL** lượt đầu | [TAP đầy đủ](evidence/production-acceptance/regression/full-node.tap). 8 `EPERM` vì test ghi đè screenshot cũ trong `dev/results/local`, 3 `file://` không vào game vì Web Locks fail-closed, 2 `requestAnimationFrame` thiếu trong Node harness. |
+| Save targeted sau guard | **23/23 PASS** | `node --test dev/save.test.js`; hai ca lỗi guard đã PASS. Full suite chưa chạy lại sau sửa cuối. |
+| Golden exact/strict source | **FAIL** | [log](evidence/production-acceptance/regression/golden/01-snapshot.txt): 27 file fingerprint, 132 exact difference, 79 beyond 5 sigma. Chưa phân loại từng delta; không regenerate. |
+| Multi-tab | **PASS 3 case** | Hai viewport và không Web Locks; xem P7. |
+| Asset rights register | **112/112 path và SHA-256 khớp** | [Sổ quyền](../docs/art/ASSET_RIGHTS_REGISTER.csv) có xác nhận chủ dự án theo từng asset; không suy từ hash ra quyền. |
+
+**Root cause phần còn mở:** Golden cũ không đại diện cho cây V2.5.1 hiện hành; cần review từng delta. Browser test dùng `file://` trái với điều kiện Web Locks secure context, nên test harness cần chuyển sang HTTP mà vẫn giữ assertion. Một số test luôn xuất vào tên PNG cũ và bị workspace chặn ghi đè; cần output path mới, không xóa ảnh cũ. Runtime metadata V2.5.0, dirty tree, preview chưa có và coverage thiết bị/late-game còn thiếu.
+
+## Product quality score (nội bộ)
+
+Chấm tạm **52/75 điểm đã đánh giá**, **25 điểm chưa chấm**; không suy ra điểm tổng /100 hoặc release PASS. Functional Gameplay 11/15 (Phase 0 và gameplay early), Save & State 12/15 (multi-tab targeted), UI/UX 7/10, Spacing 7/10, Visual 6/10, Mobile 7/10, Accessibility 2/5. Performance 0/10 **chưa chấm** vì thiếu soak/throttling, Balance 0/10 **chưa chấm** vì mẫu nhỏ/late-game, Security & Release 0/5 **chưa chấm** vì thiếu preview và candidate sạch. Điểm là đánh giá nội bộ có giới hạn coverage, không chứng nhận tiêu chuẩn.
+
+## Release decisions
+
+| Gate | Quyết định |
+|---|---|
+| Functional, save, state/timer | BLOCKED — targeted PASS, full regression chưa xanh |
+| UI/UX, spacing, visual composition | BLOCKED — các màn chính cải thiện, toàn bộ trạng thái chưa audit |
+| Mobile, cross-browser, accessibility | BLOCKED — Chromium viewport PASS; thiết bị/engine khác chưa kiểm |
+| Performance, balance | BLOCKED — thiếu soak và target/natural late-game |
+| Image/GIF/animation | BLOCKED — ảnh chính đã kiểm, action/cinematic toàn bộ chưa kiểm |
+| Asset rights | GO theo owner attestation và register 112/112; quyền input không thể độc lập xác minh |
+| Technical release, Public Production Release | **NO-GO** — golden, full regression, release identity và preview còn mở |
+
+## Next actions and evidence index
+
+1. Đổi output path QA cũ sang thư mục nghiệm thu mới, chuyển browser tests `file://` sang HTTP secure origin, giữ assertions; chạy lại full Node và toàn Phase 0 sau thay đổi cuối.
+2. Review từng nhóm golden delta, version/branch và candidate sạch; dựng preview đúng commit rồi kiểm save, assets, browser và rollback trên preview.
+3. Bổ sung Firefox/WebKit, thiết bị thật, bàn phím ảo, zoom, screen reader, 60 phút natural play, throttling/recovery, late-game/ascension trước quyết định GO.
+
+Ảnh before/after và metrics: `evidence/production-acceptance/ui-before/`, `ui-after/`, `ui-final/`. Responsive `responsive/`, performance `performance/`, balance `balance/`, regression `regression/`. Các ảnh là screenshot runtime Playwright, không phải mockup AI. Các test FAIL được giữ nguyên trong TAP và golden log.
+
+## Final continuation P4.2 → P9.2 — supersedes earlier checkpoint results
+
+### P4.2 — Layout, scroll range và CTA
+
+Root cause của lỗi Product Owner chỉ ra: `#rGo` từng được đặt `position:fixed` trên nội dung `.entry-talents`, sau đó bản P4.1 chỉ cuộn nội dung lên khi roll. Bố cục hiện tại dùng `.roll-card` grid, `.entry-page` là vùng cuộn riêng và `.entry-primary-action` là footer riêng; `#rGo` rộng bằng vùng footer trừ padding và cao 48 px. Mobile `320×568`, `360×640`, `390×844`, landscape `844×390`, desktop `1440×900` được đo tại đầu, giữa và cuối vùng cuộn. **15/15 trạng thái overlap 0 px**, nút trong card, hit test đúng `#rGo`, click vào game thành công. Ở 320×568, footer x=15–305, nút x=31–289, y=493–541; panel thiên phú cuộn độc lập phía trên. Layout landscape giữ ô tên và nút có thể thao tác. [Raw DOM metrics](evidence/production-acceptance/p42-scroll-final/metrics.json), [ảnh trước 320](evidence/production-acceptance/ui-before/entry-rolled-320x568.png), [ảnh sau 320 đầu cuộn](evidence/production-acceptance/p42-scroll-final/entry-top-320x568.png), [ảnh sau 320 cuối cuộn](evidence/production-acceptance/p42-scroll-final/entry-end-320x568.png), [ảnh sau desktop](evidence/production-acceptance/p42-scroll-final/entry-end-1440x900.png). Ảnh Product Owner là wireframe tham khảo, không dùng làm asset.
+
+### P5.2 — Hình ảnh và visual composition
+
+`.scenic-frame` của Ngoại du được tăng chiều cao, và ở mobile ảnh xếp trên nút hành động. Ảnh runtime 390 px từ **198×62** thành **328×138**; desktop 1440 px từ khoảng **438×59** thành **438×94**. Giữ `img/tham-hiem-bi-canh.jpg` 960×717, `object-fit:cover`, không thêm ảnh và không sửa gameplay. [Ảnh trước](evidence/production-acceptance/p91-regression/phase5-ui/phase5-after-mobile-light.png), [ảnh sau mobile](evidence/production-acceptance/p52-visual/expedition-390x844.png), [ảnh sau desktop](evidence/production-acceptance/p52-visual/expedition-1440x900.png), [kích thước DOM](evidence/production-acceptance/p52-visual/metrics.json). Các màn Tu hành, Túi đồ, Linh Điền, Đan Đạo, Thiên Địa/địa điểm và Đạo Cơ có ảnh/chụp trong P5.1 và regression browser; Đột phá, thiên kiếp, luân hồi, phi thăng và toàn bộ GIF/cinematic chưa được xác minh bằng natural late-game, nên visual gate vẫn **PARTIAL**.
+
+### P6.1 — Browser, save và accessibility
+
+Playwright trên HTTP local, Chromium, Chrome và Edge headless đều **PASS** ở 320×568 và 390×844: CTA có accessible name, cao 48 px, trong card; Web Locks tồn tại, reduced motion không gây lỗi, vào Thiên Địa không tràn ngang, không page error. [Kết quả theo browser/viewport](evidence/production-acceptance/p61-browser/results.json). Kiểm single-writer/multi-tab và thiếu Web Locks từ [evidence P1.1](evidence/hardening-p5/single-writer.json); không có fallback ghi save khi thiếu Web Locks. Firefox và WebKit **BLOCKED** do binary Playwright chưa cài; không tự cài dependency. Thiết bị thật, HTTPS remote, multi-window độc lập, bàn phím ảo, screen reader, tương phản toàn giao diện và zoom trên toàn màn **chưa đạt coverage**. Browser regression focus/keyboard, viewport và zoom chạy trong suite; đó không thay thế xác nhận thiết bị thật.
+
+### P7.1 — Stability và recovery
+
+Accelerated UI soak **PASS**: 60 chu kỳ, 480 thao tác điều hướng/modal, 24,205 ms, 0 page error; cold/warm load 324/193 ms. DOM sau khởi động ổn định 781–782 node, listener add 27 không tăng, timer active 0 sau pause auto, save 3→69; heap 3.78→4.36 MB trong một lượt, **không đủ để kết luận leak**. [Time series và raw counters](evidence/production-acceptance/p71-soak/result.json). Offline save/reload **PASS**: tháng 192→193, khí 0→1.2 khi offline và khôi phục online; [raw result](evidence/production-acceptance/p71-recovery/offline-save.json). Phiên chơi tự nhiên 60 phút, CPU/network throttling định lượng, background/foreground trên thiết bị thật và crash recovery còn **BLOCKED/PARTIAL**.
+
+### P8.1 — Progression và balance
+
+Mô phỏng deterministic 100 seed × bốn linh căn × sáu policy × hai kiếp = **4.800 kiếp** từ Luyện Khí đến tử vong hoặc Phi Thăng; toàn bộ rows/summary trùng byte với audit V2.5.1 cũ trong repo. Tỷ lệ phi thăng theo policy (800 kiếp mỗi nhóm): retreat 87 (10.9%), explore 98 (12.2%), dao 111 (13.9%), garden 89 (11.1%), alchemy 103 (12.9%), mixed 151 (18.9%). Median tuổi theo policy lần lượt 1259, 1469, 1548, 1331, 1295, 993; p90 lần lượt 7943, 8374, 8445, 7948, 8190, 3035. [Raw simulation, seed và policy](evidence/production-acceptance/p81-balance/paired-4800-lives.json). Đây là simulation có policy/script, tài nguyên và event assumptions riêng; audit cũ **không phải baseline balance Product Owner duyệt**. Chưa chứng minh natural player journey, late-game UI, exploit economy hay target success rate; **Balance BLOCKED**. Không thay công thức/xác suất.
+
+### P9.1 — Regression và golden
+
+Tám ca `EPERM` được giải quyết bằng `QA_EVIDENCE_DIR` riêng, giữ evidence cũ; ba browser test chạy HTTP local qua `QA_BASE_URL`. Assertions gameplay giữ nguyên. Run đầu sau sửa test harness đạt **210/210 PASS**, [TAP](evidence/production-acceptance/regression/full-node-p91.tap). Sau đồng bộ release identity, test nhãn V2.5.0 cũ được cập nhật. Một lượt full Node đồng thời với Phase 0 phát hiện test injury clock không cố định thể chất; với “Tự Trị Chi Thể”, hồi thương tăng gấp đôi. Fixture được cố định là “Phàm thể” theo kỳ vọng test, không sửa gameplay. Full Node cuối **210/210 PASS**, [TAP cuối](evidence/production-acceptance/regression/full-node-p92-verified.tap). Phase 0 cuối **219/219 PASS**, gồm browser UI 7/7 và mutation 8/8, [summary](evidence/production-acceptance/regression/phase0-p92/summary.json). Mọi lượt FAIL trước được giữ trong evidence.
+
+[Raw golden differences](evidence/production-acceptance/p91-golden/differences.json) xác nhận **27 file fingerprint, 132 exact, 79 statistical** trên candidate hiện tại. Phân loại: thay metadata V2.5.1, layout/asset fingerprint trong phạm vi UI là **intentional candidate change**; `explore.choiceShare` đo `S.ev` legacy trong khi Event Engine mới lưu pending riêng là **test defect/metric obsolete** đối với hành vi V2.5.1 (không tự sửa golden); 12 `protectedSource` hash và các nhóm breakthrough 40 exact/26 statistical, timers 12, repetition 11, event data 14 và event distribution còn **unverified against historical baseline**, không thể mặc nhiên coi là intended. Không phát hiện regression mới từ full Node, nhưng strict golden vẫn **FAIL**. Không regenerate baseline.
+
+### P9.2 — Candidate và quyết định nghiệm thu
+
+`index.html` application-name và `js/game.js` badge đồng bộ **V2.5.1 · World Exploration**. App dùng static HTML/CSS/JS, localStorage, không có backend/dependency lockfile; `git -c core.whitespace=cr-at-eol diff --check` không có whitespace error (repo có file CRLF). Runtime entry, CSS, JS, event engine đã tracked; QA/evidence mới còn untracked và candidate chưa đóng băng. Sổ quyền asset [ASSET_RIGHTS_REGISTER.csv](../docs/art/ASSET_RIGHTS_REGISTER.csv) có **112/112** path/SHA-256 khớp và owner attestation, không chứng minh độc lập giấy phép nguồn. Kiểm source runtime không thấy hardcoded API key/token/password; chuỗi `secret_seed` là tên event gameplay. Save migration/rollback giữ bằng chứng P1/P2 và Phase 0 fixtures; rollback production cần backup save thực và thử trên preview. HTTP local `127.0.0.1:8765` là thử build tĩnh tương đương về asset và navigation, **không phải preview theo commit/release identity**.
+
+| Gate | Final decision | Lý do còn mở |
+|---|---|---|
+| Functional | **PASS có giới hạn** | Full Node/Phase 0 sau đổi identity; natural late-game chưa đủ |
+| Save Integrity | **PASS có giới hạn** | Multi-tab Chromium, Web Locks fail-closed và offline/reload PASS; engine khác chưa kiểm |
+| UI/UX | **PARTIAL** | CTA overlap đã đóng, ảnh Ngoại du cải thiện; toàn bộ cinematic/late-game chưa đủ |
+| Mobile | **PARTIAL** | Viewport giả lập PASS, thiết bị thật/keyboard ảo chưa kiểm |
+| Performance | **PARTIAL** | Accelerated soak PASS; natural 60 phút và throttling thiếu |
+| Balance | **BLOCKED** | Chưa có target/baseline được duyệt và natural journey |
+| Accessibility | **PARTIAL** | Accessible name, touch/focus/reduced motion targeted; screen reader/contrast/zoom tổng thể thiếu |
+| Asset Rights | **PASS theo owner attestation** | 112/112 register hash khớp; nguồn quyền cần owner chịu trách nhiệm |
+| Technical Release | **BLOCKED** | Golden strict FAIL, dirty candidate, preview/rollback chưa xác minh |
+| Public Production | **NO-GO** | Chưa đạt technical release và các gate còn mở |
+
+Để tạo preview có thể duyệt: đóng băng một commit sau khi Product Owner phê duyệt phạm vi file, publish đúng static root qua HTTPS staging với cache policy rõ, lưu URL và commit SHA, kiểm version badge, đường asset/case, tải save cũ trên bản sao dữ liệu, rollback và smoke desktop/mobile trên chính URL đó. Không commit, push, tag hoặc deploy trong lượt nghiệm thu này.
+
+## RC1 → RC3 — 2026-12-08, WIP checkpoint
+
+Các kết quả dưới đây bổ sung cho checkpoint P9.2. Không mở lại phase đã PASS; thay đổi runtime trong RC chỉ xử lý bố cục và thứ tự bàn phím. Product Owner đã cho phép **commit/push WIP để tiếp tục ngày mai**; không tag hoặc deploy. RC4 staging và RC5 production acceptance chưa bắt đầu.
+
+**Handoff 2026-12-08:** Product Owner yêu cầu lưu WIP lên Git và tiếp tục ngày mai. Lượt natural-play đầu dừng ở phút 43 do lỗi script sau chuyển sinh; lượt đã sửa được dừng theo yêu cầu ở khoảng phút 5, cả hai **không đạt natural gameplay 60 phút**. Raw evidence vẫn ở `rc2-natural-play-final/` và `rc2-natural-play-verified/` trên máy local. Không được xem RC2/RC3 là PASS hoặc freeze. Ngày mai cần chạy lại `qa/automation/rc2-natural-play.cjs` đủ 60 phút trên local HTTP, xác nhận có `result.json`, kiểm `recovery.saveSame`, cập nhật báo cáo, rà diff/status rồi mới đề xuất PO Approval cho golden và phạm vi candidate. Evidence lớn chưa nằm trong commit WIP.
+
+Lệnh tiếp tục từ thư mục repo bằng **hai cửa sổ PowerShell**:
+
+```powershell
+python -m http.server 8765 --bind 127.0.0.1 --directory .
+```
+
+```powershell
+$env:QA_PLAY_DIR='../evidence/production-acceptance/rc2-natural-play-60min-resume'
+node qa/automation/rc2-natural-play.cjs
+```
+
+Sau khoảng 60 phút, đọc `qa/evidence/production-acceptance/rc2-natural-play-60min-resume/result.json` và kiểm `durationMs >= 3600000`, `errors.length === 0`, `recovery.saveSame === true`, action sau chuyển sinh vẫn tiếp tục. Sau đó cập nhật báo cáo và chỉ đề xuất Product Owner duyệt RC1–RC3; chưa dựng staging trước phê duyệt.
+
+### RC1 — Đề xuất xử lý golden lịch sử
+
+Golden `dev/golden/legacy-snapshot.json` và file MD5 được thêm tại commit **`b4e6f20` (V2.3.1)**. Candidate hiện ở HEAD `7ac24d6` cùng thay đổi local; từ HEAD đến cây hiện tại, `js/game.js` chỉ đổi `APP_VERSION`, các file cơ chế `character/events/tribulation/event-engine/events-v2/world-*` không có diff runtime. Vì vậy RC này không đưa thay đổi công thức, xác suất hay catalog ngoài phạm vi được duyệt. So sánh trên candidate mới vẫn là **27 file fingerprint, 132 exact và 79 statistical** (seed 12345/777, ngưỡng 5σ). [Raw differences](evidence/production-acceptance/rc1-golden/differences.json), [bảng phân loại đủ 238 dòng](evidence/production-acceptance/rc1-golden/classification.csv), [bản JSON kèm Git origin](evidence/production-acceptance/rc1-golden/classification.json).
+
+| Nhóm | Intentional Change | Obsolete Test / Metric | Confirmed Regression | Unverified Difference | Căn cứ chính |
+|---|---:|---:|---:|---:|---|
+| 27 fingerprint | 18 | 0 | 0 | 9 | Git last-change từng file, bản quyền asset, phạm vi UI/World/Dao Co |
+| 132 exact | 17 | 44 | 0 | 71 | V2.4.2 ordinary Qi loss cap, legacy-vs-Engine metric, source hash và breakthrough |
+| 79 statistical | 8 | 14 | 0 | 57 | Pool/cooldown, RNG stream của snapshot và outcome chưa được chuẩn hóa |
+
+**Nhóm quan trọng:** `explore.choiceShare` và `repetition` dựa vào `S.ev`/`raiseEvent` legacy nên không đại diện pending/history của Event Engine V2.5.1. `timers.realm0.choiceTicks` phản ánh `nextEv` floor 6→24 tháng trong lịch sử; các timer khác dùng công thức không đổi nhưng snapshot chia sẻ luồng RNG với các phép lấy mẫu trước đó. `EVENTS[2]`, `EVENTS[8]`, `PASS[1]` có trần phạt tu vi 120 năm đã duyệt tại [V2.4.2 Balance Decisions](../docs/releases/V2.4.2-BALANCE-DECISIONS.md). Hash `breakthrough` thay do tích hợp phẩm Đạo Cơ và mốc hành trình trong V2.4; `tribulation` thay trình bày/cảnh báo stale session. Các hash cơ chế còn lại, 14 event-data exact và phân phối/success-rate breakthrough vẫn **Unverified Difference** nếu so với V2.3.1; hash hoặc 5σ một mình không chứng minh hồi quy hay tính đúng. [Mô phỏng 4.800 kiếp](evidence/production-acceptance/p81-balance/paired-4800-lives.json) trùng audit V2.5.1 trước RC, nhưng audit đó chưa phải balance baseline được Product Owner duyệt.
+
+**Đề xuất phê duyệt baseline:** (1) giữ nguyên golden V2.3.1 làm hồ sơ lịch sử; (2) Product Owner xác nhận phạm vi intentional/obsolete theo CSV; (3) review riêng 9 fingerprint và 128 value còn unverified, đặc biệt breakthrough/event-data/protected-source; (4) sau khi có target gameplay và kết quả kiểm độc lập, tạo **baseline mới có version riêng** và test metric Event Engine mới. RC này **không regenerate/overwrite** golden và strict golden vẫn FAIL. Không có Confirmed Regression mới từ các phép thử hiện có; đó không phải kết luận rằng 128 khác biệt chưa xác minh đều an toàn.
+
+### RC2 — Finding bố cục Ngoại du và kiểm tra toàn màn
+
+Ảnh Product Owner là vùng cắt có khung đỏ đánh dấu khoảng trống. DOM runtime tại 320/390 px cho thấy `#explorePanel` cách `#nurturePanel` **9 px**, không tái hiện một khoảng trống 215 px ngay sau Ngoại du. Audit rộng hơn phát hiện nguyên nhân giãn rỗng thực ở desktop: `.layout-grid` dùng hàng `auto 1fr`, `.journal #log` dùng `flex:1`/`height:0`, còn lưới cột phải tại màn ≥1600 px dùng hàng cuối `minmax(min-content,1fr)`. Khi nội dung hai cột lệch nhau hoặc panel ẩn, các track/panel nhận chiều cao dư. `index.html` và `css/field-guide.css` hiện đặt Nhật ký trong cột trái trên desktop với chiều cao theo nội dung, hàng cột phải dùng `auto`/`align-content:start`, Đạo Cơ không bị kéo giãn theo Ngoại du. `js/layout.js` chuyển Nhật ký ra cuối DOM khi ≤859 px để thứ tự Tab theo màn mobile và đưa về cột trái khi desktop.
+
+Ở **1440×900**, Nhật ký từ **454 px → 153 px**; ở **1024×768**, **506 px → 188 px**; ở **1920×900**, Đạo Cơ từ **152 px → 69 px** trong hàng cùng Ngoại du. Mobile 320/390 giữ khoảng cách giữa Ngoại du và Dưỡng linh 9 px, không có tràn ngang; các panel không bị kéo giãn để lấp diện tích. Trạng thái giả lập ascension 1920 px cho thấy 3 hàng grid trống **0 px** khi các activity panel ẩn. [Ảnh desktop trước](evidence/production-acceptance/rc2-layout-before-complete/1440x900.png), [sau](evidence/production-acceptance/rc2-layout-after-keyboard/1440x900.png), [mobile trước](evidence/production-acceptance/rc2-layout-before-complete/390x844.png), [mobile sau](evidence/production-acceptance/rc2-layout-after-keyboard/390x844.png), [metrics trước](evidence/production-acceptance/rc2-layout-before-complete/metrics.json), [metrics sau](evidence/production-acceptance/rc2-layout-after-keyboard/metrics.json), [hidden-state metrics](evidence/production-acceptance/rc2-hidden-layout/results.json). Ở desktop trung bình, cột phải vẫn dài hơn cột trái do số module thật; phần nền ngoài panel còn lại là độ lệch chiều cao cột, không thêm filler.
+
+### RC2 — Browser, performance, late-game và accessibility
+
+Product Owner cho phép cài hai **Playwright browser binaries** Firefox/WebKit vào cache máy; không thêm package vào repo. Lần cài trong sandbox bị `EPERM` tại `ms-playwright/__dirlock`; sau khi được cấp quyền ghi cache, Firefox 153.0 và WebKit 26.5 cài thành công. Firefox headless trong sandbox không tạo được tab subprocess nên ma trận chạy với quyền thực thi browser ngoài sandbox. [Ma trận RC3 sau thay đổi cuối](evidence/production-acceptance/rc3-freeze-browser/results.json) **10/10 PASS** dùng Chromium, Firefox, WebKit, Chrome và Edge ở 390×844/1280×800; mỗi lượt kiểm secure HTTP context, Web Locks, BroadcastChannel, tab/popup không thể ghi khi không có quyền, save offline và reload. Nhánh không có Web Locks giả lập riêng trên cả năm browser: [5/5 PASS, save giữ nguyên và thông báo rõ](evidence/production-acceptance/rc2-no-locks/results.json). Đây là headless automation, không đại diện iOS Safari hoặc Android Chrome vật lý.
+
+[Throttling](evidence/production-acceptance/rc2-throttle/results.json) trên Chromium local: ready 308 ms bình thường, 1.497 ms ở CPU 4×, 14.569 ms ở giả lập mạng chậm; 72 resource requests/lượt, 0 page error và 0 tràn ngang. [Accelerated soak RC2](evidence/production-acceptance/rc2-accelerated-soak/result.json) **PASS** 60 chu kỳ/480 thao tác trong 25,8 giây, save 3→69, DOM ổn định khoảng 782 node sau khởi động, listener add giữ 28, heap 3,81→4,35 MB; một lượt ngắn không chứng minh không có leak. Soak này giữ riêng khỏi phiên chơi tự nhiên 60 phút RC2. Ba engine headless đều báo `document.hidden=false` cho cả hai tab khi đổi `bringToFront()`; [raw visibility probe](evidence/production-acceptance/rc2-visibility/results.json) chứng minh môi trường **không tạo background/foreground thật**, nên gate đó vẫn BLOCKED cho manual device test.
+
+**Natural-play harness finding:** [lượt đầu, giữ nguyên evidence](evidence/production-acceptance/rc2-natural-play-final/progress.json) đi qua một vòng đời trong 37 phút nhưng script không nhận diện màn Nhập đạo sau chuyển sinh; từ đó các click vào Tu luyện không thực thi. Lượt này **không đạt** yêu cầu 60 phút chơi thật dù không có page error. Script nay kiểm `#roll`, thức tỉnh linh căn rồi bắt đầu kiếp mới, và chỉ ghi action khi click thành công; nhánh này đã được thử riêng trên browser. [Lượt đã sửa](evidence/production-acceptance/rc2-natural-play-verified/progress.json) được dừng theo yêu cầu Product Owner ở khoảng phút 5 để lưu WIP lên Git, nên cũng **chưa đạt** gate 60 phút. Cần chạy một lượt đầy đủ từ đầu vào ngày mai.
+
+[Mười fixture visual](evidence/production-acceptance/rc2-late-fixtures-final2/results.json) tại 390×844 và 1440×900 bao phủ Đạo Cơ, điều kiện Đột phá, Thiên kiếp (reduced motion), Luân hồi và Phi Thăng; 0 page error, 0 tràn ngang. Đây là state fixtures, không phải hành trình người chơi tự nhiên hoặc xác nhận xác suất. [Accessibility probe cuối](evidence/production-acceptance/rc2-accessibility-keyboard/results.json) trên dark/light và 390/640/1280 px: 0 control visible thiếu accessible name sau khi tính `<label>`, focus `#saveNow` có outline 2 px, reduced motion nhận đúng, 0 tràn ngang. Mẫu contrast tiêu đề Ngoại du/nền panel đạt **10,83:1 dark, 5,90:1 light**. Mẫu này không thay thế audit tương phản toàn diện hay screen reader. Test zoom 200% effective viewport trong Full Node; headless không điều khiển zoom toolbar thật.
+
+**Checklist thiết bị thật trước RC5:** Android Chrome và iOS Safari qua HTTPS staging; kiểm viewport dọc/ngang/safe area, bàn phím ảo tại ô nhập tên, nút CTA và cuộn toàn trang, Tab/focus hoặc bàn phím ngoài, zoom và cỡ chữ hệ thống, VoiceOver/TalkBack, chuyển app/background/foreground, hai tab và hai cửa sổ, offline/reconnect, save cũ trên bản sao dữ liệu, ảnh/GIF/cinematic và hồi phục sau kill/relaunch. Chỉ ghi PASS cho từng mục sau khi đo trên thiết bị thực; hiện **physical device và screen reader BLOCKED**.
+
+### RC3 — Candidate freeze preparation, chưa commit
+
+Git tree còn dirty. Asset runtime không có diff trong `img/`; badge hiển thị, `title`, `aria-label`, application-name đều là **V2.5.1 / World Exploration**. [Asset path + case audit](evidence/production-acceptance/rc3-assets/results.json) kiểm 135 reference tĩnh: **135 PASS, 0 missing, 0 case mismatch**. Scan runtime `index.html/js/css/manifest` không thấy mẫu API key, client secret, password hoặc bearer token; `git -c core.whitespace=cr-at-eol diff --check` không có lỗi whitespace. [Full Node](evidence/production-acceptance/regression/full-node-rc3-freeze.tap) **210/210 PASS**, [Phase 0 sau thay đổi cuối](evidence/production-acceptance/rc3-freeze-phase0/summary.json) **219/219 PASS**, [single-writer cuối](evidence/production-acceptance/rc3-freeze-single-writer/single-writer.json) **3/3 PASS**. App không có backend, package manifest hay Vercel config; bản hiện tại là static root với localStorage key cũ. Phase 0 fixtures và browser save/reload là bằng chứng migration trong phạm vi test; rollback trên HTTPS preview chưa kiểm.
+
+**Danh sách file đề xuất đưa vào candidate commit sau khi Product Owner duyệt (chính xác, không dùng `git add .`):**
+
+| Loại | File |
+|---|---|
+| Runtime (5) | `index.html`, `css/field-guide.css`, `css/world.css`, `js/game.js`, `js/layout.js` |
+| Existing tests (11) | `dev/phase0-browser.py`, `dev/phase0.js`, `dev/phase5-ui.test.cjs`, `dev/phase6-zoom.test.cjs`, `dev/phase7-e2e.test.cjs`, `dev/responsive-v221.py`, `dev/save.test.js`, `dev/v251-world-exploration.browser.test.cjs`, `dev/world-p9.browser.test.cjs`, `dev/world-ui.browser.test.cjs`, `dev/world-ui.test.js` |
+| Reproducible QA tooling (15) | `qa/automation/p91-golden-analysis.cjs`, `qa/automation/production-node-regression.cjs`, `qa/automation/single-writer.cjs`, `qa/automation/rc1-classification.cjs`, `qa/automation/rc2-accessibility.cjs`, `qa/automation/rc2-browser-matrix.cjs`, `qa/automation/rc2-hidden-layout.cjs`, `qa/automation/rc2-late-fixtures.cjs`, `qa/automation/rc2-layout-audit.cjs`, `qa/automation/rc2-natural-play.cjs`, `qa/automation/rc2-no-locks.cjs`, `qa/automation/rc2-throttle.cjs`, `qa/automation/rc2-visibility.cjs`, `qa/automation/rc3-asset-paths.cjs`, `qa/automation/p71-soak.cjs` |
+| Documentation (2) | `PRODUCTION-HARDENING-PLAN.md`, `docs/releases/V2.5.1-RC-RELEASE-NOTES.md` |
+
+**Ngoài phạm vi candidate commit:** `.agents/`, `.claude/`, `.github/copilot-instructions.md` (local skill/config); `dev/_debug_neg.js` và `dev/phase0-mutation-*` (debug/temp); `qa/evidence/production-acceptance/` (kho raw evidence hiện gần 198 MB), hai ZIP nghiệm thu (khoảng 153 MB và 36 MB); `qa/automation/rc2-natural-session.cjs` (probe sớm đã thay bằng `rc2-natural-play.cjs`); các script capture P4–P9 chỉ dùng để tạo ảnh lịch sử. Báo cáo này là **review artifact riêng**, không nằm trong danh sách commit cho đến khi Product Owner quyết định cách lưu evidence/links. Không xóa hay thêm Git ignore trong lượt này. Danh sách stage sẽ được kiểm lại với `git status` ngay trước khi được phép commit.
+
+[Release notes, kế hoạch staging và rollback](../docs/releases/V2.5.1-RC-RELEASE-NOTES.md) đã chuẩn bị. Sau khi duyệt RC1–RC3, tạo commit SHA xác định, dựng **Vercel Preview HTTPS tách Production** từ static root `.` ở project/branch staging, không gắn domain Production, dùng bản sao save cũ để kiểm migration, rồi thử cache/version/asset/cross-browser/multi-tab ngay trên URL đó. Production vẫn nguyên trạng. Nếu preview lỗi, chọn SHA ứng viên sửa; nếu Production phát hành sau này lỗi, phục vụ lại SHA Production cũ và giữ bản export localStorage của người dùng trước khi thử downgrade. Không thể cam kết rollback save trên mọi trình duyệt khi chưa thử trên preview; không có server backup vì game client-side.
+
+**Gate tại RC3:** Functional regression và browser matrix trong phạm vi tự động đạt; strict golden, natural 60 phút, device/screen reader và HTTPS preview quyết định trạng thái cuối. Commit/push WIP theo yêu cầu ngày 2026-12-08 không phải candidate freeze hoặc phê duyệt golden. RC4 chỉ bắt đầu sau Product Owner duyệt **bảng golden + phạm vi commit**. RC5 chỉ bắt đầu sau có Preview URL/SHA; Public Production hiện **NO-GO**.

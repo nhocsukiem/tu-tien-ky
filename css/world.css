@@ -102,6 +102,13 @@
   .world-map-marker{font-size:10px;padding:4px 7px;max-width:32%}.world-map-caption{font-size:10px;bottom:9px;left:10px}
   .world-location{grid-template-columns:60px minmax(0,1fr) auto;gap:7px;padding:7px}.world-location-thumb{width:60px}.world-location h3{font-size:15px}.world-location p{font-size:11px;line-height:1.3}.world-location button{min-width:72px;padding:6px;font-size:11px}.world-footer{margin-top:14px;align-items:stretch;flex-direction:column}.world-footer button{width:100%}
 }
+
+/* Pointer and keyboard controls keep a full touch target at every world breakpoint. */
+.world-screen :is(.world-top-actions button,.world-theme-label select,.world-map-back){min-height:44px}
+@media(max-width:620px){
+  .world-screen[data-mode="place"] .world-top-actions button,
+  .world-screen[data-mode="place"] .world-map-back{min-height:44px}
+}
 @media(prefers-reduced-motion:reduce){.world-screen *{animation:none!important;transition:none!important}}
 
 /* P6.1: the location artwork is the play surface; controls sit within it. */
@@ -113,7 +120,7 @@
 .world-screen[data-mode="place"] .world-place-visual-caption{left:32px;right:440px;bottom:30px;max-width:660px}
 .world-place-visual-caption h1{margin:2px 0 4px;color:#fff4d3;font-size:clamp(34px,3.5vw,54px);line-height:1.08}
 .world-place-visual-caption p{max-width:560px;margin:0;color:#f7f1df;font-size:15px;line-height:1.45}
-.world-screen[data-mode="place"] .world-map-back{position:absolute;z-index:3;top:18px;left:18px;display:inline-flex;align-items:center;gap:7px;min-height:42px;margin:0;padding:7px 12px;border:1px solid #bfa467;border-radius:7px;background:rgba(4,31,26,.88);color:#fff3d9;font-size:12px}
+.world-screen[data-mode="place"] .world-map-back{position:absolute;z-index:3;top:18px;left:18px;display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:0;padding:7px 12px;border:1px solid #bfa467;border-radius:7px;background:rgba(4,31,26,.88);color:#fff3d9;font-size:12px}
 .world-map-back svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .world-screen[data-mode="place"] .world-current{position:absolute;z-index:2;top:18px;right:18px;width:min(400px,38%);max-height:calc(100% - 36px);overflow:auto;padding:18px;border-color:color-mix(in srgb,var(--gold) 50%,var(--line));background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:0 14px 35px rgba(2,18,15,.27)}
 .world-screen[data-mode="place"] .world-action-section{margin:0;padding:0;border:0}
@@ -144,14 +151,14 @@
   .world-screen[data-mode="place"] .world-brand small,.world-screen[data-mode="place"] .world-theme-label{display:none}
   .world-screen[data-mode="place"] .world-seal{width:32px;height:32px}
   .world-screen[data-mode="place"] .world-top-actions{display:flex;width:auto}
-  .world-screen[data-mode="place"] .world-top-actions button{min-width:94px;min-height:38px;padding:5px 8px;font-size:11px}
+  .world-screen[data-mode="place"] .world-top-actions button{min-width:94px;min-height:44px;padding:5px 8px;font-size:11px}
   .world-screen[data-mode="place"] .world-shell{padding:6px 10px 12px}
   .world-screen[data-mode="place"] .world-place-visual{height:210px;min-height:0;max-height:none;border-radius:10px 10px 0 0}
   .world-screen[data-mode="place"] .world-place-visual-caption{left:14px;right:14px;bottom:9px;max-width:none;gap:1px}
   .world-place-visual-caption span{font-size:10px}
   .world-place-visual-caption h1{font-size:25px;line-height:1.06}
   .world-place-visual-caption p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10px;line-height:1.25}
-  .world-screen[data-mode="place"] .world-map-back{top:8px;left:8px;min-height:35px;padding:5px 8px;font-size:10px}
+  .world-screen[data-mode="place"] .world-map-back{top:8px;left:8px;min-height:44px;padding:5px 8px;font-size:10px}
   .world-screen[data-mode="place"] .world-current{position:relative;inset:auto;width:auto;max-height:none;overflow:visible;margin-top:-1px;padding:11px 12px;border-radius:0 0 10px 10px;box-shadow:none}
   .world-screen[data-mode="place"] .world-action-section h2{font-size:17px;margin-bottom:2px}
   .world-screen[data-mode="place"] .world-action-section>p{margin-bottom:8px;font-size:11px;line-height:1.3}

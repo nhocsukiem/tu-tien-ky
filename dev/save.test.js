@@ -55,7 +55,7 @@ test('resuming a resolved effect preserves expiry and reward; rebirth clears eff
   assert.equal(resumed.run('EventEngine.statusRows(S).length'),0);
 });
 test('existing injury clock and protection layers survive save/load and expire normally',()=>{
-  const s=from({hurt:2,hm:59,boost:2,evT:9999,pT:9999});
+  const s=from({hurt:2,hm:59,boost:2,tname:'Phàm thể',evT:9999,pT:9999});
   s.element('continueGame').onclick();
   assert.equal(s.run('S.hurt'),2);
   assert.equal(s.run('S.hm'),59);

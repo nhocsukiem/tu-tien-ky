@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'../..');
+const out=path.resolve(root,process.env.QA_GOLDEN_DIR||'qa/evidence/production-acceptance/p91-golden');fs.mkdirSync(out,{recursive:true});
+const {build}=require('../../dev/snapshot'),{compare,SIG}=require('../../dev/compare');
+const gold=JSON.parse(fs.readFileSync(path.join(root,'dev/golden/legacy-snapshot.json'),'utf8'));
+const rows=fs.readFileSync(path.join(root,'dev/golden/legacy-snapshot.source.md5'),'utf8').split(/\r?\n/).filter(Boolean).map(line=>{const match=/^([0-9a-f]{32})  (.+)$/.exec(line);return {baseline:match[1],file:match[2]}});
+const changed=rows.filter(row=>crypto.createHash('md5').update(fs.readFileSync(path.join(root,row.file))).digest('hex')!==row.baseline).map(({file})=>file);
+const start=Date.now(),same=compare(gold,build(12345),{exact:true}),other=compare(gold,build(777),{exact:false});
+const group=list=>Object.entries(list.reduce((a,d)=>{const key=d.path.split('.')[0];a[key]=(a[key]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]);
+const result={baseline:'dev/golden/legacy-snapshot.json',seedSame:12345,seedOther:777,sigma:SIG,changedFiles:changed,exactCount:same.length,statisticalCount:other.length,exactGroups:group(same),statisticalGroups:group(other),exact:same,statistical:other,durationMs:Date.now()-start,classification:'Unverified differences against historical legacy baseline; no baseline regeneration'};
+fs.writeFileSync(path.join(out,'differences.json'),JSON.stringify(result,null,2));
+console.log(JSON.stringify({changedFiles:changed.length,exactCount:same.length,statisticalCount:other.length,exactGroups:result.exactGroups,statisticalGroups:result.statisticalGroups,durationMs:result.durationMs}));

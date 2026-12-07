@@ -5,8 +5,8 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {chromium,executablePath}=require('./browser-playwright.cjs');
 const ROOT=path.resolve(__dirname,'..');
-const URL='file:///'+path.join(ROOT,'index.html').replace(/\\/g,'/').replace(/ /g,'%20');
-const OUT=path.join(__dirname,'results','local','v250-p9');
+const URL=process.env.QA_BASE_URL||'http://127.0.0.1:8765/index.html';
+const OUT=process.env.QA_EVIDENCE_DIR?path.join(path.resolve(process.env.QA_EVIDENCE_DIR),'world-p9'):path.join(__dirname,'results','local','v250-p9');
 fs.mkdirSync(OUT,{recursive:true});
 
 async function start(page){

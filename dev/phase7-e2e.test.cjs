@@ -5,9 +5,9 @@ const path=require('node:path');
 const fs=require('node:fs');
 const {chromium,executablePath}=require('./browser-playwright.cjs');
 const ROOT=path.resolve(__dirname,'..');
-const URL='file:///'+path.join(ROOT,'index.html').replace(/\\/g,'/').replace(/ /g,'%20');
+const URL=process.env.QA_BASE_URL||'file:///'+path.join(ROOT,'index.html').replace(/\\/g,'/').replace(/ /g,'%20');
 const CHROME=executablePath;
-const OUT=path.join(__dirname,'results','local');
+const OUT=process.env.QA_EVIDENCE_DIR?path.join(path.resolve(process.env.QA_EVIDENCE_DIR),'phase7-e2e'):path.join(__dirname,'results','local');
 const KEY='tutien_save_v2';
 fs.mkdirSync(OUT,{recursive:true});
 

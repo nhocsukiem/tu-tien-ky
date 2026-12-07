@@ -3,9 +3,12 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const {chromium,executablePath}=require('./browser-playwright.cjs');
 const path=require('node:path');
+const fs=require('node:fs');
 const os=require('node:os');
 const root=path.resolve(__dirname,'..');
-const url='file:///'+path.join(root,'index.html').replace(/\\/g,'/').replace(/ /g,'%20');
+const url=process.env.QA_BASE_URL||'file:///'+path.join(root,'index.html').replace(/\\/g,'/').replace(/ /g,'%20');
+const evidenceDir=process.env.QA_EVIDENCE_DIR?path.join(path.resolve(process.env.QA_EVIDENCE_DIR),'phase5-ui'):path.join(root,'dev','results','local');
+fs.mkdirSync(evidenceDir,{recursive:true});
 let browser;
 test.before(async()=>{browser=await chromium.launch({executablePath})});
 test.after(async()=>{await browser?.close()});
@@ -127,7 +130,7 @@ test('desktop/mobile: compact Dao Co, both themes, quality distinct from probabi
     assert.ok((await page.locator('#daoCoPanel').boundingBox()).height<(width<500?550:450),'Dao Co panel should stay compact in the current layout');
     if(name==='desktop-dark'||name==='mobile-light'){
       await page.locator('#daoCoPanel').scrollIntoViewIfNeeded();
-      await page.screenshot({path:path.join(root,'dev','results','local','phase5-after-'+name+'.png'),fullPage:true});
+      await page.screenshot({path:path.join(evidenceDir,'phase5-after-'+name+'.png'),fullPage:true});
     }
     assert.deepEqual(errors,[]);await page.close();
   }
@@ -263,7 +266,7 @@ test('opportunity art, pending event overlay, and three milestone illustrations'
     assert.match(await page.locator('#evim').getAttribute('src'),new RegExp(art.replace('.','\\.')));
     assert.equal(await page.locator('#evim').evaluate(i=>i.decode().then(()=>i.naturalWidth)),720);
     assert.match(await page.locator('.formation-art').getAttribute('src'),new RegExp(['truc-co','kim-dan','nguyen-anh'][realm]));
-    if(realm<2)await page.locator('#ev').screenshot({path:path.join(root,'dev','results','local','phase5-event-'+(realm?'cave':'spring')+'.png')});
+    if(realm<2)await page.locator('#ev').screenshot({path:path.join(evidenceDir,'phase5-event-'+(realm?'cave':'spring')+'.png')});
     await page.evaluate(()=>{EventEngine.clearPending(S);render()});
   }
   assert.deepEqual(errors,[]);await page.close();
@@ -283,7 +286,7 @@ test('milestone result screen shows art and achieved quality separately',async()
   assert.match(await page.locator('#fxim').getAttribute('src'),/truc-co\.webp/);
   assert.match(await page.locator('#fxl').innerText(),/Thiên Đạo Trúc Cơ/);
   assert.equal(await page.locator('#fxim').evaluate(i=>i.decode().then(()=>i.naturalWidth)),540);
-  await page.locator('#fx').screenshot({path:path.join(root,'dev','results','local','phase5-result-truc-co.png')});
+  await page.locator('#fx').screenshot({path:path.join(evidenceDir,'phase5-result-truc-co.png')});
   assert.deepEqual(errors,[]);await page.close();
 });
 test('keyboard skips locked actions and 375 CSS px keeps controls visible',async()=>{
@@ -355,10 +358,10 @@ test('restored panel order keeps preparation actions visible and breakthrough la
         assert.equal(layout.journalOverflow,'auto');
         assert.ok(layout.logScroll>layout.logClient,'mobile journal preview should scroll internally');
       }
-      if(theme==='dark'||width===375||width===1920)await page.screenshot({path:path.join(root,'dev','results','local',`phase5-restored-${width}-${theme}.png`)});
+      if(theme==='dark'||width===375||width===1920)await page.screenshot({path:path.join(evidenceDir,`phase5-restored-${width}-${theme}.png`)});
       if(width===375){
         await page.locator('#daoCoPanel').scrollIntoViewIfNeeded();
-        await page.screenshot({path:path.join(root,'dev','results','local',`phase5-restored-panel-375-${theme}.png`)});
+        await page.screenshot({path:path.join(evidenceDir,`phase5-restored-panel-375-${theme}.png`)});
       }
       assert.deepEqual(errors,[]);await page.close();
     }

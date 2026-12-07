@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const {chromium,executablePath}=require('./browser-playwright.cjs');
 const ROOT=path.resolve(__dirname,'..');
-const URL='file:///'+path.join(ROOT,'index.html').replace(/\\/g,'/').replace(/ /g,'%20');
+const URL=process.env.QA_BASE_URL||'http://127.0.0.1:8765/index.html';
 
 test('world exploration uses the shared overlay on desktop and mobile',async()=>{
   const browser=await chromium.launch({executablePath});

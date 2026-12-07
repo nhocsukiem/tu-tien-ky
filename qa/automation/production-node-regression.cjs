@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'../..');
+const out=path.join(root,'qa/evidence/production-acceptance/regression');fs.mkdirSync(out,{recursive:true});
+const files=fs.readdirSync(path.join(root,'dev')).filter(n=>/\.test\.(js|cjs)$/.test(n)).map(n=>path.join(root,'dev',n));
+const result=cp.spawnSync(process.execPath,['--test','--test-concurrency=1','--test-reporter=tap',...files],{cwd:root,encoding:'utf8',timeout:900000,maxBuffer:20*1024*1024});
+const log=(result.stdout||'')+(result.stderr||'');
+fs.writeFileSync(path.join(out,'full-node-'+(process.argv[2]||'baseline')+'.tap'),log);
+console.log(JSON.stringify({files:files.length,exitCode:result.status,signal:result.signal,error:result.error?.message,summary:log.split(/\r?\n/).filter(x=>/^# (tests|pass|fail|cancelled|skipped|duration_ms)/.test(x)).slice(-6),failures:log.split(/\r?\n/).filter(x=>/^not ok /.test(x)).slice(0,20)}));
+process.exitCode=result.status===null?2:result.status;

@@ -5,7 +5,7 @@ const path=require('node:path');
 const {chromium,executablePath}=require('../../dev/browser-playwright.cjs');
 const url='http://127.0.0.1:8765/index.html';
 const key='tutien_save_v2';
-const out=path.join(__dirname,'../evidence/hardening-p5');
+const out=path.resolve(__dirname,process.env.QA_SINGLE_WRITER_DIR||'../evidence/hardening-p5');
 fs.mkdirSync(out,{recursive:true});
 const rows=[];
 const read=page=>page.evaluate(key=>{const s=JSON.parse(localStorage.getItem(key));return{s:s&&{m:s.m,qi:s.qi,herb:s.herb,rev:s._saveRevision},owner:SaveManager.hasWriter()}},key);

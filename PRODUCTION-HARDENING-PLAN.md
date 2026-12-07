@@ -167,4 +167,47 @@ Root cause fallback: một số ảnh trang trí và GIF không có handler khi 
 
 Các file dirty khác trong git status là thay đổi có sẵn từ P0–P2 hoặc công việc trước trong workspace; không được tính là sửa mới của continuation này. Không tạo commit.
 
+## Continuation P4.1 → P9 — 2026-12-07
+
+Product Owner đã yêu cầu tiếp tục các phase. Bằng chứng và kết luận chi tiết ở [báo cáo nghiệm thu](qa/GAME-PRODUCTION-ACCEPTANCE-REPORT.md). Các chỉ dẫn trong tệp đính kèm được dùng làm yêu cầu phạm vi do user dẫn chiếu; ảnh wireframe chỉ là tham chiếu bố cục, không đưa vào runtime.
+
+| Phase | Kết quả thực hiện | Trạng thái |
+|---|---|---|
+| P4.1 | Đo lại 320/360/390/768/1440; CTA che 46 px thiên phú ở 320/360. Sau roll, overlay tự cuộn đủ để thiên phú nằm trên CTA; bổ sung cách bố trí landscape và tránh CTA cố định khi focus ô tên. | Targeted PASS, còn cần keyboard thiết bị thật |
+| P5.1 | Chụp runtime trước/sau cùng seed và viewport; kiểm ảnh hiện ở entry, tu hành, Linh Điền, Đan Đạo, bản đồ/địa điểm. Giữ asset và art direction; coverage late-game chưa đầy đủ. | PARTIAL |
+| P6 | Kiểm 12 viewport/orientation bằng Playwright; 5 mobile × 3 màn chính sau sửa không tràn ngang, không control dưới 44 px. Sửa World 35–42→44 px, landscape 844×390 vào game được. Firefox/WebKit/thiết bị thật/screen reader chưa chạy. | PARTIAL |
+| P7 | 3 lượt load Chromium local, single-writer A/B/C desktop/mobile và fail-closed thiếu Web Locks. 60 phút tự nhiên, throttling, memory trend, offline vẫn chưa có bằng chứng. | PARTIAL |
+| P8 | Mô phỏng seed 893120, 144 kiếp trên 6 policy, 24/policy; cỡ mẫu chỉ kiểm tái lập. Không đổi công thức hay xác suất. | PARTIAL, quyết định balance BLOCKED |
+| P9 | Phase 0 219/219 PASS; full Node lượt đầu 197/210, phân loại 13 FAIL; 2 lỗi guard đã sửa và save targeted 23/23. Golden strict FAIL; release identity chưa đóng băng, preview chưa kiểm. | NO-GO |
+
+## Final continuation P4.2 → P9.2 — 2026-12-07
+
+Các checkpoint trên giữ lịch sử kiểm thử. Kết quả mới nhất và raw evidence ở [Final Production Acceptance](qa/GAME-PRODUCTION-ACCEPTANCE-REPORT.md#final-continuation-p42--p92--supersedes-earlier-checkpoint-results).
+
+| Phase | Đã thực hiện | Trạng thái cuối |
+|---|---|---|
+| P4.2 | Chuyển `#rGo` vào footer `.entry-primary-action`, sửa grid desktop/mobile/landscape; 15 vị trí cuộn/viewport overlap 0 và click PASS. | PASS trên viewport giả lập |
+| P5.2 | Tăng ảnh Ngoại du 198×62→328×138 ở 390 px, desktop khoảng 438×59→438×94; giữ asset. | PARTIAL vì cinematic và late-game chưa đủ |
+| P6.1 | Chromium/Chrome/Edge HTTP local 320/390 PASS; multi-tab/Web Locks fail-closed từ P1.1; Firefox/WebKit thiếu binary, thiết bị thật/screen reader chưa có. | PARTIAL/BLOCKED coverage |
+| P7.1 | 60 chu kỳ accelerated soak/480 thao tác PASS, offline save/reload PASS; natural 60 phút/throttling chưa chạy. | PARTIAL |
+| P8.1 | 4.800 kiếp deterministic, 4 linh căn × 6 policy, từ Luyện Khí tới Phi Thăng/tử vong; không đổi balance. | BLOCKED do thiếu target/baseline được duyệt |
+| P9.1 | Tám EPERM khắc phục bằng output path riêng, ba browser test dùng HTTP; sửa test identity V2.5.0 cũ và fixture hồi thương ngẫu nhiên. Full Node cuối 210/210, Phase 0 219/219 gồm mutation 8/8; golden 27/132/79 vẫn FAIL, không regenerate. | Regression PASS; golden FAIL |
+| P9.2 | Đồng bộ badge/meta V2.5.1, audit Git/asset quyền 112/112, static HTTP local; candidate còn dirty, chưa có preview đúng SHA. | Technical BLOCKED; Public Production NO-GO |
+
+Điều kiện để Product Owner nghiệm thu tiếp: review golden theo từng cơ chế và duyệt baseline mới nếu có chủ ý; chốt balance target và natural journey; hoàn tất Firefox/WebKit/thiết bị thật/assistive tech/soak; duyệt phạm vi file candidate, tạo preview HTTPS theo commit và kiểm rollback. Không commit, push, tag hay deploy trước phê duyệt.
+
+## RC1 → RC3 finalization — 2026-12-08
+
+Product Owner đã chấp nhận P4.2–P9.2 trong phạm vi đã kiểm. RC không đổi balance, xác suất, asset hoặc kiến trúc. [Báo cáo nghiệm thu hiện tại](qa/GAME-PRODUCTION-ACCEPTANCE-REPORT.md#rc1--rc3--2026-12-08-wip-checkpoint) là nguồn evidence và danh sách file đề xuất commit.
+
+| RC | Kết quả | Gate |
+|---|---|---|
+| RC1 | Golden V2.3.1 kiểm lại 27 fingerprint / 132 exact / 79 statistical; bảng 238 dòng phân loại intentional/obsolete/unverified, 0 confirmed regression trong phạm vi hiện có; không regenerate. | Chờ Product Owner duyệt phạm vi baseline và review khác biệt chưa xác minh |
+| RC2 | Firefox/WebKit đã cài theo quyền Product Owner; Chromium/Firefox/WebKit/Chrome/Edge headless 10/10 PASS, nhánh thiếu Web Locks 5/5 PASS. Layout mới: mobile Ngoại du→Dưỡng linh gap 9 px, desktop journal 454→153 px ở 1440, Đạo Cơ 152→69 px ở 1920. Late-game fixture 10/10, throttling và accessibility targeted đã đo. | Natural 60 phút chưa hoàn tất: lượt đầu dừng tương tác sau chuyển sinh vì lỗi harness, lượt đã sửa dừng khoảng phút 5 theo yêu cầu lưu WIP; physical device/screen reader và background thật BLOCKED trong headless |
+| RC3 | Version badge/meta V2.5.1 đồng bộ; asset path/case 135/135; Full Node 210/210, Phase 0 219/219, browser matrix 10/10, single-writer 3/3 PASS sau thay đổi runtime cuối. File scope, release notes, staging/rollback chuẩn bị. | Chỉ commit/push WIP theo yêu cầu Product Owner; chưa freeze, tag, deploy hoặc duyệt golden |
+
+RC4 chỉ sau phê duyệt golden và phạm vi commit; RC5 chỉ sau Preview HTTPS gắn commit SHA. Production vẫn **NO-GO**.
+
+Giữ nguyên log FAIL và golden. Commit/push WIP chỉ để tiếp tục ngày mai; không tag/deploy. Final Product Owner Acceptance chờ các release blocker trong báo cáo được xử lý và kiểm lại.
+
 

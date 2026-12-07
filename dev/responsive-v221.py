@@ -72,7 +72,7 @@ def measure(page):
     return page.evaluate("""()=>{
       const q=s=>document.querySelector(s), box=e=>e.getBoundingClientRect();
       const trial=q('#trialPanel'), left=q('.col-left'), right=q('.col-right');
-      const grid=q('.layout-grid'), journal=q('.layout-grid>.journal'), log=q('#log');
+      const grid=q('.layout-grid'), journal=q('.layout-grid .journal'), log=q('#log');
       const buttons=[...trial.querySelectorAll('button,a')].filter(e=>e.getClientRects().length);
       const selector=id=>{
         const select=q(id), label=q('label[for="'+select.id+'"]'), computed=getComputedStyle(select);

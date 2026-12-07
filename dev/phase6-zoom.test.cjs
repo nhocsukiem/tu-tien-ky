@@ -2,9 +2,12 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const path=require('node:path');
+const fs=require('node:fs');
 const {chromium,executablePath}=require('./browser-playwright.cjs');
 const root=path.resolve(__dirname,'..');
-const url='file:///'+path.join(root,'index.html').replace(/\\/g,'/').replace(/ /g,'%20');
+const url=process.env.QA_BASE_URL||'file:///'+path.join(root,'index.html').replace(/\\/g,'/').replace(/ /g,'%20');
+const evidenceDir=process.env.QA_EVIDENCE_DIR?path.join(path.resolve(process.env.QA_EVIDENCE_DIR),'phase6-zoom'):path.join(root,'dev','results','local');
+fs.mkdirSync(evidenceDir,{recursive:true});
 test('200% effective browser viewport keeps Dao Co controls and breakthrough accessible',async()=>{
   const browser=await chromium.launch({executablePath});
   try{
@@ -29,7 +32,7 @@ test('200% effective browser viewport keeps Dao Co controls and breakthrough acc
       assert.ok(metrics.stats.every(x=>x>60),'stat cards should retain readable width');
       assert.equal(await page.locator('.dao-co-actions button').count(),4);
       await page.locator('#daoCoPanel').scrollIntoViewIfNeeded();
-      await page.screenshot({path:path.join(root,'dev','results','local',`phase6-zoom-${width}.png`)});
+      await page.screenshot({path:path.join(evidenceDir,`phase6-zoom-${width}.png`)});
       await page.locator('#trialPanel').scrollIntoViewIfNeeded();
       assert.equal(await page.locator('#trialPanel').isVisible(),true);
       assert.deepEqual(errors,[]);

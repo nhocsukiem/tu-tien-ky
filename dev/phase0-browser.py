@@ -857,7 +857,7 @@ def panel_alignment(browser):
           const matching=selector=>[...document.querySelectorAll(selector)]
             .filter(e=>e.getClientRects().length).map(rect);
           return {panels:matching('.layout-grid .field-panel'),
-            left:rect(document.querySelector('.layout-grid>.journal')),right:rect(document.querySelector('.trial-panel')),
+            left:rect(document.querySelector('.layout-grid .journal')),right:rect(document.querySelector('.trial-panel')),
             rightViewport:rect(document.querySelector('.col-right')),
             rightScroll:(()=>{const e=document.querySelector('.col-right');return e.scrollHeight>e.clientHeight})(),
             groups:['.profile .stat','.cultivation-actions > *','.recipes button','.trial-tools button','.retreat-actions button'].map(matching),
