@@ -1,0 +1,857 @@
+{
+  "manifestVersion": 2,
+  "generatedAt": "2026-12-08T08:05:50.226Z",
+  "timezone": "Asia/Bangkok",
+  "sourceCommit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+  "sourceBranch": "dev/v2.5.1-world-exploration",
+  "archiveStatus": "VERIFIED_OUTSIDE_REPOSITORY",
+  "archive": {
+    "path": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+    "sha256": "7745fe2ddb497b2a0c70c9a5d716de848d1553c1876af76b025ea26d1dcf95a3",
+    "bytes": 89607309,
+    "verifiedAt": "2026-12-08T08:05:50.118Z",
+    "verification": {
+      "entries": 225,
+      "currentFiles": 225,
+      "missing": 0,
+      "extra": 0,
+      "memberHashMismatch": 0,
+      "crcBad": null
+    },
+    "candidateGitScope": false
+  },
+  "files": [
+    {
+      "name": "rc2 natural first verifier",
+      "localPath": "qa/evidence/production-acceptance/rc2-natural-play-60min-resume/result.json",
+      "result": "FAIL_VERIFIER_SAVE_SAME",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T03:17:10.545Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc2-natural-play-60min-resume/result.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "d1e621f52e51042069f5d2c2f618054fbce37644ff3525ada21a07aa4b280432",
+      "bytes": 46951
+    },
+    {
+      "name": "rc2 natural final",
+      "localPath": "qa/evidence/production-acceptance/rc2-natural-play-60min-reverified/result.json",
+      "result": "PASS",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T04:19:48.259Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc2-natural-play-60min-reverified/result.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "76ea483ca894b7cd77cb7f9379484d2971e9a1616f3e7df64b618af85d3ffefb",
+      "bytes": 47489
+    },
+    {
+      "name": "rc2 natural final checks",
+      "localPath": "qa/evidence/production-acceptance/rc2-natural-play-60min-reverified/verification.json",
+      "result": "PASS",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T04:20:51.366Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc2-natural-play-60min-reverified/verification.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "482d8f18a633b4c817727aba56ec894b0e5bb8129006693a1393ec7ef9abcbbc",
+      "bytes": 1107
+    },
+    {
+      "name": "rc1 strict differences",
+      "localPath": "qa/evidence/production-acceptance/rc1-golden/differences.json",
+      "result": "FAIL_HISTORICAL_STRICT",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T02:24:58.795Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc1-golden/differences.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "0f6e7c05bee74768b072c7562fe55df541b9a8e04fa74cb36591c74c089d5e41",
+      "bytes": 29653
+    },
+    {
+      "name": "rc1 classification",
+      "localPath": "qa/evidence/production-acceptance/rc1-golden/classification.json",
+      "result": "REVIEWED",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T02:28:55.764Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc1-golden/classification.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "2022414c8ec7dcda213208d3a088d861a75a49edb07e9f4d934885cf89cac988",
+      "bytes": 110559
+    },
+    {
+      "name": "rc11 event origin",
+      "localPath": "qa/evidence/production-acceptance/rc1-golden/event-origin.json",
+      "result": "PASS",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:03:41.510Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc1-golden/event-origin.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "be3ed459ef50fc155f9c58b333e2b75a0c2cea7a693c37494ae12df4389f5e89",
+      "bytes": 9276
+    },
+    {
+      "name": "rc11 source origin",
+      "localPath": "qa/evidence/production-acceptance/rc1-golden/protected-source-origin.json",
+      "result": "PASS",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:02:03.152Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc1-golden/protected-source-origin.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "c2b5bdd7f54cd43609f0dc844c603f70081c357f8df45bb8722eae47401eb093",
+      "bytes": 21079
+    },
+    {
+      "name": "rc11 resolution",
+      "localPath": "qa/evidence/production-acceptance/rc11-golden/resolution.json",
+      "result": "REVIEWED",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:04:09.325Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc11-golden/resolution.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "9e6adadecaaea420b7d7a3d870c6b7dee40952f82b1a982c38064419ced263d1",
+      "bytes": 42977
+    },
+    {
+      "name": "rc11 resolution rows",
+      "localPath": "qa/evidence/production-acceptance/rc11-golden/resolution.csv",
+      "result": "REVIEWED_39",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:04:09.326Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc11-golden/resolution.csv",
+      "archiveStatus": "VERIFIED",
+      "sha256": "cefdc99e90c81dbc78641c56a3ae2ef17f26255cc26313a6d2cf3cc7975a511c",
+      "bytes": 23072
+    },
+    {
+      "name": "rc11 source review",
+      "localPath": "qa/evidence/production-acceptance/rc11-golden/source-review.csv",
+      "result": "REVIEWED_10",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:04:09.327Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc11-golden/source-review.csv",
+      "archiveStatus": "VERIFIED",
+      "sha256": "1375581eec43ab11bd14e0635833801a5ac2e49b2c74b453cb8d2967c6ecde38",
+      "bytes": 5246
+    },
+    {
+      "name": "rc11 candidate row summary",
+      "localPath": "qa/RC1.1-GOLDEN-RESOLUTION.csv",
+      "result": "REVIEWED_39",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:04:09.326Z",
+      "archivePath": null,
+      "archiveMemberPath": null,
+      "archiveStatus": "NOT_ARCHIVED",
+      "sha256": "cefdc99e90c81dbc78641c56a3ae2ef17f26255cc26313a6d2cf3cc7975a511c",
+      "bytes": 23072
+    },
+    {
+      "name": "rc11 candidate source summary",
+      "localPath": "qa/RC1.1-SOURCE-REVIEW.csv",
+      "result": "REVIEWED_10",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:04:09.327Z",
+      "archivePath": null,
+      "archiveMemberPath": null,
+      "archiveStatus": "NOT_ARCHIVED",
+      "sha256": "1375581eec43ab11bd14e0635833801a5ac2e49b2c74b453cb8d2967c6ecde38",
+      "bytes": 5246
+    },
+    {
+      "name": "rc12 draft verification",
+      "localPath": "qa/evidence/production-acceptance/rc12-golden/verification.json",
+      "result": "DRAFT_VERIFIED_NOT_FROZEN",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T04:59:39.201Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc12-golden/verification.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "f7fb222674870cb81c2c1691f7a53e6142abf212bbc8b8caf984e46eda081dd5",
+      "bytes": 5974
+    },
+    {
+      "name": "rc31 full node HTTP",
+      "localPath": "qa/evidence/production-acceptance/regression/full-node-rc31-final.tap",
+      "result": "FAIL_202_OF_214",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:04:49.668Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/regression/full-node-rc31-final.tap",
+      "archiveStatus": "VERIFIED",
+      "sha256": "bcf0fd2c8c04cb75c3e43724c9c278862e6125d1d4f47ebe758465b42f42aced",
+      "bytes": 56097
+    },
+    {
+      "name": "rc31 targeted HTTP",
+      "localPath": "qa/evidence/production-acceptance/regression/targeted-node-rc31.tap",
+      "result": "FAIL_16_OF_21",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:08:50.982Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/regression/targeted-node-rc31.tap",
+      "archiveStatus": "VERIFIED",
+      "sha256": "dfd8616fe7663bdc157c2799862d68e7c4d5b74e6ee48a09c7e893feaf3e98c4",
+      "bytes": 10803
+    },
+    {
+      "name": "rc31 targeted HTTP queue 128",
+      "localPath": "qa/evidence/production-acceptance/regression/targeted-node-http-backlog-rc31.tap",
+      "result": "PASS_21_OF_21",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:26:38.673Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/regression/targeted-node-http-backlog-rc31.tap",
+      "archiveStatus": "VERIFIED",
+      "sha256": "f65eb6b00a596c7a70add2a30eaf4ebdca34989b6629515b366185cd6580e7d1",
+      "bytes": 5533
+    },
+    {
+      "name": "rc31 targeted file",
+      "localPath": "qa/evidence/production-acceptance/regression/targeted-node-file-rc31.tap",
+      "result": "PARTIAL_19_OF_21",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:12:49.280Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/regression/targeted-node-file-rc31.tap",
+      "archiveStatus": "VERIFIED",
+      "sha256": "df9a65aa521aef0e68ccefa9922e1deb31da3e324e310000148be6e71223440b",
+      "bytes": 6435
+    },
+    {
+      "name": "rc31 world p9 file",
+      "localPath": "qa/evidence/production-acceptance/regression/world-p9-file-rc31.tap",
+      "result": "PASS_2_OF_2",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:14:53.947Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/regression/world-p9-file-rc31.tap",
+      "archiveStatus": "VERIFIED",
+      "sha256": "98bf41d1cfb7ee2fd79cfe7722dbc733a26f9b9d64f28fac3ac4a9bd6d7055e9",
+      "bytes": 1268
+    },
+    {
+      "name": "rc31 full node file",
+      "localPath": "qa/evidence/production-acceptance/regression/full-node-rc31-file.tap",
+      "result": "NOT_RUN",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": null,
+      "archivePath": null,
+      "archiveMemberPath": null,
+      "archiveStatus": "NOT_ARCHIVED",
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "name": "rc31 full node HTTP queue 128",
+      "localPath": "qa/evidence/production-acceptance/regression/full-node-rc31-http-backlog.tap",
+      "result": "PASS_214_OF_214",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:29:58.792Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/regression/full-node-rc31-http-backlog.tap",
+      "archiveStatus": "VERIFIED",
+      "sha256": "74529b8cab24f801385212fd08b5a7b70ca39f128770327896a0ed787424eb5b",
+      "bytes": 46960
+    },
+    {
+      "name": "rc31 phase0",
+      "localPath": "qa/evidence/production-acceptance/rc31-final-phase0/summary.json",
+      "result": "PASS_219_OF_219",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:22:51.924Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc31-final-phase0/summary.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "f9787493a62ddaa49e8b2203b308b91a0b593866cf8193751291215816fb575f",
+      "bytes": 18698
+    },
+    {
+      "name": "rc31 browser matrix raw",
+      "localPath": "qa/evidence/production-acceptance/rc31-browser-matrix/results.json",
+      "result": "PARTIAL_6_PASS_4_BROWSER_LAUNCH_FAIL",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:31:22.089Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc31-browser-matrix/results.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "de5ffd54b38df1f369f091f9300438fad3eeeb7fc24306e5172d2a0ff66e8026",
+      "bytes": 7791
+    },
+    {
+      "name": "rc31 browser matrix classified",
+      "localPath": "qa/evidence/production-acceptance/rc31-browser-matrix/summary.json",
+      "result": "PARTIAL_6_PASS_4_BLOCKED",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:31:54.441Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc31-browser-matrix/summary.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "d368b7d620352a7888af057c4ae8305dcb008c095b60c02f679d2d765bd41481",
+      "bytes": 7928
+    },
+    {
+      "name": "rc31 browser matrix complete",
+      "localPath": "qa/evidence/production-acceptance/rc31-browser-matrix-complete/results.json",
+      "result": "PASS_10_OF_10",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T07:00:12.774Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc31-browser-matrix-complete/results.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "ed9dd0838abe6ec02432460665a2e12d70c73c9eaf07953cf9785a57d80f4b3b",
+      "bytes": 4669
+    },
+    {
+      "name": "rc31 Firefox mobile screenshot",
+      "localPath": "qa/evidence/production-acceptance/rc31-browser-matrix-complete/Firefox-390x844.png",
+      "result": "PASS_VISUAL_SAMPLE",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T06:58:04.291Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc31-browser-matrix-complete/Firefox-390x844.png",
+      "archiveStatus": "VERIFIED",
+      "sha256": "12049bc1d8da2f6f1c91bbeb47cd1dc25fff1ba20449f26e3685f117ace3fe43",
+      "bytes": 159743
+    },
+    {
+      "name": "rc31 WebKit mobile screenshot",
+      "localPath": "qa/evidence/production-acceptance/rc31-browser-matrix-complete/WebKit-390x844.png",
+      "result": "PASS_VISUAL_SAMPLE",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T06:58:52.720Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc31-browser-matrix-complete/WebKit-390x844.png",
+      "archiveStatus": "VERIFIED",
+      "sha256": "3d1830637ac12328bba37cb01cce1cc2e4fb67e251202bc7cdd44014c59eac3c",
+      "bytes": 150756
+    },
+    {
+      "name": "rc31 Chromium mobile screenshot",
+      "localPath": "qa/evidence/production-acceptance/rc31-browser-matrix/Chromium-390x844.png",
+      "result": "PASS_VISUAL_SAMPLE",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:30:11.262Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc31-browser-matrix/Chromium-390x844.png",
+      "archiveStatus": "VERIFIED",
+      "sha256": "4b5acf40c4c9b82a225ad550eeded0416fc4e68a56daf9b928956adb2ef62cef",
+      "bytes": 137144
+    },
+    {
+      "name": "rc31 Chrome desktop screenshot",
+      "localPath": "qa/evidence/production-acceptance/rc31-browser-matrix/Chrome-1280x800.png",
+      "result": "PASS_VISUAL_SAMPLE",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:30:45.711Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc31-browser-matrix/Chrome-1280x800.png",
+      "archiveStatus": "VERIFIED",
+      "sha256": "b94dcbee11537034d4d823d6136d8bd9ec4a574151898e6e9860f4a002e3cf05",
+      "bytes": 710690
+    },
+    {
+      "name": "rc31 single writer",
+      "localPath": "qa/evidence/production-acceptance/rc31-single-writer/single-writer.json",
+      "result": "PASS_3_OF_3",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:32:01.652Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc31-single-writer/single-writer.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "ff0df206b35ad942bdf4b696f076ec9eac923997b0e5c820e7c839b300c06fc6",
+      "bytes": 1601
+    },
+    {
+      "name": "rc31 asset paths",
+      "localPath": "qa/evidence/production-acceptance/rc3-assets/results.json",
+      "result": "PASS",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:14:25.212Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc3-assets/results.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "f1108b5f7641dcd45505703308e9e2f76eb282fdcb56463d0e61ab79d8d672cc",
+      "bytes": 14632
+    },
+    {
+      "name": "rc31 rights literal",
+      "localPath": "qa/evidence/production-acceptance/rc31-rights-audit.json",
+      "result": "FAIL_13_SHA",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:14:26.493Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc31-rights-audit.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "0a92dde52faabac10875344dd01215490c061dbbceb793280bfe0cc784173088",
+      "bytes": 1246
+    },
+    {
+      "name": "rc31 rights line ending analysis",
+      "localPath": "qa/evidence/production-acceptance/rc31-rights-audit-explained.json",
+      "result": "PASS_CONTENT_112",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:15:21.840Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc31-rights-audit-explained.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "040f0e37cb3ad13905ce246aa7b90ed50b307fdbe59e6a7e4f700c8710a3c7b7",
+      "bytes": 29062
+    },
+    {
+      "name": "rc31 JavaScript syntax",
+      "localPath": "qa/evidence/production-acceptance/rc31-syntax.json",
+      "result": "PASS_61",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T05:34:08.159Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc31-syntax.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "8ef101dd4030de54d89ba62d5b5175e8dd1ca31e3e19f0dd67c29c795978b42a",
+      "bytes": 118
+    },
+    {
+      "name": "rc3 historical audit",
+      "localPath": "qa/evidence/production-acceptance/rc3-historical-audit.json",
+      "result": "REVIEWED_53_ORIGINAL_MISSING",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T07:00:36.716Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc3-historical-audit.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "c6c20c522ee1728cacdeef337f3c8c0f096aa0d854b3dad75771517ccc26a770",
+      "bytes": 16980
+    },
+    {
+      "name": "rc3 balance proposal probe",
+      "localPath": "qa/evidence/production-acceptance/rc3-balance-proposal-probe.json",
+      "result": "PASS_5_OF_5_PROPOSAL_NOT_FROZEN",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T07:02:53.069Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc3-balance-proposal-probe.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "8ba30edd93b89d61275439ed50b235480be0c6da568905ba2e52aada50e1cad5",
+      "bytes": 795
+    },
+    {
+      "name": "rc33 balance 4800 lives",
+      "localPath": "qa/evidence/production-acceptance/rc33-balance/v251-paired-4800.json",
+      "result": "PASS_6_OF_6",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T07:52:20.225Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc33-balance/v251-paired-4800.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "80f40c2d31011e0e487fdd58059eda92957242d11e3b1058b308049b8af93edf",
+      "bytes": 1892899
+    },
+    {
+      "name": "rc33 balance exact replay",
+      "localPath": "qa/evidence/production-acceptance/rc33-balance/v251-paired-4800-replay.json",
+      "result": "PASS_EXACT_REPLAY",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T08:00:12.615Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc33-balance/v251-paired-4800-replay.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "ef21d9d7c8d574ee9574cd7f989a88251e6a57f389a6495b47e6a99988b44802",
+      "bytes": 1892899
+    },
+    {
+      "name": "rc33 V242 invariants",
+      "localPath": "qa/evidence/production-acceptance/rc33-balance/invariants-v242.log",
+      "result": "PASS",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T07:47:01.412Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc33-balance/invariants-v242.log",
+      "archiveStatus": "VERIFIED",
+      "sha256": "2cd8e80b8dae235b3eb216117d9cb3fadde250cf1ae0ec2693905653e187b3fc",
+      "bytes": 211
+    },
+    {
+      "name": "rc33 golden pre-freeze",
+      "localPath": "qa/evidence/production-acceptance/rc33-golden-replay-pre-freeze/verification.json",
+      "result": "PASS_APPROVED_TARGETS_NOT_FROZEN",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T08:01:33.600Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc33-golden-replay-pre-freeze/verification.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "d53b8ae2289b6ccb0387ff03b97be3beeea3a3728d5e31d3cae8977146823007",
+      "bytes": 10106
+    },
+    {
+      "name": "rc33 golden frozen",
+      "localPath": "qa/evidence/production-acceptance/rc33-golden-frozen/verification.json",
+      "result": "PASS_FROZEN_6000_ATTEMPTS",
+      "commit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+      "environment": {
+        "platform": "win32",
+        "arch": "x64",
+        "node": "v22.21.1",
+        "os": "10.0.19045",
+        "server": "127.0.0.1:8765 where HTTP is specified"
+      },
+      "timestamp": "2026-12-08T08:02:59.646Z",
+      "archivePath": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
+      "archiveMemberPath": "qa/evidence/production-acceptance/rc33-golden-frozen/verification.json",
+      "archiveStatus": "VERIFIED",
+      "sha256": "c3070c0a2de021dd7fb170d6f320a53a22c24b908279ea096813ad508908a4de",
+      "bytes": 10089
+    }
+  ],
+  "localArchives": [
+    {
+      "localPath": "PRODUCTION-HARDENING-PLAN.zip",
+      "sha256": "6e72ffdc01695788b7ee6bc7e0b67189b7d979670edb676d22605b1bdd7ad79e",
+      "bytes": 9948,
+      "contentsStatus": "ENTRY_NAMES_AUDITED_ONLY",
+      "candidateGitScope": false
+    },
+    {
+      "localPath": "qa/evidence/hardening-p5/single-writer-post-overlay.zip",
+      "sha256": "be75c7068ee9e3f72265426e6e81598a713acda5aa24cb54d611ad893c144533",
+      "bytes": 457,
+      "contentsStatus": "ENTRY_NAMES_AUDITED_ONLY",
+      "candidateGitScope": false
+    }
+  ],
+  "missingHistoricalEvidence": [
+    "evidence/production-acceptance/balance/seeded-144-lives.json",
+    "evidence/production-acceptance/p42-scroll-final/entry-end-1440x900.png",
+    "evidence/production-acceptance/p42-scroll-final/entry-end-320x568.png",
+    "evidence/production-acceptance/p42-scroll-final/entry-top-320x568.png",
+    "evidence/production-acceptance/p42-scroll-final/metrics.json",
+    "evidence/production-acceptance/p52-visual/expedition-1440x900.png",
+    "evidence/production-acceptance/p52-visual/expedition-390x844.png",
+    "evidence/production-acceptance/p52-visual/metrics.json",
+    "evidence/production-acceptance/p61-browser/results.json",
+    "evidence/production-acceptance/p71-recovery/offline-save.json",
+    "evidence/production-acceptance/p71-soak/result.json",
+    "evidence/production-acceptance/p81-balance/paired-4800-lives.json",
+    "evidence/production-acceptance/p91-golden/differences.json",
+    "evidence/production-acceptance/p91-regression/phase5-ui/phase5-after-mobile-light.png",
+    "evidence/production-acceptance/performance/sample.json",
+    "evidence/production-acceptance/rc2-accelerated-soak/result.json",
+    "evidence/production-acceptance/rc2-accessibility-keyboard/results.json",
+    "evidence/production-acceptance/rc2-hidden-layout/results.json",
+    "evidence/production-acceptance/rc2-late-fixtures-final2/results.json",
+    "evidence/production-acceptance/rc2-layout-after-keyboard/1440x900.png",
+    "evidence/production-acceptance/rc2-layout-after-keyboard/390x844.png",
+    "evidence/production-acceptance/rc2-layout-after-keyboard/metrics.json",
+    "evidence/production-acceptance/rc2-layout-before-complete/1440x900.png",
+    "evidence/production-acceptance/rc2-layout-before-complete/390x844.png",
+    "evidence/production-acceptance/rc2-layout-before-complete/metrics.json",
+    "evidence/production-acceptance/rc2-natural-play-final/progress.json",
+    "evidence/production-acceptance/rc2-natural-play-verified/progress.json",
+    "evidence/production-acceptance/rc2-no-locks/results.json",
+    "evidence/production-acceptance/rc2-throttle/results.json",
+    "evidence/production-acceptance/rc2-visibility/results.json",
+    "evidence/production-acceptance/rc3-freeze-browser/results.json",
+    "evidence/production-acceptance/rc3-freeze-phase0/summary.json",
+    "evidence/production-acceptance/rc3-freeze-single-writer/single-writer.json",
+    "evidence/production-acceptance/regression/full-node-p91.tap",
+    "evidence/production-acceptance/regression/full-node-p92-verified.tap",
+    "evidence/production-acceptance/regression/full-node-rc3-freeze.tap",
+    "evidence/production-acceptance/regression/full-node.tap",
+    "evidence/production-acceptance/regression/golden/01-snapshot.txt",
+    "evidence/production-acceptance/regression/phase0-final/summary.json",
+    "evidence/production-acceptance/regression/phase0-p92/summary.json",
+    "evidence/production-acceptance/responsive/audit.json",
+    "evidence/production-acceptance/responsive/error-844x390.png",
+    "evidence/production-acceptance/responsive/landscape.json",
+    "evidence/production-acceptance/responsive/mobile-after.json",
+    "evidence/production-acceptance/ui-before/",
+    "evidence/production-acceptance/ui-before/entry-rolled-320x568.png",
+    "evidence/production-acceptance/ui-before/metrics.json",
+    "evidence/production-acceptance/ui-final/cultivation-1440x900.png",
+    "evidence/production-acceptance/ui-final/cultivation-390x844.png",
+    "evidence/production-acceptance/ui-final/entry-rolled-320x568.png",
+    "evidence/production-acceptance/ui-final/metrics.json",
+    "evidence/production-acceptance/ui-final/world-map-390x844.png",
+    "evidence/production-acceptance/ui-final/world-place-390x844.png"
+  ],
+  "note": "Raw evidence is archived outside the repository. Existing older ZIPs have no historical paths in the missing list. Related fresh evidence is not a reconstruction of missing historical evidence."
+}

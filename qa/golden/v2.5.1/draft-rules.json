@@ -1,0 +1,94 @@
+{
+  "version": "v2.5.1",
+  "status": "FROZEN_V251_RC3",
+  "sourceCommit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
+  "sourceDocs": [
+    "docs/releases/V2.5.1-ACCEPTANCE.md",
+    "docs/releases/V2.5.1-EVENT-MATRIX.csv",
+    "docs/releases/V2.4.2-BALANCE-DECISIONS.md"
+  ],
+  "eventEngine": {
+    "pendingAfterTrigger": "qa_v251_golden",
+    "historyCountAfterChoice": 1,
+    "historyCountAfterRepeat": 1,
+    "rewardApplications": 1,
+    "repeatChoiceOk": false,
+    "pendingAfterChoice": null,
+    "pendingSurvivesReload": true,
+    "cooldownBlocksImmediateRepeat": true
+  },
+  "breakthrough": {
+    "realmsRequiringInsight": [4, 6, 8],
+    "withoutInsightCanBreak": false,
+    "withInsightCanBreak": true
+  },
+  "balanceTargets": {
+    "status": "PO_APPROVED_2026-12-08",
+    "controlledBreakthrough": {
+      "fixture": "boost=1; legacy=0; hurt=0; ungraded breakthrough pill; toxicity=0; resistance=0; tl=false; insight satisfied at realms 4/6/8",
+      "expectedChanceByRealm": {"0": 0.8, "2": 0.6, "4": 0.5, "6": 0.4, "8": 0.3},
+      "sampleSizePerRealm": 1200,
+      "samplingRule": "abs(observedSuccessRate - expectedChance) <= 5 * sqrt(expectedChance * (1 - expectedChance) / 1200)",
+      "exactFixtureRequirement": "abs(DanDao.breakthroughChance(state) - expectedChance) < 1e-12; canBreak() true after prerequisites"
+    },
+    "approvedV242RuleInvariants": {
+      "ordinaryEventQiLossCap": "floor(120 * 12 * stableGain())",
+      "daoCoBonusCap": 0.1,
+      "quickHarvestExtraHerbChanceAtRealm6Plus": 0.25,
+      "gardenGrowthMultiplier": 1.25,
+      "breakthroughPillHerbCost": "3 + 2 * realm"
+    },
+    "macroPolicyGuardrails": {
+      "status": "PO_APPROVED_2026-12-08",
+      "protocol": "100 seeds per root group, 2 lives per seed and policy, 4 root groups, 800 lives per policy; retain the six V2.4.2 policy definitions and seed protocol",
+      "ascensionRatePctByPolicy": {
+        "retreat": {"min": 6.6, "max": 15.2},
+        "explore": {"min": 7.8, "max": 16.8},
+        "daoCo": {"min": 9.2, "max": 18.6},
+        "garden": {"min": 6.8, "max": 15.4},
+        "danDao": {"min": 8.3, "max": 17.5},
+        "combined": {"min": 13.7, "max": 24.1}
+      },
+      "notNaturalGameplayTarget": true
+    }
+  },
+  "balanceTargetsProposal": {
+    "status": "PO_REVIEW_NOT_ACTIVE",
+    "basis": [
+      "js/character.js CHANCE at sourceCommit",
+      "js/dan-dao.js breakthroughChance at sourceCommit",
+      "docs/releases/V2.4.2-BALANCE-DECISIONS.md",
+      "docs/releases/V2.4.2-ACCEPTANCE.md"
+    ],
+    "controlledBreakthrough": {
+      "fixture": "boost=1; legacy=0; hurt=0; ungraded breakthrough pill; toxicity=0; resistance=0; tl=false; insight satisfied at realms 4/6/8",
+      "expectedChanceByRealm": {"0": 0.8, "2": 0.6, "4": 0.5, "6": 0.4, "8": 0.3},
+      "sampleSizePerRealm": 1200,
+      "samplingRule": "abs(observedSuccessRate - expectedChance) <= 5 * sqrt(expectedChance * (1 - expectedChance) / 1200)",
+      "exactFixtureRequirement": "abs(DanDao.breakthroughChance(state) - expectedChance) < 1e-12; canBreak() true after prerequisites",
+      "evidence": "qa/evidence/production-acceptance/rc3-balance-proposal-probe.json"
+    },
+    "approvedV242RuleInvariants": {
+      "ordinaryEventQiLossCap": "floor(120 * 12 * stableGain())",
+      "daoCoBonusCap": 0.1,
+      "quickHarvestExtraHerbChanceAtRealm6Plus": 0.25,
+      "gardenGrowthMultiplier": 1.25,
+      "breakthroughPillHerbCost": "3 + 2 * realm"
+    },
+    "macroPolicyGuardrailsProposal": {
+      "status": "REQUIRES_PO_APPROVAL_AND_FRESH_COMPARABLE_SIMULATION",
+      "protocol": "100 seeds per root group, 2 lives per seed and policy, 4 root groups, 800 lives per policy; retain the six V2.4.2 policy definitions and seed protocol",
+      "derivation": "V2.4.2 approved acceptance rate +/- (3 * sqrt(p * (1-p) / 800) + 0.01), rounded to 0.1 percentage point; historical report is source because original simulation JSON is absent here",
+      "ascensionRatePctByPolicy": {
+        "retreat": {"historicalAnchor": 10.9, "min": 6.6, "max": 15.2},
+        "explore": {"historicalAnchor": 12.3, "min": 7.8, "max": 16.8},
+        "daoCo": {"historicalAnchor": 13.9, "min": 9.2, "max": 18.6},
+        "garden": {"historicalAnchor": 11.1, "min": 6.8, "max": 15.4},
+        "danDao": {"historicalAnchor": 12.9, "min": 8.3, "max": 17.5},
+        "combined": {"historicalAnchor": 18.9, "min": 13.7, "max": 24.1}
+      },
+      "notNaturalGameplayTarget": true
+    }
+  },
+  "freezeRequires": "Satisfied by Product Owner approval on 2026-12-08, 6000 controlled attempts, comparable 4800-life simulation and exact replay, direct rule assertions, Git source fingerprints, and negative cases. Final candidate commit is a subsequent release gate."
+}

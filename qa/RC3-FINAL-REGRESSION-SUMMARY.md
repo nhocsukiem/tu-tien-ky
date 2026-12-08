@@ -1,0 +1,31 @@
+# V2.5.1 RC3 — final candidate regression summary
+
+Checkout: `dev/v2.5.1-world-exploration`, WIP HEAD `70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5`, Windows, Node 22.21.1, Python 3.14, Playwright Chromium, local HTTP `127.0.0.1:8765`. Browser plugin was unavailable; project Playwright scripts were used. No game runtime file changed during this continuation.
+
+| Gate | Fresh RC3.1 result | Evidence and limit |
+|---|---|---|
+| Full Node regression | **PASS 214/214** | [HTTP run with queue 128](evidence/production-acceptance/regression/full-node-rc31-http-backlog.tap). The first HTTP run failed 12/214 tests on intermittent asset connection refusal; [raw first run](evidence/production-acceptance/regression/full-node-rc31-final.tap) is retained. [Targeted rerun](evidence/production-acceptance/regression/targeted-node-http-backlog-rc31.tap) passed 21/21 after raising the local server connection queue. |
+| Full Phase 0 and mutation | **PASS 219/219; mutation 8/8** | [Summary](evidence/production-acceptance/rc31-final-phase0/summary.json). Includes save fixtures, browser UI, simulation and performance. |
+| Browser matrix | **PASS 10/10, fresh continuation** | [Final matrix](evidence/production-acceptance/rc31-browser-matrix-complete/results.json): Chromium, Firefox, WebKit, Chrome and Edge passed at 390×844 and 1280×800; 0 page errors and 10/10 save recoveries. The [earlier classified 6/4 run](evidence/production-acceptance/rc31-browser-matrix/summary.json) remains historical evidence of missing binaries. Product Owner approved installation; Firefox required unsandboxed launch after its sandbox tab crashed in preflight. No repository dependency changed. |
+| Save migration, recovery, single-writer | **PASS within tested scope** | Phase 0 save fixtures, full Node save tests, ten final browser matrix reload checks and [single-writer 3/3](evidence/production-acceptance/rc31-single-writer/single-writer.json). HTTPS preview migration and rollback remain untested. |
+| V2.5.1 golden | **DRAFT VERIFIED, NOT FROZEN** | [Rule and negative-case verification](evidence/production-acceptance/rc12-golden/verification.json); no approved new balance target, so no frozen golden PASS. Historical V2.3.1 golden remains unchanged. |
+| Asset path and case | **PASS 135/135** | [Static audit](evidence/production-acceptance/rc3-assets/results.json). |
+| Rights register | **PASS content identity with line-ending qualification** | [Raw hash audit](evidence/production-acceptance/rc31-rights-audit.json) found 99 exact hashes and 13 SVG mismatches. [Follow-up](evidence/production-acceptance/rc31-rights-audit-explained.json) established all 13 are LF checkout versus registered CRLF; normalized CRLF hashes match, 0 content mismatches and 0 missing. Rights are based on existing owner attestation, not independently established by hashes. |
+| JavaScript syntax | **PASS 61/61** | [Syntax audit](evidence/production-acceptance/rc31-syntax.json), including the new QA fixture and manifest script; the QA HTTP server Python file also passed `ast.parse`. |
+| Git diff and runtime scope | **PASS audit** | No working-tree diff in `index.html`, `css/`, `js/` or `img/`; `git -c core.whitespace=cr-at-eol diff --check` clean. Candidate files remain unstaged. |
+
+I inspected the [Chromium mobile](evidence/production-acceptance/rc31-browser-matrix/Chromium-390x844.png) and [Chrome desktop](evidence/production-acceptance/rc31-browser-matrix/Chrome-1280x800.png) screenshots after the recovery flow. Both show the entry controls and saved-game card without visible overlap or a framework error overlay. The final matrix also retained screenshots for all ten runs. These samples do not replace physical device checks.
+
+RC2 natural gameplay is an **accepted historical result on the same HEAD**, not rerun: [final verification](evidence/production-acceptance/rc2-natural-play-60min-reverified/verification.json) records 3,619,736 ms, zero errors, identical save after reload and gameplay after reincarnation. The earlier [verifier failure](evidence/production-acceptance/rc2-natural-play-60min-resume/result.json) is retained.
+
+## Outstanding approval and downstream gates
+
+1. V2.5.1 golden remains a verified draft. [Concrete balance targets are proposed](RC1.1-GOLDEN-RESOLUTION.md#concrete-balance-targets-proposed-for-product-owner-review), but Product Owner approval is required before moving them into active expected values or freezing the baseline. Strict historical V2.3.1 comparison remains FAIL as a historical comparator.
+2. The Product Owner approved the 48-file scope and an external raw-evidence ZIP. Candidate freeze, commit and push still await Final RC3 review. The [evidence manifest](RC3-EVIDENCE-MANIFEST.json) records the archive SHA-256 and 53 historical evidence paths still missing from this checkout.
+3. RC4 HTTPS Preview, real-device and screen-reader checks, and preview rollback remain outside this local RC3 evidence.
+
+**Technical release decision:** **GO for Final RC3 Product Owner review; NO-GO for freeze or Production until balance targets are approved.** No runtime file changed during this continuation. See [candidate files](RC3-CANDIDATE-FILE-MANIFEST.md) and [evidence manifest](RC3-EVIDENCE-MANIFEST.json).
+
+## RC3.3 approved balance verification
+
+[Frozen V2.5.1 verification](evidence/production-acceptance/rc33-golden-frozen/verification.json) **PASS**: controlled breakthrough realm 0/2/4/6/8 success counts 980/692/565/481/349 out of 1,200 each, all within approved 5σ limits, with direct chance formula assertions. Git-derived fingerprints (29), same-seed and reversed-order replay, negative wrong-chance/forced-success cases, and direct rule invariants passed. The separate [V2.4.2 invariant suite](evidence/production-acceptance/rc33-balance/invariants-v242.log) passed. The [4,800-life simulation](evidence/production-acceptance/rc33-balance/v251-paired-4800.json) and [exact replay](evidence/production-acceptance/rc33-balance/v251-paired-4800-replay.json) matched rows, summary and protocol; policy rates 10.875/12.25/13.875/11.125/12.875/18.875% all passed approved bands. The V2.5.1 baseline is frozen; V2.3.1 golden remains historical and unchanged. Prior RC3.1 suites are reused because runtime did not change. The 53 missing historical originals remain a documented provenance limit.

@@ -204,3 +204,149 @@ Git tree còn dirty. Asset runtime không có diff trong `img/`; badge hiển th
 [Release notes, kế hoạch staging và rollback](../docs/releases/V2.5.1-RC-RELEASE-NOTES.md) đã chuẩn bị. Sau khi duyệt RC1–RC3, tạo commit SHA xác định, dựng **Vercel Preview HTTPS tách Production** từ static root `.` ở project/branch staging, không gắn domain Production, dùng bản sao save cũ để kiểm migration, rồi thử cache/version/asset/cross-browser/multi-tab ngay trên URL đó. Production vẫn nguyên trạng. Nếu preview lỗi, chọn SHA ứng viên sửa; nếu Production phát hành sau này lỗi, phục vụ lại SHA Production cũ và giữ bản export localStorage của người dùng trước khi thử downgrade. Không thể cam kết rollback save trên mọi trình duyệt khi chưa thử trên preview; không có server backup vì game client-side.
 
 **Gate tại RC3:** Functional regression và browser matrix trong phạm vi tự động đạt; strict golden, natural 60 phút, device/screen reader và HTTPS preview quyết định trạng thái cuối. Commit/push WIP theo yêu cầu ngày 2026-12-08 không phải candidate freeze hoặc phê duyệt golden. RC4 chỉ bắt đầu sau Product Owner duyệt **bảng golden + phạm vi commit**. RC5 chỉ bắt đầu sau có Preview URL/SHA; Public Production hiện **NO-GO**.
+
+## RC2–RC3 continuation — 2026-12-08, HEAD `70ce8b8`
+
+Checkout hiện tại là `dev/v2.5.1-world-exploration` tại WIP commit `70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5`. Raw `qa/evidence/production-acceptance/` của checkpoint trước không có trong checkout này; các liên kết RC1–RC3 phía trên là mô tả evidence đã có trên máy ở lượt trước, không phải file đã được kiểm lại trong lượt này. Hai ZIP chưa tracked có trước lượt tiếp tục. Evidence mới được tạo trong thư mục riêng dưới đây; không ghi đè `dev/golden/`.
+
+### Golden differences — xác minh tiếp, supersedes RC1 counts
+
+Chạy lại `qa/automation/p91-golden-analysis.cjs` trên HEAD hiện tại với seed 12345/777: **28 fingerprint, 132 exact, 79 kết quả ở phép so seed khác**. Số 27 trong checkpoint RC1 là cũ. Trong 79 kết quả seed khác, **40 là statistical leaves** và **39 là exact differences lặp lại**; không được cộng 79 như 79 khác biệt thống kê độc lập. [Raw differences](evidence/production-acceptance/rc1-golden/differences.json), [phân loại 239 dòng](evidence/production-acceptance/rc1-golden/classification.csv), [JSON có source review](evidence/production-acceptance/rc1-golden/classification.json).
+
+Manifest MD5 `legacy-snapshot.source.md5` được thêm ở `b4e6f20`, nhưng **0/28** hash khớp byte của file tương ứng ngay tại chính commit đó; hiện tại cũng 0/28. Vì manifest không chỉ tới một tree đã commit, 28 fingerprint là **Obsolete Test / Metric** cho release gate. Review nguồn theo lịch sử vẫn giữ 18 file có thay đổi dự kiến và 10 file cần review riêng, nhưng không suy ra tính đúng từ MD5. [Audit manifest tại commit gốc và HEAD](evidence/production-acceptance/rc1-golden/fingerprint-origin-audit.json).
+
+Fixture snapshot cũ gọi `breakthrough()` ở realm 4/6/8 mà không đặt `insightRealm`; `canBreak()` hiện yêu cầu tham ngộ từ realm 3. Probe trên chính game runtime cho thấy cả ba realm bị chặn trước khi đặt tham ngộ, rồi lên realm tiếp theo khi đặt đúng trạng thái và cố định RNG; realm 8 kết thúc bằng Phi Thăng. Do đó 32 exact và 26 statistical leaf của breakthrough late-game thuộc **Obsolete Test / Metric** trong snapshot cũ, không chứng minh xác suất thành công thực. [Probe trạng thái và kết quả](evidence/production-acceptance/rc1-golden/breakthrough-insight-probe.json). Test targeted cho timer/cooldown và balance V2.4.2 vừa chạy **3/3 PASS** (`node --test dev/v242-balance.test.js dev/v241-events.test.js`).
+
+| Loại hàng | Intentional Change | Obsolete Test / Metric | Unverified Difference |
+|---|---:|---:|---:|
+| Fingerprint manifest | 0 | 28 | 0 |
+| Exact seed 12345 | 17 | 76 | 39 |
+| Seed 777, gồm exact lặp lại | 8 | 40 | 31 |
+
+**39 khác biệt exact duy nhất vẫn cần review**: `protectedSource` 7, `eventData` 14, `simpleEvents` 4, `passiveEvents` 6, breakthrough realm 0/2 là 8. Cả 31 hàng unverified ở seed 777 trùng path exact đã kể. Chưa có baseline balance/metric Event Engine được Product Owner duyệt; strict golden vẫn **FAIL**. Đề xuất giữ nguyên baseline lịch sử, review 10 source file và 39 value còn mở, rồi chỉ tạo baseline V2.5.1 có version riêng khi target gameplay/metric mới được phê duyệt. Không regenerate hoặc overwrite baseline.
+
+### Natural-play 60 phút — lượt đầu và sửa verifier
+
+Chạy đúng handoff trên HTTP local `127.0.0.1:8765` với Playwright Chromium từ bản cài toàn cục và `QA_PLAY_DIR=../evidence/production-acceptance/rc2-natural-play-60min-resume`. [Raw result lượt đầu](evidence/production-acceptance/rc2-natural-play-60min-resume/result.json): 3.602.047 ms, 119 chu kỳ, 113 action, `errors.length=0`. Sau chuyển sinh, log có `#rAuto` phút 14, `#rGo` và `#bExp` phút 15, rồi đạt realm 2. Tuy nhiên `recovery.saveSame=false`, nên lượt này **FAIL gate saveSame**, dù field `status` cũ của harness ghi PASS vì chỉ xét errors.
+
+Root cause của false negative: verifier lấy save trước reload, nhưng game có handler `pagehide` gọi `save()` thêm một lần, tăng `_saveRevision`. Verifier nay chụp save cuối ngay sau handler tại `pagehide`, so byte với localStorage sau reload, và `status` phụ thuộc cả thời lượng, errors, saveSame và nút Continue. [Probe ngắn riêng](evidence/production-acceptance/rc2-natural-recovery-probe/result.json) PASS: revision trước reload 103 → tại unload 104 → sau reload 104, `saveSame=true`, `continueVisible=true`. Đây là sửa QA harness, không sửa runtime; lượt 60 phút đầu được giữ nguyên để audit. Lượt xác nhận đủ giờ ở `rc2-natural-play-60min-reverified/` đã kết thúc PASS bên dưới.
+
+| Defect | Chi tiết |
+|---|---|
+| **QA-RC2-01 — verifier báo PASS dù saveSame false** | Severity **High**, priority **P1**; ảnh hưởng release gate natural-play, không phải dữ liệu save của game. |
+| Môi trường / precondition | Windows, HEAD `70ce8b8`, Node 22, Playwright Chromium trên HTTP local; game đã có save và writer lock. |
+| Tái hiện | Chạy `node qa/automation/rc2-natural-play.cjs` đủ thời lượng, quan sát `status` và `recovery.saveSame` trong result. **1/1 lượt dài** cho `status=PASS` trong khi `saveSame=false`; probe ngắn tái hiện revision tăng tại unload. |
+| Actual / expected | Actual: so save trước `pagehide`, status chỉ dựa errors. Expected: so bản persist cuối với bản sau reload và FAIL nếu recovery sai. |
+| Root cause / remediation / evidence | `js/game.js` lưu ở `pagehide`; sửa `qa/automation/rc2-natural-play.cjs` chụp sau handler và đưa recovery vào điều kiện status. Xem ba result trong phần này; regression targeted và lượt dài xác nhận đều **PASS**. |
+
+### Natural-play 60 phút — lượt xác nhận cuối
+
+[Raw result](evidence/production-acceptance/rc2-natural-play-60min-reverified/result.json), [bảng kiểm tự động](evidence/production-acceptance/rc2-natural-play-60min-reverified/verification.json): **PASS** trong một context Chromium trên HTTP local. `durationMs=3.619.736 >= 3.600.000`, 120 chu kỳ, 117 action, `errors.length=0`, `recovery.saveSame=true`, `continueVisible=true`. Save revision trước reload 1519, sau handler `pagehide` 1520, sau reload 1520; giá trị lưu tại unload trùng byte với localStorage sau reload. Process exit code 0.
+
+Sau chuyển sinh tại phút 46, action ghi `#rAuto` → `#rGo` phút 47 → Ngoại du và lựa chọn sự kiện phút 47–48; tuổi tăng từ 16 lên 53 và đạt realm 1 trước khi hết giờ. Sáu assertion trong `verification.json` đều true. Như vậy điều kiện tiếp tục gameplay sau chuyển sinh được kiểm **trong cùng lượt 60 phút**. Lượt đầu có false negative verifier và probe ngắn vẫn được giữ làm evidence nguyên nhân/sửa lỗi. Phiên scripted này không tự chứng nhận natural late-game, phân phối balance, crash recovery hoặc thiết bị vật lý.
+
+### RC3 — release gates và đề xuất tại Product Owner Approval
+
+| Gate | Trạng thái sau lượt này | Căn cứ / việc còn mở |
+|---|---|---|
+| Natural gameplay & save recovery | **PASS trong phạm vi script** | 3.619.736 ms, 0 lỗi, saveSame true, action và tiến trình sau chuyển sinh. |
+| Functional / Save Integrity | **PASS có giới hạn** | Full Node 210/210, Phase 0 219/219 và browser matrix 10/10 được báo tại checkpoint trước; không chạy lại vì không đổi runtime. Raw evidence cũ không có trong checkout hiện tại. Natural recovery mới PASS. |
+| Performance | **PARTIAL** | Natural 60 phút và accelerated soak riêng đã có; chưa có crash recovery/device background thật hoặc target định lượng được duyệt. |
+| UI/UX / Mobile / Accessibility | **PARTIAL** | Bằng chứng checkpoint RC2–RC3 về layout/viewport/headless; thiết bị thật, screen reader và audit tương phản toàn diện chưa kiểm. |
+| Balance | **BLOCKED** | Chưa có target/baseline Product Owner duyệt, natural late-game/ascension đầy đủ chưa được kiểm. |
+| Golden strict | **FAIL, cần quyết định PO** | Manifest fingerprint sai ngay tại commit gốc; 39 exact khác biệt duy nhất còn unverified. Không regenerate baseline. |
+| Technical Release | **BLOCKED** | Candidate chưa freeze, golden chưa duyệt, preview HTTPS/rollback chưa kiểm. |
+| Public Production | **NO-GO** | RC4/RC5 chưa bắt đầu. |
+
+**Đề xuất RC3:** Chuyển gói RC1–RC3 sang Product Owner review, **chưa freeze**. Đề nghị PO quyết định (1) chấp nhận phân loại manifest/fixture lỗi thời và phạm vi review 10 source file + 39 value còn mở; (2) duyệt hoặc chỉnh danh sách file candidate trong bảng RC3, gồm hai script QA đã sửa và release notes; (3) quyết định cách lưu/link raw evidence chưa tracked và báo cáo nghiệm thu đã cập nhật. Chỉ sau phê duyệt mới tạo candidate commit/preview riêng. Không merge main, tag, deploy staging hay Production trong checkpoint này.
+
+## RC1.1 → RC3.2 finalization — checkpoint Final RC3 Approval, 2026-12-08
+
+Phần này thay thế trạng thái gate ở các checkpoint phía trên. HEAD vẫn là `70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5`; branch `dev/v2.5.1-world-exploration`. Product Owner đã chấp nhận kết quả natural gameplay 60 phút trong phạm vi kiểm thử và phân loại manifest MD5 cùng fixture breakthrough late-game cũ. Không chạy lại phiên 60 phút vì continuation chỉ đổi QA tooling, golden draft và tài liệu, không đổi runtime gameplay/save. Hai lượt FAIL verifier và PASS cuối vẫn có raw evidence riêng.
+
+### RC1.1 — 39 exact differences và 10 source file
+
+[Golden resolution report](RC1.1-GOLDEN-RESOLUTION.md), [39 dòng chi tiết](RC1.1-GOLDEN-RESOLUTION.csv) và [review 10 tệp](RC1.1-SOURCE-REVIEW.csv) ghi historical expected, current actual, root cause, source commit, quyết định thiết kế nếu có, player impact, classification và verification evidence. Hai CSV nhỏ là bản sao nguyên vẹn của raw evidence, đề xuất đưa vào candidate để PO review. Cả 39 exact differences được xác minh là **Obsolete Test / Metric**, không tự coi một khác biệt chưa kiểm là intentional. Bảy protected function hiện tại đã có tại commit `b4e6f20` khi strict snapshot được đưa vào; 24 giá trị Event Data/Simple/Passive hiện tại khớp independent V2.3.1 event catalog từ `320ce7c`; tám exact realm 0/2 là so sánh mẫu RNG bằng đẳng thức tuyệt đối, các độ lệch p dưới năm combined standard errors. Đây không phải phê duyệt target balance mới. Ba file `bag.js`, `confirm.js`, `ui-effects.js` còn byte-identical với `b4e6f20`; các file khác được review theo release decisions và regression. `js/game.js` còn cần PO duyệt phạm vi candidate.
+
+### RC1.2 — golden versioned draft
+
+[Draft rules](golden/v2.5.1/draft-rules.json) dùng 29 source fingerprints tái lập từ Git commit, metric Event Engine dựa trên rules, fixture breakthrough có insight prerequisites và RNG streams tách theo nhóm. [Verification](evidence/production-acceptance/rc12-golden/verification.json) đạt deterministic replay khi đổi thứ tự nhóm và bắt được hai negative/mutation cases. V2.3.1 golden giữ nguyên. V2.5.1 baseline **chưa freeze**: chưa có target success-rate/balance được PO duyệt; strict historical golden vẫn FAIL như một comparator lịch sử.
+
+### RC3.1 — fresh final regression
+
+[Full regression summary](RC3-FINAL-REGRESSION-SUMMARY.md) phân biệt fresh với historical evidence. Lượt full Node HTTP đầu **FAIL 202/214** do `ERR_CONNECTION_REFUSED` ngắt quãng khi browser tải nhiều asset; targeted HTTP cùng server **FAIL 16/21**. Lượt targeted kế tiếp dùng `file://` cho hai suite nhưng world P9 vẫn mặc định HTTP nên đạt 19/21; world P9 chạy riêng bằng `file://` đạt 2/2. Server QA tăng connection queue lên 128 (không đổi runtime game); targeted HTTP **PASS 21/21**, full Node HTTP cuối **PASS 214/214**. Giữ mọi lượt raw để audit. Full Phase 0 **PASS 219/219**, mutation **PASS 8/8**. Browser matrix: Chromium/Chrome/Edge **PASS 6/6**; Firefox/WebKit **BLOCKED 4/4** vì thiếu executable, raw script ghi FAIL tại launch nhưng không phải product failure. Save fixtures, reload và single-writer **PASS 3/3** trong phạm vi local. Asset path/case **135/135 PASS**; rights register 99 exact SHA và 13 SVG khác line ending LF/CRLF, sau đối chiếu CRLF **112/112 content match**. JavaScript syntax **61/61 PASS**; Python QA server parse PASS. Working tree không có runtime diff ở `index.html`, `css/`, `js/`, `img/`; diff whitespace sạch.
+
+### RC3.2 — candidate và evidence
+
+[Candidate file manifest](RC3-CANDIDATE-FILE-MANIFEST.md) liệt kê chính xác các tệp đề xuất; chưa stage hoặc commit. [Evidence manifest](RC3-EVIDENCE-MANIFEST.json) ghi source commit, môi trường, timestamp, kết quả, đường dẫn local, archive path và checksum SHA-256; new RC3 evidence chưa archive, hai ZIP cũ chưa audit nội dung. **53 liên kết evidence lịch sử trong báo cáo không có trên checkout hiện tại** được liệt kê trong manifest, không tái tạo hay đánh dấu PASS. Raw evidence, ZIP, debug/temp, local agent config và secrets nằm ngoài candidate Git.
+
+| Release gate hiện tại | Trạng thái | Căn cứ / blocker |
+|---|---|---|
+| RC2 Natural 60 phút | **PASS accepted, historical** | 3.619.736 ms, `errors.length=0`, `recovery.saveSame=true`, action sau chuyển sinh trong cùng lượt; không chạy lại. |
+| RC1.1 exact golden resolution | **PASS review 39/39** | Git origin, V2.3.1 event catalog, event matrix và runtime rules; không đổi balance. |
+| RC1.2 V2.5.1 baseline freeze | **BLOCKED** | Draft verification PASS; cần PO quyết định expected balance trước freeze. |
+| Full Node / Phase 0 / mutation | **PASS fresh** | 214/214; 219/219; mutation 8/8. |
+| Browser matrix | **PARTIAL** | 6 PASS, 4 BLOCKED Firefox/WebKit runtime. |
+| Save/recovery/single-writer | **PASS local scope** | Migration fixtures, 6 browser reload checks, 3/3 single-writer; HTTPS preview chưa kiểm. |
+| Asset/syntax/runtime scope | **PASS có chú thích** | 135 path/case; 112 content match với 13 LF/CRLF; 61 syntax; không runtime diff. |
+| Technical RC3 freeze | **NO-GO** | Browser matrix chưa đủ, golden baseline chưa freeze, candidate scope chưa được PO duyệt. |
+| Public Production | **NO-GO** | RC4 HTTPS Preview và các gate preview/device còn chưa thực hiện. |
+
+**Cần Product Owner quyết định tại Final RC3 Approval:** (1) duyệt/chỉnh manifest tệp candidate và cách lưu raw evidence ngoài Git; (2) duyệt target balance/expected values nếu muốn freeze V2.5.1 golden, hoặc giữ baseline ở draft; (3) cho phép cài browser runtime Firefox/WebKit cần thiết để hoàn tất matrix theo Global Agent Instructions yêu cầu approval trước khi cài dependency bên ngoài. Không tự tuyên bố RC3 PASS khi các blocker này còn tồn tại.
+
+**RC4 Vercel HTTPS Preview, sau phê duyệt:** tạo candidate commit SHA xác định từ danh sách tệp đã duyệt; dựng Preview HTTPS riêng với static root `.`, không gắn domain Production; kiểm version/cache/asset path, desktop/mobile, Firefox/WebKit/Chrome/Edge, save migration bằng bản sao localStorage, multi-tab và rollback từ save export trên đúng URL/SHA Preview. Ghi URL, SHA và evidence mới trước quyết định RC5. Hiện chưa merge main, tag hoặc deploy staging/Production.
+
+## Final RC3 Approval Report — continuation sau quyết định PO, 2026-12-08
+
+Đây là trạng thái gate **mới nhất**, thay cho bảng RC3.1 phía trên. Product Owner đã duyệt phạm vi 48 tệp, cài Firefox/WebKit và lưu raw evidence ZIP ngoài repository. HEAD/branch không đổi; không sửa gameplay, công thức, RNG, balance, asset hoặc UI. Không chạy lại full Node, Phase 0 hay natural gameplay 60 phút vì các kết quả PASS còn hiệu lực và chỉ QA tooling/tài liệu thay đổi.
+
+### Browser matrix 10/10
+
+[Raw matrix cuối](evidence/production-acceptance/rc31-browser-matrix-complete/results.json) **PASS 10/10**: Chromium, Firefox, WebKit, Chrome và Edge tại 390×844 và 1280×800; **0 page error, 10/10 reload recovery**. Playwright Firefox/WebKit binaries cài vào cache ngoài repo theo phê duyệt. Firefox mở browser nhưng tab crash trong sandbox; preflight ngoài sandbox load `index.html` thành công, nên matrix cuối chạy ngoài sandbox. [Lượt 6 PASS / 4 BLOCKED trước](evidence/production-acceptance/rc31-browser-matrix/summary.json) được giữ làm evidence môi trường. Không có dependency mới trong project.
+
+### Evidence archive và 53 đường dẫn lịch sử
+
+Raw `qa/evidence/production-acceptance/` được đóng gói thành ZIP **ngoài repository**: `E:\New folder\AAAAA\tu-tien-ky-rc3-raw-70ce8b8-20261208-v1.zip`, **212 entry**, **89.279.409 byte**, SHA-256 `773b979c97ca977f9cec7fe9a6cc1a07cdd5da101cbefdb0c83bcf36ac9197ff`. ZIP đã qua CRC, so danh sách entry với 212 tệp nguồn, 0 thiếu/thừa và 0 hash nội dung lệch. [Evidence manifest](RC3-EVIDENCE-MANIFEST.json) ghi commit, environment, timestamp, result, archive member/path và checksum cho từng evidence chính; bản ZIP không được thêm Git.
+
+[Audit 53 liên kết](evidence/production-acceptance/rc3-historical-audit.json): **53/53 bản gốc vẫn thiếu** trên checkout; **0** nằm trong hai ZIP lịch sử hiện có; **15** có fresh evidence liên quan nhưng không đồng nhất với bản gốc; **38** không có coverage mới được ánh xạ. Không phục dựng screenshot, số liệu hay kết quả cũ. Các claim lịch sử tương ứng vẫn là thông tin trong báo cáo cũ, không phải evidence độc lập đã kiểm lại trên checkout này.
+
+### Golden và balance proposal cần PO duyệt
+
+Golden V2.3.1 giữ nguyên. [Bảng 39 exact differences](RC1.1-GOLDEN-RESOLUTION.csv) và [10 source file](RC1.1-SOURCE-REVIEW.csv) đã được giải thích; [V2.5.1 draft](golden/v2.5.1/draft-rules.json) vẫn có `balanceTargets:null`, `balanceTargetsProposal.status=PO_REVIEW_NOT_ACTIVE`. [Controlled probe](evidence/production-acceptance/rc3-balance-proposal-probe.json) xác nhận với fixture có boost 1, không thương/legacy/đan độc, insight hợp lệ: realm 0/2/4/6/8 có chance đề xuất **80/60/50/40/30%** (5/5 khớp công thức). Dùng `n=1.200` và dải 5σ để kiểm RNG, không so exact seeded counts. Các invariant V2.4.2 đã duyệt gồm trần phạt tu vi thường 120 năm × stableGain, trần Đạo Cơ 10%, thu nhanh thêm gốc 25% từ realm 6, tốc độ vườn ×1,25 và giá đan `3+2×realm`.
+
+Đề xuất guardrail Phi Thăng theo sáu policy lần lượt: Bế quan **6,6–15,2%**, Ngoại du **7,8–16,8%**, Đạo Cơ **9,2–18,6%**, Linh Điền **6,8–15,4%**, Đan Đạo **8,3–17,5%**, kết hợp **13,7–24,1%**. Căn cứ là tỷ lệ được ghi trong nghiệm thu V2.4.2 với 800 kiếp/policy, biên `3×SE nhị thức + 1 điểm phần trăm`; raw simulation V2.4.2 không có ở checkout này. Đây là **đề xuất** để PO review, không phải PASS hay target natural gameplay. Trước freeze cần PO duyệt/chỉnh target, giữ nguyên policy/seed protocol và chạy mô phỏng V2.5.1 so sánh được. Chi tiết và giới hạn ở [Golden resolution report](RC1.1-GOLDEN-RESOLUTION.md).
+
+| Gate mới nhất | Kết quả | Căn cứ / giới hạn |
+|---|---|---|
+| RC2 natural gameplay 60 phút | **PASS accepted, historical** | 3.619.736 ms, 0 lỗi, saveSame true, tiếp tục sau chuyển sinh; không chạy lại. |
+| Full Node / Phase 0 / mutation | **PASS fresh trước continuation này** | 214/214; 219/219; 8/8; runtime không đổi. |
+| Browser matrix | **PASS fresh 10/10** | Năm engine × hai viewport, 0 page error, 10 recovery. |
+| Save/single-writer | **PASS local scope** | 10 recovery browser, migration fixtures, single-writer 3/3. |
+| Raw evidence archive | **PASS verified** | 212 entry, CRC và member hash sạch, ZIP ngoài repo. |
+| Historical evidence provenance | **PARTIAL** | 53 originals thiếu, 0 trong ZIP cũ; không tái tạo. |
+| Golden V2.5.1 freeze | **BLOCKED — PO decision** | Balance targets mới chỉ là proposal, chưa đo macro V2.5.1. |
+| Final RC3 technical review | **GO để PO review; NO-GO để freeze** | 48-file scope đã duyệt; cần PO chốt balance và chấp nhận giới hạn evidence lịch sử. |
+| RC4/RC5 và Public Production | **NOT RUN / NO-GO** | HTTPS Preview, thiết bị thật/screen reader và rollback preview chưa thực hiện. |
+
+**Quyết định còn cần Product Owner trước freeze, commit và push:** (1) duyệt/chỉnh chance và guardrail trong `balanceTargetsProposal` hoặc yêu cầu target khác; (2) chấp nhận trạng thái 53 evidence lịch sử thiếu với 15 fresh coverage liên quan, không coi đó là bản gốc; (3) sau khi target được duyệt và xác minh bằng simulation tương ứng, duyệt Final RC3 freeze/commit/push từ đúng 48 tệp. Chưa triển khai RC4/RC5, merge main, tạo tag hoặc deploy Production.
+
+## RC3.3–RC3.4 final candidate — 2026-12-08
+
+This latest section supersedes earlier draft/approval gates. Product Owner approved the five controlled breakthrough targets, six macro guardrails, V2.4.2 rule invariants, and freeze/commit/push conditional on verification. No gameplay runtime changed after WIP `70ce8b8`; the accepted RC2 60-minute run and fresh RC3.1 regression were reused.
+
+| Final RC3 gate | Result | Evidence / scope |
+|---|---|---|
+| Golden V2.5.1 | **PASS, frozen** | [Verifier](evidence/production-acceptance/rc33-golden-frozen/verification.json): 6,000 actual attempts, five direct chances and 5σ samples, 29 reproducible Git source fingerprints, same-seed/reversed-order replay, negative cases. Historical V2.3.1 unchanged. |
+| Macro balance | **PASS** | [4,800-life run](evidence/production-acceptance/rc33-balance/v251-paired-4800.json) and [exact replay](evidence/production-acceptance/rc33-balance/v251-paired-4800-replay.json): 800 lives/policy, same six V2.4.2 policies, seeds and protocol; rows/summary/protocol identical. |
+| Rule invariants | **PASS** | [V2.4.2 suite](evidence/production-acceptance/rc33-balance/invariants-v242.log) plus frozen verifier direct assertions. |
+| Full Node / Phase 0 / mutation | **PASS, reused** | 214/214; 219/219; mutation 8/8. Runtime unchanged. |
+| Browser matrix / recovery / single writer | **PASS local scope, reused** | 10/10, ten save recovery checks, single-writer 3/3. |
+| Natural gameplay RC2 | **PASS accepted, reused** | 3,619,736 ms; errors 0; saveSame true; play after reincarnation. |
+| Evidence provenance | **PARTIAL accepted** | 53 historical originals missing; 15 have related fresh coverage, not replacement originals. Both FAIL verifier and final PASS raw results retained. |
+| Raw evidence archive | **PASS** | External v2 ZIP, 225 entries, member SHA-256 and CRC verified; v1 retained. [Manifest](RC3-EVIDENCE-MANIFEST.json). |
+| RC3 technical release | **GO for candidate commit/push** | Approved 48-path scope; no runtime balance/formula/probability change. |
+| RC4 HTTPS Preview / RC5 / Production | **NOT RUN at this gate / NO-GO** | Independent staging checks remain. |
+
+Controlled breakthrough observed successes per 1,200 attempts: realm 0 980 (81.667%, target 80%); realm 2 692 (57.667%, target 60%); realm 4 565 (47.083%, target 50%); realm 6 481 (40.083%, target 40%); realm 8 349 (29.083%, target 30%). All five deviations are below 5σ and the direct formula assertions pass. Macro ascension rates: Bế quan 10.875%, Ngoại du 12.25%, Đạo Cơ 13.875%, Linh Điền 11.125%, Đan Đạo 12.875%, Kết hợp 18.875%; all are inside approved guardrails. This controlled simulation is not a natural late-game claim.
+
+Final commit and remote SHA, and any subsequent RC4 staging work, are recorded in a later checkpoint. No main merge, release tag or Production deployment is authorized.
