@@ -17,3 +17,5 @@ Exclude `qa/evidence/production-acceptance/`, ZIP archives, `dev/_debug_neg.js`,
 ## RC3.4 candidate update — 2026-12-08
 
 Product Owner approved exactly the 48 paths above. `qa/golden/v2.5.1/draft-rules.json` is the frozen V2.5.1 baseline at its existing approved path; no path was added. Runtime and V2.3.1 golden files remain unchanged from WIP `70ce8b8`. The external archive v2 contains 225 verified raw evidence entries; archive v1 is retained. The 53 missing historical originals remain missing. Only these 48 paths are eligible for staging.
+
+Final RC3 candidate commit: `21861c7f58e111b7423a9e788dff86416c250824`. Vercel's immutable Preview deployment `GqdnCg4TNHTs8kCrzqZqtZPUSyJf` points to this SHA. Later documentation-only checkpoint commits on the same dev branch do not alter the 48-file candidate scope or the deployed candidate SHA. See the latest acceptance report for RC4's partial status.

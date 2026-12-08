@@ -1,15 +1,17 @@
 {
-  "manifestVersion": 2,
-  "generatedAt": "2026-12-08T08:05:50.226Z",
+  "manifestVersion": 3,
+  "generatedAt": "2026-12-08T08:18:20.861Z",
   "timezone": "Asia/Bangkok",
   "sourceCommit": "70ce8b8c3f0b4cc6a4de88a3eec3bbdcd472cdc5",
   "sourceBranch": "dev/v2.5.1-world-exploration",
+  "manifestGenerationHead": "a80900d76c84efac6bba4caaeaed88767f8d9356",
+  "candidateCommit": "21861c7f58e111b7423a9e788dff86416c250824",
   "archiveStatus": "VERIFIED_OUTSIDE_REPOSITORY",
   "archive": {
     "path": "E:\\New folder\\AAAAA\\tu-tien-ky-rc3-raw-70ce8b8-20261208-v2.zip",
     "sha256": "7745fe2ddb497b2a0c70c9a5d716de848d1553c1876af76b025ea26d1dcf95a3",
     "bytes": 89607309,
-    "verifiedAt": "2026-12-08T08:05:50.118Z",
+    "verifiedAt": "2026-12-08T08:18:20.630Z",
     "verification": {
       "entries": 225,
       "currentFiles": 225,
@@ -853,5 +855,20 @@
     "evidence/production-acceptance/ui-final/world-map-390x844.png",
     "evidence/production-acceptance/ui-final/world-place-390x844.png"
   ],
-  "note": "Raw evidence is archived outside the repository. Existing older ZIPs have no historical paths in the missing list. Related fresh evidence is not a reconstruction of missing historical evidence."
+  "previewCheckpoint": {
+    "candidateCommit": "21861c7f58e111b7423a9e788dff86416c250824",
+    "deploymentId": "dpl_GqdnCg4TNHTs8kCrzqZqtZPUSyJf",
+    "immutableUrl": "https://tu-tien-3eqhpkwd5-lam-ngo.vercel.app/",
+    "environment": "Preview; Vercel SSO protected; no Production domain",
+    "evidenceType": "Vercel get_deployment metadata and authenticated CUA browser observations in this chat; no raw RC4 file archived",
+    "archiveStatus": "NOT_ARCHIVED",
+    "gates": {
+      "rc41": "PASS_READY_EXACT_CANDIDATE_SHA",
+      "rc42": "PARTIAL_HTTPS_VERSION_VISIBLE_ASSETS_ZERO_CONSOLE_ERRORS_CACHE_HEADERS_NOT_RUN",
+      "rc43": "PARTIAL_RELOAD_AND_TWO_TAB_WRITER_TRANSFER_PASS_MIGRATION_OFFLINE_NOT_RUN",
+      "rc44": "PARTIAL_SMOKE_PASS_ROLLBACK_COMPATIBILITY_NOT_RUN"
+    },
+    "limitation": "Direct unauthenticated HTTP returned SSO 302. Auto-review rejected temporary share-link creation because it could bypass Preview access protection; no bypass was created."
+  },
+  "note": "Raw RC3 evidence is archived outside the repository. The 53 historical originals remain absent; related fresh evidence is not reconstruction. RC4 UI observations are not members of the RC3 archive."
 }

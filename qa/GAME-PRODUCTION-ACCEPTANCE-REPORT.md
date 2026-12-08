@@ -354,3 +354,17 @@ Final commit and remote SHA, and any subsequent RC4 staging work, are recorded i
 ## RC4.1 checkpoint — Vercel authentication required
 
 Candidate commit `21861c7f58e111b7423a9e788dff86416c250824` was pushed to `dev/v2.5.1-world-exploration`; `git ls-remote` confirmed the remote branch at that SHA. RC4 Preview deployment is **BLOCKED** at authentication: no Vercel project link, CLI session or connected Vercel integration is available in this checkout; the Vercel dashboard redirected to GitHub sign-in. No Preview URL or deployment exists, so RC4.2–RC4.4 are **NOT RUN**. The GitHub sign-in page is retained as a handoff for the owner. After Vercel access is established, create an isolated Preview from exactly candidate SHA `21861c7`, verify deployment identity and HTTPS first, then asset/cache/console, save migration and writer/reload/offline recovery, and rollback smoke. No Production deployment, main merge or tag has occurred.
+
+## RC4.1–RC4.4 Preview verification — latest 2026-12-08 checkpoint
+
+The earlier authentication blocker was transient: the Vercel dashboard became authenticated in the existing browser session. Vercel [deployment `GqdnCg4TN`](https://vercel.com/lam-ngo/tu-tien-ky/GqdnCg4TNHTs8kCrzqZqtZPUSyJf) is **READY** in the Preview environment, sourced from exact candidate SHA `21861c7f58e111b7423a9e788dff86416c250824`. Its immutable [HTTPS URL](https://tu-tien-3eqhpkwd5-lam-ngo.vercel.app/) is SSO protected and has no Production custom domain. This is a Preview deployment in the existing Vercel project, not a new project. A later documentation commit on the dev branch does not change the immutable candidate deployment.
+
+| RC4 gate | Current result | Observed scope / gap |
+|---|---|---|
+| RC4.1 Preview deployment | **PASS** | Vercel API and dashboard show READY, Preview, exact candidate SHA and immutable HTTPS URL. |
+| RC4.2 HTTPS, version, assets, cache, console | **PARTIAL** | Authenticated browser loaded over HTTPS; badge `v2.5.1`, Thiên Địa map/location imagery and visible images loaded; 0 browser console errors in the checked session. Cache headers and exhaustive asset requests **NOT RUN**. |
+| RC4.3 save and writer | **PARTIAL** | A staging-only test character used Cốc Tụ Linh action, explicit save, reload and Continue; journal/action persisted. A second tab showed the single-writer conflict, requested transfer, then the old tab stopped and the new tab resumed the save. Historical save migration and offline recovery **NOT RUN**. No byte-level `saveSame` assertion was made on staging. |
+| RC4.4 rollback/smoke | **PARTIAL** | Entry, gameplay, world action and reload smoke passed. Rollback compatibility **NOT RUN**. |
+| RC4 overall / RC5 / Production | **NO-GO / NOT RUN / NO-GO** | Complete cache, migration, offline and rollback checks before RC4 acceptance; RC5 has not started. |
+
+Direct HTTPS requests without the authenticated browser session returned SSO 302. The Vercel fetch tool was rejected by automatic approval review because it could create a temporary access-bypass link that exposes the Preview outside the authenticated session. No share link was created. This prevented automated HTTP-header and storage-fixture checks through that path; it does not imply an asset failure. [Evidence manifest](RC3-EVIDENCE-MANIFEST.json) records the deployment and observed scope; RC4 browser observations remain in this chat and are **not archived raw evidence**. The 53 historical RC1–RC3 originals remain missing. No main merge, tag or Production deploy occurred.

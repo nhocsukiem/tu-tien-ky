@@ -1,7 +1,8 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),os=require('node:os'),cp=require('node:child_process');
 const root=path.resolve(__dirname,'../..');
-const commit=cp.execFileSync('git',['-c','safe.directory=E:/New folder/AAAAA/tu-tien-ky','rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+const commit=JSON.parse(fs.readFileSync(path.join(root,'qa/golden/v2.5.1/draft-rules.json'),'utf8')).sourceCommit;
+const currentHead=cp.execFileSync('git',['-c','safe.directory=E:/New folder/AAAAA/tu-tien-ky','rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const records=[
   ['rc2 natural first verifier','qa/evidence/production-acceptance/rc2-natural-play-60min-resume/result.json','FAIL_VERIFIER_SAVE_SAME'],
   ['rc2 natural final','qa/evidence/production-acceptance/rc2-natural-play-60min-reverified/result.json','PASS'],
@@ -58,6 +59,7 @@ const links=[...report.matchAll(/evidence\/production-acceptance\/[^)\s`]+/g)].m
 const missingHistoricalEvidence=[...new Set(links)].filter(p=>!fs.existsSync(path.join(root,'qa',p))).sort();
 const localArchives=['PRODUCTION-HARDENING-PLAN.zip','qa/evidence/hardening-p5/single-writer-post-overlay.zip']
   .filter(p=>fs.existsSync(path.join(root,p))).map(localPath=>{const abs=path.join(root,localPath);return {localPath,sha256:sha(fs.readFileSync(abs)),bytes:fs.statSync(abs).size,contentsStatus:'ENTRY_NAMES_AUDITED_ONLY',candidateGitScope:false}});
-const manifest={manifestVersion:2,generatedAt:new Date().toISOString(),timezone:'Asia/Bangkok',sourceCommit:commit,sourceBranch:'dev/v2.5.1-world-exploration',archiveStatus:'VERIFIED_OUTSIDE_REPOSITORY',archive,files,localArchives,missingHistoricalEvidence,note:'Raw evidence is archived outside the repository. Existing older ZIPs have no historical paths in the missing list. Related fresh evidence is not a reconstruction of missing historical evidence.'};
+const previewCheckpoint={candidateCommit:'21861c7f58e111b7423a9e788dff86416c250824',deploymentId:'dpl_GqdnCg4TNHTs8kCrzqZqtZPUSyJf',immutableUrl:'https://tu-tien-3eqhpkwd5-lam-ngo.vercel.app/',environment:'Preview; Vercel SSO protected; no Production domain',evidenceType:'Vercel get_deployment metadata and authenticated CUA browser observations in this chat; no raw RC4 file archived',archiveStatus:'NOT_ARCHIVED',gates:{rc41:'PASS_READY_EXACT_CANDIDATE_SHA',rc42:'PARTIAL_HTTPS_VERSION_VISIBLE_ASSETS_ZERO_CONSOLE_ERRORS_CACHE_HEADERS_NOT_RUN',rc43:'PARTIAL_RELOAD_AND_TWO_TAB_WRITER_TRANSFER_PASS_MIGRATION_OFFLINE_NOT_RUN',rc44:'PARTIAL_SMOKE_PASS_ROLLBACK_COMPATIBILITY_NOT_RUN'},limitation:'Direct unauthenticated HTTP returned SSO 302. Auto-review rejected temporary share-link creation because it could bypass Preview access protection; no bypass was created.'};
+const manifest={manifestVersion:3,generatedAt:new Date().toISOString(),timezone:'Asia/Bangkok',sourceCommit:commit,sourceBranch:'dev/v2.5.1-world-exploration',manifestGenerationHead:currentHead,candidateCommit:previewCheckpoint.candidateCommit,archiveStatus:'VERIFIED_OUTSIDE_REPOSITORY',archive,files,localArchives,missingHistoricalEvidence,previewCheckpoint,note:'Raw RC3 evidence is archived outside the repository. The 53 historical originals remain absent; related fresh evidence is not reconstruction. RC4 UI observations are not members of the RC3 archive.'};
 fs.writeFileSync(path.join(root,'qa/RC3-EVIDENCE-MANIFEST.json'),JSON.stringify(manifest,null,2)+'\n');
 console.log(JSON.stringify({records:files.length,present:files.filter(x=>x.sha256).length,missingHistorical:missingHistoricalEvidence.length}));
