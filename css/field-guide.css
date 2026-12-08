@@ -218,6 +218,7 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 #brkHint{margin:6px 0 0;color:var(--field-warning);font-size:12px}
 .ascended .activity-panel{display:none}
 .field-footer{display:flex;gap:7px;flex-wrap:wrap;justify-content:space-between;margin:12px 2px 0;color:var(--mute);font:500 12px/1.35 var(--field-sans)}
+:root[data-theme="light"] #verBadge{color:#40534d}
 
 @media(min-width:860px){
   .layout-grid{align-items:start}
