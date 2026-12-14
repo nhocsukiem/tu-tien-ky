@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const files = ['linh-duoc','dao-co','character','dan-dao','alchemy','event-engine','events-v2'];
+const files = ['linh-duoc','dao-co','character','progressive-cultivation','dan-dao','alchemy','event-engine','events-v2'];
 function setup(id, rolls) {
   const random = Object.create(Math);
   random.random = () => rolls.shift() ?? 0;

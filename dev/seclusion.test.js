@@ -161,7 +161,7 @@ test('full qi at a higher realm can enter seclusion, gain insight and exit witho
 });
 
 test('qi deviation offers a safe exit and costly continuation without duplicate rewards',()=>{
-  const game=session({qi:300});
+  const game=session({realm:1,qi:7000,life:250});
   game.click('bYear');
   game.run('S.seclusion.instability=60');
   assert.equal(game.run("EventEngine.trigger(S,'quan',null,'ee_seclusion_qi_deviation')?.id"),'ee_seclusion_qi_deviation');
@@ -177,7 +177,7 @@ test('qi deviation offers a safe exit and costly continuation without duplicate 
 });
 
 test('failed forced circulation creates a temporary inner demon without altering breakthrough failures',()=>{
-  const game=session({qi:300});
+  const game=session({realm:1,qi:7000,life:250});
   game.click('bYear');
   game.run('S.seclusion.instability=60;Math.random=()=>.99');
   game.run("EventEngine.trigger(S,'quan',null,'ee_seclusion_qi_deviation')");
