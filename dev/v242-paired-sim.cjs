@@ -65,7 +65,11 @@ function balGarden(counts){
 function balStep(policy,counts){
   if(balPending()){counts.events++;return 'event'}
   if(S.qi>=need()){
-    if(needsInsight(S)){seekInsight(false);counts.insight++;return 'insight'}
+    if(needsInsight(S)){
+      seekInsight(false);
+      if(!$('cf').hidden)$('cfy').onclick();
+      counts.insight++;return 'insight';
+    }
     if(!bdHave()){
       if(S.herb<bdHerbs()){
         if((policy==='garden'||policy==='mixed')&&balGarden(counts))return 'garden';

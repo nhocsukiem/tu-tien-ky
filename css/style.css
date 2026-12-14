@@ -97,11 +97,10 @@ button{
 button:hover:not(:disabled){border-color:var(--jade);background:var(--panel2)}
 button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
 button:disabled{opacity:.45;cursor:default;box-shadow:none}
-#bYear:has(+ #bYear10[hidden]){grid-column:1/-1}
-:is(#bYear,#bYear10):not(:disabled){
+#bYear:not(:disabled){
   background:var(--retreat-bg);color:var(--retreat-ink);border-color:var(--retreat-border);font-weight:700;
 }
-:is(#bYear,#bYear10):hover:not(:disabled){background:var(--retreat-hover)}
+#bYear:hover:not(:disabled){background:var(--retreat-hover)}
 button.main{
   grid-column:1/-1;background:linear-gradient(180deg,var(--primary-start),var(--jade-deep));
   color:#fff;border-color:var(--jade-deep);font-weight:700;

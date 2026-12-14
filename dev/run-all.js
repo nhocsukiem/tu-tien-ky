@@ -19,11 +19,13 @@ const SUITES=[
  {id:'legacy-mechanics',level:'Node VM, strict stub DOM',cmd:js('test-legacy-mechanics.js')},
  {id:'fixtures',level:'Node VM, strict stub DOM',cmd:js('test-fixtures.js')},
  {id:'static',level:'static source scan',cmd:js('test-static.js')},
- {id:'snapshot',level:'Node VM, golden snapshot',cmd:[node,[path.join(__dirname,'test-legacy-snapshot.js')].concat(A.includes('--exact')?['--exact']:[],A.includes('--strict-source')?['--strict-source']:[])]},
+ {id:'snapshot',level:'Node VM, V2.5.1 production snapshot',cmd:js('test-v251-production-snapshot.js')},
+ {id:'historical-snapshot',level:'Node VM, original Phase 0 Golden',optional:true,
+  cmd:[node,[path.join(__dirname,'test-legacy-snapshot.js')].concat(A.includes('--exact')?['--exact']:[],A.includes('--strict-source')?['--strict-source']:[])]},
  {id:'mutations',level:'Node VM, on temporary copies',cmd:js('test-mutations.js')},
  {id:'event-engine',level:'Node VM, Phase 1 Event Engine',cmd:js('test-event-engine.js')},
  {id:'browser',level:'Browser automation (Playwright)',browser:true}
-].filter(s=>!only||only.includes(s.id));
+].filter(s=>only?only.includes(s.id):!s.optional);
 const py=()=>{for(const c of ['python3','python','py']){const r=cp.spawnSync(c,['-c','import playwright'],{encoding:'utf8'});if(r.status===0)return c}return null};
 if(save)fs.mkdirSync(save,{recursive:true});
 const rows=[];const t0=Date.now();

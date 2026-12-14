@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/effects.css?v=231204b">
 <link rel="stylesheet" href="css/bag.css">
-<link rel="stylesheet" href="css/field-guide.css">
+<link rel="stylesheet" href="css/field-guide.css?v=2601">
 <link rel="stylesheet" href="css/garden.css">
 <link rel="stylesheet" href="css/world.css">
-<meta name="application-name" content="Tu Tiên Ký V2.5.2 · Optimization & Stability">
+<meta name="application-name" content="Tu Tiên Ký V2.6.0 · Tu Hành & Bế Quan">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Tu Tiên Ký.">
 <meta property="og:image" content="https://nhocsukiem.github.io/tu-tien-ky/img/bi-canh.jpg">
 <link rel="icon" href="img/bicanh-icon.png" type="image/png" sizes="32x32"><link rel="manifest" href="manifest.webmanifest">
@@ -230,6 +230,7 @@
         </label>
         <label><input type="checkbox" id="reduceFx" aria-describedby="reduceFxHint"> Giảm hiệu ứng</label>
         <p id="reduceFxHint">Thu nhanh, luyện đan, bế quan và thám hiểm báo kết quả ngay. Lôi kiếp đi thẳng đến kết quả; các cơ duyên vẫn chờ bạn lựa chọn.</p>
+        <button id="bAuto" type="button" aria-pressed="false"><strong id="autoLabel">Tạm dừng tự tu luyện</strong><span id="autoDetail" class="action-meta"></span></button>
       </div>
     </details>
     <button id="backToMenu" title="Lưu và về menu chính">Menu</button>
@@ -293,19 +294,23 @@
 </div>
 <div class="col-right">
 <section id="cultivationPanel" class="field-panel activity-panel" aria-labelledby="actionTitle" tabindex="-1">
-  <div class="panel-heading"><h2 id="actionTitle">Tu hành</h2><a class="field-link" id="autoGuide" href="#trialPanel" hidden>Xem điều kiện đột phá</a></div>
+  <div class="panel-heading"><h2 id="actionTitle">Tu hành</h2><span id="cultivationStatus" class="cultivation-status" role="status"></span><a class="field-link" id="autoGuide" href="#trialPanel" hidden>Xem điều kiện đột phá</a></div>
   <button id="nextAction" class="next-action sub" type="button"></button>
   <details class="first-life-guide" id="firstLifeGuide"><summary>Hướng dẫn tu hành</summary>
-    <p>Tu luyện hoặc bế quan để tích tu vi. Thu linh thảo, luyện Tụ Linh Đan trong Đan Đạo, rồi mở Túi trữ vật để dùng đan. Khi tu vi đầy, xem điều kiện ở mục Đột phá cảnh giới; chuẩn bị Đạo Cơ để cải thiện phẩm chất.</p>
+    <p>Tự tu luyện tăng tu vi theo thời gian. Vào bế quan để chuyên tâm tu hành; thời gian và thọ nguyên vẫn trôi. Ngươi có thể xuất quan sau khi giải quyết sự kiện đang diễn ra. Thu linh thảo, luyện Tụ Linh Đan trong Đan Đạo, rồi mở Túi trữ vật để dùng đan.</p>
     <p>Tu vi là tiến độ trong cảnh giới hiện tại; thọ nguyên là số năm còn có thể tu hành. Linh thảo dùng để luyện đan. Đạo Cơ quyết định phẩm chất khi đột phá sớm; đan độc tăng khi dùng đan và giảm dần theo thời gian tu luyện.</p>
   </details>
-  <div class="cultivation-actions">
-    <button class="main" id="bCult"><strong>Tu luyện</strong><span id="cultTime" class="action-meta"></span></button>
-    <div class="retreat-actions">
-      <button id="bYear"><strong>Bế quan</strong><span id="retreatTime" class="action-meta"></span></button>
-      <button id="bYear10" hidden><strong>Bế quan dài</strong><span id="longRetreatTime" class="action-meta"></span></button>
+  <div class="cultivation-dashboard">
+    <div class="cultivation-metrics">
+      <div><span>Tu vi hiện tại</span><strong id="cultivationAmount"></strong></div>
+      <div><span>Tiến độ tu vi</span><strong id="cultivationPercent"></strong></div>
+      <div><span>Tốc độ hiện tại</span><strong id="cultivationSpeed"></strong></div>
+      <progress id="cultivationProgress" max="100" value="0" aria-label="Tiến độ tu vi"></progress>
     </div>
-    <button id="bAuto"><strong id="autoLabel">Tự tu luyện</strong><span id="autoDetail" class="action-meta"></span></button>
+    <button id="bYear" class="seclusion-button" type="button"><strong id="seclusionAction">Bế quan</strong><span id="retreatTime" class="action-meta"></span></button>
+  </div>
+  <div id="seclusionInfo" class="seclusion-info" hidden>
+    <p id="seclusionStatus"></p><p id="seclusionRisk"></p>
   </div>
 </section>
 <section id="trialPanel" class="field-panel trial-panel" aria-labelledby="trialHeading" tabindex="-1">
@@ -332,7 +337,7 @@
   <p class="sub" id="brkHint" hidden></p>
   <p id="daoCoHistory" class="sub"></p>
   <div class="trial-tools" id="trialTools">
-    <button id="bInsight" hidden>Bế quan tự ngộ (3 năm)</button>
+    <button id="bInsight" hidden>Vào bế quan ngộ đạo</button>
     <button id="bStudy" hidden>Tham ngộ tàn quyển (1 năm)</button>
     <button id="bStone" class="prep-card"><img src="img/jade/stone.jpg" alt=""><strong id="prepName">Bày pháp trận</strong><small id="prepCost"></small></button>
     <button id="bHealS" class="prep-card"><img src="img/jade/herb.jpg" alt=""><strong>Chữa thương</strong><small id="healCost"></small></button>
@@ -435,7 +440,7 @@
   <a href="#cultivationPanel">Tu hành</a><a href="#explorePanel">Ngoại du</a><a href="#nurturePanel">Dưỡng linh</a><a id="mobileTrial" href="#trialPanel">Đột phá</a>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
-<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="Optimization & Stability" aria-label="Phiên bản v2.5.2">v2.5.2</span></footer>
+<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="Tu Hành & Bế Quan" aria-label="Phiên bản v2.6.0">v2.6.0</span></footer>
 </main>
 <section id="worldScreen" class="world-screen" tabindex="-1" aria-labelledby="worldTitle" hidden>
   <header class="world-topbar">
@@ -537,6 +542,7 @@
 <script src="js/world-actions.js"></script>
 <script src="js/screen-manager.js"></script>
 <script src="js/save-manager.js"></script>
+<script src="js/seclusion.js"></script>
 <script src="js/world-ui.js"></script>
 <script src="js/game.js"></script>
 <script src="js/garden-ui.js"></script>

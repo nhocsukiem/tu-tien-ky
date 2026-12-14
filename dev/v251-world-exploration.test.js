@@ -136,20 +136,33 @@ test('action profiles differ while base rewards stay below routine cultivation a
     qiRate<=.8&&herb/months<=.5&&chance<=.56&&risk<=.25));
 });
 
-test('repeated gathering tapers off, stone bonus caps per life, and history survives reload',()=>{
+test('repeated gathering tapers off without farming all stone rewards from one action',()=>{
   const game=session();enter(game);
   game.run('EventEngine.clear();Math.random=()=>.99;WorldUI.render()');
   for(let i=0;i<36;i++)actionButton(game,1).click();
   assert.equal(game.run('S.herb'),4);
-  assert.equal(game.run('S.stone'),15);
-  assert.equal(game.run('S.world.progress.stoneRewards'),8);
+  assert.equal(game.run('S.stone'),8);
+  assert.equal(game.run('S.world.progress.stoneRewards'),1);
   assert.equal(game.run("S.world.progress.actionVisits['action:coctu-herbs']"),36);
   assert.match(game.el('worldRewardValue').textContent,/Thu hoạch giảm/);
+  assert.match(actionButton(game,1).children[1].children[2].textContent,/linh thảo đã cạn/);
   assert.match(game.el('worldHistory').children[0].textContent,/Cốc Tụ Linh/);
   const reload=session(JSON.parse(game.storage.get(key)));
   enter(reload);
   assert.match(reload.el('worldHistory').children[0].textContent,/Cốc Tụ Linh/);
-  assert.equal(reload.run('S.world.progress.stoneRewards'),8);
+  assert.equal(reload.run('S.world.progress.stoneRewards'),1);
+});
+
+test('different world actions can earn the eight stone rewards without travel cost',()=>{
+  const game=session();enter(game);
+  game.run('EventEngine.clear();Math.random=()=>.99;WorldUI.render()');
+  for(let place=0;place<3;place++){
+    if(place){game.click('worldMapBack');game.el('worldLocations').children[place].children[2].click()}
+    for(let action=0;action<3;action++)for(let visit=0;visit<4;visit++)actionButton(game,action).click();
+  }
+  assert.equal(game.run('S.world.progress.stoneRewards'),8);
+  assert.equal(game.run('S.stone'),15);
+  assert.equal(game.run('S.world.progress.exploreVisits'),36);
 });
 
 test('older exploration progress derives earned stone count and risky action uses existing wounds',()=>{

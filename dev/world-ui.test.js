@@ -47,10 +47,10 @@ test('world theme control updates shared theme preference',()=>{
   assert.equal(game.el('themeChoice').value,'light');
 });
 
-test('local candidate labels identify V2.5.2 Optimization & Stability',()=>{
+test('local candidate labels identify V2.6.0 Tu Hành & Bế Quan',()=>{
   const game=session();
-  assert.equal(game.run('APP_VERSION'),'v2.5.2');
-  assert.equal(game.el('verBadge').textContent,'v2.5.2');
+  assert.equal(game.run('APP_VERSION'),'v2.6.0');
+  assert.equal(game.el('verBadge').textContent,'v2.6.0');
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  assert.match(html,/<meta name="application-name" content="Tu Tiên Ký V2\.5\.2 · Optimization & Stability">/);
+  assert.match(html,/<meta name="application-name" content="Tu Tiên Ký V2\.6\.0 · Tu Hành & Bế Quan">/);
 });

@@ -87,6 +87,23 @@ function gardenAct(action,index,key){
       before:before?gardenStageArt(before):null,after:after?gardenStageArt(after):null,
       from:gardenGrowth(before?.ratio||0),to:gardenGrowth(after?.ratio||0)}});
 }
+function gardenBatch(action,key){
+  if(!gardenOpen||fxBusy||activeBatch||pendingEncounter())return;
+  const slots=LinhDuoc.slots(S);
+  let done=0;
+  for(let i=0;i<slots;i++){
+    if(action==='sowing'){
+      if(LinhDuoc.sow(S,i,key))done++;
+    }else if(LinhDuoc.stage(S,i)?.ready){
+      if(LinhDuoc.harvest(S,i))done++;
+    }
+  }
+  if(!done)return;
+  const message=action==='sowing'?'Đã gieo '+done+' hạt vào các ô trống.':'Đã thu hoạch '+done+' gốc linh thảo.';
+  if(action!=='sowing')say(message,'g','herb');
+  save();render();drawGarden();
+  $('gardenMessage').textContent=message;
+}
 function drawPlot(grid,index,unlocked){
   const a=LinhDuoc.stage(S,index),locked=index>=unlocked;
   const state=locked?'locked':!a?'empty':a.ready?'mature':'growing';
@@ -132,7 +149,9 @@ function drawPlanting(details,d){
   select.onchange=()=>{gardenSeed=select.value;paint()};
   const sow=gardenButton('Gieo vào ô '+(gardenSlot+1),()=>gardenAct('sowing',gardenSlot,select.value));
   sow.className='main';
-  details.append(select,preview,sow);paint();
+  const actions=gardenNode('div',undefined,'garden-actions');
+  actions.append(sow,gardenButton('Gieo mọi ô trống',()=>gardenBatch('sowing',select.value)));
+  details.append(select,preview,actions);paint();
 }
 function drawGrowing(details,d,a){
   const header=gardenNode('div',undefined,'plant-preview'),text=gardenNode('div');
@@ -162,6 +181,12 @@ function drawField(body,d){
   const grid=gardenNode('div',undefined,'garden-grid'),details=gardenNode('aside',undefined,'garden-detail');
   const unlocked=LinhDuoc.slots(S);
   gardenSlot=Math.min(gardenSlot,unlocked-1);
+  const ready=Array.from({length:unlocked},(_,i)=>LinhDuoc.stage(S,i)).filter(stage=>stage?.ready).length;
+  if(ready>1){
+    const toolbar=gardenNode('div',undefined,'garden-field-toolbar');
+    toolbar.append(gardenButton('Thu hoạch tất cả ('+ready+')',()=>gardenBatch('harvesting')));
+    body.append(toolbar);
+  }
   body.append(grid,details);
   for(let i=0;i<d.plots.length;i++)drawPlot(grid,i,unlocked);
   if(unlocked<d.plots.length){

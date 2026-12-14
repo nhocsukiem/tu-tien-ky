@@ -22,7 +22,7 @@ function rollTraits(){
 }
 function newLife(legacy,gen){
   const r=rollTraits();
-  return {m:16*12,realm:0,qi:0,stone:0,bdp:{},herb:0,pill:0,heal:0,alch:0,boost:0,root:r.root,tname:r.tname,mult:r.mult,tl:r.tl,gender:null,rolling:true,rolled:false,rolls:1,legacy:legacy,gen:gen,life:LIFE[0],dead:false,log:[],milestones:[],daoCo:{v:1,preparation:DaoCo.defaults(0),quality:{},spent:0}};
+  return {m:16*12,realm:0,qi:0,stone:0,bdp:{},herb:0,pill:0,heal:0,alch:0,boost:0,root:r.root,tname:r.tname,mult:r.mult,tl:r.tl,gender:null,rolling:true,rolled:false,rolls:1,legacy:legacy,gen:gen,life:LIFE[0],dead:false,log:[],milestones:[],daoCo:{v:1,preparation:DaoCo.defaults(0),quality:{},spent:0},seclusion:{v:1,active:false,months:0,instability:0,foundationAwards:[0,0,0]}};
 }
 // Số năm cần để tu hết một cảnh giới với tốc độ x1 (tương ứng thọ nguyên: cảnh giới càng cao càng lâu).
 // Linh căn/thể chất tốt (hệ số > 1) rút ngắn thời gian này; càng lên cao thiên phú càng quyết định (số mũ tăng theo cảnh giới).
@@ -36,7 +36,9 @@ const fmtDecimal=n=>decimalFormat.format(n);
 const fmtCompact=n=>n>=1e6?compactFormat.format(n):fmtNum(n);
 const fmtQiAmount=n=>n>0&&n<1?'dưới 1':fmtNum(n);
 // Stable monthly rate for balance caps; wounds and other temporary effects are excluded.
-const stableGain=()=>Math.max(S.realm===0?1.5:.5,2*Math.pow(3,S.realm)*Math.pow(S.mult,1+.12*S.realm)*Math.min(1+.05*S.legacy,10));
+// Close part of the first-life gap for weak roots without changing saved traits or stronger roots.
+const cultivationAptitude=()=>S.mult<1?S.mult+(1-S.mult)*.625:S.mult;
+const stableGain=()=>Math.max(S.realm===0?1.5:.5,2*Math.pow(3,S.realm)*Math.pow(cultivationAptitude(),1+.12*S.realm)*Math.min(1+.05*S.legacy,10));
 const gain=()=>Math.max(.5,stableGain()*[1,.6,.3][S.hurt||0]);
 // Mỗi lần tu luyện (nút và tự chạy) trôi bao nhiêu tháng: Luyện Khí 1 tháng, Trúc Cơ 1 năm, Hóa Thần 5 năm, Luyện Hư trở lên 10 năm.
 const STEP=()=>S.realm<1?1:S.realm<4?12:S.realm<6?60:120;

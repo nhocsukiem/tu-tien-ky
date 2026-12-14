@@ -29,6 +29,8 @@
   scrollbar-color:var(--journal-scroll) var(--panel);scroll-padding:8px
 }
 .garden-field{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(245px,1fr);gap:14px;align-items:start}
+.garden-field-toolbar{grid-column:1/-1;display:flex;justify-content:flex-end}
+.garden-field-toolbar button{width:auto;min-height:44px;padding:5px 12px}
 .garden-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .plot-locked-summary{display:none}
 @media(max-width:600px){
@@ -143,7 +145,7 @@
  .bottle-view .garden-facts{text-align:left}
  #gardenStatus div{display:grid;justify-items:center;text-align:center}
 }
-@media(max-width:355px){.garden-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:355px){.garden-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.garden-actions{grid-template-columns:1fr}}
 @media(max-height:460px){
  #gardenDialog:not([hidden]){place-items:start center;overflow:auto}
  .garden-shell{max-height:none}

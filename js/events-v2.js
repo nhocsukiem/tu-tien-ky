@@ -574,7 +574,7 @@
       {
         id:'exit',
         label:'Xuất quan ngay, tìm cách khác',
-        effects:{log:'Ngươi quyết định xuất quan, không muốn lãng phí thời gian trong bình cảnh.'}}
+        effects:{seclusionExit:true,log:'Ngươi quyết định xuất quan, không muốn lãng phí thời gian trong bình cảnh.'}}
     ]
   });
 
@@ -592,7 +592,7 @@
       {
         id:'pause',
         label:'Tạm dừng bế quan để điều chỉnh tâm cảnh',
-        effects:{months:3,log:'Ngươi tạm dừng, điều chỉnh tâm trạng, sau đó cảm thấy dễ chịu hơn.'}
+        effects:{months:3,seclusionInstability:-12,seclusionExit:true,log:'Ngươi tạm dừng, điều chỉnh tâm trạng, sau đó cảm thấy dễ chịu hơn.'}
       },
       {
         id:'force',
@@ -1906,6 +1906,27 @@
       {id:'strengthen',label:'Vận khí theo vết khắc',conditions:s=>DaoCo.canOpportunity(s,'cave'),
         effects:{daoCo:'cave',log:'Kinh mạch được dưỡng luyện.',logColor:'g'}},
       {id:'leave',label:'Khép cửa đá',effects:{log:'Ngươi khép cửa đá và rời thạch thất.'}}
+    ]
+  });
+  EE.register({
+    id:'ee_seclusion_qi_deviation',
+    category:'quan',activity:'quan',group:'inner_conflict',weight:2,
+    cooldown:{turns:4,months:12},
+    title:'Linh khí nghịch hành',
+    description:'Tâm cảnh bất ổn khiến linh khí đảo chiều. Ngươi phải quyết định trước khi tiếp tục bế quan.',
+    conditions:s=>!!s.seclusion?.active&&s.seclusion.instability>=55,
+    choices:[
+      {id:'stabilize_exit',label:'Ổn định khí tức rồi xuất quan',
+        effects:{months:1,qiLoss:.04,seclusionInstability:-28,seclusionExit:true,
+          log:'Ngươi ổn định khí tức và xuất quan để tâm cảnh lắng lại.'}},
+      {id:'stabilize_continue',label:'Điều tức, tiếp tục bế quan',
+        effects:{months:1,qiLoss:.08,seclusionInstability:-12,
+          log:'Ngươi giữ được kinh mạch thông suốt, nhưng tu vi hao tổn.'}},
+      {id:'force',label:'Cưỡng ép vận khí',chance:.35,
+        success:{effects:{qiScale:8,seclusionInstability:-15,
+          log:'Ngươi vượt qua nghịch khí và hiểu thêm về công pháp.',logColor:'g'}},
+        failure:{effects:{hurt:1,timedStatus:'inner_demon_seclusion',seclusionInstability:15,qiLoss:.12,
+          log:'Linh khí phản phệ, thương thế và tâm ma cùng xuất hiện.',logColor:'b'}}}
     ]
   });
 })(typeof window!=='undefined'?window:globalThis);

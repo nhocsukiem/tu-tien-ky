@@ -22,7 +22,7 @@ function session(raw){
   });
   ctx.window=ctx;
   const run=code=>vm.runInContext(code,ctx);
-  for(const name of ['linh-duoc','dao-co','character','events','assets','fx','dan-dao','alchemy','inventory','bag','activity-cards','tribulation','event-engine','events-v2','content-registry','world-data','world-engine','screen-manager','save-manager','game']){
+  for(const name of ['linh-duoc','dao-co','character','events','assets','fx','dan-dao','alchemy','inventory','bag','activity-cards','tribulation','event-engine','events-v2','content-registry','world-data','world-engine','screen-manager','save-manager','seclusion','game']){
     run(fs.readFileSync(path.join(__dirname,'../js',name+'.js'),'utf8'));
   }
   return {run,element,raw:()=>raw,leave:()=>listeners.pagehide()};
@@ -30,6 +30,41 @@ function session(raw){
 const base={root:'Chân linh căn',m:192,qi:0,life:120,realm:0,log:[],name:'An',paused:true};
 const from=extra=>session(JSON.stringify({...base,...extra}));
 const rescue='ee_explore_rogue_cultivator';
+
+test('mandatory first formation remains available but capped odds cannot waste more stones',()=>{
+  const game=from({realm:1,life:250,m:600,stone:12,tl:true,boost:0});
+  game.element('continueGame').onclick();
+  game.run('render()');
+  assert.equal(game.element('bStone').disabled,false);
+  game.run('useStone();render();save()');
+  const spent=game.run('S.stone');
+  assert.equal(game.run('S.boost'),1);
+  assert.match(game.run('S.log[0].t'),/pháp trận bắt buộc/);
+  assert.equal(game.element('bStone').disabled,true);
+  assert.match(game.element('prepCost').textContent,/Xác suất đã tối đa/);
+  game.run('useStone()');
+  assert.equal(game.run('S.stone'),spent);
+  const reload=session(game.raw());
+  reload.element('continueGame').onclick();
+  assert.equal(reload.run('S.boost'),1);
+  assert.equal(reload.run('S.stone'),spent);
+});
+
+test('low aptitude support applies to old saves without changing their stored root',()=>{
+  const weak=from({root:'Ngụy linh căn (Kim, Mộc, Thủy, Hỏa)',mult:.6,realm:1,life:250,m:600});
+  weak.element('continueGame').onclick();
+  assert.equal(weak.run('S.mult'),.6);
+  assert.equal(weak.run('cultivationAptitude()'),.85);
+  const rate=weak.run('stableGain()');
+  weak.run('save()');
+  const reload=session(weak.raw());
+  reload.element('continueGame').onclick();
+  assert.equal(reload.run('S.mult'),.6);
+  assert.equal(reload.run('stableGain()'),rate);
+  const strong=from({root:'Chân linh căn (Kim, Mộc)',mult:1.2,realm:1,life:250,m:600});
+  strong.element('continueGame').onclick();
+  assert.equal(strong.run('cultivationAptitude()'),1.2);
+});
 test('old saves keep milestone history empty and new breakthroughs persist per life',()=>{
   const old=from({realm:2,m:3000,life:500,log:[{t:'Đột phá thành công!',kind:'breakthrough'}]});
   old.element('continueGame').onclick();
@@ -267,7 +302,7 @@ test('V221 repeatable longevity has per-realm cap; current and future pills prot
 });
 test('V221 reincarnation shows combined multiplier; result and tribulation freeze auto',()=>{
   const s=from({legacy:1,mult:.6});s.element('continueGame').onclick();s.run('render()');
-  assert.match(s.element('rRate').textContent,/×0,63/);
+  assert.match(s.element('rRate').textContent,/×0,89/);
   assert.equal(s.run('S.paused=false;fxBusy=true;canAuto()'),false);
   assert.equal(s.run('fxBusy=false;tribuOn=true;canAuto()'),false);
 });

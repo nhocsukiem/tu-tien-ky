@@ -154,11 +154,11 @@ const DanDao=(()=>{
     return Math.max(0,Math.min(max-qi,Math.floor(max*effect.r.qi*effect.boost*effect.factor/scale)));
   };
   const woundRelief=effect=>effect.factor*effect.boost>=.72?2:1;
-  function breakthroughChance(s){
+  function breakthroughChance(s,boost=s.boost||0){
     if(s.realm>=TOP)return 0;
     if(s.tl&&s.realm===1)return 1;
     const effect=dose(s,'bd');
-    const base=CHANCE[s.realm]+.1*(s.boost||0)+Math.min(.01*(s.legacy||0),.3)-.15*(s.hurt||0);
+    const base=CHANCE[s.realm]+.1*boost+Math.min(.01*(s.legacy||0),.3)-.15*(s.hurt||0);
     return clamp(base+effect.tier*.025-(1-effect.factor)*.22,.05,.95);
   }
   return {advanced,recipe,progression,requirementText,known,discover,quote,rollGrade,read,settle,restore,penalty,

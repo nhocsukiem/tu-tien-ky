@@ -6,6 +6,7 @@
   const worldRoot='world:phamtien';
   let mode='map';
   const actionButtons=new Map();
+  const actionCosts=new Map();
   let renderedActionLocation=null;
   let renderedPath='';
   let renderedHistoryLocation=null;
@@ -97,10 +98,11 @@
       const actions=byId('worldActionList');
       if(location){
         byId('worldActionIntro').textContent=pending?'Xử lý cơ duyên đang chờ trước khi tiếp tục.':
-          location.explorationHint+' · '+REALMS[location.requirements.realmMin||0]+' · Linh thạch mỗi 4 lượt, tối đa 8/kiếp.';
+          location.explorationHint+' · '+REALMS[location.requirements.realmMin||0]+' · Linh thạch mỗi 4 lượt hợp lệ (tối đa 4 lượt/hành động), tối đa 8/kiếp.';
         if(renderedActionLocation!==location.id){
           actions.replaceChildren();
           actionButtons.clear();
+          actionCosts.clear();
           for(const action of WorldActionRegistry.forLocation(location.id)){
             const available=WorldActionRegistry.isEligible(S,action);
             const item=document.createElement('article');
@@ -119,10 +121,6 @@
             const title=document.createElement('strong');title.textContent=action.label;
             const description=document.createElement('small');description.textContent=action.description;
             const cost=document.createElement('span');cost.className='world-action-cost';
-            const rewardHint=action.reward.herb&&action.reward.qiRate?'tu vi + linh thảo':
-              action.reward.herb?'linh thảo':'tu vi';
-            cost.textContent=action.cost.months+' tháng · '+rewardHint+' · Cơ duyên '+Math.round(action.encounterChance*100)+
-              '% · '+(action.risk?'Rủi ro '+Math.round(action.risk*100)+'%':'An toàn');
             copy.append(title,description,cost);
             const arrow=document.createElement('span');arrow.className='world-action-arrow';arrow.setAttribute('aria-hidden','true');
             arrow.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>';
@@ -130,12 +128,23 @@
             item.append(button);
             actions.append(item);
             actionButtons.set(action.id,button);
+            actionCosts.set(action.id,cost);
           }
           renderedActionLocation=location.id;
         }
         for(const action of WorldActionRegistry.forLocation(location.id)){
           const button=actionButtons.get(action.id);
           if(button)button.disabled=!WorldActionRegistry.isEligible(S,action);
+          const cost=actionCosts.get(action.id);
+          if(cost){
+            const visits=S.world?.progress?.actionVisits?.[action.id]||0;
+            const efficiency=visits<4?1:visits<10?.5:.25;
+            const herbs=Math.floor(action.reward.herb*efficiency);
+            const rewardHint=[action.reward.qiRate?'tu vi':null,herbs?'linh thảo':action.reward.herb?'linh thảo đã cạn':null]
+              .filter(Boolean).join(' + ');
+            cost.textContent=action.cost.months+' tháng · '+rewardHint+' · Cơ duyên '+Math.round(action.encounterChance*100)+
+              '% · '+(action.risk?'Rủi ro trực tiếp '+Math.round(action.risk*100)+'%':'Không có rủi ro trực tiếp');
+          }
         }
       }
       if(renderedHistoryLocation!==location.id||renderedHistoryLog!==S.log||

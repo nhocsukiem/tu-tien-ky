@@ -24,7 +24,8 @@
   // One fixed magnitude per ID. Reapplication refreshes its expiry without stacking.
   const statusDefs=new Map([
     ['clear_flow',{name:'Công pháp thông suốt',description:'Tu vi nhận được khi bế quan tăng 10%.',kind:'buff',activity:'quan',percent:10,duration:6,policy:'refresh'}],
-    ['restless_mind',{name:'Tâm thần bất định',description:'Tu vi nhận được khi tu luyện thường giảm 10%.',kind:'debuff',activity:'cultivation',percent:-10,duration:6,policy:'refresh'}]
+    ['restless_mind',{name:'Tâm thần bất định',description:'Tu vi nhận được khi tu luyện thường giảm 10%.',kind:'debuff',activity:'cultivation',percent:-10,duration:6,policy:'refresh'}],
+    ['inner_demon_seclusion',{name:'Tâm ma bế quan',description:'Tu vi nhận được khi bế quan giảm 15%.',kind:'debuff',activity:'quan',percent:-15,duration:12,policy:'refresh'}]
   ]);
 
   function pruneStatuses(s){
@@ -282,6 +283,8 @@
     alch:Number.isInteger,herbQuality:isCount,hurt:isCount,healHurt:isCount,months:isCount,
     qi:Number.isFinite,qiPct:Number.isFinite,qiScale:Number.isFinite,qiLoss:isFraction,
     life:Number.isFinite,mult:Number.isFinite,multScale:Number.isFinite,noBonus:isFlag,
+    seclusionInstability:v=>Number.isInteger(v)&&Math.abs(v)<=40,
+    seclusionExit:isFlag,
     log:isText,logColor:v=>typeof v==='string'
   };
   const outcomeFields={
@@ -771,7 +774,8 @@
     if(ev.world&&(!validWorldContext(context)||context.locationId!==ev.world.locationId||
       (context.worldId&&context.worldId!==ev.world.worldId)))return false;
     if(context!=null&&!validWorldContext(context))return false;
-    if(activity!==undefined&&(!activities.has(activity)||(ev.activity!==activity&&ev.activity!=='general')))return false;
+    if(activity!==undefined&&(!activities.has(activity)||
+      (activity==='quan'?ev.activity!=='quan':ev.activity!==activity&&ev.activity!=='general')))return false;
     if(ev.maxPerLife&&(ee.history[ev.id]?.count||0)>=ev.maxPerLife)return false;
     if(isOnCooldown(ev,s,ee))return false;
     if(!canStartChainEvent(ev,ee))return false;
@@ -963,6 +967,15 @@
       s.hurt=Math.max(0,(s.hurt||0)-effects.healHurt);
       s.hm=0;
     }
+    if(s.seclusion?.v===1){
+      if(effects.seclusionInstability){
+        const old=s.seclusion.instability;
+        s.seclusion.instability=Math.min(100,Math.max(0,old+effects.seclusionInstability));
+        const delta=s.seclusion.instability-old;
+        if(delta)receipts.push((delta>0?'+':'')+fmtDecimal(delta)+' bất ổn tâm cảnh');
+      }
+      if(effects.seclusionExit&&s.seclusion.active){s.seclusion.active=false;receipts.push('Đã xuất quan')}
+    }
 
     if(!effects.noBonus&&typeof stoneBonus==='function')stoneBonus(stone0,s);
 
@@ -1124,6 +1137,8 @@
       if(fx.mult>0||fx.multScale>1)consequences.push('Tăng tốc độ tu luyện');
       if(fx.hurt)consequences.push('Bị thương');
       if(fx.healHurt)consequences.push('Giảm thương thế');
+      if(fx.seclusionInstability)consequences.push('Bất ổn tâm cảnh '+(fx.seclusionInstability>0?'+':'')+fx.seclusionInstability);
+      if(fx.seclusionExit)consequences.push('Xuất quan');
       if(fx.timedStatus){
         const status=statusDefs.get(fx.timedStatus);
         consequences.push(status.name+' ('+status.duration+' tháng)');

@@ -17,6 +17,12 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 .layout-grid>.col-right{grid-column:2;grid-row:1}
 .col-left>.journal{align-self:start}
 .field-panel{min-width:0;padding:var(--field-padding);border:1px solid var(--field-edge);border-radius:var(--field-radius);background:var(--panel);box-shadow:0 4px 14px var(--shadow)}
+.seclusion-info{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);font-size:13px;line-height:1.45}
+.seclusion-info[hidden]{display:none}
+.seclusion-info p{margin:0}
+.seclusion-info p+p{margin-top:4px}
+#seclusionRisk{color:var(--mute)}
+#seclusionRisk[data-level="warn"],#seclusionRisk[data-level="high"]{color:var(--field-warning)}
 .character-gender{width:100%;min-width:0;max-width:400px;margin:0;padding:0;border:0}
 .character-gender legend{padding:0;margin:0 auto 4px;color:var(--ink);font-size:14px}
 .character-gender legend span{color:var(--mute);font-weight:400}
@@ -89,7 +95,7 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 #log .journal-empty{color:var(--mute);font-weight:400}
 
 .activity-panel button,.trial-panel button{min-width:0;min-height:46px;box-shadow:none;white-space:normal;overflow-wrap:anywhere}
-.activity-panel button:not(:disabled):where(:not(.main,#bYear,#bYear10)){background:var(--field-action)}
+.activity-panel button:not(:disabled):where(:not(.main,#bYear)){background:var(--field-action)}
 .activity-panel button:hover:not(:disabled),.trial-panel button:hover:not(:disabled){border-color:var(--jade)}
 .activity-panel button:disabled,.trial-panel button:disabled{opacity:1;background:var(--bg2);color:var(--mute)}
 .cultivation-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -178,7 +184,7 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 }
 .cultivation-actions button,.scenic-panel button,.nurture-body button{display:grid;align-content:center;gap:3px;text-align:center}
 .cultivation-actions #bCult{grid-column:auto}
-.retreat-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.retreat-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
 .retreat-actions button{padding:7px 5px}
 .action-meta,.recipe-meta{font:500 12px/1.25 var(--field-sans);color:var(--mute)}
 #bCult:not(:disabled) .action-meta{color:#e0f4ea}
@@ -278,7 +284,6 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 .inventory-panel .inv-chip{display:inline-flex;align-items:center;gap:5px;border-radius:4px}
 .inv-chip img{object-fit:cover;border-radius:50%}
 .cultivation-actions #bCult{border:3px double var(--retreat-border);letter-spacing:.04em}
-.retreat-actions:has(#bYear10[hidden]){grid-template-columns:1fr}
 #autoDetail::before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;border:1px solid currentColor;border-radius:50%}
 #bAuto[data-active="true"] #autoDetail::before{background:currentColor}
 .gourd-art{border-radius:50% 50% 6px 6px;box-shadow:0 2px 0 var(--retreat-border)}
@@ -335,10 +340,10 @@ main{max-width:1360px;padding:16px clamp(12px,2vw,30px) 20px}
 .trial-panel .panel-heading{min-height:58px;padding:9px 15px;background:linear-gradient(90deg,#132820ed,#13282055),url("../img/dot-pha-thanh-cong.jpg") center 47%/cover;border-radius:5px}
 .trial-panel .panel-heading h2{color:#f8e5b7}
 #bCult:not(:disabled){background:linear-gradient(90deg,#103b33eb,#143b32b8),url("../img/be-quan-tu-luyen.jpg") center 48%/cover;color:#fff7df}
-.retreat-actions :is(#bYear,#bYear10):not(:disabled){background:linear-gradient(90deg,#152e28ed,#152e28b8),url("../img/retreat-cave.webp") center/cover;color:#f7edda}
+.retreat-actions #bYear:not(:disabled){background:linear-gradient(90deg,#152e28ed,#152e28b8),url("../img/retreat-cave.webp") center/cover;color:#f7edda}
 .retreat-actions button:not(:disabled) .action-meta{color:#e4eadd}
 :root[data-theme=light] #bCult:not(:disabled){background:linear-gradient(90deg,#e8eee1d9,#f5eedfe8),url("../img/be-quan-tu-luyen.jpg") center 48%/cover;color:#1e4338}
-:root[data-theme=light] .retreat-actions :is(#bYear,#bYear10):not(:disabled){background:linear-gradient(90deg,#e5e9d9cf,#f5eedfe6),url("../img/retreat-cave.webp") center/cover;color:#1e4338}
+:root[data-theme=light] .retreat-actions #bYear:not(:disabled){background:linear-gradient(90deg,#e5e9d9cf,#f5eedfe6),url("../img/retreat-cave.webp") center/cover;color:#1e4338}
 :root[data-theme=light] :is(#bCult,.retreat-actions button):not(:disabled) .action-meta{color:#365c4e}
 #fx.reincarnation #fxres{border:3px double var(--gold);padding:20px;background:var(--panel)}
 #fx.reincarnation #fxt{font-size:27px;color:var(--field-heading)}
@@ -1257,3 +1262,34 @@ main{max-width:1480px;height:auto;overflow:visible}
   .profile-copy #qi,.profile-copy #cultRate{font-size:13px;line-height:1.25}
   .inventory-footer{flex-wrap:wrap}
 }
+
+/* V2.6 cultivation: one action and state-led progress. */
+#cultivationPanel{gap:8px}
+#cultivationPanel .panel-heading{display:flex;align-self:stretch;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap}
+#cultivationPanel #firstLifeGuide{display:none}
+.cultivation-status{margin-left:auto;color:var(--field-accent);font:700 13px/1.3 var(--field-sans)}
+.cultivation-status::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:currentColor}
+.cultivation-status[data-state="idle"]{color:var(--mute)}
+.cultivation-status[data-state="secluded"]{color:var(--journal-gold)}
+.cultivation-dashboard{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(170px,1fr);align-items:stretch;gap:14px;min-width:0}
+.cultivation-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 13px;align-content:center;min-width:0}
+.cultivation-metrics>div{display:grid;gap:3px;min-width:0}
+.cultivation-metrics span{color:var(--mute);font:500 13px/1.3 var(--field-sans)}
+.cultivation-metrics strong{font:700 clamp(16px,1.6vw,23px)/1.15 var(--field-sans);color:var(--ink);overflow-wrap:anywhere}
+#cultivationSpeed{font-size:clamp(14px,1.25vw,18px)}
+#cultivationProgress{grid-column:1/-1;width:100%;height:12px;accent-color:var(--jade)}
+.cultivation-dashboard #bYear{display:grid;place-content:center;gap:3px;min-height:92px;padding:10px 14px;border:3px double var(--retreat-border);border-radius:14px;text-align:center;background:linear-gradient(100deg,#11483b,#0a352e);color:#fff6d9;box-shadow:0 3px 8px var(--shadow)}
+.cultivation-dashboard #bYear strong{font:700 clamp(23px,2.3vw,33px)/1.35 "Cambria","Times New Roman",serif;letter-spacing:0;white-space:nowrap}
+.cultivation-dashboard #bYear .action-meta{color:#e8e0bd;font-size:13px}
+.cultivation-dashboard #bYear:hover:not(:disabled){background:linear-gradient(100deg,#165843,#0d4739);color:#fff6d9;filter:none}
+.settings-popover #bAuto{display:grid;gap:2px;width:100%;min-height:44px;margin-top:8px;text-align:left;background:var(--panel2);color:var(--ink)}
+.settings-popover #bAuto .action-meta{font-size:12px;color:var(--mute)}
+@media(min-width:860px) and (max-height:819px){
+  .col-right #cultivationPanel:has(.cultivation-dashboard){display:flex;flex-direction:column;align-items:stretch}
+  #cultivationPanel:has(.cultivation-dashboard)>.panel-heading,#cultivationPanel:has(.cultivation-dashboard)>#nextAction{grid-column:auto;grid-row:auto}
+}
+@media(max-width:680px){
+  .cultivation-dashboard{grid-template-columns:1fr;gap:10px}
+  .cultivation-dashboard #bYear{min-height:74px}
+}
+@media(max-width:390px){.cultivation-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.cultivation-metrics>div:nth-child(3){grid-column:1/-1}}

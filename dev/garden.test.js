@@ -4,6 +4,7 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 const path = require('node:path');
 const g = vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../js/linh-duoc.js'),'utf8')+';LinhDuoc');
+const {loadGame}=require('./harness');
 function life() { return { realm: 0, m: 0, herb: 3, hqs: 4 }; }
 test('Migration preserves legacy stocks, tolerates missing schema and is idempotent', () => {
   const s=life(); s.garden={}; g.restore(s); const before=JSON.stringify(s); g.restore(s);
@@ -53,4 +54,21 @@ test('harvesting at the 500-year stage returns one seed',()=>{
   assert.equal(g.stage(s,0).level,2);
   assert.equal(g.harvest(s,0).seed,1);
   assert.equal(s.garden.seeds['thanh-nguyen'],2);
+});
+
+test('batch gardening uses each open plot once and preserves inventory on reload',()=>{
+  const game=loadGame({storage:{tutien_save_v2:JSON.stringify({root:'Chân linh căn',m:192,qi:0,stone:0,herb:0,life:120,realm:0,log:[],name:'An',paused:true})}});
+  game.click('continueGame');game.run('gardenOpen=true;drawGarden=()=>{}');
+  game.run("S.garden.seeds['thanh-nguyen']=3;gardenBatch('sowing','thanh-nguyen')");
+  assert.equal(game.run('S.garden.plots.filter(Boolean).length'),2);
+  assert.equal(game.run("S.garden.seeds['thanh-nguyen']"),1);
+  game.run('S.m+=6;LinhDuoc.sync(S)');
+  game.run("gardenBatch('harvesting')");
+  assert.equal(game.run('S.herb'),2);
+  assert.equal(game.run('S.garden.plots.filter(Boolean).length'),0);
+  game.run("gardenBatch('harvesting')");
+  assert.equal(game.run('S.herb'),2);
+  const saved=JSON.parse(game.storage.get('tutien_save_v2'));
+  assert.equal(saved.herb,2);
+  assert.equal(saved.garden.plots.filter(Boolean).length,0);
 });

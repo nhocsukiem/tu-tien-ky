@@ -18,16 +18,23 @@ console.log('1. The legacy event definitions match the V2.3.1 checkpoint snapsho
   // to V2.3.1. V2.4.2 approved exactly three ordinary Qi-loss entries; their
   // behavior is exercised independently by v242-balance.test.js.
   const gold=JSON.parse(fs.readFileSync(path.join(__dirname,'golden','legacy-events-v231.json'),'utf8'));
-  const source=require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname,'..','js','events.js'))).digest('hex');
   const approved=JSON.parse(fs.readFileSync(path.join(__dirname,'golden','events-v242-approved.json'),'utf8'));
-  ok('event source matches the reviewed V2.4.2 ordinary-loss checkpoint',source===approved.source);
+  // V2.5.2 changed only this injury description; compare the exact V2.5.1 source after reversing that copy edit.
+  const oldCopy='Bị yêu thú đánh trọng thương, mất "+lost+" tu vi và bị thương nhẹ.';
+  const newCopy='Bị yêu thú tấn công, mất "+lost+" tu vi và chịu thêm thương tích.';
+  const eventSource=fs.readFileSync(path.join(__dirname,'..','js','events.js'),'utf8');
+  const normalized=eventSource.replace(newCopy,oldCopy);
+  const normalizedHash=require('crypto').createHash('sha256').update(normalized).digest('hex');
+  ok('event source matches V2.5.1 except the reviewed V2.5.2 injury copy',
+    eventSource.split(newCopy).length===2&&normalizedHash===approved.source);
   const ed=V(`EV.map((e,i)=>({i,t:e.t,img:e.img||null,c:e.c?String(e.c):null,o:e.o.map(o=>({l:o.l,nb:!!o.nb,ok:o.ok?String(o.ok):null,f:String(o.f)}))}))`)
     .map(e=>({i:e.i,t:e.t,img:e.img,c:e.c&&hashSrc(e.c),o:e.o.map(o=>({l:o.l,nb:o.nb,ok:o.ok&&hashSrc(o.ok),f:hashSrc(o.f)}))}));
   ok('17 choice events: titles, labels, conditions and effect functions match the golden',JSON.stringify(ed)===JSON.stringify(gold.eventData),'('+ed.length+' events, '+ed.reduce((s,e)=>s+e.o.length,0)+' options)');
   const expectedExplore=gold.simpleEvents.slice();
   expectedExplore[2]=approved.explore2;expectedExplore[8]=approved.explore8;
   const expectedPassive=gold.passiveEvents.slice();expectedPassive[1]=approved.passive1;
-  ok('9 explore events match historical entries plus two approved V2.4.2 changes',JSON.stringify(V('EVENTS.map(String)').map(hashSrc))===JSON.stringify(expectedExplore));
+  const explore=V('EVENTS.map(String)').map((text,i)=>hashSrc(i===2?text.replace(newCopy,oldCopy):text));
+  ok('9 explore events match historical entries plus the exact V2.5.2 injury copy',JSON.stringify(explore)===JSON.stringify(expectedExplore));
   ok('7 passive events match historical entries plus approved V2.4.2 change',JSON.stringify(V('PASS.map(String)').map(hashSrc))===JSON.stringify(expectedPassive));
   ok('every event has a title and at least 2 options; every option has a label and an effect function',
     V('EV.every(e=>e.t&&e.o.length>=2&&e.o.every(o=>o.l&&typeof o.f==="function"))'));
