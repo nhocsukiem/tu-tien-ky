@@ -64,4 +64,4 @@ Khi thêm sự kiện, đăng ký định nghĩa cùng ID ổn định, điều 
 
 ## Phát hành V2.5.1
 
-Bản World Exploration được Product Owner phê duyệt **Production GO with known limitations**. [Báo cáo nghiệm thu](qa/GAME-PRODUCTION-ACCEPTANCE-REPORT.md) ghi rõ kết quả kiểm thử, giới hạn còn lại và phương án rollback; [release notes](docs/releases/V2.5.1-RC-RELEASE-NOTES.md) ghi lịch sử candidate. Kiểm tra phiên bản V2.5.1 trên giao diện khi mở [Production](https://tu-tien-ky-omega.vercel.app/). Bản lưu vẫn ở `localStorage` của chính trình duyệt và hồ sơ đang dùng.
+Bản World Exploration được Product Owner phê duyệt **Production GO with known limitations**. [Báo cáo nghiệm thu](qa/GAME-PRODUCTION-ACCEPTANCE-REPORT.md) ghi rõ kết quả kiểm thử, giới hạn còn lại và phương án rollback; [release notes](docs/releases/V2.5.1-RC-RELEASE-NOTES.md) ghi lịch sử candidate. Kiểm tra phiên bản V2.5.2 trên giao diện khi mở [Production](https://tu-tien-ky-omega.vercel.app/). Bản lưu vẫn ở `localStorage` của chính trình duyệt và hồ sơ đang dùng.

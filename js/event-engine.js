@@ -1032,6 +1032,48 @@
     }
   }
 
+  function conditionHint(cond,s,ee){
+    if(!cond||typeof cond!=='object')return 'Chưa đáp ứng điều kiện của lựa chọn';
+    if(Array.isArray(cond.and)){
+      const failed=cond.and.find(part=>!evalCondition(part,s,ee));
+      if(failed)return conditionHint(failed,s,ee);
+    }
+    if(Array.isArray(cond.or))return 'Cần một trong các điều kiện: '+cond.or.map(part=>conditionHint(part,s,ee)).join(' hoặc ');
+    if(cond.not&&evalCondition(cond.not,s,ee))return 'Không thể chọn khi điều kiện xung đột đang có hiệu lực';
+    const realmName=index=>typeof REALMS!=='undefined'?REALMS[index]||index:index;
+    if(cond.realm!==undefined&&!evalCondition({realm:cond.realm},s,ee)){
+      if(cond.realm?.min!==undefined)return 'Cần cảnh giới '+realmName(cond.realm.min);
+      if(cond.realm?.max!==undefined)return 'Chỉ dùng trước cảnh giới '+realmName(cond.realm.max+1);
+      return 'Cần cảnh giới '+realmName(cond.realm?.eq??normalizeRealm(cond.realm));
+    }
+    if(cond.items&&!evalCondition({items:cond.items},s,ee)){
+      const missing=Object.entries(cond.items).filter(([id,rule])=>!evalCondition({items:{[id]:rule}},s,ee));
+      return 'Thiếu: '+missing.map(([id,rule])=>{
+        const required=typeof rule==='number'?rule:rule.min??rule.eq;
+        const have=getItemCount(s,id,ee);
+        return (required!==undefined&&have<required?fmtNum(required-have)+' ':'')+(inventory[id]?.n||id);
+      }).join(', ');
+    }
+    if(cond.age!==undefined&&!evalCondition({age:cond.age},s,ee))return cond.age?.min!==undefined?
+      'Cần ít nhất '+cond.age.min+' tuổi':'Chưa đúng độ tuổi của cơ duyên';
+    if(cond.remainingLife!==undefined&&!evalCondition({remainingLife:cond.remainingLife},s,ee))return cond.remainingLife?.min!==undefined?
+      'Cần còn ít nhất '+cond.remainingLife.min+' năm thọ nguyên':'Chưa đúng mức thọ nguyên của cơ duyên';
+    if(cond.status&&!evalCondition({status:cond.status},s,ee)){
+      if(cond.status.hurtMax!==undefined)return 'Thương thế phải ở mức '+cond.status.hurtMax+' hoặc thấp hơn';
+      if(cond.status.hurtMin!==undefined)return 'Cần thương thế ở mức '+cond.status.hurtMin+' hoặc cao hơn';
+      return 'Trạng thái nhân vật chưa phù hợp';
+    }
+    if(cond.cultivation&&!evalCondition({cultivation:cond.cultivation},s,ee))return 'Cần đạt mốc tu luyện của cơ duyên';
+    if(cond.chain&&!evalCondition({chain:cond.chain},s,ee))return 'Cần đúng bước trong chuỗi cơ duyên';
+    if(cond.choices&&!evalCondition({choices:cond.choices},s,ee))return 'Cần lựa chọn phù hợp ở cơ duyên trước';
+    if(cond.history&&!evalCondition({history:cond.history},s,ee))return 'Cần lịch sử cơ duyên phù hợp';
+    if(cond.flags&&!evalCondition({flags:cond.flags},s,ee))return 'Cần hoàn thành mốc cơ duyên trước';
+    if(cond.aptitude)return 'Cần tư chất phù hợp';
+    if(cond.agePace)return 'Cần đạt mốc tuổi tu luyện phù hợp';
+    if(cond.qiPct)return 'Cần mức tu vi phù hợp';
+    if(cond.root)return 'Cần linh căn phù hợp';
+    return 'Chưa đáp ứng điều kiện của lựa chọn';
+  }
   function describeChoice(ch,s,ee,enabled){
     const lines=[];
     if(!enabled){
@@ -1042,7 +1084,7 @@
         return required!==null&&have<required?fmtNum(required-have)+' '+inventory[id].n:
           inventory[id].n+(required!==null?' (cần '+fmtNum(required)+')':'');
       });
-      lines.push(names.length?'Thiếu: '+names.join(', '):'Chưa đủ điều kiện');
+      lines.push(names.length?'Thiếu: '+names.join(', '):conditionHint(ch.conditions,s,ee));
     }
     const outcomes=ch.chance===undefined?[['',ch]]:[['Thành công',ch.success||ch],['Thất bại',ch.failure||ch]];
     for(const [label,outcome] of outcomes){

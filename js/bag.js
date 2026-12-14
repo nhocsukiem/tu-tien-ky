@@ -1,6 +1,20 @@
 ﻿// ===== TÚI ĐỒ =====
 // Mở túi để xem linh thảo, linh thạch, đan dược và dùng đan từ đây. Trong lúc mở túi game tạm dừng tự chạy.
 let bagOpen=false;
+const HERB_TRADE_COST=25;
+function tradeGenericHerbs(){
+  if(S.dead)return false;
+  const generic=S.herb-(S.garden?.lots||[]).reduce((sum,lot)=>sum+lot.n,0);
+  if(generic<HERB_TRADE_COST)return false;
+  const preference=S.ingredientPreference;
+  S.ingredientPreference='generic';
+  const plan=LinhDuoc.planIngredients(S,HERB_TRADE_COST);
+  S.ingredientPreference=preference;
+  if(!plan||!LinhDuoc.consumePlan(S,plan))return false;
+  S.stone++;
+  say('Đổi '+HERB_TRADE_COST+' gốc linh thảo chung lấy 1 linh thạch.','g','treasure');
+  return true;
+}
 function renderEventStatuses(){
   const list=$('eventStatusList');
   const statuses=EventEngine.isEnabled()?EventEngine.statusRows(S):[];
@@ -87,6 +101,14 @@ function renderBag(focusId){
       use.textContent='Dùng '+r.n;use.disabled=!r.use.ok;
       use.onclick=()=>{r.use.f();render();save();renderBag(r.id)};
       detail.append(use);
+    }
+    if(r.id==='herb'){
+      const trade=document.createElement('button');
+      trade.textContent='Đổi 25 thảo chung lấy 1 linh thạch';
+      const generic=S.herb-(S.garden?.lots||[]).reduce((sum,lot)=>sum+lot.n,0);
+      trade.disabled=generic<HERB_TRADE_COST;
+      trade.onclick=()=>{if(tradeGenericHerbs()){render();save();renderBag(r.id)}};
+      detail.append(trade);
     }
     if(Number.isInteger(r.obsoleteRealm)){
       const discard=document.createElement('button');

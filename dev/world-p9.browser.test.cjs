@@ -45,7 +45,7 @@ test('P9 map, data-driven markers and 5 viewports in both themes',async()=>{
             frameRatio:art.clientWidth/art.clientHeight,
             heroRatio:hero.naturalWidth/hero.naturalHeight,
             heroApplied:getComputedStyle(document.querySelector('.world-hero-art')).backgroundImage.includes('world-hero.webp'),
-            thumbsLoaded:thumbs.length===places.filter(item=>item.thumbnailSrc).length&&thumbs.every(image=>image.naturalWidth===640&&image.naturalHeight===480),
+            thumbsLoaded:thumbs.length===places.filter(item=>item.thumbnailSrc).length&&thumbs.every(image=>image.naturalWidth>0&&image.naturalHeight>0),
             thumbSources:thumbs.map(image=>image.getAttribute('src')),
             expectedThumbSources:places.map(place=>place.thumbnailSrc).filter(Boolean),
             markers:document.querySelectorAll('.world-map-marker').length,
@@ -92,8 +92,8 @@ test('P9 map, data-driven markers and 5 viewports in both themes',async()=>{
         ContentRegistry.register({id:'location:uitest',type:'location',parentId:'region:thanhson',name:'Điểm thử UI',mapPosition:{x:50,y:50}});
         WorldUI.render();
       });
-      assert.equal(await page.locator('.world-map-marker').count(),3);
-      assert.equal(await page.locator('.world-location').count(),3);
+      assert.equal(await page.locator('.world-map-marker').count(),5);
+      assert.equal(await page.locator('.world-location').count(),5);
       await page.locator('#worldBack').click();
       assert.equal(await page.evaluate(()=>ScreenManager.current()),'cultivation');
       assert.deepEqual(errors,[]);

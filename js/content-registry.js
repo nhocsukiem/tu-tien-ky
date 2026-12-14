@@ -4,6 +4,13 @@
   const entries=new Map();
   const idPattern=/^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$/;
   const copy=value=>JSON.parse(JSON.stringify(value));
+  function freeze(value){
+    if(value&&typeof value==='object'){
+      for(const child of Object.values(value))freeze(child);
+      Object.freeze(value);
+    }
+    return value;
+  }
   function defineType(type,{parentType=null}={}){
     if(!/^[a-z][a-z0-9-]*$/.test(type)||types.has(type))throw new Error('ContentRegistry: duplicate or invalid type');
     if(parentType!==null&&!types.has(parentType))throw new Error('ContentRegistry: unknown parent type');
@@ -27,8 +34,8 @@
     if(!Array.isArray(capabilities)||capabilities.some(x=>typeof x!=='string'||!x.trim())||
       !Array.isArray(refs)||refs.some(x=>typeof x!=='string'||!idPattern.test(x)))
       throw new Error('ContentRegistry: invalid capabilities or refs');
-    const stored=Object.freeze({...copy(def),id,type,parentId,name:name.trim(),contentVersion,
-      requirements:Object.freeze(copy(requirements)),capabilities:Object.freeze([...capabilities]),refs:Object.freeze([...refs])});
+    const stored=freeze({...copy(def),id,type,parentId,name:name.trim(),contentVersion,
+      requirements:copy(requirements),capabilities:[...capabilities],refs:[...refs]});
     entries.set(id,stored);
     return stored;
   }

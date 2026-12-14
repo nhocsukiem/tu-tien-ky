@@ -1,6 +1,7 @@
 // One LocalStorage slot for the existing game state and additive world progress.
 (function(global){
   const key='tutien_save_v2';
+  const pendingKey=key+'_pending_awakening';
   const maxLocations=512;
   const idPattern=/^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$/;
   const isObject=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
@@ -145,7 +146,27 @@
     expectedRevision=raw._saveRevision;
     return true;
   }
+  function readPendingAwakening(){
+    const raw=localStorage.getItem(pendingKey);
+    if(!raw)return null;
+    try{
+      const pending=JSON.parse(raw);
+      if(pending.base!==localStorage.getItem(key)||!pending.traits||
+        typeof pending.traits.root!=='string'||typeof pending.traits.tname!=='string'||
+        !Number.isFinite(pending.traits.mult)||typeof pending.traits.tl!=='boolean')return null;
+      return pending.traits;
+    }catch(e){return null}
+  }
+  function writePendingAwakening(state){
+    assertWriter();assertCurrent();
+    localStorage.setItem(pendingKey,JSON.stringify({base:localStorage.getItem(key),traits:{
+      root:state.root,tname:state.tname,mult:state.mult,tl:state.tl,rolls:state.rolls
+    }}));
+    return true;
+  }
+  function clearPendingAwakening(){localStorage.removeItem(pendingKey)}
   global.SaveManager={key,read,write,replaceUnreadable,patchStored,freshWorld,restoreWorld,
+    readPendingAwakening,writePendingAwakening,clearPendingAwakening,
     supportsWriterLock,claimWriter,relinquishWriter,hasWriter:()=>typeof navigator==='undefined'||supportsWriterLock()&&writerHeld,
     isCurrent:()=>{try{return currentRevision()===expectedRevision}catch(e){return false}}};
 })(typeof window!=='undefined'?window:globalThis);

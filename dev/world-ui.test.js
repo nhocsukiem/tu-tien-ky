@@ -21,7 +21,7 @@ test('world screen uses the same state and navigation costs no time or resources
   assert.equal(game.visible('worldScreen'),true);
   assert.equal(game.visible('roll'),false);
   assert.equal(game.el('worldCharacter').textContent,'An');
-  assert.equal(game.el('worldLocations').children.length,2);
+  assert.equal(game.el('worldLocations').children.length,5);
   assert.deepEqual(game.val('({m:S.m,qi:S.qi,stone:S.stone,ee:JSON.stringify(S.ee)})'),before);
   game.el('worldLocations').children[0].children[2].click();
   assert.equal(game.run('S.world.currentLocationId'),'location:coctu');
@@ -47,10 +47,10 @@ test('world theme control updates shared theme preference',()=>{
   assert.equal(game.el('themeChoice').value,'light');
 });
 
-test('local candidate labels identify V2.5.1 World Exploration',()=>{
+test('local candidate labels identify V2.5.2 Optimization & Stability',()=>{
   const game=session();
-  assert.equal(game.run('APP_VERSION'),'v2.5.1');
-  assert.equal(game.el('verBadge').textContent,'v2.5.1');
+  assert.equal(game.run('APP_VERSION'),'v2.5.2');
+  assert.equal(game.el('verBadge').textContent,'v2.5.2');
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  assert.match(html,/<meta name="application-name" content="Tu Tiên Ký V2\.5\.1 · World Exploration">/);
+  assert.match(html,/<meta name="application-name" content="Tu Tiên Ký V2\.5\.2 · Optimization & Stability">/);
 });

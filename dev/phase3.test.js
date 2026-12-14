@@ -22,19 +22,22 @@ function choose(g, event, choice, activity) {
   return g.val(`EventEngine.choose(S,${JSON.stringify(choice)})`);
 }
 
-test('danh mục giữ 72 ID gốc, hai cơ duyên Đạo Cơ và hai event Thiên Địa', () => {
+test('danh mục giữ 72 ID gốc và các sự kiện bổ sung', () => {
   const g = journey();
   const catalog = g.val('Object.fromEntries(EventEngine.list().map(e=>[e.id,e.choices.map(c=>c.id)]))');
   const baseline = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'phase0-event-ids.json')));
   assert.deepEqual(Object.fromEntries(Object.entries(catalog).filter(([id])=>Object.hasOwn(baseline,id))), baseline);
   assert.deepEqual(Object.keys(catalog).filter(id=>!Object.hasOwn(baseline,id)).sort(),
-    ['ee_dao_co_cave','ee_dao_co_spring','ee_world_coctu_spring_anomaly','ee_world_sonmon_fellow_cultivator']);
+    ['ee_dao_co_cave','ee_dao_co_spring','ee_world_coctu_echo','ee_world_coctu_spring_anomaly',
+      'ee_world_loi_rung_beast','ee_world_loi_rung_hidden_path','ee_world_loi_rung_wayfarer',
+      'ee_world_quantinh_guardian','ee_world_quantinh_stars','ee_world_sonmon_fellow_cultivator',
+      'ee_world_sonmon_ledger','ee_world_vanhai_mist','ee_world_vanhai_relic']);
   assert.deepEqual(catalog.ee_dao_co_cave,['strengthen','leave']);
   assert.deepEqual(catalog.ee_dao_co_spring,['purify','leave']);
   assert.deepEqual(catalog.ee_world_coctu_spring_anomaly,['channel','observe','leave']);
   assert.deepEqual(catalog.ee_world_sonmon_fellow_cultivator,['discuss','ask','leave']);
-  assert.equal(Object.keys(catalog).length, 76);
-  assert.equal(Object.values(catalog).flat().length, 169);
+  assert.equal(Object.keys(catalog).length, 85);
+  assert.equal(Object.values(catalog).flat().length, 196);
   assert.equal(Object.entries(catalog).filter(([id])=>!id.startsWith('ee_world_')).flatMap(([,choices])=>choices).length,163);
   assert.ok(g.run(`EventEngine.list().every(e=>(!e.img||Object.hasOwn(IMG,e.img))&&e.choices.every(c=>
     [c,c.success,c.failure].filter(Boolean).every(o=>[].concat(o.unlock||[],o.next||[]).every(id=>EventEngine.get(id)))))`));
@@ -159,7 +162,7 @@ test('tóm tắt lựa chọn render được trên toàn danh mục với lư�
   for(const amount of [0,10]){
     g.run(`S.stone=S.herb=S.pill=S.heal=${amount}; S.realm=4;`);
     const choices=g.val('EventEngine.list().flatMap(e=>EventEngine.getChoicesFor(e,S))');
-    assert.equal(choices.length,169);
+    assert.equal(choices.length,196);
     assert.ok(choices.every(choice=>choice.details.every(line=>line.length&&!/undefined|NaN/.test(line))));
     for(const choice of choices.filter(choice=>choice.def.chance!==undefined)){
       assert.ok(choice.details.some(line=>line.startsWith('Thành công (')));

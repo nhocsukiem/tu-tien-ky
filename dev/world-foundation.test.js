@@ -16,7 +16,7 @@ test('world hierarchy has stable IDs, parents and breadcrumb',()=>{
   assert.deepEqual(game.val("WorldEngine.ancestors('location:coctu').map(x=>x.id)"),
     ['world:phamtien','plane:nhangioi','continent:dongchau','region:thanhson','location:coctu']);
   assert.deepEqual(game.val("WorldEngine.children('region:thanhson').map(x=>x.id)"),
-    ['location:coctu','location:sonmon']);
+    ['location:coctu','location:sonmon','location:loirung','location:vanhai','location:quantinh']);
   assert.equal(game.run('ContentRegistry.validateRefs()'),true);
 });
 
@@ -28,6 +28,25 @@ test('registry accepts a data-only location and rejects bad hierarchy and refere
   assert.throws(()=>game.run("ContentRegistry.register({id:'location:sai',type:'location',parentId:'continent:dongchau',name:'Sai'})"),/parent/);
   game.run("ContentRegistry.register({id:'location:thieuref',type:'location',parentId:'region:thanhson',name:'Thiếu',refs:['location:khongco']})");
   assert.throws(()=>game.run('ContentRegistry.validateRefs()'),/missing reference/);
+});
+
+test('registered location metadata stays immutable without restricting future data fields',()=>{
+  const game=session();
+  game.run("ContentRegistry.register({id:'location:thuquan',type:'location',parentId:'region:thanhson',name:'Thư Quán',facilities:{alchemy:{slots:[1,2]}}})");
+  assert.equal(game.run("Object.isFrozen(ContentRegistry.get('location:coctu').mapPosition)"),true);
+  assert.equal(game.run("Object.isFrozen(ContentRegistry.get('location:coctu').actionIds)"),true);
+  assert.equal(game.run("Object.isFrozen(ContentRegistry.get('location:thuquan').facilities.alchemy.slots)"),true);
+  assert.equal(game.run("ContentRegistry.get('location:thuquan').facilities.alchemy.slots[0]"),1);
+  assert.throws(()=>game.run("ContentRegistry.get('location:coctu').actionIds.push('action:changed')"),/not extensible/);
+  assert.equal(game.run("WorldEngine.locations().length"),6);
+});
+
+test('an invalid in-memory current world node is not treated as a location',()=>{
+  const game=session();
+  game.run("S.world.currentLocationId='region:thanhson'");
+  assert.equal(game.run('WorldEngine.current(S)'),null);
+  assert.equal(game.run('S.m'),192);
+  assert.equal(game.run('S.stone'),7);
 });
 
 test('entering a location changes only per-life world progress',()=>{

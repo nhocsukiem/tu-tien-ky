@@ -2,6 +2,7 @@ function advancedPillUse(id){
   const effect=DanDao.dose(S,id),{r,toxicity,resistance}=effect,count=DanDao.stock(S,id);
   const full=S.realm>=TOP||S.qi>=need();
   let reason=S.dead?'Kiếp tu hành đã kết thúc.':!count?'Chưa có đan dược trong túi.':'';
+  if(!reason&&!effect.useful&&!r.detox)reason='Đan độc đã quá cao. Hãy nghỉ ngơi hoặc giải độc trước khi dùng tiếp.';
   const grade=ITEM_QUALITY[effect.grade]||'Chưa phân phẩm';
   let preview;
   if(r.detox){
@@ -30,7 +31,7 @@ function inventoryRows(){
   const rows=[
     {...EventEngine.itemDefinition('stone'),c:S.stone,d:'Bày pháp trận ('+ptCost()+' mỗi tầng), chữa thương hoặc trao đổi.'},
     {...EventEngine.itemDefinition('herb'),c:S.herb,quality:LinhDuoc.herbQualityRows(S),d:'Nguyên liệu luyện đan. Có thể thu nhanh ở ven núi hoặc trồng trong Linh Điền.'},
-    {...EventEngine.itemDefinition('pill'),c:S.pill,d:qiInfo('qi'),use:{ok:S.pill>0&&!full,f:eatPill}},
+    {...EventEngine.itemDefinition('pill'),c:S.pill,d:qiInfo('qi')+(DanDao.dose(S,'qi').useful?'':' Đan độc quá cao; cần nghỉ ngơi hoặc giải độc.'),use:{ok:S.pill>0&&!full&&DanDao.dose(S,'qi').useful,f:eatPill}},
     {...EventEngine.itemDefinition('heal'),c:S.heal,d:heal,use:{ok:S.heal>0&&(S.hurt||S.demon>0),f:healPill}},
     ...DanDao.advanced.map(id=>{
       const info=advancedPillUse(id);

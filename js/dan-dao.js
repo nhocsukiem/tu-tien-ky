@@ -80,10 +80,10 @@ const DanDao=(()=>{
 
   // Mỗi tháng chỉ được tính một lần, kể cả khi một cơ duyên cộng tuổi trực tiếp.
   const recovery={
-    normal:{toxicity:.35,resistance:1.25},
-    cultivation:{toxicity:.60,resistance:1.5},
-    meditate:{toxicity:1,resistance:1.75},
-    quan:{toxicity:1.25,resistance:2}
+    normal:{toxicity:.2,resistance:.35},
+    cultivation:{toxicity:.35,resistance:.5},
+    meditate:{toxicity:.6,resistance:.75},
+    quan:{toxicity:.05,resistance:.1}
   };
   function read(s,activity){
     const old=s.danDao,rate=recovery[activity]||recovery.normal;
@@ -133,8 +133,9 @@ const DanDao=(()=>{
     const resistance=d.resistance[r.family]||0;
     const factor=clamp((1-resistance*.006)*(1-penalty(d.toxicity)/2),.45,1);
     const detoxWait=Math.max(0,d.detoxReadyAt-s.m);
-    return {r,grade,tier,factor,resistance,...gradeEffect(r,tier),
-      useful:!r.detox||(d.toxicity>0&&detoxWait===0),detoxWait,toxicity:d.toxicity};
+    return {r,grade,tier,factor,resistance,realm:s.realm,...gradeEffect(r,tier),
+      useful:r.detox?d.toxicity>0&&detoxWait===0:r.family==='qi'?d.toxicity<90:true,
+      detoxWait,toxicity:d.toxicity};
   }
   function takeDose(s,id){
     const effect=dose(s,id);
@@ -147,7 +148,11 @@ const DanDao=(()=>{
     if(effect.r.family)d.resistance[effect.r.family]=Math.min(80,effect.resistance+effect.r.tolerance);
     return effect;
   }
-  const doseGain=(effect,max,qi)=>Math.max(0,Math.min(max-qi,Math.floor(max*effect.r.qi*effect.boost*effect.factor)));
+  const doseGain=(effect,max,qi)=>{
+    const realm=Math.max(0,effect.realm||0);
+    const scale=realm<=1?1+.25*realm:1.25+1.75*(realm-1);
+    return Math.max(0,Math.min(max-qi,Math.floor(max*effect.r.qi*effect.boost*effect.factor/scale)));
+  };
   const woundRelief=effect=>effect.factor*effect.boost>=.72?2:1;
   function breakthroughChance(s){
     if(s.realm>=TOP)return 0;

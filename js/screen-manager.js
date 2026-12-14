@@ -25,6 +25,14 @@
     if(hooks.leave)hooks.leave(active,id);
     active=id;
     apply();
+    if(id==='world'||id==='cultivation'){
+      try{sessionStorage.setItem('tutien_last_screen',id)}catch(e){}
+    }
+    if(!options.fromHistory&&typeof history!=='undefined'){
+      const entry={...(history.state||{}),gameScreen:id};
+      if(id==='world'&&options.recordHistory!==false)history.pushState(entry,'');
+      else history.replaceState(entry,'');
+    }
     if(hooks.enter)hooks.enter(id);
     if(options.focus){
       const target=id==='start'?document.getElementById('roll'):id==='world'?worldView:document.getElementById('cultivationPanel');
@@ -32,6 +40,12 @@
     }
     return true;
   }
+  if(typeof addEventListener==='function')addEventListener('popstate',event=>{
+    const target=event.state?.gameScreen;
+    if(!screens.has(target)||target==='start')return;
+    if(!navigate(target,{fromHistory:true,focus:true})&&active==='world')
+      history.pushState({...(history.state||{}),gameScreen:'world'},'');
+  });
   function render(state){
     // Rebirth enters the existing character selection flow.
     if(state?.rolling&&active!=='start')navigate('start',{force:true});

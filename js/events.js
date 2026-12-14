@@ -17,7 +17,7 @@ function ordinaryQiLoss(retained){
 const EVENTS=[
  ()=>{const q=grantLegacyQi(6);say("Ngươi hấp thụ linh khí từ dược thảo."+qiGainText(q),"g")},
  ()=>{const n=1+rnd(3);S.stone+=n;say("Nhặt được "+n+" khối linh thạch bên khe suối.","g")},
- ()=>{if(Math.random()<.5+S.realm*.05){S.stone+=2;say("Chém giết yêu thú, thu được 2 linh thạch.","g")}else{const lost=ordinaryQiLoss(.8);hurtUp(1);say("Bị yêu thú đánh trọng thương, mất "+lost+" tu vi và bị thương nhẹ.","b")}},
+ ()=>{if(Math.random()<.5+S.realm*.05){S.stone+=2;say("Chém giết yêu thú, thu được 2 linh thạch.","g")}else{const lost=ordinaryQiLoss(.8);hurtUp(1);say("Bị yêu thú tấn công, mất "+lost+" tu vi và chịu thêm thương tích.","b")}},
  ()=>{explorationLongevity(10,'Gặp cao nhân chỉ điểm')},
  ()=>{const q=grantLegacyQi(20);say("Ngươi khám phá một bí cảnh."+qiGainText(q),"y")},
  ()=>{if(S.stone>0){S.stone--;say("Bị tu sĩ cướp đường, mất 1 linh thạch.","b")}else{S.m+=12;say("Bị truy sát, phải ẩn náu suốt một năm.","b")}},

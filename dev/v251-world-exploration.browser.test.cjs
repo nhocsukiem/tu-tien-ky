@@ -26,13 +26,13 @@ test('world exploration uses the shared overlay on desktop and mobile',async()=>
       assert.equal(await page.locator('#worldMapView').isVisible(),false);
       assert.equal(await page.locator('#worldPlaceView').isVisible(),true);
       assert.equal(await page.locator('#worldActionList button').count(),3);
-      assert.equal(await page.locator('#worldPlaceImage').getAttribute('src'),'img/world/coc-tu-linh.webp');
+      assert.equal(await page.locator('#worldPlaceImage').getAttribute('src'),'img/world/coc-tu-linh-hd.jpg');
       assert.equal(await page.locator('#worldCurrentName').innerText(),'Cốc Tụ Linh');
       assert.equal(await page.getByRole('button',{name:/Gặp gỡ đồng đạo/}).count(),0);
       const month=await page.evaluate(()=>S.m);
       await page.evaluate(()=>{S.ee.queue=['ee_world_coctu_spring_anomaly'];Math.random=()=>0.1});
       await page.getByRole('button',{name:'Khảo sát linh tuyền tại Cốc Tụ Linh'}).click();
-      assert.equal(await page.evaluate(()=>S.m),month+3);
+      assert.equal(await page.evaluate(()=>S.m),month+4);
       assert.equal(await page.evaluate(()=>S.ee.pending),'ee_world_coctu_spring_anomaly');
       assert.equal(await page.locator('#ev').isVisible(),true);
       assert.equal(await page.locator('#ev').evaluate(el=>el.contains(document.activeElement)),true);
@@ -52,7 +52,7 @@ test('world exploration uses the shared overlay on desktop and mobile',async()=>
       await page.getByRole('button',{name:'Chọn vị trí Sơn Môn',exact:true}).click();
       assert.equal(await page.evaluate(()=>S.world.currentLocationId),'location:sonmon');
       assert.equal(await page.locator('#worldActionList button').count(),3);
-      assert.equal(await page.locator('#worldPlaceImage').getAttribute('src'),'img/world/son-mon.webp');
+      assert.equal(await page.locator('#worldPlaceImage').getAttribute('src'),'img/world/son-mon-hd.jpg');
       assert.equal(await page.getByRole('button',{name:/Tìm kiếm linh dược/}).count(),0);
       await page.evaluate(()=>{S.ee.queue=['ee_world_sonmon_fellow_cultivator']});
       await page.getByRole('button',{name:'Gặp gỡ đồng đạo tại Sơn Môn'}).click();

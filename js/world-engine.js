@@ -17,7 +17,8 @@
   }
   function current(state){
     const id=state?.world?.currentLocationId;
-    return id?node(id):null;
+    const location=id?node(id):null;
+    return location?.type==='location'?location:null;
   }
   function enter(state,id){
     if(!canAccess(state,id))return false;

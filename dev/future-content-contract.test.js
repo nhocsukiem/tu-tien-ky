@@ -14,7 +14,7 @@ test('future content types register as data without changing core modules',()=>{
   assert.deepEqual(game.val("['secret-realm','race','sect','artifact','technique','combat-encounter'].map(t=>ContentRegistry.list(t).length)"),
     [1,1,1,1,1,1]);
   assert.equal(game.run("ContentRegistry.get('secret-realm:thachmon').refs[0]"),'location:coctu');
-  assert.equal(game.run("WorldEngine.locations().length"),2);
+  assert.equal(game.run("WorldEngine.locations().length"),5);
   game.click('continueGame');
   assert.equal(game.run('S.systems'),undefined);
   assert.equal(game.run('S.m'),192);

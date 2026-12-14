@@ -6,6 +6,7 @@ const path=require('node:path');
 const vm=require('node:vm');
 
 function session(raw){
+  let pending=null;
   const elements=new Map(), listeners={};
   function element(id){
     if(!elements.has(id))elements.set(id,{value:'',hidden:id==='cf',dataset:{},style:{setProperty(){}},
@@ -14,7 +15,9 @@ function session(raw){
   }
   const ctx=vm.createContext({
     document:{getElementById:element,querySelector:element,querySelectorAll:()=>[],createElement:()=>element(Symbol()),addEventListener:(k,f)=>listeners[k]=f},
-    localStorage:{getItem:()=>raw,setItem:(_,value)=>raw=value},
+    localStorage:{getItem:key=>key==='tutien_save_v2'?raw:pending,
+      setItem:(key,value)=>{if(key==='tutien_save_v2')raw=value;else pending=value},
+      removeItem:key=>{if(key==='tutien_save_v2')raw=null;else pending=null}},
     addEventListener:(k,f)=>listeners[k]=f,setTimeout(){},setInterval(){return 1},clearInterval(){}
   });
   ctx.window=ctx;
@@ -171,6 +174,21 @@ test('confirmed new journey replaces old inventory, history and pending event',(
   assert.equal(s.run('load().name'),'Bình');
   assert.equal(s.run('load().gen'),1);assert.equal(s.run('load().legacy'),0);
   assert.equal(s.run('load().stone'),0);assert.equal(s.run('load().ee.pending'),null);
+});
+
+test('pending awakening keeps its root while the existing journey remains untouched',()=>{
+  const s=from({stone:7});
+  const oldSave=s.raw();
+  s.run('toggleRoll()');
+  const root=s.run('S.root');
+  assert.equal(s.raw(),oldSave);
+  s.run('showMenu()');
+  assert.equal(s.run('S.root'),root);
+  assert.equal(s.run('S.rolled'),true);
+  assert.equal(s.element('rAuto').disabled,true);
+  s.element('continueGame').onclick();
+  assert.equal(s.run('SaveManager.readPendingAwakening()'),null);
+  assert.equal(s.run('S.stone'),7);
 });
 
 test('encounter rewards and injury apply to the resolved character',()=>{

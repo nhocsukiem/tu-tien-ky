@@ -114,7 +114,7 @@ test('DD2 · tu vi, phẩm chất, độc, kháng tính chung và chặn liều 
   g.run(`S.qi=0;S.pill=4; S.realm=2; S.pillGrades={pill:{supreme:1}};
     DanDao.setStock(S,'essence',1); const cap=need();
     const first=DanDao.doseGain(DanDao.dose(S,'qi'),cap,0);`);
-  assert.equal(g.run('first'),g.run('Math.floor(cap*.15)'));
+  assert.equal(g.run('first'),g.run('Math.floor(cap*.15/3)'));
   g.run("eatPill(); const second=DanDao.doseGain(DanDao.dose(S,'qi'),cap,0); eatPill(); eatPill('essence')");
   assert.ok(g.run('second<first'));
   assert.deepEqual(g.val("[S.pill,S.danDao.toxicity,S.danDao.resistance.qi,DanDao.dose(S,'qi').grade]"),[2,44,58,'ungraded']);
@@ -123,27 +123,27 @@ test('DD2 · tu vi, phẩm chất, độc, kháng tính chung và chặn liều 
   assert.deepEqual(g.val('[S.pill,S.danDao.toxicity]'),[2,44]);
   g.run('S.qi=0; eatPill(); const before=S.qi; eatPill()');
   assert.equal(g.run('S.danDao.toxicity'),62);
-  assert.equal(g.run('S.qi-before'),g.run('Math.floor(cap*.15*1.35*(1-74*.006)*.92)'));
+  assert.equal(g.run('S.qi-before'),g.run('Math.floor(cap*.15*1.35*(1-74*.006)*.92/3)'));
 });
 
 test('DD2 · phục hồi có ngưỡng, theo hoạt động và không lặp khi xem hoặc lưu',()=>{
   const g=game();
   g.run(`S.danDao={v:1,month:S.m,toxicity:90,resistance:{qi:80,heal:40,bd:20}};
     const start=S.m; advance(12); advance(12,false,'cultivation'); advance(12,false,'quan');`);
-  near(63.6,g.run('S.danDao.toxicity'));
-  near(23,g.run('S.danDao.resistance.qi'));
+  near(82.8,g.run('S.danDao.toxicity'));
+  near(68.6,g.run('S.danDao.resistance.qi'));
   g.run('S.m+=2; render(); render(); save(); save()');
-  near(62.9,g.run('load().danDao.toxicity'));
-  near(20.5,g.run('load().danDao.resistance.qi'));
+  near(82.4,g.run('load().danDao.toxicity'));
+  near(67.9,g.run('load().danDao.resistance.qi'));
   assert.deepEqual(g.val('[19,20,49,50,74,75,100].map(DanDao.penalty)'),[0,.08,.08,.16,.16,.25,.25]);
   g.run('S.qi=need(); render()');
   g.click('ddOpen');g.click('ddRest');g.click('cfy');
   assert.equal(g.run('S.m-start'),44);
-  near(56.9,g.run('S.danDao.toxicity'));
-  near(10,g.run('S.danDao.resistance.qi'));
+  near(78.8,g.run('S.danDao.toxicity'));
+  near(63.4,g.run('S.danDao.resistance.qi'));
   assert.equal(g.run('S.qi'),g.run('need()'));
   g.run('S.danDao.toxicity=25');
-  near(7.68,g.run("DanDao.cultivationMonths(S,8,'quan')"));
+  near(7.36,g.run("DanDao.cultivationMonths(S,8,'quan')"));
   g.run('advance(1000); render()');
   assert.equal(g.run('S.danDao.toxicity'),0);
   assert.equal(g.el('ddRest').disabled,true);
@@ -154,12 +154,12 @@ test('DD2 · độc và cơ duyên chỉ chồng trong thời gian giao nhau, b�
   g.run(`S.danDao={v:1,month:S.m,toxicity:25};
     S.ee.statuses={clear_flow:{until:S.m+2,source:'ee_closed_smooth'}};
     const beforeGain=gain(); cult(8,'quan');`);
-  near(7.864,g.run('S.qi/beforeGain'));
-  near(15,g.run('S.danDao.toxicity'));
+  near(7.544,g.run('S.qi/beforeGain'));
+  near(24.6,g.run('S.danDao.toxicity'));
   g.run(`S.realm=3; S.danDao.toxicity=70; seekInsight(false)`);
-  assert.deepEqual(g.val('[S.insightRealm,S.danDao.toxicity]'),[3,25]);
+  assert.deepEqual(g.val('[S.insightRealm,S.danDao.toxicity]'),[3,68.2]);
   g.run(`S.realm=4; S.danDao.toxicity=70; S.ee.items.scrollFragment=1; seekInsight(true)`);
-  assert.deepEqual(g.val('[S.insightRealm,S.danDao.toxicity,S.ee.items.scrollFragment??0]'),[4,58,0]);
+  assert.deepEqual(g.val('[S.insightRealm,S.danDao.toxicity,S.ee.items.scrollFragment??0]'),[4,62.8,0]);
 });
 test('DD2 · thuốc giải độc, thương nặng và xác suất đột phá dùng đúng bản xem trước',()=>{
   const g=game();
@@ -170,10 +170,10 @@ test('DD2 · thuốc giải độc, thương nặng và xác suất đột phá 
   assert.deepEqual(g.val('[S.hurt,S.heal,S.danDao.toxicity,S.danDao.stock.detox,S.danDao.detoxReadyAt]'),[1,0,57,1,198]);
   assert.ok(g.run('odds<.4'));
   g.run("advance(6,true,'meditate');takeDetox();S.qi=need();render()");
-  assert.equal(g.run('S.danDao.toxicity'),8);
+  near(10.4,g.run('S.danDao.toxicity'));
   assert.equal(g.el('trialPercent').textContent,g.run("Math.round(DanDao.breakthroughChance(S)*100)+'%'"));
   g.run("const predicted=DanDao.breakthroughChance(S);Math.random=()=>predicted-.00001;breakthrough()");
-  assert.deepEqual(g.val("[S.realm,S.bdp[0],S.danDao.toxicity,S.danDao.resistance.bd]"),[1,0,19,80]);
+  assert.deepEqual(g.val("[S.realm,S.bdp[0],S.danDao.toxicity,S.danDao.resistance.bd]"),[1,0,21.4,80]);
 });
 
 test('DD3 · cơ duyên mở đan phương, ngưỡng kinh nghiệm là đường dự phòng, đan cũ lưu nguyên',()=>{
