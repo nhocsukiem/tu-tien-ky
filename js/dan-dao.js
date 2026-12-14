@@ -86,10 +86,12 @@ const DanDao=(()=>{
     quan:{toxicity:.05,resistance:.1}
   };
   function read(s,activity){
-    const old=s.danDao,rate=recovery[activity]||recovery.normal;
+    const old=s.danDao,baseRate=recovery[activity]||recovery.normal;
+    const rate=ProgressiveCultivation.purification(s)?baseRate:{...baseRate,toxicity:0};
     const month=Number.isFinite(old?.month)?clamp(old.month,0,s.m):s.m,elapsed=s.m-month;
     return {
-      v:1,month:s.m,toxicity:Math.max(0,bounded(old?.toxicity,100)-elapsed*rate.toxicity),
+      v:1,month:s.m,toxicity:ProgressiveCultivation.toxicity(s)?
+        Math.max(0,bounded(old?.toxicity,100)-elapsed*rate.toxicity):0,
       resistance:Object.fromEntries(families.map(id=>[id,Math.max(0,bounded(old?.resistance?.[id],80)-elapsed*rate.resistance)])),
       discovered:Object.fromEntries(advanced.filter(id=>old?.discovered?.[id]===true).map(id=>[id,true])),
       stock:Object.fromEntries(advanced.filter(id=>count(old?.stock?.[id])).map(id=>[id,old.stock[id]])),
@@ -103,7 +105,9 @@ const DanDao=(()=>{
   }
   function penalty(toxicity){return toxicity>=75?.25:toxicity>=50?.16:toxicity>=20?.08:0}
   function cultivationMonths(s,months,activity){
-    const toxicity=read(s).toxicity,rate=(recovery[activity]||recovery.normal).toxicity;
+    const toxicity=read(s).toxicity,rate=ProgressiveCultivation.purification(s)?
+      (recovery[activity]||recovery.normal).toxicity:0;
+    if(!toxicity||!rate)return months*(1-penalty(toxicity));
     const timeAbove=threshold=>clamp((toxicity-threshold)/rate,0,months);
     return months-(.08*timeAbove(20)+.08*timeAbove(50)+.09*timeAbove(75));
   }
@@ -134,6 +138,7 @@ const DanDao=(()=>{
     const factor=clamp((1-resistance*.006)*(1-penalty(d.toxicity)/2),.45,1);
     const detoxWait=Math.max(0,d.detoxReadyAt-s.m);
     return {r,grade,tier,factor,resistance,realm:s.realm,...gradeEffect(r,tier),
+      toxin:ProgressiveCultivation.toxicity(s)?gradeEffect(r,tier).toxin:0,
       useful:r.detox?d.toxicity>0&&detoxWait===0:r.family==='qi'?d.toxicity<90:true,
       detoxWait,toxicity:d.toxicity};
   }

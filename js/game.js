@@ -285,6 +285,7 @@ function explore(){
   }else{const s0=S.stone;EVENTS[rnd(EVENTS.length)]();stoneBonus(s0)}
   const outcomes=journalSince(prior);
   advance(3);
+  if(ProgressiveCultivation.daoHeart(S))Seclusion.recover(S,3);
   finishActivity('explore',opportunity);
   return outcomes;
 }
@@ -297,6 +298,7 @@ function exploreWorld(actionId){
   const context={locationId:place.id,actionId:action.id};
   stopAuto();
   advance(action.cost.months);
+  if(ProgressiveCultivation.daoHeart(S))Seclusion.recover(S,action.cost.months);
   let found=null;
   let reward='';
   let riskText='';
@@ -425,7 +427,8 @@ function eatPill(kind='qi'){
   const q=DanDao.doseGain(effect,need(),S.qi);
   S.qi+=q;
   if(S.qi>=need())stopAuto();
-  say('Uống '+effect.r.name+', tu vi tăng '+fmtQiAmount(q)+'. Đan độc +'+effect.toxin+'.','g','cultivation');
+  say('Uống '+effect.r.name+', tu vi tăng '+fmtQiAmount(q)+'.'+
+    (ProgressiveCultivation.toxicity(S)?' Đan độc +'+effect.toxin+'.':''),'g','cultivation');
 }
 function takeDetox(){
   if(S.dead)return;
@@ -435,7 +438,7 @@ function takeDetox(){
 const detoxRestMonths=6;
 function canDetoxRest(){
   const d=DanDao.read(S);
-  return !S.dead&&!S.rolling&&!activeBatch&&!pendingEncounter()&&!fxBusy&&!gardenOpen&&!bagOpen&&!journalOpen&&
+  return ProgressiveCultivation.purification(S)&&!S.dead&&!S.rolling&&!activeBatch&&!pendingEncounter()&&!fxBusy&&!gardenOpen&&!bagOpen&&!journalOpen&&
     S.m+detoxRestMonths<S.life*12&&(d.toxicity>0||Object.values(d.resistance).some(n=>n>0));
 }
 function requestDetoxRest(){
@@ -718,6 +721,19 @@ function render(){
   $("cultivationPercent").textContent=Math.floor(progress)+'%';
   $("cultivationSpeed").textContent='+'+fmtDecimal(full?0:cultivationGain(1,secluded?'quan':'cultivation'))+' tu vi/tháng';
   $("cultivationProgress").value=progress;
+  const progressiveStage=ProgressiveCultivation.stage(S);
+  $("progressiveInfo").hidden=dead||S.rolling||!ProgressiveCultivation.toxicity(S);
+  if(!$("progressiveInfo").hidden){
+    const toxin=DanDao.read(S).toxicity;
+    const toxinText=ProgressiveCultivation.toxicityText(S);
+    const heart=ProgressiveCultivation.daoHeart(S)?' · '+ProgressiveCultivation.heartText(S):'';
+    $("progressiveSummary").textContent=(progressiveStage?'Trúc Cơ · bước '+progressiveStage+'/9 · ':'')+toxinText+heart;
+    $("progressiveDetail").textContent=(ProgressiveCultivation.purification(S)?
+      'Tu luyện tự nhiên hoặc tĩnh tọa giúp thanh lọc đan độc.':'Đan độc bắt đầu tích tụ; từ bước 4 có thể thanh lọc khi tu luyện.')+
+      (ProgressiveCultivation.daoHeart(S)?' Đạo tâm ổn định khi tu luyện, khám phá và chọn cách điều tức trong cơ duyên. Bế quan quá lâu làm tâm cảnh dao động; có thể xuất quan để hồi phục.':'')+
+      (ProgressiveCultivation.innerDemon(S)?' Tâm ma có thể xuất hiện trong cơ duyên; luôn có lựa chọn tránh rủi ro.':'')+
+      ' Đan độc hiện tại '+fmtDecimal(toxin)+'/100.';
+  }
   const toxicity=DanDao.read(S).toxicity,toxicityPenalty=DanDao.penalty(toxicity);
   $("toxicityStatus").hidden=!toxicity;
   $("toxicityStatus").textContent=toxicity?'Đan độc '+fmtDecimal(toxicity)+'/100 · tốc độ tu luyện '+(toxicityPenalty?'−'+Math.round(toxicityPenalty*100)+'%':'bình thường'):'';
@@ -746,14 +762,19 @@ function render(){
     const instability=S.seclusion.instability;
     $("seclusionStatus").textContent='Bế quan '+fmtT(S.seclusion.months)+' · '+
       (full&&needsInsight(S)?'đang tham ngộ':'tu vi +'+Math.round(Seclusion.bonus(S)*100)+'%')+' · thọ nguyên vẫn trôi.';
-    $("seclusionRisk").textContent='Tâm cảnh bất ổn '+fmtDecimal(instability)+'/100 · '+
-      (instability>=70?'Nguy cơ cao: tẩu hỏa nhập ma, thương tích và mất tu vi.':
-        instability>=Seclusion.rules.riskAt?'Có nguy cơ linh khí nghịch hành.':'Nguy cơ sẽ tăng khi bế quan kéo dài.')+
-      ' Có thể xuất quan sau khi xử lý sự kiện.';
+    $("seclusionRisk").textContent=ProgressiveCultivation.daoHeart(S)?'Tâm cảnh bất ổn '+fmtDecimal(instability)+'/100 · '+
+      (ProgressiveCultivation.innerDemon(S)?
+        instability>=70?'Nguy cơ cao: tẩu hỏa nhập ma, thương tích và mất tu vi.':
+          instability>=Seclusion.rules.riskAt?'Có nguy cơ linh khí nghịch hành.':'Nguy cơ sẽ tăng khi bế quan kéo dài.':
+        'Đạo tâm cần điều tức; xuất quan và khám phá giúp ổn định.')+
+      ' Có thể xuất quan sau khi xử lý sự kiện.':'Bế quan đang diễn ra. Có thể tự xuất quan sau khi xử lý sự kiện.';
     $("seclusionRisk").dataset.level=instability>=70?'high':instability>=Seclusion.rules.riskAt?'warn':'calm';
   }else{
     $("seclusionStatus").textContent='Bế quan liên tục · tu vi tăng nhanh khi tâm cảnh ổn định · có thể tự xuất quan.';
-    $("seclusionRisk").textContent='Thời gian và thọ nguyên vẫn trôi. Bế quan lâu làm tăng bất ổn, có thể mất tu vi, bị thương hoặc gặp tâm ma.';
+    $("seclusionRisk").textContent=ProgressiveCultivation.innerDemon(S)?
+      'Thời gian và thọ nguyên vẫn trôi. Bế quan lâu làm tăng bất ổn, có thể mất tu vi, bị thương hoặc gặp tâm ma.':
+      ProgressiveCultivation.daoHeart(S)?'Thời gian và thọ nguyên vẫn trôi. Bế quan lâu làm đạo tâm dao động; khám phá giúp ổn định.':
+      'Thời gian và thọ nguyên vẫn trôi. Có thể tự xuất quan.';
     $("seclusionRisk").dataset.level='calm';
   }
   const daoPanel=$("daoCoPanel");
@@ -906,6 +927,7 @@ function render(){
   if(trialActive&&S.fails)warnings.push("Thất bại ở cảnh giới này: "+S.fails+"/3. Lần thứ ba sẽ tọa hóa.");
   if(trialActive&&S.demon)warnings.push("Tâm ma: "+S.demon+" tầng. Bế quan 10 năm mỗi tầng để hóa giải; số lần thất bại vẫn được ghi nhận.");
   if(trialActive&&(S.fails||0)<2&&fatalRisk())warnings.push("Nếu thất bại, nguy cơ tử vong vì tâm ma: "+fmtDecimal(fatalRisk()*100)+"%.");
+  if(trialActive&&ProgressiveCultivation.guidance(S))warnings.push(ProgressiveCultivation.breakthroughText(S));
 
   hint.hidden=!warnings.length;
   hint.textContent=warnings.join(" ");
@@ -1084,6 +1106,7 @@ function renderDanDao(){
   if($("ddPanel").hidden)return;
   renderIngredientPreference();
   const d=DanDao.read(S),{xp,rank,next}=DanDao.progression(S),penalty=DanDao.penalty(d.toxicity);
+  $("ddToxicityCard").hidden=!ProgressiveCultivation.toxicity(S);
   $("ddRoom").dataset.fire=String(rank.fire);
   $("ddRank").textContent=rank.name;
   $("ddFire").textContent=rank.fire+'/4';
@@ -1154,30 +1177,31 @@ function basicPillGuidance(kind,r){
   const grade=ITEM_QUALITY[dose.grade]||'Chưa phân phẩm';
   const resistance=DanDao.read(S).resistance[r.family]||0;
   const after=Math.min(80,resistance+r.tolerance);
+  const showToxin=ProgressiveCultivation.toxicity(S);
   const quality=QUALITY_IDS.map((id,i)=>{
     const effect={...dose,...DanDao.gradeEffect(r,i)};
-    if(kind==='qi')return [ITEM_QUALITY[id],'+'+fmtQiAmount(DanDao.doseGain(effect,need(),S.qi))+' tu vi · +'+effect.toxin+' độc'];
-    if(kind==='heal')return [ITEM_QUALITY[id],'Giảm tối đa '+DanDao.woundRelief(effect)+' bậc thương · +'+effect.toxin+' độc'];
-    return [ITEM_QUALITY[id],'Cơ hội đột phá +'+fmtDecimal(i*2.5)+' điểm % · +'+effect.toxin+' độc'];
+    if(kind==='qi')return [ITEM_QUALITY[id],'+'+fmtQiAmount(DanDao.doseGain(effect,need(),S.qi))+' tu vi'+(showToxin?' · +'+effect.toxin+' độc':'')];
+    if(kind==='heal')return [ITEM_QUALITY[id],'Giảm tối đa '+DanDao.woundRelief(effect)+' bậc thương'+(showToxin?' · +'+effect.toxin+' độc':'')];
+    return [ITEM_QUALITY[id],'Cơ hội đột phá +'+fmtDecimal(i*2.5)+' điểm %'+(showToxin?' · +'+effect.toxin+' độc':'')];
   });
   let preview,status;
   if(kind==='qi'){
     const full=S.realm>=TOP||S.qi>=need();
     preview='Liều kế tiếp ('+grade+') tăng '+fmtQiAmount(full?0:DanDao.doseGain(dose,need(),S.qi))+
-      ' tu vi · Đan độc +'+dose.toxin+' · Kháng tăng tu vi '+fmtDecimal(resistance)+'/80 → '+fmtDecimal(after)+'/80.';
+      ' tu vi · '+(showToxin?'Đan độc +'+dose.toxin+' · ':'')+'Kháng tăng tu vi '+fmtDecimal(resistance)+'/80 → '+fmtDecimal(after)+'/80.';
     status=!count?'Chưa có đan dược trong túi.':full?'Tu vi đã đầy.':!dose.useful?
       'Đan độc đã quá cao. Hãy nghỉ ngơi hoặc giải độc trước khi dùng tiếp.':'Dùng trong Túi trữ vật khi muốn tăng tu vi.';
   }else if(kind==='heal'){
     const relief=Math.min(S.hurt||0,DanDao.woundRelief(dose));
     preview=(S.hurt?'Liều kế tiếp ('+grade+') giảm '+relief+' bậc thương.':
       S.demon>0?'Liều kế tiếp ('+grade+') xua tan một tầng tâm ma.':'Chữa thương hoặc xua tan một tầng tâm ma khi cần.')+
-      ' Đan độc +'+dose.toxin+' · Kháng chữa thương '+fmtDecimal(resistance)+'/80 → '+fmtDecimal(after)+'/80.';
+      (showToxin?' Đan độc +'+dose.toxin+' ·':'')+' Kháng chữa thương '+fmtDecimal(resistance)+'/80 → '+fmtDecimal(after)+'/80.';
     status=!count?'Chưa có đan dược trong túi.':!S.hurt&&!(S.demon>0)?
       'Chưa cần dùng: không bị thương và không có tâm ma.':'Dùng trong Túi trữ vật để chữa thương hoặc xua tâm ma.';
   }else{
     preview='Tự tiêu hao 1 viên ('+grade+') khi đột phá lên '+REALMS[S.realm+1]+'. Cơ hội hiện tại '+
-      fmtDecimal(DanDao.breakthroughChance(S)*100)+'% · Đan độc +'+dose.toxin+
-      ' · Kháng đột phá '+fmtDecimal(resistance)+'/80 → '+fmtDecimal(after)+'/80.';
+      fmtDecimal(DanDao.breakthroughChance(S)*100)+'% · '+(showToxin?'Đan độc +'+dose.toxin+' · ':'')+
+      'Kháng đột phá '+fmtDecimal(resistance)+'/80 → '+fmtDecimal(after)+'/80.';
     status=!count?'Chưa có đan dược trong túi.':S.qi<need()?'Chưa đủ tu vi để đột phá.':
       needsInsight(S)?'Chưa tham ngộ cảnh giới hiện tại.':needPT()&&S.boost<1?'Chưa bày pháp trận.':
       'Đủ điều kiện: bấm Đột phá ở màn chính; đan sẽ tự tiêu hao.';

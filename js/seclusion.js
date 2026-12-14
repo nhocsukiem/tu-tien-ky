@@ -34,10 +34,12 @@ const Seclusion=(()=>{
   }
   function bonus(state){
     if(!state.seclusion?.active)return 0;
+    if(!ProgressiveCultivation.daoHeart(state))return rules.bonusCalm;
     const value=state.seclusion.instability;
     return value<40?rules.bonusCalm:value<70?rules.bonusStrained:0;
   }
   function riskChance(state){
+    if(!ProgressiveCultivation.innerDemon(state))return 0;
     const value=state.seclusion?.instability||0;
     return value<rules.riskAt?0:Math.min(.32,.12+(value-rules.riskAt)*.004);
   }
@@ -50,7 +52,8 @@ const Seclusion=(()=>{
     if(!data?.active||!Number.isSafeInteger(months)||months<1)return null;
     const previous=data.months;
     data.months=Math.min(Number.MAX_SAFE_INTEGER,previous+months);
-    data.instability=Math.round(Math.min(100,data.instability+months*rules.instabilityPerMonth)*100)/100;
+    if(ProgressiveCultivation.daoHeart(state))
+      data.instability=Math.round(Math.min(100,data.instability+months*rules.instabilityPerMonth)*100)/100;
     if(Math.floor(data.months/12)===Math.floor(previous/12))return null;
     if(needsInsight(state)&&state.qi>=need(state)*.75&&
       (data.months>=36&&state.qi>=need(state)||Math.random()<rules.insightChance)){

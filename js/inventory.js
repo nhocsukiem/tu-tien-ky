@@ -20,7 +20,9 @@ function advancedPillUse(id){
 }
 function inventoryRows(){
   const full=S.realm>=TOP||S.qi>=need();
-  const doseText=effect=>'Dùng '+(ITEM_QUALITY[effect.grade]||'đan chưa phân phẩm')+' trước. Đan độc +'+effect.toxin+' · Kháng tính '+fmtDecimal(effect.resistance)+'/80.';
+  const doseText=effect=>'Dùng '+(ITEM_QUALITY[effect.grade]||'đan chưa phân phẩm')+' trước. '+
+    (ProgressiveCultivation.toxicity(S)?'Đan độc +'+effect.toxin+' · ':'')+
+    'Kháng tính '+fmtDecimal(effect.resistance)+'/80.';
   const qiInfo=id=>{
     const dose=DanDao.dose(S,id);
     return full?'Tu vi đã đầy.':'Tăng '+fmtQiAmount(DanDao.doseGain(dose,need(),S.qi))+' tu vi. '+doseText(dose);

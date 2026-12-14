@@ -124,7 +124,7 @@
           <p id="ddXpText"></p><progress id="ddXp" aria-label="Tiến độ lên cấp"></progress>
           <p class="dd-caption" id="ddNext"></p>
         </section>
-        <section class="dd-card">
+        <section class="dd-card" id="ddToxicityCard" hidden>
           <h3><img src="img/jade/detox.webp" alt="">Đan Độc &amp; Kháng Dược</h3>
           <p id="ddToxicity"></p>
           <meter id="ddToxin" min="0" max="100" low="20" high="50" optimum="0" aria-label="Đan độc"></meter>
@@ -298,7 +298,7 @@
   <button id="nextAction" class="next-action sub" type="button"></button>
   <details class="first-life-guide" id="firstLifeGuide"><summary>Hướng dẫn tu hành</summary>
     <p>Tự tu luyện tăng tu vi theo thời gian. Vào bế quan để chuyên tâm tu hành; thời gian và thọ nguyên vẫn trôi. Ngươi có thể xuất quan sau khi giải quyết sự kiện đang diễn ra. Thu linh thảo, luyện Tụ Linh Đan trong Đan Đạo, rồi mở Túi trữ vật để dùng đan.</p>
-    <p>Tu vi là tiến độ trong cảnh giới hiện tại; thọ nguyên là số năm còn có thể tu hành. Linh thảo dùng để luyện đan. Đạo Cơ quyết định phẩm chất khi đột phá sớm; đan độc tăng khi dùng đan và giảm dần theo thời gian tu luyện.</p>
+    <p>Tu vi là tiến độ trong cảnh giới hiện tại; thọ nguyên là số năm còn có thể tu hành. Linh thảo dùng để luyện đan. Chuẩn bị Đạo Cơ giúp cải thiện phẩm chất khi đột phá.</p>
   </details>
   <div class="cultivation-dashboard">
     <div class="cultivation-metrics">
@@ -312,6 +312,10 @@
   <div id="seclusionInfo" class="seclusion-info" hidden>
     <p id="seclusionStatus"></p><p id="seclusionRisk"></p>
   </div>
+  <details id="progressiveInfo" class="seclusion-info" hidden>
+    <summary id="progressiveSummary"></summary>
+    <p id="progressiveDetail"></p>
+  </details>
 </section>
 <section id="trialPanel" class="field-panel trial-panel" aria-labelledby="trialHeading" tabindex="-1">
   <div class="panel-heading"><h2 id="trialHeading">Đột phá cảnh giới</h2>
@@ -522,6 +526,7 @@
 <script src="js/linh-duoc.js"></script>
 <script src="js/dao-co.js"></script>
 <script src="js/character.js"></script>
+<script src="js/progressive-cultivation.js"></script>
 <script src="js/events.js"></script>
 <script src="js/assets.js"></script>
 <script src="js/fx.js"></script>
