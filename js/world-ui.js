@@ -243,9 +243,6 @@
     return true;
   }
   function back(){
-    if(typeof history!=='undefined'&&history.state?.gameScreen==='world'&&history.length>1){
-      history.back();return true;
-    }
     return ScreenManager.navigate('cultivation',{focus:true});
   }
   function backToMap(){

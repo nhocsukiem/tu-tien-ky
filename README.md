@@ -1,6 +1,6 @@
-# Tu Tiên Ký
+# Thâm Uyên
 
-Tu Tiên Ký là game tu tiên một người chơi trên trình duyệt. Mỗi kiếp bắt đầu với một linh căn, một thể chất và thọ nguyên hữu hạn. Bế quan có thể giúp nhân vật tiến gần tới đột phá, nhưng một năm trong động phủ cũng là một năm tuổi đời. Khi thọ nguyên sắp cạn, tìm đan dược hay chuẩn bị cho kiếp sau đều là những lựa chọn đáng cân nhắc.
+Thâm Uyên là game tu tiên một người chơi trên trình duyệt. Mỗi kiếp bắt đầu với một linh căn, một thể chất và thọ nguyên hữu hạn. Bế quan có thể giúp nhân vật tiến gần tới đột phá, nhưng một năm trong động phủ cũng là một năm tuổi đời. Khi thọ nguyên sắp cạn, tìm đan dược hay chuẩn bị cho kiếp sau đều là những lựa chọn đáng cân nhắc.
 
 **V2.4.2 · Gameplay Balance** · [Lịch sử cập nhật](CHANGELOG.md) · [Tài liệu](docs/README.md) · [Release notes](docs/releases/V2.4.2.md) · [Nghiệm thu V2.4.2](docs/releases/V2.4.2-ACCEPTANCE.md)
 
@@ -64,4 +64,4 @@ Khi thêm sự kiện, đăng ký định nghĩa cùng ID ổn định, điều 
 
 ## Phát hành V2.5.1
 
-Bản World Exploration được Product Owner phê duyệt **Production GO with known limitations**. [Báo cáo nghiệm thu](qa/GAME-PRODUCTION-ACCEPTANCE-REPORT.md) ghi rõ kết quả kiểm thử, giới hạn còn lại và phương án rollback; [release notes](docs/releases/V2.5.1-RC-RELEASE-NOTES.md) ghi lịch sử candidate. Kiểm tra phiên bản V2.5.2 trên giao diện khi mở [Production](https://tu-tien-ky-omega.vercel.app/). Bản lưu vẫn ở `localStorage` của chính trình duyệt và hồ sơ đang dùng.
+Bản World Exploration được Product Owner phê duyệt **Production GO with known limitations**. [Báo cáo nghiệm thu](qa/GAME-PRODUCTION-ACCEPTANCE-REPORT.md) ghi rõ kết quả kiểm thử, giới hạn còn lại và phương án rollback; [release notes](docs/releases/V2.5.1-RC-RELEASE-NOTES.md) ghi lịch sử candidate. Kiểm tra phiên bản V2.5.2 trên giao diện khi mở [Production](https://tham-uyen.vercel.app/). Bản lưu vẫn ở `localStorage` của chính trình duyệt và hồ sơ đang dùng. Tên miền cũ `tu-tien-ky-omega.vercel.app` vẫn được giữ để người chơi truy cập bản lưu tại địa chỉ đó; bản lưu không tự chuyển sang tên miền mới.

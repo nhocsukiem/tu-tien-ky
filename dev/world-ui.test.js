@@ -52,5 +52,5 @@ test('local candidate labels identify V2.6.0 Tu Hành & Bế Quan',()=>{
   assert.equal(game.run('APP_VERSION'),'v2.6.0');
   assert.equal(game.el('verBadge').textContent,'v2.6.0');
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  assert.match(html,/<meta name="application-name" content="Tu Tiên Ký V2\.6\.0 · Tu Hành & Bế Quan">/);
+  assert.match(html,/<meta name="application-name" content="Thâm Uyên V2\.6\.0 · Tu Hành & Bế Quan">/);
 });

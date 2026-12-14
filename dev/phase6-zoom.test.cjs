@@ -3,10 +3,11 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const fs=require('node:fs');
+const os=require('node:os');
 const {chromium,executablePath}=require('./browser-playwright.cjs');
 const root=path.resolve(__dirname,'..');
 const url=process.env.QA_BASE_URL||'file:///'+path.join(root,'index.html').replace(/\\/g,'/').replace(/ /g,'%20');
-const evidenceDir=process.env.QA_EVIDENCE_DIR?path.join(path.resolve(process.env.QA_EVIDENCE_DIR),'phase6-zoom'):path.join(root,'dev','results','local');
+const evidenceDir=process.env.QA_EVIDENCE_DIR?path.join(path.resolve(process.env.QA_EVIDENCE_DIR),'phase6-zoom'):path.join(os.tmpdir(),'tham-uyen-test-evidence','phase6-zoom');
 fs.mkdirSync(evidenceDir,{recursive:true});
 test('200% effective browser viewport keeps Dao Co controls and breakthrough accessible',async()=>{
   const browser=await chromium.launch({executablePath});
@@ -21,6 +22,7 @@ test('200% effective browser viewport keeps Dao Co controls and breakthrough acc
         S.rolling=false;S.paused=true;S.life=5000;S.realm=0;S.qi=need()*.8;
         S.evT=1e9;S.pT=1e9;ScreenManager.navigate('cultivation',{force:true});render();
       });
+      await page.locator('#daoCoToggle').click();
       const metrics=await page.evaluate(()=>({horizontal:document.documentElement.scrollWidth-innerWidth,
         viewport:innerWidth,
         stats:[...document.querySelectorAll('#daoCoStats .dao-co-stat')].map(el=>el.getBoundingClientRect().width),

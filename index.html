@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tu Tiên Ký</title>
+<title>Thâm Uyên</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/effects.css?v=231204b">
 <link rel="stylesheet" href="css/bag.css">
 <link rel="stylesheet" href="css/field-guide.css?v=2601">
 <link rel="stylesheet" href="css/garden.css">
 <link rel="stylesheet" href="css/world.css">
-<meta name="application-name" content="Tu Tiên Ký V2.6.0 · Tu Hành & Bế Quan">
-<meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Tu Tiên Ký.">
-<meta property="og:image" content="https://nhocsukiem.github.io/tu-tien-ky/img/bi-canh.jpg">
+<link rel="stylesheet" href="css/ux-v260.css">
+<meta name="application-name" content="Thâm Uyên V2.6.0 · Tu Hành & Bế Quan">
+<meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Thâm Uyên.">
+<meta property="og:title" content="Thâm Uyên">
+<meta property="og:image" content="https://tham-uyen.vercel.app/img/bi-canh.jpg">
 <link rel="icon" href="img/bicanh-icon.png" type="image/png" sizes="32x32"><link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
@@ -61,7 +63,7 @@
 <div id="roll" role="dialog" aria-modal="true" aria-label="Chọn nhân vật" tabindex="-1" hidden>
 <div class="roll-card">
 <div class="entry-cover">
-  <div class="entry-inscription"><span class="entry-seal">Kiếp <span id="rGen"></span></span><h1>Tu Tiên Ký</h1></div>
+  <div class="entry-inscription"><span class="entry-seal">Kiếp <span id="rGen"></span></span><h1>Thâm Uyên</h1></div>
   <span id="rN" hidden></span>
 </div>
 <div class="entry-page">
@@ -124,7 +126,7 @@
           <p id="ddXpText"></p><progress id="ddXp" aria-label="Tiến độ lên cấp"></progress>
           <p class="dd-caption" id="ddNext"></p>
         </section>
-        <section class="dd-card">
+        <section class="dd-card" id="ddToxicityCard" hidden>
           <h3><img src="img/jade/detox.webp" alt="">Đan Độc &amp; Kháng Dược</h3>
           <p id="ddToxicity"></p>
           <meter id="ddToxin" min="0" max="100" low="20" high="50" optimum="0" aria-label="Đan độc"></meter>
@@ -191,7 +193,7 @@
 </div>
 <div id="gardenDialog" role="dialog" aria-modal="true" aria-labelledby="gardenTitle" tabindex="-1" hidden>
  <section class="garden-shell">
-  <header class="garden-hero"><div><small>Tu Tiên Ký · Linh Dược</small><h2 id="gardenTitle">Linh Điền</h2></div><button id="closeGarden" aria-label="Đóng Linh Dược">Đóng</button></header>
+  <header class="garden-hero"><div><small>Thâm Uyên · Linh Dược</small><h2 id="gardenTitle">Linh Điền</h2></div><button id="closeGarden" aria-label="Đóng Linh Dược">Đóng</button></header>
   <div id="gardenTabs" role="tablist" aria-label="Khu vực Linh Dược">
     <button id="gardenTab0" role="tab" aria-controls="gardenBody" aria-selected="true">Linh Điền</button>
     <button id="gardenTab1" role="tab" aria-controls="gardenBody" aria-selected="false" tabindex="-1">Kho Linh Dược</button>
@@ -209,16 +211,34 @@
   </footer>
  </section>
 </div>
+<div id="statsDialog" class="secondary-window" role="dialog" aria-modal="true" aria-labelledby="statsDialogTitle" tabindex="-1" hidden>
+  <section class="secondary-shell stats-shell">
+    <header><h2 id="statsDialogTitle">Thuộc tính nhân vật</h2><button id="closeStats" type="button">Đóng</button></header>
+    <div class="stats-portrait"><img id="statsPortrait" src="img/mountain-retreat-profile.webp" alt="" width="120" height="120"><div><strong id="statsName"></strong><span id="statsRealm"></span></div></div>
+    <dl class="stats-detail">
+      <div><dt>Tu vi</dt><dd id="statsQi"></dd></div><div><dt>Thọ nguyên</dt><dd id="statsLife"></dd></div>
+      <div><dt>Linh căn</dt><dd id="statsRoot"></dd></div><div><dt>Thể chất</dt><dd id="statsPhysique"></dd></div>
+      <div><dt>Tốc độ tu luyện</dt><dd id="statsRate"></dd></div><div><dt>Linh thạch</dt><dd id="statsStone"></dd></div>
+      <div><dt>Đạo duyên</dt><dd id="statsLegacy"></dd></div><div><dt>Trạng thái</dt><dd id="statsStatus"></dd></div>
+    </dl>
+  </section>
+</div>
+<div id="exploreDialog" class="secondary-window" role="dialog" aria-modal="true" aria-labelledby="exploreDialogTitle" tabindex="-1" hidden>
+  <section class="secondary-shell explore-shell"><header><h2 id="exploreDialogTitle">Ngoại du</h2><button id="closeExplore" type="button">Đóng</button></header><div id="exploreWindowBody"></div></section>
+</div>
+<div id="settingsDialog" class="secondary-window" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle" tabindex="-1" hidden>
+  <section class="secondary-shell settings-shell"><header><h2 id="settingsDialogTitle">Cài đặt</h2><button id="closeSettings" type="button">Đóng</button></header><div id="settingsWindowBody"></div></section>
+</div>
 <main>
 <header class="masthead">
   <img class="masthead-art" src="img/jade/moon.jpg" alt="" width="1280" height="400" decoding="async">
   <div class="masthead-copy">
     <span class="seal-mark">Đạo ký · Kiếp <span id="gen"></span></span>
-    <h1>Tu Tiên Ký</h1>
+    <h1>Thâm Uyên</h1>
   </div>
   <div class="utility" role="group" aria-label="Tiện ích">
     <button id="saveNow">Lưu</button>
-    <details id="gameSettings">
+    <details id="gameSettings" hidden>
       <summary id="settingsControl">Cài đặt</summary>
       <div class="settings-popover">
         <label class="theme-choice" for="themeChoice">Giao diện
@@ -228,11 +248,12 @@
             <option value="dark">Huyền Mặc</option>
           </select>
         </label>
-        <label><input type="checkbox" id="reduceFx" aria-describedby="reduceFxHint"> Giảm hiệu ứng</label>
+        <label><input type="checkbox" id="reduceFx" aria-describedby="reduceFxHint" checked> Ghi kết quả thường vào nhật ký</label>
         <p id="reduceFxHint">Thu nhanh, luyện đan, bế quan và thám hiểm báo kết quả ngay. Lôi kiếp đi thẳng đến kết quả; các cơ duyên vẫn chờ bạn lựa chọn.</p>
         <button id="bAuto" type="button" aria-pressed="false"><strong id="autoLabel">Tạm dừng tự tu luyện</strong><span id="autoDetail" class="action-meta"></span></button>
       </div>
     </details>
+    <button id="openSettings" type="button" aria-haspopup="dialog" aria-controls="settingsDialog">Cài đặt</button>
     <button id="backToMenu" title="Lưu và về menu chính">Menu</button>
     <button id="openWorld" type="button" title="Mở Thiên Địa">Thiên Địa</button>
     <output class="save-status" id="saveStatus" aria-live="polite"></output>
@@ -298,11 +319,11 @@
   <button id="nextAction" class="next-action sub" type="button"></button>
   <details class="first-life-guide" id="firstLifeGuide"><summary>Hướng dẫn tu hành</summary>
     <p>Tự tu luyện tăng tu vi theo thời gian. Vào bế quan để chuyên tâm tu hành; thời gian và thọ nguyên vẫn trôi. Ngươi có thể xuất quan sau khi giải quyết sự kiện đang diễn ra. Thu linh thảo, luyện Tụ Linh Đan trong Đan Đạo, rồi mở Túi trữ vật để dùng đan.</p>
-    <p>Tu vi là tiến độ trong cảnh giới hiện tại; thọ nguyên là số năm còn có thể tu hành. Linh thảo dùng để luyện đan. Đạo Cơ quyết định phẩm chất khi đột phá sớm; đan độc tăng khi dùng đan và giảm dần theo thời gian tu luyện.</p>
+    <p>Tu vi là tiến độ trong cảnh giới hiện tại; thọ nguyên là số năm còn có thể tu hành. Linh thảo dùng để luyện đan. Chuẩn bị Đạo Cơ giúp cải thiện phẩm chất khi đột phá.</p>
   </details>
   <div class="cultivation-dashboard">
     <div class="cultivation-metrics">
-      <div><span>Tu vi hiện tại</span><strong id="cultivationAmount"></strong></div>
+      <div><span id="cultivationMetricLabel">Tu vi hiện tại</span><strong id="cultivationAmount"></strong></div>
       <div><span>Tiến độ tu vi</span><strong id="cultivationPercent"></strong></div>
       <div><span>Tốc độ hiện tại</span><strong id="cultivationSpeed"></strong></div>
       <progress id="cultivationProgress" max="100" value="0" aria-label="Tiến độ tu vi"></progress>
@@ -312,6 +333,19 @@
   <div id="seclusionInfo" class="seclusion-info" hidden>
     <p id="seclusionStatus"></p><p id="seclusionRisk"></p>
   </div>
+  <details id="progressiveInfo" class="seclusion-info" hidden>
+    <summary id="progressiveSummary"></summary>
+    <p id="progressiveDetail"></p>
+  </details>
+</section>
+<section id="secondaryShortcuts" class="secondary-shortcuts" aria-label="Các khu vực khác">
+  <button id="shortcutBag" type="button" aria-haspopup="dialog" aria-controls="bag"><span aria-hidden="true">▣</span>Hành Trang</button>
+  <button id="shortcutJournal" type="button" aria-haspopup="dialog" aria-controls="journalDialog"><span aria-hidden="true">▤</span>Nhật Ký</button>
+  <button id="shortcutAlchemy" type="button" aria-haspopup="dialog" aria-controls="ddPanel"><span aria-hidden="true">♜</span>Luyện Đan</button>
+  <button id="shortcutGarden" type="button" aria-haspopup="dialog" aria-controls="gardenDialog"><span aria-hidden="true">✿</span>Linh Điền</button>
+  <button id="shortcutStats" type="button" aria-haspopup="dialog" aria-controls="statsDialog"><span aria-hidden="true">◈</span>Thuộc Tính</button>
+  <button id="shortcutExplore" type="button" aria-haspopup="dialog" aria-controls="exploreDialog"><span aria-hidden="true">◇</span>Ngoại Du</button>
+  <p id="latestActivity" class="latest-activity" role="status"></p>
 </section>
 <section id="trialPanel" class="field-panel trial-panel" aria-labelledby="trialHeading" tabindex="-1">
   <div class="panel-heading"><h2 id="trialHeading">Đột phá cảnh giới</h2>
@@ -398,6 +432,9 @@
     </button>
   </div>
 </section>
+<details id="secondaryActivities" class="secondary-activities">
+  <summary>Hoạt động khác <span>Ngoại du · Dưỡng linh · Luyện đan</span></summary>
+  <div class="secondary-grid">
 <section id="explorePanel" class="field-panel activity-panel scenic-panel" aria-labelledby="exploreHeading" tabindex="-1">
   <div class="panel-heading batch-heading"><h2 id="exploreHeading">Ngoại du</h2>
     <div class="batch-picker">
@@ -433,18 +470,20 @@
   </div>
   <p id="recipeHint" hidden></p>
 </section>
+  </div>
+</details>
 
 </div>
 </div>
 <nav id="mobileActions" class="mobile-actions" aria-label="Đi nhanh trong đạo ký">
-  <a href="#cultivationPanel">Tu hành</a><a href="#explorePanel">Ngoại du</a><a href="#nurturePanel">Dưỡng linh</a><a id="mobileTrial" href="#trialPanel">Đột phá</a>
+  <a href="#cultivationPanel">Tu hành</a><a id="mobileTrial" href="#trialPanel">Đột phá</a><a href="#secondaryShortcuts">Khu vực</a><button id="mobileWorld" type="button">Thiên Địa</button>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
 <footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="Tu Hành & Bế Quan" aria-label="Phiên bản v2.6.0">v2.6.0</span></footer>
 </main>
 <section id="worldScreen" class="world-screen" tabindex="-1" aria-labelledby="worldTitle" hidden>
   <header class="world-topbar">
-    <div class="world-brand"><span class="world-seal" aria-hidden="true">天地</span><span>Tu Tiên Ký <small>Thế giới tu hành</small></span></div>
+    <div class="world-brand"><span class="world-seal" aria-hidden="true">天地</span><span>Thâm Uyên <small>Thế giới tu hành</small></span></div>
     <div class="world-top-actions">
       <label class="world-theme-label" for="worldThemeChoice">Giao diện
         <select id="worldThemeChoice"><option value="dark">Huyền Mặc</option><option value="light">Thanh Mặc</option><option value="auto">Theo thiết bị</option></select>
@@ -522,6 +561,7 @@
 <script src="js/linh-duoc.js"></script>
 <script src="js/dao-co.js"></script>
 <script src="js/character.js"></script>
+<script src="js/progressive-cultivation.js"></script>
 <script src="js/events.js"></script>
 <script src="js/assets.js"></script>
 <script src="js/fx.js"></script>
@@ -546,6 +586,7 @@
 <script src="js/world-ui.js"></script>
 <script src="js/game.js"></script>
 <script src="js/garden-ui.js"></script>
+<script src="js/secondary-windows.js"></script>
 <script src="js/dialogs.js"></script>
 <script src="js/layout.js"></script>
 </body>

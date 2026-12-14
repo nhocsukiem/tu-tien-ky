@@ -8,10 +8,11 @@ function reducedEffects(){
 }
 let activityToastTimer;
 function announceActivity(message){
-  const toast=$('activityToast');
-  clearTimeout(activityToastTimer);
-  toast.textContent=message;
-  activityToastTimer=setTimeout(()=>{toast.textContent=''},4500);
+  if(!message||!S)return;
+  if(S.log?.[0]?.t!==message){
+    say(message,'','activity');
+  }
+  renderJournal();
 }
 function fxShow(ending,caps,res,{pillArt,gardenScene,grade}={}){
   fxBusy=true;stopAuto();

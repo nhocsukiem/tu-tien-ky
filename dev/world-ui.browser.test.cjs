@@ -2,11 +2,12 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const os=require('node:os');
 const path=require('node:path');
 const {chromium,executablePath}=require('./browser-playwright.cjs');
 const ROOT=path.resolve(__dirname,'..');
 const URL=process.env.QA_BASE_URL||'http://127.0.0.1:8765/index.html';
-const OUT=process.env.QA_EVIDENCE_DIR?path.join(path.resolve(process.env.QA_EVIDENCE_DIR),'world-ui'):path.join(__dirname,'results','local','v250-world');
+const OUT=process.env.QA_EVIDENCE_DIR?path.join(path.resolve(process.env.QA_EVIDENCE_DIR),'world-ui'):path.join(os.tmpdir(),'tham-uyen-test-evidence','world-ui');
 fs.mkdirSync(OUT,{recursive:true});
 
 test('Thiên Địa desktop/mobile, themes, focus, save/reload and pending gate',async()=>{
@@ -28,7 +29,7 @@ test('Thiên Địa desktop/mobile, themes, focus, save/reload and pending gate'
       assert.equal(await page.evaluate(()=>ScreenManager.current()),'world');
       assert.equal(await page.locator('#worldScreen').isVisible(),true);
       assert.equal(await page.locator('#worldScreen').evaluate(el=>document.activeElement===el),true);
-      assert.equal(await page.locator('.world-location').count(),2);
+      assert.equal(await page.locator('.world-location').count(),5);
       assert.equal(await page.locator('#worldCharacter').innerText(),'Lữ Khách');
       assert.deepEqual(await page.evaluate(()=>({m:S.m,qi:S.qi,stone:S.stone,ee:JSON.stringify(S.ee)})),before);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -49,7 +50,8 @@ test('Thiên Địa desktop/mobile, themes, focus, save/reload and pending gate'
       assert.equal(await page.evaluate(()=>ScreenManager.current()),'cultivation');
       assert.equal(await page.locator('#cultivationPanel').evaluate(el=>document.activeElement===el),true);
       await page.reload();
-      await page.locator('#continueGame').click();
+      if(await page.locator('#continueGame').isVisible())await page.locator('#continueGame').click();
+      assert.equal(await page.evaluate(()=>ScreenManager.current()),'cultivation');
       assert.equal(await page.evaluate(()=>S.world.currentLocationId),'location:coctu');
       await page.evaluate(()=>{S.ee.pending='ee_closed_smooth';S.ee.pendingActivity='quan';render()});
       assert.equal(await page.locator('#ev').isVisible(),true);

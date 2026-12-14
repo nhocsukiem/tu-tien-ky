@@ -1,5 +1,5 @@
 // Keep keyboard navigation inside the uppermost visible overlay.
-const overlays=["saveConflict","cf","bag","journalDialog","fx","gardenDialog","tribu","ev","batchDialog","roll","ddPanel"].map($);
+const overlays=["saveConflict","cf","bag","journalDialog","fx","gardenDialog","tribu","ev","batchDialog","roll","ddPanel","statsDialog","exploreDialog","settingsDialog"].map($);
 function markUnavailableAsset(image){
   if(image.id==="evim"||image.id==="fxim")return;
   image.hidden=true;
@@ -69,6 +69,9 @@ document.addEventListener("keydown",e=>{
     if(activeOverlay===$("journalDialog"))closeJournal();
     if(activeOverlay===$("gardenDialog"))closeGarden();
     if(activeOverlay===$("ddPanel"))closeDanDao();
+    if(activeOverlay===$("statsDialog"))closeStats();
+    if(activeOverlay===$("exploreDialog"))closeExplore();
+    if(activeOverlay===$("settingsDialog"))closeSettings();
     if(activeOverlay===$("cf"))$("cfn").click();
     if(activeOverlay===$("fx")){
       if(!$("fxskip").hidden)$("fxskip").click();
@@ -87,7 +90,7 @@ const motionSetting=$("reduceFx");
 function applyMotionSetting(){
   document.documentElement.classList.toggle("reduced-motion",motionSetting.checked);
 }
-try{motionSetting.checked=localStorage.getItem("tutien_reduce_fx")==="1"}catch(e){}
+try{const savedMotion=localStorage.getItem("tutien_reduce_fx");if(savedMotion!==null)motionSetting.checked=savedMotion==="1"}catch(e){}
 motionSetting.onchange=()=>{
   applyMotionSetting();
   try{localStorage.setItem("tutien_reduce_fx",motionSetting.checked?"1":"0")}catch(e){}

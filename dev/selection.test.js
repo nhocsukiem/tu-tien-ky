@@ -6,7 +6,7 @@ const path = require('node:path');
 
 function fixture(search = '') {
   const context = vm.createContext({ location: { search } });
-  for (const file of ['linh-duoc','dao-co','character','dan-dao','alchemy','event-engine','events-v2']) {
+  for (const file of ['linh-duoc','dao-co','character','progressive-cultivation','dan-dao','alchemy','event-engine','events-v2']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', file + '.js'), 'utf8'), context);
   }
   vm.runInContext('const rnd=n=>Math.floor(Math.random()*n); var S=newLife(0,1);', context);
@@ -24,8 +24,8 @@ test('Legacy switch and real catalogue share stable identifiers', () => {
   assert.equal(legacy.engine.isEnabled(), false);
   assert.equal(legacy.engine.trigger(legacy.state), null);
   assert.deepEqual(Array.from(current.engine.list(), e => e.id), Array.from(legacy.engine.list(), e => e.id));
-  assert.equal(current.engine.list().length, 75);
-  assert.equal(current.engine.list().reduce((n, e) => n + e.choices.length, 0), 166);
+  assert.equal(current.engine.list().length, 76);
+  assert.equal(current.engine.list().reduce((n, e) => n + e.choices.length, 0), 168);
 });
 
 test('Timed effects refresh once, survive reload and affect only overlapping activity months', () => {

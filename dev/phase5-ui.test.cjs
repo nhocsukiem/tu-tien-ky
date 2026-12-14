@@ -7,7 +7,7 @@ const fs=require('node:fs');
 const os=require('node:os');
 const root=path.resolve(__dirname,'..');
 const url=process.env.QA_BASE_URL||'file:///'+path.join(root,'index.html').replace(/\\/g,'/').replace(/ /g,'%20');
-const evidenceDir=process.env.QA_EVIDENCE_DIR?path.join(path.resolve(process.env.QA_EVIDENCE_DIR),'phase5-ui'):path.join(root,'dev','results','local');
+const evidenceDir=process.env.QA_EVIDENCE_DIR?path.join(path.resolve(process.env.QA_EVIDENCE_DIR),'phase5-ui'):path.join(os.tmpdir(),'tham-uyen-phase5-ui');
 fs.mkdirSync(evidenceDir,{recursive:true});
 let browser;
 test.before(async()=>{browser=await chromium.launch({executablePath})});
@@ -23,6 +23,7 @@ async function pageAt(width,height,theme='dark',motion='no-preference'){
 test('Dao Co help closes other hints, outside click and Escape on desktop/mobile',async()=>{
   for(const [width,height] of [[1280,900],[375,812]]){
     const {page,errors}=await pageAt(width,height,width===375?'light':'dark');
+    await page.locator('#daoCoToggle').click();
     const help=page.locator('#daoCoStats .dao-co-help');
     await help.nth(0).locator('summary').click();
     assert.equal(await page.locator('#daoCoStats .dao-co-help[open]').count(),1);
@@ -43,7 +44,7 @@ test('Dao Co help closes other hints, outside click and Escape on desktop/mobile
     await page.close();
   }
 });
-test('mobile journal stays compact, scrolls in place and opens the complete reader',async()=>{
+test('mobile journal window scrolls, filters and restores its place',async()=>{
   for(const [width,height] of [[375,812],[768,812]]){
     const {page,errors}=await pageAt(width,height);
     await page.evaluate(()=>{
@@ -51,7 +52,9 @@ test('mobile journal stays compact, scrolls in place and opens the complete read
       render();
     });
     assert.equal(await page.locator('#log p').count(),20);
-    const log=page.locator('#log');
+    assert.match(await page.locator('#latestActivity').innerText(),/0/);
+    await page.locator('#shortcutJournal').click();
+    const log=page.locator('#readerLog');
     assert.deepEqual(await log.evaluate(el=>({overflow:getComputedStyle(el).overflowY,scrollable:el.scrollHeight>el.clientHeight})),{overflow:'auto',scrollable:true});
     if(width===375){
       await log.scrollIntoViewIfNeeded();
@@ -59,17 +62,18 @@ test('mobile journal stays compact, scrolls in place and opens the complete read
     }
     await log.hover();
     await page.mouse.wheel(0,260);
-    await page.waitForFunction(()=>$('log').scrollTop>0);
+    await page.waitForFunction(()=>$('readerLog').scrollTop>0);
     const offset=await log.evaluate(el=>el.scrollTop);
     if(width===375)await page.screenshot({path:path.join(os.tmpdir(),'tu-tien-ky-journal-scrolled-375.png')});
-    await page.locator('#expandJournal').click();
     assert.equal(await page.locator('#readerLog p:visible').count(),20);
     if(width===375)await page.screenshot({path:path.join(os.tmpdir(),'tu-tien-ky-journal-expanded-375.png')});
     await page.locator('#closeJournal').click();
+    await page.locator('#shortcutJournal').click();
     assert.equal(await log.evaluate(el=>el.scrollTop),offset);
-    await page.locator('#journalNotes').check({force:true});
+    await page.locator('#closeJournal').click();
+    await page.locator('#shortcutJournal').click();
+    await page.locator('#readerFilters label').nth(2).click();
     assert.equal(await page.locator('#log p').count(),10);
-    await page.locator('#expandJournal').click();
     assert.equal(await page.locator('#readerLog p:visible').count(),10);
     await page.locator('#closeJournal').click();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
@@ -103,7 +107,8 @@ test('mobile journal responds to a real touch swipe',async()=>{
       stopAuto();S.rolling=false;S.paused=true;S.life=5000;
       S.log=Array.from({length:20},(_,i)=>({t:'Ghi chép vuốt '+i,c:'g',kind:'cultivation'}));ScreenManager.navigate('cultivation',{force:true});render();
     });
-    const log=page.locator('#log');
+    await page.locator('#shortcutJournal').click();
+    const log=page.locator('#readerLog');
     await log.scrollIntoViewIfNeeded();
     const box=await log.boundingBox(),x=box.x+box.width/2,start=box.y+box.height-25,end=box.y+30;
     const cdp=await context.newCDPSession(page);
@@ -113,7 +118,7 @@ test('mobile journal responds to a real touch swipe',async()=>{
       await page.waitForTimeout(16);
     }
     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-    await page.waitForFunction(()=>$('log').scrollTop>0);
+    await page.waitForFunction(()=>$('readerLog').scrollTop>0);
     assert.ok(await log.evaluate(el=>el.scrollTop)>0);
     assert.deepEqual(errors,[]);
   }finally{await context.close()}
@@ -145,20 +150,18 @@ test('light theme cultivation and Dao Co surfaces match parchment panels',async(
         text:style('#daoCoPanel').color,
         stat:style('#daoCoPurity').backgroundColor,
         disabled:style('#daoCoCompression').backgroundColor,
-        cultivation:style('#bCult').color,
+        cultivation:style('#cultivationPanel').backgroundColor,
         retreat:style('#bYear').color,
-        cultivationArt:style('#bCult').backgroundImage,
-        retreatArt:style('#bYear').backgroundImage
+        retreatBackground:style('#bYear').backgroundColor
       };
     });
     const channels=color=>color.match(/\d+/g).slice(0,3).map(Number);
     assert.ok(channels(colors.panel).every(value=>value>200),`Dao Co panel should be light: ${JSON.stringify(colors)}`);
     assert.ok(channels(colors.text).every(value=>value<100),'Dao Co text should remain dark');
     assert.ok(channels(colors.disabled).every(value=>value>200),'disabled preparation should match the light theme');
-    assert.ok(channels(colors.cultivation).every(value=>value<100),'cultivation label should contrast with its light image overlay');
-    assert.ok(channels(colors.retreat).every(value=>value<100),'retreat label should contrast with its light image overlay');
-    assert.match(colors.cultivationArt,/be-quan-tu-luyen\.jpg/);
-    assert.match(colors.retreatArt,/retreat-cave\.webp/);
+    assert.ok(channels(colors.cultivation).every(value=>value>200),'cultivation panel should match the parchment theme');
+    assert.ok(channels(colors.retreat).every(value=>value>200),'retreat label should contrast with the jade action');
+    assert.ok(channels(colors.retreatBackground).every(value=>value<130),'retreat action should remain visually primary');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     await page.locator('#cultivationPanel').scrollIntoViewIfNeeded();
     await page.screenshot({path:path.join(os.tmpdir(),`tu-tien-ky-light-format-${width}.png`)});
@@ -173,9 +176,11 @@ test('nurture controls use the panel surface without a second frame in both them
   for(const [theme,width,height] of [['light',1920,1080],['dark',1920,1080],['light',390,844],['dark',390,844]]){
     const {page,errors}=await pageAt(width,height,theme);
     const panel=page.locator('#nurturePanel'),body=panel.locator('.nurture-body');
+    await page.locator('#shortcutGarden').click();
+    await page.locator('#gardenDialog .secondary-quick summary').click();
     const layout=await body.evaluate(el=>{
       const css=getComputedStyle(el),box=el.getBoundingClientRect();
-      const children=[...el.children].map(item=>item.getBoundingClientRect());
+      const children=[...el.children].filter(item=>getComputedStyle(item).display!=='none').map(item=>item.getBoundingClientRect());
       return {
         background:css.backgroundColor,border:css.borderInlineStartWidth,
         padding:[css.paddingTop,css.paddingRight,css.paddingBottom,css.paddingLeft],
@@ -193,6 +198,7 @@ test('nurture controls use the panel surface without a second frame in both them
 });
 test('disabled reasons, instability warning, and action feedback with reduced motion',async()=>{
   const {page,errors}=await pageAt(390,844,'dark','reduce');
+  await page.locator('#daoCoToggle').click();
   assert.equal(await page.locator('#daoCoCompression').isDisabled(),true);
   assert.match(await page.locator('#daoCoCompression small').innerText(),/55/);
   assert.match(await page.locator('#daoCoStability small').innerText(),/bằng 0/);
@@ -213,6 +219,7 @@ test('disabled reasons, instability warning, and action feedback with reduced mo
 test('all four Dao Co actions update state inline and persist once on desktop and mobile',async()=>{
   for(const [width,height] of [[1920,900],[390,844],[320,568]]){
     const {page,errors}=await pageAt(width,height,width===390?'light':'dark');
+    await page.locator('#daoCoToggle').click();
     const initialMonth=await page.evaluate(()=>S.m);
     await page.evaluate(()=>{
       window.daoCoTestWrites=0;
@@ -251,8 +258,8 @@ test('legacy Dao Co entries are translated in both journal views without changin
   const old='Nén tu vi · 2 tháng · compression 20 → 40 · instability 0 → 12.';
   await page.evaluate(text=>{S.log.unshift({t:text,c:'g',kind:'cultivation'});render()},old);
   const translated=/Nén tu vi · 2 tháng · Mức nén tu vi 20 → 40 · Bất ổn 0 → 12/;
-  assert.match(await page.locator('#log').innerText(),translated);
-  await page.locator('#expandJournal').click();
+  assert.match(await page.locator('#log').textContent(),translated);
+  await page.locator('#shortcutJournal').click();
   assert.match(await page.locator('#readerLog').innerText(),translated);
   assert.equal(await page.evaluate(()=>S.log[0].t),old);
   assert.deepEqual(errors,[]);await page.close();
@@ -291,6 +298,7 @@ test('milestone result screen shows art and achieved quality separately',async()
 });
 test('keyboard skips locked actions and 375 CSS px keeps controls visible',async()=>{
   const {page,errors}=await pageAt(375,812,'dark');
+  await page.locator('#daoCoToggle').click();
   await page.locator('#daoCoPurity').focus();
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(()=>document.activeElement.id),'daoCoMeridians');
@@ -298,15 +306,16 @@ test('keyboard skips locked actions and 375 CSS px keeps controls visible',async
   assert.ok(boxes.every(box=>box.left>=0&&box.right<=375),'all actions remain within viewport');
   assert.deepEqual(errors,[]);await page.close();
 });
-test('breakthrough preview keeps grade together and mobile action spans row',async()=>{
+test('breakthrough preview keeps grade together and mobile seclusion action spans row',async()=>{
   for(const width of [1920,390]){
     const {page,errors}=await pageAt(width,900);
     await page.evaluate(()=>{S.qi=832;S.boost=1;render()});
     const grade=await page.locator('#trialQualityName').evaluate(el=>({height:el.getBoundingClientRect().height,line:parseFloat(getComputedStyle(el).lineHeight)}));
     assert.ok(grade.height<=grade.line+2,'quality name should occupy one line at '+width+' px');
     if(width===390){
-      const call=await page.locator('.trial-call').boundingBox(),button=await page.locator('#bBreak').boundingBox();
-      assert.ok(Math.abs(call.width-button.width)<2,'mobile breakthrough button should span the call area');
+      const dashboard=await page.locator('#cultivationPanel .cultivation-dashboard').boundingBox(),button=await page.locator('#bYear').boundingBox();
+      assert.equal(await page.locator('#bBreak').isHidden(),true);
+      assert.ok(button.width>=dashboard.width*.9,'mobile seclusion breakthrough action should span its row');
     }
     assert.deepEqual(errors,[]);await page.close();
   }
@@ -322,7 +331,7 @@ test('empty quality history adds no gap before breakthrough tools',async()=>{
   assert.match(await page.locator('#daoCoHistory').innerText(),/Chưa phân phẩm/);
   assert.deepEqual(errors,[]);await page.close();
 });
-test('restored panel order keeps preparation actions visible and breakthrough last',async()=>{
+test('primary cultivation and breakthrough precede optional activities',async()=>{
   const viewports=[[1920,1080],[1600,900],[1366,768],[1024,812],[375,812]];
   for(const [width,height] of viewports){
     for(const theme of ['dark','light']){
@@ -334,10 +343,8 @@ test('restored panel order keeps preparation actions visible and breakthrough la
       });
       const layout=await page.evaluate(()=>{
         const box=id=>{const r=document.getElementById(id).getBoundingClientRect();return {top:r.top,bottom:r.bottom}};
-        const log=document.getElementById('log');
         return {scroll:document.documentElement.scrollHeight,horizontal:document.documentElement.scrollWidth-innerWidth,
-          dao:box('daoCoPanel'),trial:box('trialPanel'),explore:box('explorePanel'),alchemy:box('alchemyPanel'),
-          journalOverflow:getComputedStyle(log).overflowY,logScroll:log.scrollHeight,logClient:log.clientHeight};
+          dao:box('daoCoPanel'),trial:box('trialPanel'),shortcuts:box('secondaryShortcuts')};
       });
       assert.equal(layout.horizontal,0);
       assert.equal(await page.locator('#daoCoStats .dao-co-stat').count(),4);
@@ -346,17 +353,18 @@ test('restored panel order keeps preparation actions visible and breakthrough la
         assert.deepEqual(await img.evaluate(async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight,getComputedStyle(el).objectFit]}),[360,215,'cover']);
       }
       assert.equal(await page.evaluate(()=>{
-        const ids=['daoCoPanel','explorePanel','alchemyPanel','trialPanel'];
+        const ids=['cultivationPanel','trialPanel','daoCoPanel','secondaryActivities'];
         return ids.every((id,i)=>i===ids.length-1||Boolean(document.getElementById(id).compareDocumentPosition(document.getElementById(ids[i+1]))&Node.DOCUMENT_POSITION_FOLLOWING));
-      }),true,'source order must keep breakthrough after alchemy');
-      if(width<860)assert.ok(layout.dao.bottom<layout.explore.top&&layout.alchemy.bottom<layout.trial.top,'mobile visual order must follow source order');
+      }),true,'source order must keep primary progression before optional activities');
+      if(width<860)assert.ok(layout.shortcuts.bottom<layout.trial.top&&layout.trial.bottom<layout.dao.top,'mobile visual order must keep shortcuts before secondary progression');
+      await page.locator('#shortcutJournal').click();
+      const reader=await page.locator('#readerLog').evaluate(el=>({overflow:getComputedStyle(el).overflowY,scroll:el.scrollHeight,client:el.clientHeight}));
+      assert.equal(reader.overflow,'auto');
+      assert.ok(reader.scroll>reader.client,'journal window must scroll internally');
+      await page.locator('#closeJournal').click();
       if(width>=860){
-        assert.equal(layout.journalOverflow,'auto');
-        assert.ok(layout.logScroll>layout.logClient,'journal must retain internal scrolling');
       }else{
         assert.ok(layout.scroll>height,'mobile should scroll naturally');
-        assert.equal(layout.journalOverflow,'auto');
-        assert.ok(layout.logScroll>layout.logClient,'mobile journal preview should scroll internally');
       }
       if(theme==='dark'||width===375||width===1920)await page.screenshot({path:path.join(evidenceDir,`phase5-restored-${width}-${theme}.png`)});
       if(width===375){

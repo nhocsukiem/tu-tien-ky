@@ -14,7 +14,7 @@ function session(extra={},seed=73){
 
 test('legacy saves receive a bounded seclusion state and keep original cultivation rate',()=>{
   const game=session();
-  assert.deepEqual(game.val('S.seclusion'),{v:1,active:false,months:0,instability:0,foundationAwards:[0,0,0]});
+  assert.deepEqual(game.val('S.seclusion'),{v:1,active:false,months:0,instability:0,foundationAwards:[0,0,0],stageCleared:0,breakthrough:null});
   assert.equal(game.run("cultivationGain(1,'cultivation')"),game.run("gain()*(1+DaoCo.bonus(S))"));
   assert.equal(game.run('load().seclusion.active'),false);
 });
@@ -66,7 +66,7 @@ test('seclusion draws only seclusion events and defers ordinary passive events u
   assert.equal(game.run('S.pT'),0);
   assert.equal(game.run('S.passiveCooldowns&&Object.keys(S.passiveCooldowns).length||0'),0);
   assert.equal(game.run('S.log.length'),prior);
-  game.run('EventEngine.clearPending(S)');
+  game.run('EventEngine.clearPending(S);render()');
   assert.equal(game.run("EventEngine.selectNextEvent(S,'quan',null,'ee_dao_scroll')"),null);
   game.click('bYear');
   game.run('advance(1,false,\'cultivation\')');
@@ -134,14 +134,14 @@ test('seclusion consumes the last lifespan month and reincarnation starts outsid
   assert.equal(game.run('S.dead'),true);
   assert.equal(game.run('S.m'),120*12);
   assert.equal(game.run('S.seclusion.active'),false);
-  assert.equal(game.run('canAuto()'),false);
+  assert.equal(game.run('canAuto()'),false,JSON.stringify(game.val('S.seclusion.breakthrough')));
   game.run('reborn()');
   assert.equal(game.run('S.gen'),2);
   assert.equal(game.run('S.seclusion.active'),false);
   assert.equal(game.run('S.seclusion.months'),0);
 });
 
-test('full qi at a higher realm can enter seclusion, gain insight and exit without an endless loop',()=>{
+test('full qi at a higher realm completes preparation once and exits if insight is missing',()=>{
   const game=session({realm:3,qi:324000,life:1000});
   assert.equal(game.run('needsInsight(S)'),true);
   assert.equal(game.el('bInsight').hidden,true);
@@ -151,17 +151,18 @@ test('full qi at a higher realm can enter seclusion, gain insight and exit witho
   assert.equal(game.run('load().seclusion.active'),true);
   game.run('EventEngine.setEnabled(false);Math.random=()=>.99;S.evT=1e9;S.pT=1e9');
   game.run('seclusionTick();seclusionTick();seclusionTick()');
-  assert.equal(game.run('S.m'),before+36);
+  assert.equal(game.run('S.m'),before+24);
   assert.equal(game.run('S.qi'),324000);
-  assert.equal(game.run('S.insightRealm'),3);
+  assert.equal(game.run('S.insightRealm'),undefined);
   assert.equal(game.run('S.seclusion.active'),true);
-  assert.equal(game.run('canAuto()'),true);
-  game.click('bYear');
+  assert.equal(game.run('canAuto()'),false);
+  game.run('EventEngine.clearPending(S)');
+  assert.equal(game.run('Seclusion.exit(S)'),true);
   assert.equal(game.run('S.seclusion.active'),false);
 });
 
 test('qi deviation offers a safe exit and costly continuation without duplicate rewards',()=>{
-  const game=session({qi:300});
+  const game=session({realm:1,qi:7000,life:250});
   game.click('bYear');
   game.run('S.seclusion.instability=60');
   assert.equal(game.run("EventEngine.trigger(S,'quan',null,'ee_seclusion_qi_deviation')?.id"),'ee_seclusion_qi_deviation');
@@ -177,7 +178,7 @@ test('qi deviation offers a safe exit and costly continuation without duplicate 
 });
 
 test('failed forced circulation creates a temporary inner demon without altering breakthrough failures',()=>{
-  const game=session({qi:300});
+  const game=session({realm:1,qi:7000,life:250});
   game.click('bYear');
   game.run('S.seclusion.instability=60;Math.random=()=>.99');
   game.run("EventEngine.trigger(S,'quan',null,'ee_seclusion_qi_deviation')");

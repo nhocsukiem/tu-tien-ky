@@ -977,6 +977,7 @@
       if(effects.seclusionExit&&s.seclusion.active){s.seclusion.active=false;receipts.push('Đã xuất quan')}
     }
 
+    if(typeof ProgressiveCultivation!=='undefined')ProgressiveCultivation.cap(s);
     if(!effects.noBonus&&typeof stoneBonus==='function')stoneBonus(stone0,s);
 
     for(const [key,name] of Object.entries(statNames)){

@@ -125,9 +125,9 @@ function renderBag(focusId){
 }
 function openBag(){
   if(S.dead||fxBusy||bagOpen)return;
-  stopAuto();bagOpen=true;
+  bagOpen=true;
   $('bagFilter').dataset.category='';
   $('bagSort').onchange=()=>renderBag();
   renderBag();$('bag').hidden=false;
 }
-function closeBag(){$('bag').hidden=true;bagOpen=false;render();save();startAuto()}
+function closeBag(){$('bag').hidden=true;bagOpen=false;render();startAuto()}

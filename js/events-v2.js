@@ -400,7 +400,7 @@
     group:'inner_conflict',
     title:'Tâm ma quấy nhiễu',
     description:'Trong lúc tu luyện, ngươi đột nhiên nhìn thấy những hình ảnh quái dị, tâm cảnh bị dao động.',
-    conditions:{realm:{min:1}},
+    conditions:(s,ee)=>ee.pending==='ee_cult_demon_interference'||ProgressiveCultivation.innerDemon(s),
     cooldown:{turns:5,months:24},
     weight:2,
     choices:[
@@ -408,8 +408,8 @@
         id:'face',
         label:'Đối diện với tâm ma',
         chance:0.55,
-        success:{effects:{qiScale:8,removeTimedStatus:'restless_mind',log:'Ngươi đối mặt với nỗi sợ, tâm ma tan biến, đạo tâm vững vàng hơn.',logColor:'y'}},
-        failure:{effects:{months:4,log:'Tâm ma quấy nhiễm quá mạnh, ngươi mất tập trung, hao phí nhiều thời gian.'}}
+        success:{effects:{qiScale:8,seclusionInstability:-15,removeTimedStatus:'restless_mind',log:'Ngươi đối mặt với nỗi sợ, tâm ma tan biến, đạo tâm vững vàng hơn.',logColor:'y'}},
+        failure:{effects:{months:4,seclusionInstability:10,log:'Tâm ma quấy nhiễm quá mạnh, ngươi mất tập trung, hao phí nhiều thời gian.'}}
       },
       {
         id:'avoid',
@@ -585,7 +585,7 @@
     group:'inner_conflict',
     title:'Tâm cảnh bất ổn',
     description:'Thời gian bế quan dài ngày, tâm cảnh ngươi bắt đầu dao động, không thể tập trung.',
-    conditions:{realm:{min:0}},
+    conditions:(s,ee)=>ee.pending==='ee_closed_mind_unstable'||ProgressiveCultivation.daoHeart(s),
     cooldown:{turns:5,months:30},
     weight:3,
     choices:[
@@ -598,7 +598,7 @@
         id:'force',
         label:'Tự trấn tĩnh, tiếp tục bế quan',
         chance:0.5,
-        success:{effects:{qiScale:5,log:'Ngươi tự khắc phục được, tâm cảnh ổn định trở lại.'}},
+        success:{effects:{qiScale:5,seclusionInstability:-12,log:'Ngươi tự khắc phục được, tâm cảnh ổn định trở lại.'}},
         failure:{effects:{months:4,log:'Tâm cảnh quá loạn, bế quan không vào được, hao phí thời gian.'}}
       }
     ]
@@ -703,7 +703,7 @@
     group:'inner_conflict',
     title:'Tâm ma sinh ra',
     description:'Bế quan lâu ngày, tâm ma trong lòng ngươi dậy sóng, đây là thử thách về tâm cảnh.',
-    conditions:{realm:{min:2}},
+    conditions:(s,ee)=>ee.pending==='ee_closed_demon_arise'||ProgressiveCultivation.innerDemon(s),
     cooldown:{turns:5,months:30},
     weight:2,
     choices:[
@@ -711,8 +711,8 @@
         id:'confront',
         label:'Đối đầu với tâm ma',
         chance:0.5,
-        success:{effects:{qiScale:15,log:'Ngươi chiến thắng tâm ma, đạo tâm thâm thúy hơn trước.',logColor:'y'}},
-        failure:{effects:{months:6,log:'Tâm ma quá mạnh, ngươi dao động tâm cảnh, nhiều thời gian trôi qua.'}}
+        success:{effects:{qiScale:15,seclusionInstability:-20,log:'Ngươi chiến thắng tâm ma, đạo tâm thâm thúy hơn trước.',logColor:'y'}},
+        failure:{effects:{months:6,seclusionInstability:15,log:'Tâm ma quá mạnh, ngươi dao động tâm cảnh, nhiều thời gian trôi qua.'}}
       },
       {
         id:'suppress',
@@ -1914,7 +1914,8 @@
     cooldown:{turns:4,months:12},
     title:'Linh khí nghịch hành',
     description:'Tâm cảnh bất ổn khiến linh khí đảo chiều. Ngươi phải quyết định trước khi tiếp tục bế quan.',
-    conditions:s=>!!s.seclusion?.active&&s.seclusion.instability>=55,
+    conditions:(s,ee)=>ee.pending==='ee_seclusion_qi_deviation'||
+      ProgressiveCultivation.innerDemon(s)&&!!s.seclusion?.active&&s.seclusion.instability>=55,
     choices:[
       {id:'stabilize_exit',label:'Ổn định khí tức rồi xuất quan',
         effects:{months:1,qiLoss:.04,seclusionInstability:-28,seclusionExit:true,
@@ -1927,6 +1928,19 @@
           log:'Ngươi vượt qua nghịch khí và hiểu thêm về công pháp.',logColor:'g'}},
         failure:{effects:{hurt:1,timedStatus:'inner_demon_seclusion',seclusionInstability:15,qiLoss:.12,
           log:'Linh khí phản phệ, thương thế và tâm ma cùng xuất hiện.',logColor:'b'}}}
+    ]
+  });
+  EE.register({
+    id:'ee_breakthrough_preparation',category:'quan',activity:'quan',group:'breakthrough',weight:1,
+    title:'Thiên tượng trước bình cảnh',
+    description:'Linh khí lắng lại trước lần kết đan. Ngươi chọn cách giữ đạo tâm khi bế quan đột phá.',
+    conditions:(s,ee)=>ee.pending==='ee_breakthrough_preparation'||
+      !!s.seclusion?.active&&s.seclusion.breakthrough?.kind==='realm'&&s.realm>=1,
+    choices:[
+      {id:'steady',label:'Điều tức thêm ba tháng, ổn định đạo tâm',
+        effects:{months:3,seclusionInstability:-12,log:'Ngươi chậm rãi điều tức, đạo tâm dần ổn định.',logColor:'g'}},
+      {id:'continue',label:'Tiếp tục bế quan theo chuẩn bị hiện tại',
+        effects:{log:'Ngươi tiếp tục bế quan, giữ nguyên sự chuẩn bị hiện tại.'}}
     ]
   });
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,0 +1,164 @@
+/* V2.6 interface system: one strong action, quiet supporting information. */
+:root{
+  --ux-space-1:4px;--ux-space-2:8px;--ux-space-3:12px;--ux-space-4:16px;--ux-space-6:24px;
+  --ux-radius:10px;--ux-surface:var(--panel);--ux-subtle:var(--panel2);
+  --ux-border:color-mix(in srgb,var(--line) 72%,transparent);
+  --ux-focus:var(--jade);
+}
+main{max-width:1680px;padding-inline:clamp(12px,2vw,32px)}
+.layout-grid{gap:var(--ux-space-4);padding:0;border:0;background:transparent}
+.col-left,.col-right{gap:var(--ux-space-4)}
+.field-panel{border:1px solid var(--ux-border);border-radius:var(--ux-radius);box-shadow:none;padding:var(--ux-space-4)}
+.panel-heading{margin-bottom:var(--ux-space-3)}
+.panel-heading h2{font-size:clamp(18px,1.25vw,21px);line-height:1.3}
+.panel-heading h2::before{display:none}
+.panel-heading h2::after{display:none}
+.field-panel :is(p,li,small){line-height:1.45}
+.seclusion-info p:empty{display:none}
+.field-panel button:not(.seal):not(.seclusion-button),.utility button,.utility summary{box-shadow:none}
+.field-panel button:focus-visible,.utility button:focus-visible,.utility summary:focus-visible,
+.world-screen button:focus-visible,.world-screen a:focus-visible{outline:3px solid var(--ux-focus);outline-offset:2px}
+.masthead{min-height:76px;padding-block:var(--ux-space-2);margin-bottom:var(--ux-space-3);border-color:var(--ux-border);border-radius:var(--ux-radius)}
+.masthead h1{font-size:clamp(25px,2.5vw,36px);letter-spacing:.025em;text-shadow:none}
+.masthead .seal-mark{font-size:10px;letter-spacing:.08em}
+.utility{gap:var(--ux-space-2)}
+.utility #saveNow,.utility #backToMenu{background:transparent;border-color:transparent}
+.utility #openWorld{border-color:#9ba985}
+.profile{padding:0}
+.profile .profile-hero{min-height:154px}
+.profile .ring{width:74px}
+.profile .ring #qiPercent{font-size:23px}
+.profile .stats{gap:var(--ux-space-2)}
+.profile .stat{border-color:var(--ux-border);background:var(--ux-subtle)}
+.profile .profile-progress{border-block-color:var(--ux-border)}
+.inventory-panel #alchemyXp,.inventory-panel #stockNotes{color:var(--mute);font-weight:400}
+.journal{min-height:0}
+.journal .journal-filters{gap:var(--ux-space-2)}
+.journal :is(#log,#readerLog){line-height:1.5}
+#cultivationPanel{border-color:color-mix(in srgb,var(--jade) 55%,var(--ux-border));background:var(--ux-surface)}
+#cultivationPanel .panel-heading h2{font-size:22px}
+#cultivationPanel #nextAction{min-height:42px;text-align:left;padding:var(--ux-space-2) var(--ux-space-3);border:0;border-left:3px solid var(--jade);border-radius:0;background:var(--ux-subtle);font:600 14px/1.35 var(--field-sans)}
+#cultivationPanel .cultivation-dashboard{gap:var(--ux-space-3)}
+#cultivationPanel .cultivation-metrics>div:nth-child(1),#cultivationPanel .cultivation-metrics>div:nth-child(3){display:none}
+#cultivationPanel .cultivation-metrics>div:nth-child(2) strong{font-size:22px}
+#cultivationPanel #bYear{min-height:72px;background:var(--jade-deep);border:1px solid var(--jade);color:#fff5de}
+#cultivationPanel #bYear strong{font-size:clamp(22px,1.8vw,27px)}
+#cultivationPanel #firstLifeGuide{display:block;font-size:13px}
+#cultivationPanel .first-life-guide:not([open]){border:0;background:transparent;padding:0}
+#cultivationPanel .first-life-guide summary{color:var(--mute)}
+.trial-panel .trial-requirements ul{font-size:12px;gap:5px 12px}
+.trial-panel .trial-tools{border-top:1px solid var(--ux-border);padding-top:var(--ux-space-3)}
+.trial-panel .trial-tools button{background:var(--ux-subtle);border-color:var(--ux-border)}
+.trial-panel #bBreak:enabled{background:var(--jade-deep);border-color:var(--jade);color:#fff5de}
+.dao-co-panel,.inventory-panel,.journal,#explorePanel,#nurturePanel,#alchemyPanel{background:var(--ux-surface)}
+.dao-co-panel:not(.expanded){padding-block:var(--ux-space-3)}
+.dao-co-panel:not(.expanded) #daoCoToggle{background:transparent}
+.scenic-frame,.alchemy-frame{border:0;box-shadow:none}
+.recipes button,.plant-actions button{border-color:var(--ux-border)}
+.secondary-activities{grid-column:1/-1;min-width:0;border:1px solid var(--ux-border);border-radius:var(--ux-radius);background:var(--ux-surface)}
+.secondary-activities>summary{display:flex;align-items:center;justify-content:space-between;gap:var(--ux-space-3);min-height:52px;padding:var(--ux-space-3) var(--ux-space-4);cursor:pointer;color:var(--ink);font:700 17px/1.3 var(--field-sans);list-style:none}
+.secondary-activities>summary::-webkit-details-marker{display:none}
+.secondary-activities>summary::after{content:'⌄';font:700 22px/1;transition:transform .2s}
+.secondary-activities[open]>summary::after{transform:rotate(180deg)}
+.secondary-activities>summary span{margin-left:auto;color:var(--mute);font:500 13px/1.3 var(--field-sans)}
+.secondary-activities>summary:focus-visible{outline:3px solid var(--ux-focus);outline-offset:2px}
+.secondary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ux-space-3);padding:0 var(--ux-space-3) var(--ux-space-3)}
+.secondary-grid>.field-panel{min-width:0;box-shadow:none}
+.secondary-grid #explorePanel{display:grid;grid-template-columns:1fr;grid-template-rows:auto 110px auto;gap:var(--ux-space-2)}
+.secondary-grid #explorePanel .scenic-frame{min-height:110px}
+.secondary-grid #nurturePanel .nurture-body{display:grid;grid-template-columns:1fr;gap:5px}
+.secondary-grid #nurturePanel .gourd-art{width:100%;height:98px;object-fit:cover}
+.secondary-grid #nurturePanel .plant-actions{grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr))}
+.secondary-grid #alchemyPanel .recipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.secondary-grid #alchemyPanel .recipes button{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px;min-height:68px}
+.secondary-grid #alchemyPanel .recipes img{grid-row:auto;width:32px;height:32px}
+.world-screen{background:var(--bg)}
+.world-shell{max-width:1640px}
+.world-hero,.world-map-panel,.world-current,.world-catalog,.world-place-visual,.world-side>*{box-shadow:none;border-color:var(--ux-border)}
+.world-hero::after{display:none}
+:is(#bag .card,#ddPanel .dd-shell,#gardenDialog .garden-shell,#journalDialog .journal-reader,#roll .roll-card){box-shadow:0 12px 36px var(--shadow)}
+@media(min-width:1081px){
+  .layout-grid{grid-template-columns:minmax(340px,.66fr) minmax(0,1.34fr)}
+  .layout-grid>.col-right{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ux-space-4)}
+  .layout-grid .journal{min-height:260px}
+}
+@media(max-width:699px){
+  main{padding-inline:10px}
+  .layout-grid{padding:0;border:0;gap:var(--ux-space-3)}
+  .field-panel{padding:var(--ux-space-3)}
+  .masthead{min-height:0;padding:var(--ux-space-3)}
+  .masthead h1{font-size:29px}
+  .profile .profile-hero{min-height:132px}
+  .profile .ring{display:none}
+  #cultivationPanel #bYear{min-height:62px}
+  .trial-panel .trial-body{gap:var(--ux-space-3)}
+  .secondary-activities>summary span{font-size:11px}
+  .secondary-grid{grid-template-columns:1fr}
+  .secondary-grid #explorePanel{grid-template-rows:auto 150px auto}
+  .secondary-grid #nurturePanel .gourd-art{height:125px}
+}
+@media(min-width:700px) and (max-width:1080px){.secondary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.secondary-grid #alchemyPanel{grid-column:1/-1}}
+@media(max-width:1080px){.secondary-activities{grid-column:1/-1;order:10}}
+@media(max-width:699px){.layout-grid #cultivationPanel{order:1}.layout-grid .profile{order:2}}
+@media(max-width:620px){
+  .world-screen[data-mode="map"] .world-topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .world-screen[data-mode="map"] .world-top-actions{display:flex;width:100%;justify-content:space-between}
+}
+
+/* Dense main view with utility windows for occasional activities. */
+.layout-grid .inventory-panel,.layout-grid .journal,.layout-grid .secondary-activities{display:none!important}
+.secondary-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px;border:1px solid var(--ux-border);border-radius:var(--ux-radius);background:var(--panel)}
+.secondary-shortcuts{scroll-margin-block:12px 72px}
+.secondary-shortcuts button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:7px 5px;border:1px solid var(--ux-border);border-radius:7px;background:var(--panel2);color:var(--ink);font:650 13px/1.25 var(--field-sans);cursor:pointer}
+.secondary-shortcuts button:hover:not(:disabled){border-color:var(--jade);background:var(--retreat-bg)}
+.secondary-shortcuts button:focus-visible{outline:3px solid var(--ux-focus);outline-offset:2px}
+.secondary-shortcuts button span{color:var(--gold);font-size:17px}
+.secondary-shortcuts button:disabled{opacity:.55;cursor:not-allowed}
+.latest-activity{grid-column:1/-1;margin:2px 0 0;padding:9px 11px;border-left:3px solid var(--jade);background:var(--panel2);color:var(--ink);font:500 13px/1.4 var(--field-sans);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.latest-activity:before{content:'Gần đây · ';font-weight:700;color:var(--field-heading)}
+.secondary-window:not([hidden]){position:fixed;inset:0;z-index:28;display:grid;place-items:center;padding:16px;background:#071310d9}
+.secondary-shell{display:flex;flex-direction:column;width:min(100%,760px);max-height:min(88dvh,850px);min-height:0;overflow:hidden;border:1px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 18px 50px #0008}
+.secondary-shell>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--ux-border);background:var(--panel2)}
+.secondary-shell>header h2{margin:0;color:var(--field-heading);font-size:22px}
+.secondary-shell>header button{width:auto;min-height:44px;padding:7px 15px}
+.secondary-shell :is(button,select,input,summary):focus-visible{outline:3px solid var(--ux-focus);outline-offset:2px}
+.stats-shell{width:min(100%,600px);overflow:auto;overscroll-behavior:contain}
+.stats-portrait{display:flex;align-items:center;gap:16px;padding:18px;border-bottom:1px solid var(--ux-border)}
+.stats-portrait img{width:90px;height:90px;object-fit:cover;border-radius:9px;border:1px solid var(--gold)}
+.stats-portrait div{display:grid;gap:5px}.stats-portrait strong{font-size:24px;color:var(--field-heading)}
+.stats-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:18px}
+.stats-detail div{min-width:0;padding:10px 12px;background:var(--panel2);border-radius:7px}
+.stats-detail dt{color:var(--mute);font:600 12px/1.35 var(--field-sans)}
+.stats-detail dd{margin:4px 0 0;overflow-wrap:anywhere;font:650 15px/1.4 var(--field-sans)}
+.explore-shell{width:min(100%,560px)}
+#exploreWindowBody{padding:14px;overflow:auto;overscroll-behavior:contain}
+#exploreWindowBody #explorePanel{display:grid;gap:10px}
+.settings-shell{width:min(100%,440px)}
+.settings-shell .settings-popover{position:static;width:auto;max-width:none;padding:18px;border:0;border-radius:0;box-shadow:none}
+.secondary-quick{grid-area:quick;min-width:0;border:1px solid var(--ux-border);border-radius:8px;background:var(--panel2)}
+.secondary-quick>summary{padding:10px 14px;min-height:44px;cursor:pointer;font:700 14px/1.4 var(--field-sans)}
+.secondary-quick>.field-panel{margin:0 9px 9px;padding:10px;border-color:var(--ux-border)}
+.secondary-quick .scenic-frame,.secondary-quick .alchemy-frame,.secondary-quick .gourd-art,.secondary-quick #openGarden,.secondary-quick #ddOpen{display:none}
+.secondary-quick #nurturePanel .nurture-body{display:block}.secondary-quick #nurturePanel .nurture-copy{margin-bottom:7px}
+.secondary-quick #alchemyPanel .recipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.secondary-quick #alchemyPanel .recipes button{min-width:0}
+.dd-content{grid-template-areas:"quick quick quick" "sidebar library room" "craft craft craft" "dose dose dose"}
+.garden-shell{grid-template-rows:auto auto auto minmax(0,1fr) auto}
+.garden-shell>.secondary-quick{grid-area:auto;margin:8px 14px 0}
+.garden-shell>.secondary-quick #nurturePanel .plant-actions{display:flex;gap:8px}
+.garden-shell>.secondary-quick #nurturePanel .plant-actions button{flex:1}
+@media(max-width:1200px){.dd-content{grid-template-areas:"quick" "library" "craft" "room" "sidebar" "dose"}}
+@media(max-width:1080px){.layout-grid .secondary-shortcuts{grid-column:1/-1;order:3}}
+@media(max-width:699px){
+  .layout-grid .secondary-shortcuts{grid-column:1;order:3;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}
+  .layout-grid #trialPanel{order:4}.layout-grid #daoCoPanel{order:5}
+  .secondary-window:not([hidden]){align-items:end;padding:0}
+  .secondary-shell{width:100%;max-height:100dvh;border-radius:14px 14px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  .stats-detail{grid-template-columns:1fr;gap:6px;padding:12px}
+  #bag:not([hidden]){align-items:end;padding:0}
+  #bag .card{max-width:none;max-height:94dvh;border-radius:14px 14px 0 0;overscroll-behavior:contain}
+  #journalDialog:not([hidden]){padding:0;align-items:end}
+  #journalDialog .journal-reader{width:100%;height:100dvh;max-height:100dvh;border-radius:0;overscroll-behavior:contain}
+  .secondary-quick #alchemyPanel .recipes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mobile-actions button{display:grid;place-items:center;min-height:44px;padding:2px 3px;border:0;border-radius:5px;background:transparent;color:var(--ink);font:600 13px/1.25 var(--field-sans)}
+}

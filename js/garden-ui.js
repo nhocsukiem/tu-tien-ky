@@ -348,7 +348,7 @@ function closeGarden(){
 $('openGarden').onclick=()=>{
   if(pendingEncounter()){announceActivity('Hãy giải quyết cơ duyên đang chờ trước khi vào Linh Điền.');return}
   if(S.dead||S.rolling||fxBusy||activeBatch)return;
-  stopAuto();gardenOpen=true;gardenSlot=0;gardenTab=0;gardenSeed='';gardenSearch=gardenElement=gardenQuality='';
+  gardenOpen=true;gardenSlot=0;gardenTab=0;gardenSeed='';gardenSearch=gardenElement=gardenQuality='';
   $('gardenMessage').textContent='';drawGarden();$('gardenBody').scrollTop=0;$('gardenDialog').hidden=false;
 };
 $('closeGarden').onclick=closeGarden;
