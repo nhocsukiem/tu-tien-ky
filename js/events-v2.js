@@ -1930,4 +1930,17 @@
           log:'Linh khí phản phệ, thương thế và tâm ma cùng xuất hiện.',logColor:'b'}}}
     ]
   });
+  EE.register({
+    id:'ee_breakthrough_preparation',category:'quan',activity:'quan',group:'breakthrough',weight:1,
+    title:'Thiên tượng trước bình cảnh',
+    description:'Linh khí lắng lại trước lần kết đan. Ngươi chọn cách giữ đạo tâm khi bế quan đột phá.',
+    conditions:(s,ee)=>ee.pending==='ee_breakthrough_preparation'||
+      !!s.seclusion?.active&&s.seclusion.breakthrough?.kind==='realm'&&s.realm>=1,
+    choices:[
+      {id:'steady',label:'Điều tức thêm ba tháng, ổn định đạo tâm',
+        effects:{months:3,seclusionInstability:-12,log:'Ngươi chậm rãi điều tức, đạo tâm dần ổn định.',logColor:'g'}},
+      {id:'continue',label:'Tiếp tục bế quan theo chuẩn bị hiện tại',
+        effects:{log:'Ngươi tiếp tục bế quan, giữ nguyên sự chuẩn bị hiện tại.'}}
+    ]
+  });
 })(typeof window!=='undefined'?window:globalThis);

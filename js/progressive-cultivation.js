@@ -1,6 +1,17 @@
 // Nine progress bands within the existing Trúc Cơ realm; no new realm or save slot.
 const ProgressiveCultivation=(()=>{
-  const stage=s=>s.realm===1?Math.min(9,Math.floor(Math.max(0,s.qi)/need(s)*9)+1):null;
+  const stage=s=>s.realm===1?Math.min(9,(s.seclusion?.stageCleared??Math.floor(Math.max(0,s.qi)/need(s)*9))+1):null;
+  const minorTarget=s=>s.realm===1&&(s.seclusion?.stageCleared??0)<8?
+    need(s)*((s.seclusion?.stageCleared??0)+1)/9:null;
+  const target=s=>minorTarget(s)??need(s);
+  const cap=s=>{if(s.realm===1)s.qi=Math.min(s.qi,target(s));return s.qi};
+  const minorBottleneck=s=>minorTarget(s)!==null&&s.qi>=minorTarget(s);
+  const realmBottleneck=s=>s.qi>=need(s);
+  const bottleneck=s=>minorBottleneck(s)||realmBottleneck(s);
+  const progress=s=>{
+    const previous=s.realm===1?need(s)*(s.seclusion?.stageCleared??0)/9:0;
+    return Math.max(0,Math.min(100,(s.qi-previous)/(target(s)-previous)*100));
+  };
   const toxicity=s=>s.realm>1||s.realm===1&&stage(s)>=1;
   const purification=s=>s.realm>1||s.realm===1&&stage(s)>=4;
   const daoHeart=s=>s.realm>1||s.realm===1&&stage(s)>=7;
@@ -26,5 +37,6 @@ const ProgressiveCultivation=(()=>{
       (concerns.length?'Lưu ý '+concerns.join('; ')+'.':'Không có cảnh báo đan độc, đạo tâm hoặc bất ổn Đạo Cơ.')+
       ' Tỉ lệ thành công và phẩm nếu thành công là hai kết quả riêng.';
   };
-  return {stage,toxicity,purification,daoHeart,innerDemon,guidance,heartText,toxicityText,breakthroughText};
+  return {stage,target,cap,minorBottleneck,realmBottleneck,bottleneck,progress,
+    toxicity,purification,daoHeart,innerDemon,guidance,heartText,toxicityText,breakthroughText};
 })();

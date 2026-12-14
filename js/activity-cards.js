@@ -1,7 +1,7 @@
 // ===== THẺ ẢNH CHO BẾ QUAN VÀ THÁM HIỂM =====
 // Hành động xảy ra trước, thẻ ảnh chỉ hiện kết quả (không tính lại, nên không nhân đôi phần thưởng).
 function monthsUntilFull(months,activity){
-  const max=need();
+  const max=ProgressiveCultivation.target(S);
   // Stop at the first whole month that fills the bar, including any partial-duration bonus.
   let low=1,high=months;
   while(low<high){

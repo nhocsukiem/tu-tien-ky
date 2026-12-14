@@ -1,6 +1,6 @@
 function advancedPillUse(id){
   const effect=DanDao.dose(S,id),{r,toxicity,resistance}=effect,count=DanDao.stock(S,id);
-  const full=S.realm>=TOP||S.qi>=need();
+  const full=S.realm>=TOP||S.qi>=ProgressiveCultivation.target(S);
   let reason=S.dead?'Kiếp tu hành đã kết thúc.':!count?'Chưa có đan dược trong túi.':'';
   if(!reason&&!effect.useful&&!r.detox)reason='Đan độc đã quá cao. Hãy nghỉ ngơi hoặc giải độc trước khi dùng tiếp.';
   const grade=ITEM_QUALITY[effect.grade]||'Chưa phân phẩm';
@@ -12,20 +12,20 @@ function advancedPillUse(id){
       fmtDecimal(Math.min(toxicity,effect.detox))+' đan độc. Cách mỗi liều ít nhất 6 tháng.';
   }else{
     if(!reason&&full)reason='Tu vi đã đầy.';
-    preview='Liều kế tiếp ('+grade+') tăng '+fmtQiAmount(full?0:DanDao.doseGain(effect,need(),S.qi))+
+    preview='Liều kế tiếp ('+grade+') tăng '+fmtQiAmount(full?0:DanDao.doseGain(effect,ProgressiveCultivation.target(S),S.qi))+
       ' tu vi · Đan độc '+fmtDecimal(toxicity)+'/100 → '+fmtDecimal(Math.min(100,toxicity+effect.toxin))+
       '/100 · Kháng tăng tu vi '+fmtDecimal(resistance)+'/80 → '+fmtDecimal(Math.min(80,resistance+r.tolerance))+'/80.';
   }
   return {reason,preview,count,name:r.name};
 }
 function inventoryRows(){
-  const full=S.realm>=TOP||S.qi>=need();
+  const full=S.realm>=TOP||S.qi>=ProgressiveCultivation.target(S);
   const doseText=effect=>'Dùng '+(ITEM_QUALITY[effect.grade]||'đan chưa phân phẩm')+' trước. '+
     (ProgressiveCultivation.toxicity(S)?'Đan độc +'+effect.toxin+' · ':'')+
     'Kháng tính '+fmtDecimal(effect.resistance)+'/80.';
   const qiInfo=id=>{
     const dose=DanDao.dose(S,id);
-    return full?'Tu vi đã đầy.':'Tăng '+fmtQiAmount(DanDao.doseGain(dose,need(),S.qi))+' tu vi. '+doseText(dose);
+    return full?'Đã tới bình cảnh.':'Tăng '+fmtQiAmount(DanDao.doseGain(dose,ProgressiveCultivation.target(S),S.qi))+' tu vi. '+doseText(dose);
   };
   const healing=DanDao.dose(S,'heal');
   const heal=S.hurt?(S.hurt>DanDao.woundRelief(healing)?'Giảm thương thế một bậc.':'Chữa khỏi thương thế.')+' '+doseText(healing)
