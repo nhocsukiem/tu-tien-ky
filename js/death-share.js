@@ -88,8 +88,8 @@ const DeathShare=(()=>{
     });
     panel(ctx,31,642,552,445,.86);panel(ctx,617,642,552,445,.86);
     text(ctx,'THÀNH TỰU KIẾP NÀY',307,693,31,gold,{align:'center',maxWidth:500});
-    const rows=[['Đột phá cảnh giới',`${info.realmIndex} lần`],['Luyện đan thành công',`${info.alchemySuccess} lượt ghi nhận`],
-      ['Thu hoạch linh dược',`${info.harvests} lượt ghi nhận`],['Khám phá Thiên Địa',`${info.visits} lượt`]];
+    const rows=[['Đại cảnh giới đã vượt',`${info.realmIndex} bậc`],['Luyện đan trong nhật ký',`${info.alchemySuccess} lượt ghi nhận`],
+      ['Thu hoạch trong nhật ký',`${info.harvests} lượt ghi nhận`],['Khám phá Thiên Địa',`${info.visits} lượt`]];
     rows.forEach(([label,value],i)=>{
       const y=754+i*81;
       ctx.strokeStyle='rgba(244,204,124,.42)';ctx.lineWidth=1;if(i)line(ctx,64,y-31,550,y-31);
@@ -98,7 +98,7 @@ const DeathShare=(()=>{
       text(ctx,label,147,y-7,25,cream,{maxWidth:385,family:'Arial,sans-serif'});
       text(ctx,value,147,y+23,22,gold,{weight:'400',maxWidth:385,family:'Arial,sans-serif'});
     });
-    text(ctx,'Số lượt thành công dựa trên nhật ký còn lưu',307,1064,15,muted,
+    text(ctx,'Nhật ký chỉ giữ 120 mục gần nhất; không phải tổng cả kiếp',307,1064,15,muted,
       {weight:'400',align:'center',maxWidth:480,family:'Arial,sans-serif'});
     text(ctx,'DẤU ẤN TU HÀNH',893,693,31,gold,{align:'center',maxWidth:500});
     radar(ctx,info);
