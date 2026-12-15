@@ -483,7 +483,10 @@ function startLife(){
   S.name=name;stopRoll();S.rolling=false;ScreenManager.navigate('cultivation',{force:true});setTimeout(startAuto,0);
   setMenuIntent(false);
   say("Năm 16 tuổi, "+S.name+" mang "+S.root+", thể chất "+S.tname+" (×"+fmtDecimal(S.mult)+"), bước lên đường tu hành. Trong tay có chiếc bình xanh kỳ lạ, có thể thúc linh thảo mau lớn.","y",'cultivation');
-  render();return save();
+  render();
+  const saved=save();
+  trackGameplayEntry();
+  return saved;
 }
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}
 function pendingEncounter(){return S.ev!=null||EventEngine.isEnabled()&&EventEngine.hasPending(S)}
@@ -1475,7 +1478,7 @@ $("continueGame").onclick=()=>{
   S=saved;
   $("nameIn").value=S.name;
   ScreenManager.navigate('cultivation',{force:true});
-  render();startAuto();
+  render();startAuto();trackGameplayEntry();
 };
 $("backToMenu").onclick=()=>{
   if(!save()){
