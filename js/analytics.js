@@ -1,25 +1,32 @@
-// Vercel Web Analytics tracks visits automatically. This virtual page view
-// marks a browser session that actually reached the game screen.
-window.va = window.va || function () {
-  (window.vaq = window.vaq || []).push(arguments);
-};
+const GA_MEASUREMENT_ID = 'G-HL43PHYD50';
+const GA_HOSTS = new Set([
+  'tham-uyen.vercel.app',
+  'tu-tien-ky-omega.vercel.app',
+  'tham-uyen-lam-ngo.vercel.app'
+]);
+const gaEnabled = /^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID) && GA_HOSTS.has(location.hostname);
 
-if (location.hostname.endsWith('.vercel.app')) {
+if (gaEnabled) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GA_MEASUREMENT_ID);
+
   const script = document.createElement('script');
-  script.defer = true;
-  script.src = '/_vercel/insights/script.js';
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_MEASUREMENT_ID);
   document.head.appendChild(script);
 }
 
 let gameplayTracked = false;
 function trackGameplayEntry() {
-  if (gameplayTracked) return;
+  if (!gaEnabled || gameplayTracked) return;
   try {
-    if (sessionStorage.getItem('thamuyen_gameplay_tracked') === '1') return;
-    sessionStorage.setItem('thamuyen_gameplay_tracked', '1');
+    if (sessionStorage.getItem('thamuyen_ga_gameplay_tracked') === '1') return;
+    sessionStorage.setItem('thamuyen_ga_gameplay_tracked', '1');
   } catch (e) {
     // A blocked storage API should not prevent play or counting this page load.
   }
   gameplayTracked = true;
-  window.va('pageview', { path: '/gameplay' });
+  window.gtag('event', 'gameplay_entry');
 }

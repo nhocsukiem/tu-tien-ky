@@ -43,7 +43,7 @@ Game lưu tiến độ vào `localStorage` của trình duyệt. Dùng nút **L�
 
 ### Thống kê người chơi
 
-Trên Vercel, bật **Web Analytics** cho dự án `tham-uyen` rồi triển khai phiên bản có `js/analytics.js`. Trong **Analytics → Visitors**, tổng lượt vào web nằm ở trang `/`; chọn trang ảo `/gameplay` để xem số khách đã thực sự vào màn tu hành, dù bắt đầu nhân vật mới hay tiếp tục bản lưu. Mỗi phiên trình duyệt chỉ ghi một lượt `/gameplay`; không gửi tên nhân vật hay nội dung bản lưu. Số khách của Vercel được nhận diện theo ngày, không phải tổng tài khoản người chơi vĩnh viễn. Dữ liệu chỉ bắt đầu từ khi bật Analytics và triển khai bản có mã thống kê.
+Google Analytics 4 (`G-HL43PHYD50`) ghi nhận lượt vào trang bằng sự kiện `page_view` và người thực sự vào màn tu hành bằng `gameplay_entry`, dù bắt đầu nhân vật mới hay tiếp tục bản lưu. Mỗi phiên trình duyệt chỉ gửi một `gameplay_entry`; không gửi tên nhân vật hoặc nội dung bản lưu. Xem lượt mới tại **Realtime** và số người chơi tại **Reports → Engagement → Events → gameplay_entry**. Dữ liệu chỉ bắt đầu từ khi triển khai bản có Measurement ID trong `js/analytics.js`. Thông báo cho người chơi ở [privacy.html](privacy.html).
 
 Trong **Cài đặt**, chọn **Thanh Mặc** cho nền giấy sáng hoặc **Huyền Mặc** cho nền mực tối. **Giảm hiệu ứng** rút gọn thu hái, luyện đan, thám hiểm và bế quan; lôi kiếp chuyển thẳng đến kết quả. Nhấn Escape hoặc bấm ra ngoài để đóng Cài đặt. **Nhật ký tu hành** có bộ lọc và nút mở rộng. Trên màn hình hẹp, thanh điều hướng ở đáy trang đưa bạn tới các khu vực chính.
 
