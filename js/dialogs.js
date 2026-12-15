@@ -31,7 +31,8 @@ function syncDialogs(){
   if(top){
     gameSettings.open=false;
     if(!top.contains(document.activeElement)||document.activeElement===top){
-      const first=top===$("cf")&&top.classList.contains("intuition")?$("cfn"):controls(top)[0];
+      const first=top===$("cf")&&top.classList.contains("intuition")?$("cfn"):
+        top===$("fx")&&top.classList.contains("reincarnation")?$("fxt"):controls(top)[0];
       const batchAction=top===$("batchDialog")&&($("batchNext").hidden?$("batchEnd"):$("batchNext"));
       (batchAction||first||top).focus();
     }

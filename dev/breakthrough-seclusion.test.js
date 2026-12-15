@@ -90,6 +90,17 @@ test('major preparation event offers a slower recovery choice; save resumes one 
   assert.equal(game.run('S.milestones.length'),1);
 });
 
+test('restoring a completed breakthrough timer resolves an inconsistent save once',()=>{
+  const game=session({realm:1,life:250,qi:960,seclusion:{v:1,active:true,months:1,stageCleared:0,
+    breakthrough:{kind:'minor',months:1,required:1,resolved:false,attempted:false}}});
+  assert.equal(game.run('S.seclusion.breakthrough.resolved'),true);
+  game.run('seclusionTick()');
+  assert.equal(game.run('S.seclusion.stageCleared'),1);
+  assert.equal(game.run('S.seclusion.breakthrough.attempted'),true);
+  game.run('seclusionTick()');
+  assert.equal(game.run('S.seclusion.stageCleared'),1);
+});
+
 test('failed major breakthrough reports loss and leaves a recovery path',()=>{
   const game=session({qi:1200,bdp:{0:1}});
   game.run('Math.random=()=>.99');game.click('bYear');

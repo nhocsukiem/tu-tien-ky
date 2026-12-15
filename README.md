@@ -45,6 +45,8 @@ Trong **Cài đặt**, chọn **Thanh Mặc** cho nền giấy sáng hoặc **Hu
 
 Sau Phi thăng, chọn **Xem lại hành trình** để đọc tổng thời gian tu hành, số lần đột phá thất bại, đạo duyên và các kiếp đã có bản ghi. Bạn có thể chuyển thế ngay từ bảng tổng kết.
 
+Khi một kiếp kết thúc vì nhân vật qua đời, thẻ Luân Hồi tạo **ảnh thành tích PNG** với cảnh giới, thọ nguyên, đạo duyên và các hoạt động có số liệu trong bản lưu. Chọn **Chia sẻ ảnh** để mở danh sách ứng dụng trên thiết bị hỗ trợ chia sẻ tệp. Trên thiết bị khác, chọn **Sao chép ảnh** rồi dán vào ứng dụng muốn đăng; nếu trình duyệt không cho sao chép, ảnh PNG sẽ được tải về. Nút **Tải ảnh PNG** luôn có sẵn. Thao tác chia sẻ chỉ gửi tệp ảnh, không kèm bài viết hay đường dẫn.
+
 ## Dành cho người phát triển
 
 Dự án dùng HTML, CSS và JavaScript thuần. Các script được nạp theo thứ tự khai báo trong `index.html`.

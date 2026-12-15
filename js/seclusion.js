@@ -21,8 +21,9 @@ const Seclusion=(()=>{
       const b=raw.breakthrough;
       if(next.active&&b&&['minor','realm'].includes(b.kind)&&Number.isSafeInteger(b.months)&&
         Number.isSafeInteger(b.required)&&b.required>0&&b.required<=120){
-        next.breakthrough={kind:b.kind,months:clamp(b.months,0,b.required),required:b.required,
-          resolved:b.resolved===true,attempted:b.attempted===true};
+        const months=clamp(b.months,0,b.required);
+        next.breakthrough={kind:b.kind,months,required:b.required,
+          resolved:b.resolved===true||months===b.required||b.attempted===true,attempted:b.attempted===true};
       }
     }
     state.seclusion=next;

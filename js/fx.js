@@ -82,6 +82,9 @@ const resultTiers={dpOk:'major',dpFail:'major',kyngo:'significant',bicanh:'major
 function fxResult(r,endingPlayed){
   $('fx').dataset.tier=r.presentation||resultTiers[r.img]||'standard';
   $('fxcap').hidden=true;$('fxart').innerHTML='';$('fxres').hidden=false;
+  $('deathShare').hidden=true;
+  $('deathSharePreview').removeAttribute('src');
+  $('deathShareStatus').textContent='';
   if(r.garden)$('fxres').dataset.gardenResult=r.garden.action;
   else delete $('fxres').dataset.gardenResult;
   const motion=endingPlayed||r.img;
@@ -143,6 +146,7 @@ function deathCard(){
   const isTmDeath=!!(S.dmsg&&S.dmsg.indexOf('tâm ma')>=0);
   fxCard({img:asc?'dpOk':isTmDeath?'dpFail':'bequan',card:false,bad:!asc,glow:asc?'255,215,120':'255,70,60',title:asc?'Phi Thăng Tiên Giới':'Đạo Lộ Kết Thúc',okText:asc?'Xem lại hành trình':'Chuyển thế luân hồi',onClose:asc?reviewAscension:reborn,
     lines:[S.dmsg||'',asc?'':'Cảnh giới đạt được: '+REALMS[S.realm],'Kiếp thứ '+fmtNum(S.gen)+' · '+fmtNum(age())+' tuổi',asc?'Thời gian tu hành đã ghi nhận: '+fmtT((S.previousMonths||0)+S.m-192):'',asc?'Đột phá thất bại đã ghi nhận: '+fmtNum(S.totalFailures||0)+' · Phi thăng: '+fmtNum(S.ascensions||1):'','Đạo Duyên nhận được: +'+fmtNum(S.pts||0)+' (tổng: '+fmtNum(S.legacy)+')','Mỗi điểm Đạo Duyên tăng 5% tốc độ tu luyện ở kiếp sau.'].filter(Boolean)});
+  if(!asc)showDeathShare(S);
 }
 function reviewAscension(){
   S.ascensionReviewed=true;
