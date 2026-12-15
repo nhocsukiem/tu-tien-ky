@@ -35,7 +35,7 @@ test('Phase 7: một hành trình UI từ tạo nhân vật đến chuyển sinh
     await page.locator('#bYear').click();
     await page.evaluate(()=>{stopAuto();S.qi=need()*.76;render();save()});
     await page.screenshot({path:path.join(OUT,'phase7-e2e-before.png'),fullPage:true});
-    const before=await page.evaluate(()=>({month:S.m,qi:S.qi,purity:S.daoCo.preparation.purity}));
+    const before=await page.evaluate(()=>{stopAuto();S.paused=true;return {month:S.m,qi:S.qi,purity:S.daoCo.preparation.purity}});
     await page.locator('#daoCoToggle').click();
     await page.locator('#daoCoPurity').click();
     const after=await page.evaluate(()=>({month:S.m,qi:S.qi,purity:S.daoCo.preparation.purity}));

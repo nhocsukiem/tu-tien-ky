@@ -46,6 +46,8 @@ main{max-width:1680px;padding-inline:clamp(12px,2vw,32px)}
 #cultivationPanel #firstLifeGuide{display:block;font-size:13px}
 #cultivationPanel .first-life-guide:not([open]){border:0;background:transparent;padding:0}
 #cultivationPanel .first-life-guide summary{color:var(--mute)}
+.cultivation-scene{display:none;margin:0;overflow:hidden;border:1px solid var(--ux-border);border-radius:8px;background:var(--panel2)}
+.cultivation-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 61%}
 .trial-panel .trial-requirements ul{font-size:12px;gap:5px 12px}
 .trial-panel .trial-tools{border-top:1px solid var(--ux-border);padding-top:var(--ux-space-3)}
 .trial-panel .trial-tools button{background:var(--ux-subtle);border-color:var(--ux-border)}
@@ -81,6 +83,7 @@ main{max-width:1680px;padding-inline:clamp(12px,2vw,32px)}
   .layout-grid{grid-template-columns:minmax(340px,.66fr) minmax(0,1.34fr)}
   .layout-grid>.col-right{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ux-space-4)}
   .layout-grid .journal{min-height:260px}
+  #cultivationPanel .cultivation-scene{display:block;height:clamp(170px,21vh,220px)}
 }
 @media(max-width:699px){
   main{padding-inline:10px}
@@ -99,7 +102,7 @@ main{max-width:1680px;padding-inline:clamp(12px,2vw,32px)}
 }
 @media(min-width:700px) and (max-width:1080px){.secondary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.secondary-grid #alchemyPanel{grid-column:1/-1}}
 @media(max-width:1080px){.secondary-activities{grid-column:1/-1;order:10}}
-@media(max-width:699px){.layout-grid #cultivationPanel{order:1}.layout-grid .profile{order:2}}
+@media(max-width:699px){.layout-grid #cultivationPanel{order:2}.layout-grid .profile{order:1}}
 @media(max-width:620px){
   .world-screen[data-mode="map"] .world-topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
   .world-screen[data-mode="map"] .world-top-actions{display:flex;width:100%;justify-content:space-between}
@@ -107,15 +110,13 @@ main{max-width:1680px;padding-inline:clamp(12px,2vw,32px)}
 
 /* Dense main view with utility windows for occasional activities. */
 .layout-grid .inventory-panel,.layout-grid .journal,.layout-grid .secondary-activities{display:none!important}
-.secondary-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px;border:1px solid var(--ux-border);border-radius:var(--ux-radius);background:var(--panel)}
+.secondary-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px;border:1px solid var(--ux-border);border-radius:var(--ux-radius);background:var(--panel)}
 .secondary-shortcuts{scroll-margin-block:12px 72px}
 .secondary-shortcuts button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:7px 5px;border:1px solid var(--ux-border);border-radius:7px;background:var(--panel2);color:var(--ink);font:650 13px/1.25 var(--field-sans);cursor:pointer}
 .secondary-shortcuts button:hover:not(:disabled){border-color:var(--jade);background:var(--retreat-bg)}
 .secondary-shortcuts button:focus-visible{outline:3px solid var(--ux-focus);outline-offset:2px}
 .secondary-shortcuts button span{color:var(--gold);font-size:17px}
 .secondary-shortcuts button:disabled{opacity:.55;cursor:not-allowed}
-.latest-activity{grid-column:1/-1;margin:2px 0 0;padding:9px 11px;border-left:3px solid var(--jade);background:var(--panel2);color:var(--ink);font:500 13px/1.4 var(--field-sans);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.latest-activity:before{content:'Gần đây · ';font-weight:700;color:var(--field-heading)}
 .secondary-window:not([hidden]){position:fixed;inset:0;z-index:28;display:grid;place-items:center;padding:16px;background:#071310d9}
 .secondary-shell{display:flex;flex-direction:column;width:min(100%,760px);max-height:min(88dvh,850px);min-height:0;overflow:hidden;border:1px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 18px 50px #0008}
 .secondary-shell>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--ux-border);background:var(--panel2)}
@@ -161,4 +162,106 @@ main{max-width:1680px;padding-inline:clamp(12px,2vw,32px)}
   #journalDialog .journal-reader{width:100%;height:100dvh;max-height:100dvh;border-radius:0;overscroll-behavior:contain}
   .secondary-quick #alchemyPanel .recipes{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mobile-actions button{display:grid;place-items:center;min-height:44px;padding:2px 3px;border:0;border-radius:5px;background:transparent;color:var(--ink);font:600 13px/1.25 var(--field-sans)}
+}
+
+/* Compact inventory and a persistent, independently scrolling cultivation timeline. */
+.layout-grid .inventory-panel{display:grid!important;gap:7px;padding:10px 12px}
+.layout-grid .inventory-panel .panel-heading{grid-column:1/-1;margin:0;padding:0;border:0}
+.layout-grid .inventory-panel #alchemyXp{display:none}
+.layout-grid .inventory-panel #inv{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.layout-grid .inventory-panel .stock-card{min-width:0;display:grid;grid-template-columns:1fr;justify-items:center;align-content:center;gap:2px;min-height:66px;padding:5px 3px;text-align:center}
+.layout-grid .inventory-panel .stock-card img{grid-row:auto;width:28px;height:28px}
+.layout-grid .inventory-panel .stock-card span{min-width:0;max-width:100%;overflow:hidden}
+.layout-grid .inventory-panel .stock-card strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;line-height:1.2}
+.layout-grid .inventory-panel .stock-card small{display:none}
+.layout-grid .inventory-panel .stock-card b{grid-column:auto;font-size:12px;line-height:1.1}
+.layout-grid .inventory-panel .inventory-footer{grid-column:1/-1;grid-row:auto;align-items:center;margin:0}
+.layout-grid .inventory-panel .inventory-footer #stockNotes{font-size:11px;font-weight:500;color:var(--mute)}
+.layout-grid .inventory-panel .inventory-footer #bBag{grid-column:auto;grid-row:auto;min-height:34px;padding:4px 8px;font-size:11px}
+.layout-grid .inventory-panel .inventory-footer #bBag::before{width:18px;height:18px}
+.layout-grid .journal{display:flex!important;flex-direction:column;min-height:0;height:clamp(280px,calc(100dvh - 570px),360px);padding:12px 14px}
+.layout-grid .journal .journal-toolbar{flex:none;margin-bottom:8px}
+.layout-grid .journal .journal-filters{display:none}
+.layout-grid .journal #log{flex:1;height:auto;max-height:none;min-height:0;margin:0;padding:5px 7px;resize:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.layout-grid .journal #log .journal-entry{position:relative;grid-template-columns:20px minmax(0,1fr);gap:7px;align-items:start;margin:0;padding:6px 5px 7px;border-bottom:1px solid var(--ux-border);font-size:12px;line-height:1.35}
+.layout-grid .journal #log .journal-entry:not(:last-child)::after{content:'';position:absolute;left:15px;top:27px;bottom:-1px;border-left:1px solid var(--ux-border);pointer-events:none}
+.layout-grid .journal #log .journal-entry:last-child{border-bottom:0}
+.layout-grid .journal #log .journal-entry.journal-important{padding-left:7px;border-left:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.layout-grid .journal #log .journal-entry.journal-important.b{border-left-color:var(--field-warning);background:color-mix(in srgb,var(--field-warning) 7%,transparent)}
+.layout-grid .journal #log .journal-icon{width:20px;height:20px}
+.journal-entry-copy{display:block;min-width:0}
+.journal-time{display:block;margin-bottom:2px;color:var(--mute);font:500 10px/1.25 var(--field-sans)}
+.journal-text{display:block;overflow-wrap:anywhere}
+.journal-important .journal-text{font-weight:650}
+.journal-repeat{display:inline-block;margin-top:3px;padding:1px 5px;border:1px solid var(--ux-border);border-radius:10px;color:var(--field-heading);font:600 10px/1.2 var(--field-sans)}
+.col-right>.secondary-shortcuts{grid-column:1/-1}
+@media(max-width:1080px){
+  .layout-grid .inventory-panel{grid-column:1/-1;order:8}
+  .layout-grid .journal{grid-column:1/-1;order:9}
+  .layout-grid .secondary-shortcuts{grid-column:1/-1;order:10}
+}
+@media(max-width:699px){
+  .layout-grid .inventory-panel,.layout-grid .journal{grid-column:1}
+  .layout-grid .inventory-panel{order:6}
+  .layout-grid .journal{order:7;height:clamp(180px,26dvh,240px)}
+  .layout-grid .secondary-shortcuts{order:8}
+  .layout-grid .inventory-panel #inv{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* V2.6.1 main view: a shared lower shortcut row and a readable timeline. */
+.layout-grid>.secondary-shortcuts{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:10px}
+.layout-grid>.secondary-shortcuts button{min-width:0;min-height:48px}
+.profile .stat-life #age{white-space:nowrap;overflow-wrap:normal;font-size:clamp(15px,1.28vw,19px);font-variant-numeric:tabular-nums}
+.profile .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.profile .stat{min-width:0}
+#cultivationPanel{display:flex;flex-direction:column;gap:10px}
+#cultivationPanel .panel-heading{margin-bottom:0}
+#cultivationPanel .cultivation-scene{order:1}
+#cultivationPanel .cultivation-dashboard{order:2;align-items:center;gap:16px}
+#cultivationPanel #seclusionInfo{order:3}
+#cultivationPanel #progressiveInfo{order:4}
+#cultivationPanel #firstLifeGuide{display:none}
+#cultivationPanel #nextAction{order:5;display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border:1px solid var(--ux-border);border-radius:8px;background:var(--ux-subtle);color:var(--ink);font:500 13px/1.35 var(--field-sans);text-align:left;cursor:pointer}
+#cultivationPanel #nextAction[hidden]{display:none}
+#cultivationPanel #nextAction:hover{border-color:var(--jade);background:var(--retreat-bg)}
+#cultivationPanel #nextAction::after{content:none}
+.next-action-label{display:flex;align-items:center;gap:6px;flex:none;color:var(--field-heading);font-weight:700;white-space:nowrap}
+.next-action-label img{width:19px;height:19px;object-fit:contain}
+.next-action-text{min-width:0;flex:1}
+.next-action-arrow{flex:none;color:var(--field-heading);font-size:24px;line-height:1}
+#cultivationPanel .cultivation-metrics{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"percent amount" "bar bar" "speed speed";align-items:end;gap:5px 8px;min-width:0}
+#cultivationPanel .cultivation-metrics>div:nth-child(1){grid-area:amount;display:flex;justify-content:flex-end;align-items:end}
+#cultivationPanel .cultivation-metrics>div:nth-child(1) span{display:none}
+#cultivationPanel .cultivation-metrics>div:nth-child(1) strong{color:var(--mute);font:600 14px/1.4 var(--field-sans);white-space:nowrap}
+#cultivationPanel .cultivation-metrics>div:nth-child(2){grid-area:percent;display:grid;gap:2px}
+#cultivationPanel .cultivation-metrics>div:nth-child(2) strong{font-size:clamp(24px,2.2vw,31px)}
+#cultivationPanel .cultivation-metrics>div:nth-child(3){grid-area:speed;display:grid}
+#cultivationPanel .cultivation-metrics>div:nth-child(3) span{display:none}
+#cultivationPanel .cultivation-metrics>div:nth-child(3) strong{color:var(--mute);font:500 13px/1.4 var(--field-sans)}
+#cultivationPanel #cultivationProgress{grid-area:bar;height:10px}
+#cultivationPanel #cultivationProgress::-webkit-progress-bar{border-radius:99px;background:var(--line)}
+#cultivationPanel #cultivationProgress::-webkit-progress-value{border-radius:99px;background:var(--jade)}
+#cultivationPanel #cultivationProgress::-moz-progress-bar{border-radius:99px;background:var(--jade)}
+.layout-grid .journal #log .journal-entry{gap:8px;padding-block:8px;font-size:13px;line-height:1.5}
+.layout-grid .journal #log .journal-time{font-size:11px;line-height:1.35}
+@media(min-width:1081px){
+  .layout-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:stretch}
+  .layout-grid>.col-left{display:flex;flex-direction:column;align-self:stretch;min-height:0}
+  .layout-grid>.col-right{display:flex;flex-direction:column;min-height:0}
+  .layout-grid .col-left>.journal{flex:1 1 0;height:0;min-height:280px;align-self:stretch;overflow:hidden}
+  .layout-grid .col-right>#cultivationPanel,.layout-grid .col-right>#trialPanel,.layout-grid .col-right>#daoCoPanel{align-self:stretch}
+  #cultivationPanel .cultivation-scene{display:block;height:clamp(170px,21vh,220px)}
+}
+@media(max-width:1080px){
+  .layout-grid>.secondary-shortcuts{grid-row:auto;order:10}
+  .layout-grid .journal{height:clamp(280px,38dvh,360px)}
+}
+@media(max-width:699px){
+  #cultivationPanel .cultivation-dashboard{grid-template-columns:1fr;gap:10px}
+  #cultivationPanel #bYear{min-height:64px}
+  #cultivationPanel #nextAction{align-items:flex-start;flex-wrap:wrap;gap:4px 8px}
+  .next-action-label{width:100%}
+  .next-action-text{flex-basis:calc(100% - 28px)}
+  .layout-grid .journal{height:clamp(180px,26dvh,240px)}
+  .layout-grid>.secondary-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

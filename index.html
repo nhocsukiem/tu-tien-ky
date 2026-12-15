@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/garden.css">
 <link rel="stylesheet" href="css/world.css">
 <link rel="stylesheet" href="css/ux-v260.css">
-<meta name="application-name" content="Thâm Uyên V2.6.0 · Tu Hành & Bế Quan">
+<meta name="application-name" content="Thâm Uyên V2.6.1 · Tu Hành & Bế Quan">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Thâm Uyên.">
 <meta property="og:title" content="Thâm Uyên">
 <meta property="og:image" content="https://tham-uyen.vercel.app/img/bi-canh.jpg">
@@ -310,13 +310,13 @@
   </fieldset>
   </div>
   <p class="visually-hidden" id="journalAnnouncement" role="status"></p>
-  <div id="log" tabindex="0" aria-label="Các ghi chép tu hành"></div>
+  <div id="log" tabindex="0" role="log" aria-label="Dòng thời gian tu hành, mới nhất ở trên" aria-live="off"></div>
 </section>
 </div>
 <div class="col-right">
 <section id="cultivationPanel" class="field-panel activity-panel" aria-labelledby="actionTitle" tabindex="-1">
   <div class="panel-heading"><h2 id="actionTitle">Tu hành</h2><span id="cultivationStatus" class="cultivation-status" role="status"></span><a class="field-link" id="autoGuide" href="#trialPanel" hidden>Xem điều kiện đột phá</a></div>
-  <button id="nextAction" class="next-action sub" type="button"></button>
+  <figure class="cultivation-scene" aria-hidden="true"><img src="img/nhap-dao.jpg" alt="" width="800" height="1200" decoding="async"></figure>
   <details class="first-life-guide" id="firstLifeGuide"><summary>Hướng dẫn tu hành</summary>
     <p>Tự tu luyện tăng tu vi theo thời gian. Vào bế quan để chuyên tâm tu hành; thời gian và thọ nguyên vẫn trôi. Ngươi có thể xuất quan sau khi giải quyết sự kiện đang diễn ra. Thu linh thảo, luyện Tụ Linh Đan trong Đan Đạo, rồi mở Túi trữ vật để dùng đan.</p>
     <p>Tu vi là tiến độ trong cảnh giới hiện tại; thọ nguyên là số năm còn có thể tu hành. Linh thảo dùng để luyện đan. Chuẩn bị Đạo Cơ giúp cải thiện phẩm chất khi đột phá.</p>
@@ -337,15 +337,13 @@
     <summary id="progressiveSummary"></summary>
     <p id="progressiveDetail"></p>
   </details>
+  <button id="nextAction" class="next-action" type="button"><span class="next-action-label"><img src="img/jade/mark-spark.svg" width="20" height="20" alt="">Gợi ý tu hành</span><span id="nextActionText" class="next-action-text"></span><span class="next-action-arrow" aria-hidden="true">›</span></button>
 </section>
 <section id="secondaryShortcuts" class="secondary-shortcuts" aria-label="Các khu vực khác">
-  <button id="shortcutBag" type="button" aria-haspopup="dialog" aria-controls="bag"><span aria-hidden="true">▣</span>Hành Trang</button>
-  <button id="shortcutJournal" type="button" aria-haspopup="dialog" aria-controls="journalDialog"><span aria-hidden="true">▤</span>Nhật Ký</button>
   <button id="shortcutAlchemy" type="button" aria-haspopup="dialog" aria-controls="ddPanel"><span aria-hidden="true">♜</span>Luyện Đan</button>
   <button id="shortcutGarden" type="button" aria-haspopup="dialog" aria-controls="gardenDialog"><span aria-hidden="true">✿</span>Linh Điền</button>
   <button id="shortcutStats" type="button" aria-haspopup="dialog" aria-controls="statsDialog"><span aria-hidden="true">◈</span>Thuộc Tính</button>
   <button id="shortcutExplore" type="button" aria-haspopup="dialog" aria-controls="exploreDialog"><span aria-hidden="true">◇</span>Ngoại Du</button>
-  <p id="latestActivity" class="latest-activity" role="status"></p>
 </section>
 <section id="trialPanel" class="field-panel trial-panel" aria-labelledby="trialHeading" tabindex="-1">
   <div class="panel-heading"><h2 id="trialHeading">Đột phá cảnh giới</h2>
@@ -479,7 +477,7 @@
   <a href="#cultivationPanel">Tu hành</a><a id="mobileTrial" href="#trialPanel">Đột phá</a><a href="#secondaryShortcuts">Khu vực</a><button id="mobileWorld" type="button">Thiên Địa</button>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
-<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="Tu Hành & Bế Quan" aria-label="Phiên bản v2.6.0">v2.6.0</span></footer>
+<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="Tu Hành & Bế Quan" aria-label="Phiên bản v2.6.1">v2.6.1</span></footer>
 </main>
 <section id="worldScreen" class="world-screen" tabindex="-1" aria-labelledby="worldTitle" hidden>
   <header class="world-topbar">

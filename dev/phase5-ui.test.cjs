@@ -52,8 +52,8 @@ test('mobile journal window scrolls, filters and restores its place',async()=>{
       render();
     });
     assert.equal(await page.locator('#log p').count(),20);
-    assert.match(await page.locator('#latestActivity').innerText(),/0/);
-    await page.locator('#shortcutJournal').click();
+    assert.match(await page.locator('#log').innerText(),/0/);
+    await page.locator('#expandJournal').click();
     const log=page.locator('#readerLog');
     assert.deepEqual(await log.evaluate(el=>({overflow:getComputedStyle(el).overflowY,scrollable:el.scrollHeight>el.clientHeight})),{overflow:'auto',scrollable:true});
     if(width===375){
@@ -68,15 +68,65 @@ test('mobile journal window scrolls, filters and restores its place',async()=>{
     assert.equal(await page.locator('#readerLog p:visible').count(),20);
     if(width===375)await page.screenshot({path:path.join(os.tmpdir(),'tu-tien-ky-journal-expanded-375.png')});
     await page.locator('#closeJournal').click();
-    await page.locator('#shortcutJournal').click();
+    await page.locator('#expandJournal').click();
     assert.equal(await log.evaluate(el=>el.scrollTop),offset);
     await page.locator('#closeJournal').click();
-    await page.locator('#shortcutJournal').click();
+    await page.locator('#expandJournal').click();
     await page.locator('#readerFilters label').nth(2).click();
     assert.equal(await page.locator('#log p').count(),10);
     assert.equal(await page.locator('#readerLog p:visible').count(),10);
     await page.locator('#closeJournal').click();
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    assert.deepEqual(errors,[]);
+    await page.close();
+  }
+});
+test('persistent timeline groups routine entries, keeps time and scroll position, and expands without losing records',async()=>{
+  for(const [width,height] of [[1600,900],[390,844]]){
+    const {page,errors}=await pageAt(width,height,'light');
+    await page.evaluate(()=>{
+      stopAuto();S.paused=true;S.m=200;
+      S.log=[...Array.from({length:3},(_,i)=>({t:'Tu vi tăng thêm 12 điểm.',c:'g',kind:'cultivation',m:200-i})),
+        {t:'Đột phá thành công lên tầng mới.',c:'y',kind:'breakthrough',m:197},
+        ...Array.from({length:20},(_,i)=>({t:'Ghi chép tu hành '+i,c:'g',kind:'cultivation',m:196-i})),
+        {t:'Ghi chép từ bản lưu cũ',c:'',kind:'ordinary'}];
+      render();
+    });
+    const log=page.locator('#log');
+    const metrics=await page.evaluate(()=>{
+      const panel=document.querySelector('.layout-grid .journal'),host=$('log');
+      return {height:panel.getBoundingClientRect().height,bottom:panel.getBoundingClientRect().bottom,
+        rightBottom:document.querySelector('#daoCoPanel').getBoundingClientRect().bottom,
+        scrollable:host.scrollHeight>host.clientHeight,top:host.scrollTop};
+    });
+    if(width<700)assert.ok(metrics.height>=180&&metrics.height<=240);
+    else{
+      assert.ok(metrics.height>=280,'desktop journal fills the available column height');
+      assert.ok(Math.abs(metrics.bottom-metrics.rightBottom)<=2,'desktop content columns end together');
+    }
+    assert.equal(metrics.scrollable,true,JSON.stringify({width,height,metrics}));
+    assert.equal(metrics.top,0,'newest entries remain at the top');
+    assert.match(await log.locator('.journal-entry').first().innerText(),/16 tuổi · Tháng 9/);
+    assert.match(await log.locator('.journal-entry').first().innerText(),/×3 lần/);
+    assert.equal(await log.locator('.journal-entry.journal-important').count()>=1,true);
+    assert.equal(await log.locator('.journal-entry').last().locator('.journal-time').count(),0,'old saves do not receive invented dates');
+    await log.evaluate(host=>{host.scrollTop=190});
+    const visible=()=>page.evaluate(()=>{
+      const host=$('log'),top=host.getBoundingClientRect().top;
+      return [...host.querySelectorAll('.journal-entry')].find(row=>row.getBoundingClientRect().bottom>top)?.querySelector('.journal-text')?.textContent;
+    });
+    const anchor=await visible();
+    await page.evaluate(()=>{S.m++;say('Cơ duyên mới được phát hiện.','y','fortune');renderJournal()});
+    assert.equal(await visible(),anchor,'live update must keep the older entry being read in place');
+    assert.ok(await log.evaluate(host=>host.scrollTop)>0);
+    await log.evaluate(host=>{host.scrollTop=0});
+    assert.match(await log.locator('.journal-entry').first().innerText(),/Cơ duyên mới/);
+    await page.locator('#expandJournal').click();
+    assert.equal(await page.locator('#readerLog .journal-entry').count(),26,'full journal retains every raw entry');
+    await page.keyboard.press('Escape');
+    const month=await page.evaluate(()=>{S.paused=false;startAuto();return S.m});
+    await page.waitForFunction(before=>S.m>before,month,{timeout:6000});
+    await page.evaluate(()=>{stopAuto();S.paused=true});
     assert.deepEqual(errors,[]);
     await page.close();
   }
@@ -107,7 +157,7 @@ test('mobile journal responds to a real touch swipe',async()=>{
       stopAuto();S.rolling=false;S.paused=true;S.life=5000;
       S.log=Array.from({length:20},(_,i)=>({t:'Ghi chép vuốt '+i,c:'g',kind:'cultivation'}));ScreenManager.navigate('cultivation',{force:true});render();
     });
-    await page.locator('#shortcutJournal').click();
+    await page.locator('#expandJournal').click();
     const log=page.locator('#readerLog');
     await log.scrollIntoViewIfNeeded();
     const box=await log.boundingBox(),x=box.x+box.width/2,start=box.y+box.height-25,end=box.y+30;
@@ -259,7 +309,7 @@ test('legacy Dao Co entries are translated in both journal views without changin
   await page.evaluate(text=>{S.log.unshift({t:text,c:'g',kind:'cultivation'});render()},old);
   const translated=/Nén tu vi · 2 tháng · Mức nén tu vi 20 → 40 · Bất ổn 0 → 12/;
   assert.match(await page.locator('#log').textContent(),translated);
-  await page.locator('#shortcutJournal').click();
+  await page.locator('#expandJournal').click();
   assert.match(await page.locator('#readerLog').innerText(),translated);
   assert.equal(await page.evaluate(()=>S.log[0].t),old);
   assert.deepEqual(errors,[]);await page.close();
@@ -342,9 +392,10 @@ test('primary cultivation and breakthrough precede optional activities',async()=
         S.log=Array.from({length:20},(_,i)=>({t:'Nén tu vi và dưỡng mạch '+i,c:'g'}));render();
       });
       const layout=await page.evaluate(()=>{
-        const box=id=>{const r=document.getElementById(id).getBoundingClientRect();return {top:r.top,bottom:r.bottom}};
+        const box=id=>{const r=document.querySelector(id.startsWith('.')?id:'#'+id).getBoundingClientRect();return {top:r.top,bottom:r.bottom}};
         return {scroll:document.documentElement.scrollHeight,horizontal:document.documentElement.scrollWidth-innerWidth,
-          dao:box('daoCoPanel'),trial:box('trialPanel'),shortcuts:box('secondaryShortcuts')};
+          dao:box('daoCoPanel'),trial:box('trialPanel'),inventory:box('.inventory-panel'),
+          journal:box('.layout-grid .journal'),shortcuts:box('secondaryShortcuts')};
       });
       assert.equal(layout.horizontal,0);
       assert.equal(await page.locator('#daoCoStats .dao-co-stat').count(),4);
@@ -356,8 +407,10 @@ test('primary cultivation and breakthrough precede optional activities',async()=
         const ids=['cultivationPanel','trialPanel','daoCoPanel','secondaryActivities'];
         return ids.every((id,i)=>i===ids.length-1||Boolean(document.getElementById(id).compareDocumentPosition(document.getElementById(ids[i+1]))&Node.DOCUMENT_POSITION_FOLLOWING));
       }),true,'source order must keep primary progression before optional activities');
-      if(width<860)assert.ok(layout.shortcuts.bottom<layout.trial.top&&layout.trial.bottom<layout.dao.top,'mobile visual order must keep shortcuts before secondary progression');
-      await page.locator('#shortcutJournal').click();
+      if(width<860)assert.ok(layout.trial.bottom<layout.dao.top&&layout.dao.bottom<layout.inventory.top&&
+        layout.inventory.bottom<layout.journal.top&&layout.journal.bottom<layout.shortcuts.top,
+        'mobile order must keep progression first, then inventory, journal and secondary windows');
+      await page.locator('#expandJournal').click();
       const reader=await page.locator('#readerLog').evaluate(el=>({overflow:getComputedStyle(el).overflowY,scroll:el.scrollHeight,client:el.clientHeight}));
       assert.equal(reader.overflow,'auto');
       assert.ok(reader.scroll>reader.client,'journal window must scroll internally');

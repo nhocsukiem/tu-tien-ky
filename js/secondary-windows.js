@@ -1,7 +1,7 @@
 // Existing game panels retain their IDs and actions inside dedicated windows.
 const $secondary=id=>document.getElementById(id);
 if(document.querySelector('.col-left')){
-document.querySelector('.col-left').append($secondary('secondaryShortcuts'));
+document.querySelector('.layout-grid').append($secondary('secondaryShortcuts'));
 $secondary('exploreWindowBody').append($secondary('explorePanel'));
 const quickAlchemy=document.createElement('details');quickAlchemy.className='secondary-quick';
 quickAlchemy.innerHTML='<summary>Luyện nhanh bằng linh thảo chung</summary>';
@@ -31,9 +31,9 @@ function renderStatsWindow(){
   $secondary('statsPortrait').src=$secondary('profilePortrait').src;
 }
 function syncSecondaryShortcuts(){
-  if(!$secondary('shortcutBag'))return;
+  if(!$secondary('shortcutAlchemy'))return;
   const unavailable=S.dead||S.rolling||pendingEncounter();
-  for(const id of ['shortcutBag','shortcutJournal','shortcutAlchemy','shortcutGarden','shortcutStats','shortcutExplore'])
+  for(const id of ['shortcutAlchemy','shortcutGarden','shortcutStats','shortcutExplore'])
     $secondary(id).disabled=unavailable||(S.seclusion?.active&&['shortcutAlchemy','shortcutGarden','shortcutExplore'].includes(id));
   const ripe=(S.garden?.plots||[]).reduce((sum,plot,i)=>sum+(plot&&LinhDuoc.stage(S,i)?.ready?1:0),0);
   $secondary('shortcutGarden').title=ripe?ripe+' cây đã chín trong Linh Điền':'';
@@ -48,8 +48,6 @@ function closeSecondaryForDecision(){
 }
 
 if(document.querySelector('.col-left')){
-$secondary('shortcutBag').onclick=()=>openBag();
-$secondary('shortcutJournal').onclick=()=>$secondary('expandJournal').click();
 $secondary('shortcutAlchemy').onclick=()=>$secondary('ddOpen').click();
 $secondary('shortcutGarden').onclick=()=>$secondary('openGarden').click();
 $secondary('shortcutStats').onclick=()=>{$secondary('statsDialog').hidden=false;renderStatsWindow()};

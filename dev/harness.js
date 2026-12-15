@@ -127,7 +127,7 @@ function loadGame(opts){
   const ctx={
     console:{log:(...a)=>logs.push(['log',a]),warn:(...a)=>logs.push(['warn',a]),error:(...a)=>logs.push(['error',a])},
     Math:M,URL,
-    location:{search:opts.search||'',href:'file:///tu-tien-ky/index.html'},
+    location:{search:opts.search||'',href:'file:///tu-tien-ky/index.html',hostname:''},
     matchMedia:()=>({matches:false}),innerWidth:800,innerHeight:600,
     requestAnimationFrame:fn=>{frameQ.push(fn);return frameQ.length},
     // Layout, MutationObserver delivery and keyboard behavior are verified in the real browser.

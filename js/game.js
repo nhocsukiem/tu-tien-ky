@@ -1,6 +1,6 @@
 // ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
 const KEY=SaveManager.key;
-const APP_VERSION="v2.6.0";
+const APP_VERSION="v2.6.1";
 let S,auto=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -75,6 +75,26 @@ function load(){
 }
 // While previewing a new character, the existing journey owns the save slot.
 let previewingNewLife=false;
+// A new character's portrait is a draft while an existing journey owns the save slot.
+const GENDER_DRAFT_KEY=KEY+'_gender_draft_v1';
+function genderDraftBase(){
+  const raw=localStorage.getItem(KEY);
+  if(raw===null)return 'empty';
+  let hash=2166136261;
+  for(let i=0;i<raw.length;i++)hash=Math.imul(hash^raw.charCodeAt(i),16777619);
+  return raw.length.toString(36)+':'+(hash>>>0).toString(36);
+}
+function readGenderDraft(){
+  try{
+    const draft=JSON.parse(localStorage.getItem(GENDER_DRAFT_KEY));
+    return draft?.base===genderDraftBase()&&['male','female'].includes(draft.gender)?draft.gender:null;
+  }catch(e){return null}
+}
+function rememberGenderDraft(gender){
+  try{localStorage.setItem(GENDER_DRAFT_KEY,JSON.stringify({base:genderDraftBase(),gender}))}
+  catch(e){}
+}
+function clearGenderDraft(){try{localStorage.removeItem(GENDER_DRAFT_KEY)}catch(e){}}
 let menuIntent=false;
 try{menuIntent=sessionStorage.getItem('tutien_menu_intent')==='1'}catch(e){}
 function setMenuIntent(value){
@@ -169,7 +189,7 @@ function save(){
   catch(e){if(e.code==='SAVE_CONFLICT')blockStaleSession();if(e.code==='SAVE_LOCKED')blockStaleSession('occupied');return false}
 }
 function say(t,c,source){
-  S.log.unshift({t:t,c:c||"",kind:journalKind(source,c,t)});
+  S.log.unshift({t:t,c:c||"",kind:journalKind(source,c,t),m:S.m});
   S.log=S.log.slice(0,120);
   $("journalAnnouncement").textContent=t;
 }
@@ -483,7 +503,10 @@ function startLife(){
   S.name=name;stopRoll();S.rolling=false;ScreenManager.navigate('cultivation',{force:true});setTimeout(startAuto,0);
   setMenuIntent(false);
   say("Năm 16 tuổi, "+S.name+" mang "+S.root+", thể chất "+S.tname+" (×"+fmtDecimal(S.mult)+"), bước lên đường tu hành. Trong tay có chiếc bình xanh kỳ lạ, có thể thúc linh thảo mau lớn.","y",'cultivation');
-  render();return save();
+  render();
+  const saved=save();
+  if(saved)clearGenderDraft();
+  return saved;
 }
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}
 function pendingEncounter(){return S.ev!=null||EventEngine.isEnabled()&&EventEngine.hasPending(S)}
@@ -540,15 +563,64 @@ function toggleAuto(){
   render();
 }
 let journalFilter="all",lastJournalFilter;
+let lastJournalFirst,lastJournalLength;
+const journalHostEntries=new WeakMap();
+const JOURNAL_ROUTINE=new Set(['cultivation','herb','alchemy']);
+const JOURNAL_IMPORTANT=new Set(['breakthrough','tribulation','fortune','encounter','injury','adverse','treasure']);
+function journalEntries(){return journalFilter==="all"?S.log:S.log.filter(entry=>entry.c===journalFilter)}
+function journalEscape(value){return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function journalMarkup(entries,compact){
+  const rows=[];
+  entries.forEach((entry,index)=>{
+    const kind=journalKind(entry.kind,entry.c,entry.t);
+    const routine=JOURNAL_ROUTINE.has(kind)&&entry.c!=='b'&&!/đột phá|kỳ ngộ|cơ duyên|thất bại|trọng thương/i.test(entry.t);
+    const previous=rows.at(-1);
+    if(compact&&routine&&previous?.routine&&previous.entry.t===entry.t&&previous.entry.c===entry.c&&previous.kind===kind){
+      previous.count++;previous.end=index;return;
+    }
+    rows.push({entry,kind,routine,count:1,start:index,end:index});
+  });
+  return rows.map(({entry,kind,count,start,end})=>{
+    const color=['g','b','y'].includes(entry.c)?entry.c:'';
+    const important=JOURNAL_IMPORTANT.has(kind)||entry.c==='b'||/đột phá|khám phá|thất bại/i.test(entry.t);
+    const time=Number.isFinite(entry.m)&&entry.m>=0?'<small class="journal-time">'+Math.floor(entry.m/12)+' tuổi · Tháng '+(Math.floor(entry.m%12)+1)+'</small>':'';
+    return '<p class="journal-entry '+color+(important?' journal-important':'')+'" data-start="'+start+'" data-end="'+end+'" data-kind="'+kind+'">'+
+      '<img class="journal-icon" alt="" width="24" height="24" src="img/icons/journal/'+kind+'.svg">'+
+      '<span class="journal-entry-copy">'+time+'<span class="journal-text">'+journalEscape(daoCoJournalText(entry.t))+'</span>'+
+      (count>1?'<small class="journal-repeat">×'+count+' lần</small>':'')+'</span></p>';
+  }).join('')||'<p class="journal-empty">'+(journalFilter==="all"?'Chưa có ghi chép.':'Chưa có ghi chép thuộc mục này.')+'</p>';
+}
+function replaceJournalRows(host,entries,compact,preserve){
+  if(typeof getComputedStyle!=='function'){
+    host.innerHTML=journalMarkup(entries,compact);
+    journalHostEntries.set(host,entries.slice());
+    return;
+  }
+  const oldTop=host.scrollTop,oldHeight=host.scrollHeight,oldEntries=journalHostEntries.get(host)||[];
+  let anchor;
+  if(preserve&&oldTop>0){
+    const top=host.getBoundingClientRect().top;
+    const row=[...host.querySelectorAll('.journal-entry')].find(item=>item.getBoundingClientRect().bottom>top);
+    if(row)anchor={entry:oldEntries[Number(row.dataset.start)],offset:row.getBoundingClientRect().top-top};
+  }
+  host.innerHTML=journalMarkup(entries,compact);
+  journalHostEntries.set(host,entries.slice());
+  if(!preserve||oldTop<=0){host.scrollTop=0;return}
+  if(anchor?.entry){
+    const index=entries.indexOf(anchor.entry);
+    const row=index<0?null:[...host.querySelectorAll('.journal-entry')].find(item=>Number(item.dataset.start)<=index&&Number(item.dataset.end)>=index);
+    if(row){host.scrollTop=0;host.scrollTop=row.getBoundingClientRect().top-host.getBoundingClientRect().top-anchor.offset;return}
+  }
+  host.scrollTop=Math.max(0,oldTop+host.scrollHeight-oldHeight);
+}
 function renderJournal(){
   const log=$("log");
-  if($("latestActivity"))$("latestActivity").textContent=S.log[0]?.t||'Đạo lộ đang chờ bước chân đầu tiên.';
-  if(log._last===S.log[0]&&lastJournalFilter===journalFilter)return;
-  log._last=S.log[0];
+  if(lastJournalFirst===S.log[0]&&lastJournalLength===S.log.length&&lastJournalFilter===journalFilter)return;
+  const preserve=lastJournalFilter===journalFilter;
+  lastJournalFirst=S.log[0];lastJournalLength=S.log.length;
   lastJournalFilter=journalFilter;
-  const entries=journalFilter==="all"?S.log:S.log.filter(entry=>entry.c===journalFilter);
-  log.innerHTML=entries.map(l=>'<p class="'+(['g','b','y'].includes(l.c)?l.c:'')+'"><img class="journal-icon" alt="" width="24" height="24" src="img/icons/journal/'+journalKind(l.kind)+'.svg"><span>'+daoCoJournalText(l.t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</span></p>').join("")
-    ||'<p class="journal-empty">'+(journalFilter==="all"?"Chưa có ghi chép.":"Chưa có ghi chép thuộc mục này.")+'</p>';
+  replaceJournalRows(log,journalEntries(),true,preserve);
+  if(typeof getComputedStyle==='function'&&!$("journalDialog").hidden)syncReader();
 }
 
 function showRequirement(id,text,ready){
@@ -781,7 +853,8 @@ function render(){
     S.herb<3&&S.realm===0?['Thu linh thảo để luyện Tụ Linh Đan.','nurturePanel']:
     ['Tự tu luyện đang tăng tu vi theo thời gian.','bYear'];
   $("nextAction").hidden=dead;
-  $("nextAction").textContent='Bước tiếp theo: '+step[0];
+  $("nextActionText").textContent=step[0];
+  $("nextAction").setAttribute('aria-label','Gợi ý tu hành: '+step[0]);
   $("nextAction").dataset.target=step[1];
   $("firstLifeGuide").hidden=S.gen>1||dead;
   $("autoGuide").hidden=dead||!full;
@@ -854,7 +927,7 @@ function render(){
   $("bExp").disabled=dead||secluded;
   $("bPlant").disabled=$("bPlantBatch").disabled=dead||secluded;
   const stock=inventoryRows();
-  const stockMarkup=stock.slice(0,4).map(row=>itemCard(row,true)).join("");
+  const stockMarkup=stock.slice(0,4).map(row=>itemCard(row,false)).join("");
   if($("inv")._markup!==stockMarkup){$("inv").innerHTML=stockMarkup;$("inv")._markup=stockMarkup}
   $("inv").hidden=!stock.length;
   $("emptyInventory").hidden=!!stock.length;
@@ -1127,7 +1200,11 @@ $("nameIn").oninput=()=>{
   if(S.rolling)S.name=$("nameIn").value.slice(0,20);
   render();
 };
-$("genderMale").onchange=$("genderFemale").onchange=e=>{S.gender=e.target.value};
+$("genderMale").onchange=$("genderFemale").onchange=e=>{
+  if(!S.rolling)return;
+  S.gender=e.target.value;
+  rememberGenderDraft(S.gender);
+};
 $("bHealS").onclick=()=>{healStone();render();save()};
 const recipeVisuals={
   detox:{art:IMG.itemDetox,aura:'#55d99c'},
@@ -1440,6 +1517,7 @@ function showMenu(){
     const pending=SaveManager.readPendingAwakening();
     if(pending)Object.assign(S,pending,{rolled:true});
   }
+  if(S.rolling)S.gender=readGenderDraft()??S.gender;
   $("nameIn").value=S.name||"";
   ScreenManager.navigate('start',{force:true});
   render();
@@ -1450,6 +1528,7 @@ for(const button of document.querySelectorAll('[data-saved-gender]'))button.oncl
   if(!isResumableSave(saved)){showMenu();return}
   try{
     SaveManager.patchStored(sane,raw=>{raw.gender=button.dataset.savedGender});
+    clearGenderDraft();
     if(S.rolled&&previewingNewLife)SaveManager.writePendingAwakening(S);
     showMenu();
   }catch(e){$("savedPortraitStatus").textContent="Chưa lưu được chân dung. Hãy thử lại."}
@@ -1469,6 +1548,7 @@ function requestStart(){
 $("continueGame").onclick=()=>{
   const saved=load();
   if(!isResumableSave(saved)){showMenu();return}
+  clearGenderDraft();
   previewingNewLife=false;
   SaveManager.clearPendingAwakening();
   setMenuIntent(false);
@@ -1504,8 +1584,10 @@ function syncReader(){
   }
   const originals=document.querySelectorAll(".journal-toolbar input");
   host.querySelectorAll("input").forEach((input,i)=>{input.checked=originals[i].checked});
-  $("readerLog").innerHTML=$("log").innerHTML;
-  $("readerLog").scrollTop=readerFilter===journalFilter?readerOffset:0;
+  const reader=$("readerLog"),sameFilter=readerFilter===journalFilter;
+  const live=journalOpen&&!$("journalDialog").hidden&&journalHostEntries.has(reader);
+  replaceJournalRows(reader,journalEntries(),false,!!live&&sameFilter);
+  if(!live)reader.scrollTop=sameFilter?readerOffset:0;
   readerFilter=journalFilter;
 }
 $("expandJournal").onclick=()=>{

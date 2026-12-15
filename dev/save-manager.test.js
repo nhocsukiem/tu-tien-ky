@@ -56,6 +56,37 @@ test('portrait patch uses same validation gate and preserves pending event data'
   assert.deepEqual(stored.ee,JSON.parse(before).ee);
 });
 
+test('a new character keeps the selected portrait across reload without replacing the existing journey',()=>{
+  const previous={...base,gender:'female'};
+  const game=session(previous);
+  const original=game.storage.get(key);
+  game.run("$('genderMale').onchange({target:{value:'male'}})");
+  assert.ok(game.storage.get(key+'_gender_draft_v1').length<100,'portrait draft stays small');
+  const beforeRoll=loadGame({storage:Object.fromEntries(game.storage)});
+  assert.equal(beforeRoll.run('S.gender'),'male');
+  assert.equal(beforeRoll.el('genderMale').checked,true);
+  assert.equal(beforeRoll.storage.get(key),original);
+  beforeRoll.run('toggleRoll()');
+  beforeRoll.run("$('genderFemale').onchange({target:{value:'female'}})");
+  const afterRoll=loadGame({storage:Object.fromEntries(beforeRoll.storage)});
+  assert.equal(afterRoll.run('S.gender'),'female');
+  assert.equal(afterRoll.el('genderFemale').checked,true);
+  assert.equal(afterRoll.run('S.rolled'),true);
+  assert.equal(afterRoll.storage.get(key),original);
+});
+
+test('portrait draft never overrides the saved character and is discarded after replacement',()=>{
+  const game=session({...base,gender:'female'});
+  game.run("$('genderMale').onchange({target:{value:'male'}})");
+  game.click('continueGame');
+  assert.equal(game.run('S.gender'),'female');
+  assert.equal(game.run('load().gender'),'female');
+  const reopened=loadGame({storage:Object.fromEntries(game.storage)});
+  reopened.click('continueGame');
+  assert.equal(reopened.run('S.gender'),'female');
+  assert.equal(reopened.run('readGenderDraft()'),null);
+});
+
 test('stale full save and portrait patch cannot overwrite a newer revision',()=>{
   const game=session({...base,_saveRevision:7});
   game.click('continueGame');

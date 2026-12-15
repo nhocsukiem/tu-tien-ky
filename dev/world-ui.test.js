@@ -47,10 +47,10 @@ test('world theme control updates shared theme preference',()=>{
   assert.equal(game.el('themeChoice').value,'light');
 });
 
-test('local candidate labels identify V2.6.0 Tu Hành & Bế Quan',()=>{
+test('local candidate labels identify V2.6.1 Tu Hành & Bế Quan',()=>{
   const game=session();
-  assert.equal(game.run('APP_VERSION'),'v2.6.0');
-  assert.equal(game.el('verBadge').textContent,'v2.6.0');
+  assert.equal(game.run('APP_VERSION'),'v2.6.1');
+  assert.equal(game.el('verBadge').textContent,'v2.6.1');
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  assert.match(html,/<meta name="application-name" content="Thâm Uyên V2\.6\.0 · Tu Hành & Bế Quan">/);
+  assert.match(html,/<meta name="application-name" content="Thâm Uyên V2\.6\.1 · Tu Hành & Bế Quan">/);
 });
