@@ -41,6 +41,10 @@ Trong **Dưỡng linh**, chọn **Vào Linh Điền**, chọn ô trống và gie
 
 Game lưu tiến độ vào `localStorage` của trình duyệt. Dùng nút **Lưu** trước khi thoát. Lần sau, mở game bằng cùng trình duyệt, hồ sơ và đường dẫn để tiếp tục. Xóa dữ liệu trang có thể làm mất bản lưu.
 
+### Thống kê người chơi
+
+Google Analytics 4 (`G-HL43PHYD50`) ghi nhận lượt vào trang bằng sự kiện `page_view` và người thực sự vào màn tu hành bằng `gameplay_entry`, dù bắt đầu nhân vật mới hay tiếp tục bản lưu. Mỗi phiên trình duyệt chỉ gửi một `gameplay_entry`; không gửi tên nhân vật hoặc nội dung bản lưu. Xem lượt mới tại **Realtime** và số người chơi tại **Reports → Engagement → Events → gameplay_entry**. Dữ liệu chỉ bắt đầu từ khi triển khai bản có Measurement ID trong `js/analytics.js`. Thông báo cho người chơi ở [privacy.html](privacy.html).
+
 Trong **Cài đặt**, chọn **Thanh Mặc** cho nền giấy sáng hoặc **Huyền Mặc** cho nền mực tối. **Giảm hiệu ứng** rút gọn thu hái, luyện đan, thám hiểm và bế quan; lôi kiếp chuyển thẳng đến kết quả. Nhấn Escape hoặc bấm ra ngoài để đóng Cài đặt. **Nhật ký tu hành** có bộ lọc và nút mở rộng. Trên màn hình hẹp, thanh điều hướng ở đáy trang đưa bạn tới các khu vực chính.
 
 Sau Phi thăng, chọn **Xem lại hành trình** để đọc tổng thời gian tu hành, số lần đột phá thất bại, đạo duyên và các kiếp đã có bản ghi. Bạn có thể chuyển thế ngay từ bảng tổng kết.

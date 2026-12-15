@@ -506,6 +506,7 @@ function startLife(){
   render();
   const saved=save();
   if(saved)clearGenderDraft();
+  if(typeof trackGameplayEntry==='function')trackGameplayEntry();
   return saved;
 }
 function stopAuto(){if(auto){clearInterval(auto);auto=null}}
@@ -1555,7 +1556,7 @@ $("continueGame").onclick=()=>{
   S=saved;
   $("nameIn").value=S.name;
   ScreenManager.navigate('cultivation',{force:true});
-  render();startAuto();
+  render();startAuto();if(typeof trackGameplayEntry==='function')trackGameplayEntry();
 };
 $("backToMenu").onclick=()=>{
   if(!save()){
