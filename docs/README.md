@@ -1,6 +1,6 @@
 # Tài liệu Tu Tiên Ký
 
-Các đặc tả V2.3.1 được đối chiếu với mã ở mốc phát hành `b4e6f20`; các mục bổ sung V2.4.2 mô tả baseline đã phát hành. V2.5.0 World Foundation đã triển khai local trên `main`, chưa commit/push/deploy. Tài liệu phát hành ghi kết quả và giới hạn **tại thời điểm** từng phiên bản; khi luật cũ khác mã hiện tại, dùng mục gameplay tương ứng.
+Hướng dẫn gameplay hiện tại: [Bế quan V2.7.0](gameplay/SECLUSION.md), [Đạo Cơ](gameplay/DAO-CO.md), [Đan Đạo](gameplay/DAN-DAO.md), [Linh Dược](gameplay/LINH-DUOC.md) và [bản lưu](gameplay/SAVE.md). Bằng chứng kiểm thử và giới hạn theo từng phiên bản nằm trong `releases/`; các báo cáo lịch sử chỉ phản ánh mã tại thời điểm được ghi.
 
 ## Gameplay
 

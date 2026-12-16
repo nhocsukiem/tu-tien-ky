@@ -11,11 +11,11 @@ test('world catalog loads after locations and preserves existing event IDs and c
   assert.ok(scripts.indexOf('js/world-events.js')>scripts.indexOf('js/world-data.js'));
   const game=loadGame();
   const catalog=game.val('EventEngine.list().map(e=>({id:e.id,choices:e.choices.map(c=>c.id)}))');
-  assert.equal(catalog.length,87);
+  assert.equal(catalog.length,87+24+1);
   for(const [id,choices] of Object.entries(oldChoices))
     assert.deepEqual(catalog.find(event=>event.id===id)?.choices,choices,id);
   assert.deepEqual(game.val('[EVENTS.length,EV.length,PASS.length]'),[9,17,7]);
-  assert.equal(catalog.filter(event=>event.id.startsWith('ee_world_')).length,11);
+  assert.equal(catalog.filter(event=>event.id.startsWith('ee_world_')).length,12);
 });
 
 test('new world events are only eligible at their own location',()=>{

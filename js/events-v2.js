@@ -812,7 +812,7 @@
         label:'Vào hang tìm hạt cổ và linh thạch',
         chance:0.5,
         success:{effects:{gardenReward:'ancient',stone:+2,qiScale:5,log:'Trong hang có một mạch linh thạch nhỏ, ngươi thu được 2 linh thạch.',logColor:'g'}},
-        failure:{effects:{months:2,log:'Hang động rỗng rãng, ngươi chỉ bỏ lỡ thời gian.'}}
+        failure:{effects:{months:2,log:'Hang động trống rỗng, ngươi chỉ bỏ lỡ thời gian.'}}
       },
       {
         id:'stay_out',
@@ -1943,4 +1943,74 @@
         effects:{log:'Ngươi tiếp tục bế quan, giữ nguyên sự chuẩn bị hiện tại.'}}
     ]
   });
+
+  // V2.7: all seclusion encounters remain in the shared Event Engine. The calendar
+  // event timer controls frequency; per-ID cooldowns and recent-history selection
+  // prevent repeated interruptions during long retreats.
+  const seclusionEligible=(id,mode,realmMin=0)=>(s,ee)=>ee.pending===id||
+    !!s.seclusion?.active&&s.realm>=realmMin&&(!mode||s.seclusion.mode===mode);
+  const positive=[
+    ['enlightenment','Nhất niệm đốn ngộ','Một ý niệm thông suốt khiến công pháp trở nên sáng rõ.',{qiScale:5,seclusionInstability:-6,log:'Ngươi ghi nhớ khoảnh khắc đốn ngộ.',logColor:'g'}],
+    ['convergence','Linh khí hội tụ','Linh khí tụ lại quanh tĩnh thất, thuận tiện cho một vòng chu thiên.',{qiScale:4,log:'Linh khí hội tụ giúp tu vi tinh tiến.',logColor:'g'}],
+    ['daoheart','Đạo tâm minh ngộ','Tạp niệm lắng xuống, đạo tâm vững thêm.',{seclusionInstability:-12,log:'Đạo tâm trở nên tĩnh tại.',logColor:'g'}],
+    ['meridian','Kinh mạch cộng hưởng','Kinh mạch cộng hưởng với nhịp linh mạch trong động phủ.',{qiScale:3,seclusionInstability:-4,log:'Linh lực vận hành thông suốt.',logColor:'g'}],
+    ['advance','Linh lực tinh tiến','Linh lực trong khí hải trở nên cô đọng.',{qiScale:4,log:'Tu vi tiến thêm một bước.',logColor:'g'}],
+    ['heaven','Thiên địa cảm ứng','Một tia đạo vận ngoài trời vọng vào nơi bế quan.',{qiScale:3,seclusionInstability:-5,log:'Ngươi cảm nhận được thiên địa đạo vận.',logColor:'g'}],
+    ['loose','Bình cảnh buông lỏng','Bình cảnh trước mắt xuất hiện một khe hở nhỏ.',{qiScale:3,log:'Ngươi thấy con đường phía trước rõ hơn.',logColor:'g'}],
+    ['spring','Linh tuyền cộng hưởng','Hơi nước từ linh tuyền thấm vào thạch thất.',{seclusionInstability:-8,log:'Khí tức bên linh tuyền dịu lại.',logColor:'g'}]
+  ];
+  const negative=[
+    ['demon','Tâm ma xâm nhập','Một ký ức cũ khuấy động đạo tâm.',{seclusionInstability:12,log:'Tâm cảnh dao động vì tâm ma.',logColor:'b'}],
+    ['reflux','Linh khí nghịch lưu','Linh khí tản mát khiến một vòng chu thiên bị đảo chiều.',{qiLoss:.03,seclusionInstability:6,log:'Một phần tu vi hao hụt vì nghịch khí.',logColor:'b'}],
+    ['injury','Kinh mạch tổn thương','Kinh mạch đau nhói sau lần vận khí quá gấp.',{hurt:1,log:'Kinh mạch chịu thương tổn nhẹ.',logColor:'b'}],
+    ['poison','Đan độc phát tác','Tạp chất từ đan dược gây cảm giác bỏng rát trong khí hải.',{seclusionInstability:9,log:'Đan độc làm tâm cảnh khó giữ ổn định.',logColor:'b'},'pill'],
+    ['wavering','Đạo tâm dao động','Nghi ngờ thoáng qua khiến nhịp thổ nạp rối loạn.',{seclusionInstability:10,log:'Đạo tâm dao động trong chốc lát.',logColor:'b'}],
+    ['weak_vein','Linh mạch suy yếu','Linh mạch dưới động phủ tạm thời chậm lại.',{qiLoss:.02,log:'Nguồn linh khí yếu đi, tu vi hao một ít.',logColor:'b'}],
+    ['backlash','Công pháp phản phệ','Một đoạn khẩu quyết sai nhịp gây phản phệ.',{qiLoss:.04,hurt:1,log:'Ngươi điều tức để ngăn công pháp phản phệ.',logColor:'b'}],
+    ['vitality','Sinh cơ suy kiệt','Nhiều ngày khép kín khiến khí huyết khô cạn.',{vitalityDamage:6,seclusionInstability:10,log:'Sinh cơ suy yếu; nên cân nhắc xuất quan.',logColor:'b'},'death']
+  ];
+  for(const [slug,title,description,effects,mode] of positive){
+    const id='ee_seclusion_v27_'+slug;
+    EE.register({id,category:'quan',activity:'quan',group:'seclusion_boon',title,description,
+      conditions:seclusionEligible(id,mode),weight:.65,cooldown:{turns:5,months:24},maxPerLife:3,
+      choices:[{id:'receive',label:'Tĩnh tâm đón nhận',effects},
+        {id:'ignore',label:'Giữ nhịp tu luyện hiện tại',effects:{log:'Ngươi giữ nguyên nhịp vận khí.'}}]});
+  }
+  for(const [slug,title,description,effects,mode] of negative){
+    const id='ee_seclusion_v27_'+slug;
+    EE.register({id,category:'quan',activity:'quan',group:'seclusion_adversity',title,description,
+      conditions:(s,ee)=>seclusionEligible(id,mode)(s,ee)&&
+        (slug!=='poison'||DanDao.read(s).toxicity>=20),
+      weight:.45,cooldown:{turns:6,months:30},maxPerLife:2,
+      choices:[{id:'steady',label:'Điều tức hóa giải (mất 1 tháng)',
+        effects:{months:1,seclusionInstability:-5,log:'Ngươi chậm rãi điều tức, giảm bớt hiểm họa.',logColor:'g'}},
+        {id:'endure',label:'Cắn răng chịu đựng',effects}]});
+  }
+  const dilemmas=[
+    ['vein_shift','Linh mạch dị động','Linh mạch trong động phủ chấn động, linh khí dâng lên rồi rút xuống.'],
+    ['demon_question','Tâm ma vấn đạo','Một tiếng hỏi từ nội tâm buộc ngươi đối diện với đạo tâm.'],
+    ['unexpected','Cơ duyên bất ngờ','Một luồng đạo vận lạ thoáng hiện trên vách đá.'],
+    ['bottleneck','Bình cảnh dị biến','Khí tức trước bình cảnh bỗng trở nên bất ổn.'],
+    ['wild_power','Linh lực mất kiểm soát','Linh lực trong kinh mạch bắt đầu xoáy cuộn.'],
+    ['toxic_burst','Đan độc bộc phát','Đan độc dồn lên khiến hơi thở nặng nề.'],
+    ['life_warning','Thọ nguyên nguy cấp','Sinh cơ hao hụt báo hiệu thời gian tu luyện không còn nhiều.'],
+    ['celestial','Thiên địa dị tượng','Ánh sáng kỳ lạ hắt vào cửa động, mang theo một luồng linh lực khó đoán.']
+  ];
+  for(const [slug,title,description] of dilemmas){
+    const id='ee_seclusion_v27_'+slug;
+    EE.register({id,category:'quan',activity:'quan',group:'seclusion_choice',title,description,
+      conditions:(s,ee)=>seclusionEligible(id)(s,ee)&&
+        (slug!=='toxic_burst'||DanDao.read(s).toxicity>=30)&&
+        (slug!=='life_warning'||Seclusion.remainingLifeMonths(s)<=s.life*3)&&
+        (slug!=='bottleneck'||s.qi>=ProgressiveCultivation.target(s)*.75),
+      weight:.55,cooldown:{turns:8,months:36},maxPerLife:2,
+      choices:[
+        {id:'absorb',label:'Hấp thu linh khí, chấp nhận rủi ro',chance:.65,
+          success:{effects:{qiScale:6,seclusionInstability:-3,log:'Ngươi vận khí thành công, tu vi tăng.',logColor:'g'}},
+          failure:{effects:{qiLoss:.05,seclusionInstability:10,log:'Linh khí rối loạn, tu vi hao hụt.',logColor:'b'}}},
+        {id:'stabilize',label:'Ổn định tâm thần, ưu tiên an toàn',
+          effects:{months:1,seclusionInstability:-10,log:'Ngươi giữ vững đạo tâm trước dị tượng.',logColor:'g'}},
+        {id:'pass',label:'Bỏ qua dị tượng',effects:{log:'Ngươi không can thiệp và tiếp tục tu luyện.'}}
+      ]});
+  }
 })(typeof window!=='undefined'?window:globalThis);

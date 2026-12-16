@@ -218,10 +218,11 @@ main{max-width:1680px;padding-inline:clamp(12px,2vw,32px)}
 #cultivationPanel .panel-heading{margin-bottom:0}
 #cultivationPanel .cultivation-scene{order:1}
 #cultivationPanel .cultivation-dashboard{order:2;align-items:center;gap:16px}
-#cultivationPanel #seclusionInfo{order:3}
-#cultivationPanel #progressiveInfo{order:4}
+#cultivationPanel #cultivationPrep{order:3}
+#cultivationPanel #seclusionInfo{order:4}
+#cultivationPanel #progressiveInfo{order:5}
 #cultivationPanel #firstLifeGuide{display:none}
-#cultivationPanel #nextAction{order:5;display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border:1px solid var(--ux-border);border-radius:8px;background:var(--ux-subtle);color:var(--ink);font:500 13px/1.35 var(--field-sans);text-align:left;cursor:pointer}
+#cultivationPanel #nextAction{order:6;display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border:1px solid var(--ux-border);border-radius:8px;background:var(--ux-subtle);color:var(--ink);font:500 13px/1.35 var(--field-sans);text-align:left;cursor:pointer}
 #cultivationPanel #nextAction[hidden]{display:none}
 #cultivationPanel #nextAction:hover{border-color:var(--jade);background:var(--retreat-bg)}
 #cultivationPanel #nextAction::after{content:none}
@@ -242,6 +243,10 @@ main{max-width:1680px;padding-inline:clamp(12px,2vw,32px)}
 #cultivationPanel #cultivationProgress::-webkit-progress-bar{border-radius:99px;background:var(--line)}
 #cultivationPanel #cultivationProgress::-webkit-progress-value{border-radius:99px;background:var(--jade)}
 #cultivationPanel #cultivationProgress::-moz-progress-bar{border-radius:99px;background:var(--jade)}
+#cultivationPanel .cultivation-preparation{padding:9px 11px;border:1px solid var(--ux-border);border-radius:7px;background:var(--ux-subtle)}
+#cultivationPanel .cultivation-preparation[hidden]{display:none}
+.cultivation-preparation>div{display:flex;justify-content:space-between;gap:8px;color:var(--field-heading);font:600 12px/1.4 var(--field-sans)}
+.cultivation-preparation progress{display:block;width:100%;height:8px;margin-top:6px;accent-color:#c6a35c}
 .layout-grid .journal #log .journal-entry{gap:8px;padding-block:8px;font-size:13px;line-height:1.5}
 .layout-grid .journal #log .journal-time{font-size:11px;line-height:1.35}
 @media(min-width:1081px){

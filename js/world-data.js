@@ -15,7 +15,7 @@
     explorationHint:'Linh tuyền · hạt giống · linh khí',mapPosition:{x:34,y:62},
     thumbnailSrc:'img/world/coc-tu-linh.webp',backgroundSrc:'img/world/coc-tu-linh-hd.jpg',
     actionIds:['action:coctu-explore','action:coctu-herbs','action:coctu-spring'],
-    eventPool:['ee_world_coctu_spring_anomaly','ee_world_coctu_echo','ee_explore_spirit_vein','ee_seed_found'],
+    eventPool:['ee_world_coctu_spring_anomaly','ee_world_coctu_echo','ee_world_retreat_secret','ee_explore_spirit_vein','ee_seed_found'],
     capabilities:[],requirements:{realmMin:0}});
   registry.register({id:'location:sonmon',type:'location',parentId:'region:thanhson',name:'Sơn Môn',
     summary:'Đường núi dẫn tới cổng môn phái giữa mây sớm.',

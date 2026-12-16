@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="css/garden.css">
 <link rel="stylesheet" href="css/world.css">
 <link rel="stylesheet" href="css/ux-v260.css">
-<meta name="application-name" content="Thâm Uyên V2.6.1 · Tu Hành & Bế Quan">
+<link rel="stylesheet" href="css/seclusion-ui.css">
+<meta name="application-name" content="Thâm Uyên V2.7.0 · Tu Hành & Bế Quan">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Thâm Uyên.">
 <meta property="og:title" content="Thâm Uyên">
 <meta property="og:image" content="https://tham-uyen.vercel.app/img/bi-canh.jpg">
@@ -59,6 +60,64 @@
 <small id="evBatch" hidden></small><div class="evt" id="evT"></div>
 <p id="evDesc" hidden></p>
 <div class="acts" id="evO"></div></div>
+</div>
+<div id="seclusionDialog" role="dialog" aria-modal="true" aria-labelledby="scTitle" tabindex="-1" hidden>
+  <section class="sc-shell">
+    <header class="sc-header"><div class="sc-brand">Thâm Uyên <span>│</span> <strong id="scTitle">Bế quan</strong></div><div class="sc-header-actions"><span id="scCaveRank" class="sc-rank"></span><button id="scClose" type="button" hidden>Về Tu hành</button></div></header>
+    <div class="sc-layout">
+      <aside class="sc-character" aria-label="Tu sĩ và động phủ">
+        <img id="scPortrait" class="sc-portrait" alt="Chân dung tu sĩ">
+        <div class="sc-character-copy"><small>Nhân vật</small><h2 id="scName"></h2><strong id="scRealm"></strong></div>
+        <div class="sc-lifespan"><div><strong id="scAge"></strong></div><div class="sc-life-maximum">Thọ nguyên tối đa <strong id="scLife"></strong></div><progress id="scLifeProgress" max="100" value="0" aria-label="Thọ nguyên đã dùng"></progress><div>Thọ nguyên còn <strong id="scRemaining"></strong></div><div class="sc-life-maximum">Sinh cơ hao thêm <strong id="scVitalityDamage"></strong></div></div>
+        <h3>Động phủ</h3><strong id="scCaveName"></strong><p id="scCaveDetail"></p>
+        <p id="scCaveBonus" class="sc-cave-bonus"></p>
+        <details class="sc-condition"><summary><span class="sc-condition-desktop">Chi tiết động phủ và thể trạng</span><span id="scCaveSummary" class="sc-condition-mobile"></span></summary><p id="scCaveDetailMobile"></p><dl><div><dt>Thọ nguyên tối đa</dt><dd id="scLifeMobile"></dd></div><div><dt>Sinh cơ hao thêm</dt><dd id="scVitalityMobile"></dd></div><div><dt>Tinh thuần</dt><dd id="scPurity"></dd></div><div><dt>Đan độc</dt><dd id="scToxicity"></dd></div><div><dt>Đạo Cơ</dt><dd id="scFoundationState"></dd></div></dl></details>
+      </aside>
+      <section class="sc-main" aria-label="Tiến trình bế quan">
+        <section id="scPrepare" class="sc-prepare" aria-labelledby="scPrepareTitle" hidden>
+          <h2 id="scPrepareTitle">Thiết lập bế quan</h2>
+          <p>Chọn cách tu luyện và thời hạn trước khi nhập quan.</p>
+          <fieldset class="sc-mode-list"><legend>Phương thức</legend>
+            <button type="button" data-sc-mode="normal" aria-pressed="true"><strong>Bế quan thường</strong><small>Tu luyện ổn định, không hao thêm sinh cơ.</small></button>
+            <button type="button" data-sc-mode="pill" aria-pressed="false"><strong>Bế quan phục đan</strong><small>Tự dùng đan dược đã chọn khi đủ điều kiện.</small></button>
+            <button type="button" data-sc-mode="refine" aria-pressed="false"><strong>Bế quan luyện hóa</strong><small>Dành thời gian tinh luyện Đạo Cơ, giảm đan độc.</small></button>
+            <button type="button" data-sc-mode="death" aria-pressed="false"><strong>Bế tử quan</strong><small>Tiến nhanh hơn nhưng hao sinh cơ, có thể trọng thương hoặc tọa hóa.</small></button>
+          </fieldset>
+          <div class="sc-prepare-grid">
+            <label>Thời hạn<select id="scDuration"><option value="3">3 tháng</option><option value="6">6 tháng</option><option value="12" selected>1 năm</option><option value="36">3 năm</option><option value="60">5 năm</option><option value="custom">Tùy chỉnh</option><option value="full">Đến khi đầy tu vi</option><option value="condition">Đến khi gặp điều kiện dừng</option></select></label>
+            <label id="scCustomWrap" hidden>Số tháng<input id="scCustomMonths" type="number" min="1" max="6000" value="12" inputmode="numeric"></label>
+            <label id="scPillWrap" hidden>Đan tự dùng<select id="scPill"><option value="qi">Tụ Linh Đan</option><option value="essence">Tinh Nguyên Đan</option><option value="detox">Thanh Độc Đan</option></select></label>
+            <label id="scRefineWrap" hidden>Hướng luyện hóa<select id="scRefine"><option value="purity">Tinh luyện linh lực</option><option value="compression">Nén tu vi</option><option value="meridians">Cường hóa kinh mạch</option><option value="stability">Ổn định Đạo Cơ</option><option value="detox">Tĩnh tọa giảm đan độc</option></select></label>
+          </div>
+          <fieldset class="sc-stop-list"><legend>Tự dừng khi</legend>
+            <label><input id="scStopFull" type="checkbox"> Tu vi viên mãn</label>
+            <label><input id="scStopLife" type="checkbox" checked> Thọ nguyên còn dưới 10%</label>
+            <label><input id="scStopPills" type="checkbox"> Hết đan đã chọn</label>
+            <label><input id="scStopToxicity" type="checkbox" checked> Đan độc nguy hiểm</label>
+            <label><input id="scStopInjury" type="checkbox" checked> Thương thế trở nặng</label>
+          </fieldset>
+          <p id="scEstimate" class="sc-estimate" role="status"></p>
+          <label id="scDeathConfirm" class="sc-death-confirm" hidden><input id="scDeathAgree" type="checkbox"> Ta hiểu Bế tử quan hao thêm sinh cơ và có thể dẫn tới tọa hóa.</label>
+          <button id="scStart" class="sc-start" type="button">Bắt đầu bế quan</button>
+        </section>
+        <figure class="sc-scene"><img id="scScene" alt="Cảnh động phủ hiện tại"><figcaption><h2>Bế quan</h2><p id="scSceneCaption"></p></figcaption></figure>
+        <div class="sc-main-body">
+          <div class="sc-state-row"><strong id="scState" role="status"></strong><div class="sc-speed"><span>Tốc độ</span><div role="group" aria-label="Tốc độ bế quan"><button type="button" data-sc-speed="1" aria-pressed="true">×1</button><button type="button" data-sc-speed="2" aria-pressed="false">×2</button><button type="button" data-sc-speed="5" aria-pressed="false">×5</button></div></div></div><p id="scModeStatus" class="sc-mode-status"></p>
+          <div class="sc-path"><span id="scCurrent"></span><span id="scTarget"></span></div>
+          <div class="sc-progress-section"><h3>Tu vi</h3><div class="sc-progress-copy"><strong id="scProgressText"></strong><span id="scProgressPercent"></span></div><progress id="scProgress" max="100" value="0" aria-label="Tiến độ tu vi"></progress></div>
+          <div id="scPreparation" class="sc-progress-section sc-preparation" hidden><h3>Chuẩn bị đột phá</h3><div class="sc-progress-copy"><strong id="scPrepText"></strong><span id="scPrepPercent"></span></div><progress id="scPrepProgress" max="100" value="0" aria-label="Tiến độ chuẩn bị đột phá"></progress><p id="scPrepBonus" class="sc-prep-bonus" hidden></p><button id="scAttempt" class="sc-attempt" type="button" hidden>Thử đột phá</button></div>
+          <div class="sc-measures"><span id="scElapsed"></span><span id="scGain"></span><span id="scInstability"></span></div>
+          <section id="scEvent" class="sc-event" aria-labelledby="scEventTitle" hidden><img id="scEventArt" alt="Minh họa sự kiện"><div><small id="scEventHeading"></small><h3 id="scEventTitle"></h3><p id="scEventDescription"></p><div id="scEventChoices" class="sc-event-choices"></div></div></section>
+          <div id="scQuiet" class="sc-quiet"><h3>Diễn biến bế quan</h3><p>Linh khí đang vận chuyển ổn định...</p><p>Sự kiện và lựa chọn sẽ xuất hiện tại đây.</p></div>
+          <p id="scOutcome" class="sc-outcome" role="status" hidden></p>
+          <section id="scSummary" class="sc-summary" aria-labelledby="scSummaryTitle" hidden><h3 id="scSummaryTitle">Tổng kết xuất quan</h3><dl id="scSummaryRows"></dl><div class="sc-summary-next"><button id="scReenter" type="button">Bế quan tiếp</button><button id="scFoundation" type="button">Luyện Đạo Cơ</button><button id="scBreakthrough" type="button">Chuẩn bị đột phá</button></div></section>
+          <div class="sc-actions"><button id="scContinue" class="sc-primary" type="button">Tạm dừng bế quan</button><button id="scExit" type="button">Xuất quan</button></div>
+          <p id="scRisk" class="sc-risk"></p>
+        </div>
+      </section>
+      <aside class="sc-journal" aria-labelledby="scJournalTitle"><h2 id="scJournalTitle"><button id="scJournalToggle" type="button" aria-controls="scJournal" aria-expanded="true">Nhật ký tu hành <span aria-hidden="true">⌄</span></button></h2><ol id="scJournal" tabindex="0" aria-label="Dòng thời gian tu hành, mới nhất ở trên"></ol></aside>
+    </div>
+  </section>
 </div>
 <div id="roll" role="dialog" aria-modal="true" aria-label="Chọn nhân vật" tabindex="-1" hidden>
 <div class="roll-card">
@@ -330,8 +389,10 @@
     </div>
     <button id="bYear" class="seclusion-button" type="button"><strong id="seclusionAction">Bế quan</strong><span id="retreatTime" class="action-meta"></span></button>
   </div>
+  <div id="cultivationPrep" class="cultivation-preparation" hidden><div><strong>Chuẩn bị đột phá</strong><span id="cultivationPrepText"></span></div><progress id="cultivationPrepProgress" max="100" value="0" aria-label="Tiến độ chuẩn bị đột phá"></progress></div>
   <div id="seclusionInfo" class="seclusion-info" hidden>
     <p id="seclusionStatus"></p><p id="seclusionRisk"></p>
+    <button id="scOpen" type="button" hidden>Xem động phủ</button>
   </div>
   <details id="progressiveInfo" class="seclusion-info" hidden>
     <summary id="progressiveSummary"></summary>
@@ -477,7 +538,7 @@
   <a href="#cultivationPanel">Tu hành</a><a id="mobileTrial" href="#trialPanel">Đột phá</a><a href="#secondaryShortcuts">Khu vực</a><button id="mobileWorld" type="button">Thiên Địa</button>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
-<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="Tu Hành & Bế Quan" aria-label="Phiên bản v2.6.1">v2.6.1</span></footer>
+<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh</span><span id="verBadge" title="Tu Hành & Bế Quan" aria-label="Phiên bản v2.7.0">v2.7.0</span></footer>
 </main>
 <section id="worldScreen" class="world-screen" tabindex="-1" aria-labelledby="worldTitle" hidden>
   <header class="world-topbar">
@@ -584,9 +645,11 @@
 <script src="js/save-manager.js"></script>
 <script src="js/seclusion.js"></script>
 <script src="js/world-ui.js"></script>
+<script src="js/analytics.js"></script>
 <script src="js/game.js"></script>
 <script src="js/garden-ui.js"></script>
 <script src="js/secondary-windows.js"></script>
+<script src="js/seclusion-ui.js"></script>
 <script src="js/dialogs.js"></script>
 <script src="js/layout.js"></script>
 </body>

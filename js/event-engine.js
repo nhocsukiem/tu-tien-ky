@@ -284,6 +284,7 @@
     qi:Number.isFinite,qiPct:Number.isFinite,qiScale:Number.isFinite,qiLoss:isFraction,
     life:Number.isFinite,mult:Number.isFinite,multScale:Number.isFinite,noBonus:isFlag,
     seclusionInstability:v=>Number.isInteger(v)&&Math.abs(v)<=40,
+    vitalityDamage:isCount,
     seclusionExit:isFlag,
     log:isText,logColor:v=>typeof v==='string'
   };
@@ -950,7 +951,15 @@
     if(Number.isFinite(effects.mult))s.mult=Math.max(0.1,Math.round(((s.mult||1)+effects.mult)*100)/100);
     if(Number.isFinite(effects.multScale))s.mult=Math.max(0.1,Math.round((s.mult||1)*effects.multScale*100)/100);
     if(Number.isFinite(effects.months)&&effects.months>0){
+      const beforeMonth=s.m||0;
+      if(s.seclusion?.active)DanDao.settle(s);
       s.m=(s.m||0)+effects.months;
+      if(s.seclusion?.active){
+        DanDao.settle(s,s.seclusion.mode==='refine'?'meditate':'quan');
+        WorldEngine.advanceSeclusion(s,beforeMonth);
+        Seclusion.progress(s,effects.months,true);
+        Seclusion.checkLife(s);
+      }
       pruneStatuses(s);
     }
     if(statusDefs.has(effects.removeTimedStatus))delete pruneStatuses(s)[effects.removeTimedStatus];
@@ -968,13 +977,19 @@
       s.hm=0;
     }
     if(s.seclusion?.v===1){
+      if(effects.vitalityDamage&&s.seclusion.active){
+        s.seclusion.lifeDamage=Math.min(Number.MAX_SAFE_INTEGER,
+          (s.seclusion.lifeDamage||0)+effects.vitalityDamage);
+        receipts.push('Sinh cơ hao thêm '+effects.vitalityDamage+' tháng');
+        Seclusion.checkLife(s);
+      }
       if(effects.seclusionInstability){
         const old=s.seclusion.instability;
         s.seclusion.instability=Math.min(100,Math.max(0,old+effects.seclusionInstability));
         const delta=s.seclusion.instability-old;
         if(delta)receipts.push((delta>0?'+':'')+fmtDecimal(delta)+' bất ổn tâm cảnh');
       }
-      if(effects.seclusionExit&&s.seclusion.active){s.seclusion.active=false;receipts.push('Đã xuất quan')}
+      if(effects.seclusionExit&&s.seclusion.active&&Seclusion.exit(s,true))receipts.push('Đã xuất quan');
     }
 
     if(typeof ProgressiveCultivation!=='undefined')ProgressiveCultivation.cap(s);
@@ -1139,6 +1154,7 @@
       if(fx.hurt)consequences.push('Bị thương');
       if(fx.healHurt)consequences.push('Giảm thương thế');
       if(fx.seclusionInstability)consequences.push('Bất ổn tâm cảnh '+(fx.seclusionInstability>0?'+':'')+fx.seclusionInstability);
+      if(fx.vitalityDamage)consequences.push('Hao thêm '+fx.vitalityDamage+' tháng sinh cơ');
       if(fx.seclusionExit)consequences.push('Xuất quan');
       if(fx.timedStatus){
         const status=statusDefs.get(fx.timedStatus);

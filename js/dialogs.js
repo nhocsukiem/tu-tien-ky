@@ -1,5 +1,5 @@
 // Keep keyboard navigation inside the uppermost visible overlay.
-const overlays=["saveConflict","cf","bag","journalDialog","fx","gardenDialog","tribu","ev","batchDialog","roll","ddPanel","statsDialog","exploreDialog","settingsDialog"].map($);
+const overlays=["saveConflict","cf","bag","journalDialog","fx","gardenDialog","tribu","ev","batchDialog","roll","ddPanel","statsDialog","exploreDialog","settingsDialog","seclusionDialog"].map($);
 function markUnavailableAsset(image){
   if(image.id==="evim"||image.id==="fxim")return;
   image.hidden=true;
@@ -65,6 +65,7 @@ document.addEventListener("keydown",e=>{
     return;
   }
   if(e.key==="Escape"){
+    if(activeOverlay===$("seclusionDialog")){e.preventDefault();SeclusionUI.close()}
     if(activeOverlay===$("batchDialog")){e.preventDefault();if(!e.repeat)$("batchEnd").click()}
     if(activeOverlay===$("bag"))closeBag();
     if(activeOverlay===$("journalDialog"))closeJournal();

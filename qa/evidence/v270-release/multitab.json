@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "blocked": "SAVE_LOCKED",
+      "saved": {
+        "qi": 77,
+        "revision": 3
+      },
+      "recovered": {
+        "qi": 77,
+        "revision": 4
+      },
+      "errors": 0
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "blocked": "SAVE_LOCKED",
+      "saved": {
+        "qi": 77,
+        "revision": 3
+      },
+      "recovered": {
+        "qi": 77,
+        "revision": 4
+      },
+      "errors": 0
+    }
+  ]
+}

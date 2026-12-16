@@ -100,6 +100,6 @@ test('registered content, forward references, and image assets', () => {
   for (const e of events) {
     if (e.chain && !e.chain.isStart) assert.ok(incoming.has(e.id), e.id + ' has no predecessor');
   }
-  assert.equal(events.length, 76);
-  assert.equal(events.reduce((n,e) => n+e.choices.length, 0), 168);
+  assert.equal(events.length, 76+24);
+  assert.equal(events.reduce((n,e) => n+e.choices.length, 0), 168+56);
 });

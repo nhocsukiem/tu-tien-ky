@@ -1,69 +1,88 @@
-# Thâm Uyên
+# Thâm Uyên · V2.7.0
 
-Thâm Uyên là game tu tiên một người chơi trên trình duyệt. Mỗi kiếp bắt đầu với một linh căn, một thể chất và thọ nguyên hữu hạn. Bế quan có thể giúp nhân vật tiến gần tới đột phá, nhưng một năm trong động phủ cũng là một năm tuổi đời. Khi thọ nguyên sắp cạn, tìm đan dược hay chuẩn bị cho kiếp sau đều là những lựa chọn đáng cân nhắc.
+> V2.7.0 đang ở nhánh phát triển và chưa phát hành. Liên kết Production bên dưới vẫn phục vụ V2.6.1 cho tới khi hoàn tất kiểm thử và triển khai.
 
-**V2.4.2 · Gameplay Balance** · [Lịch sử cập nhật](CHANGELOG.md) · [Tài liệu](docs/README.md) · [Release notes](docs/releases/V2.4.2.md) · [Nghiệm thu V2.4.2](docs/releases/V2.4.2-ACCEPTANCE.md)
+**Một kiếp tu tiên bắt đầu bằng linh căn, thể chất và thọ nguyên hữu hạn.** Tu luyện để vượt cảnh giới, khám phá Thiên Địa, trồng linh dược và luyện đan. Mỗi lần bế quan đưa bạn gần hơn tới đột phá, đồng thời tiêu đi thời gian của một kiếp. Khi hành trình kết thúc, đạo duyên tích lũy mở đường cho lần chuyển sinh tiếp theo.
 
-Ở ba mốc Trúc Cơ, Kim Đan và Nguyên Anh, khung **Chuẩn bị Đạo Cơ** cho phép tinh luyện, nén tu vi, cường hóa kinh mạch và ổn định nền móng khi đủ 75% tu vi. Phẩm dự kiến chỉ được nhận nếu đột phá thành công; tỉ lệ thành công hiển thị riêng. Hai cơ duyên Ngoại du và Bế quan có thể hỗ trợ chuẩn bị. [Luật Đạo Cơ](docs/gameplay/DAO-CO.md).
+**[Chơi trên Production](https://tham-uyen.vercel.app/)** · [Lịch sử cập nhật](CHANGELOG.md) · [Báo cáo V2.7.0](docs/releases/V2.7.0-RELEASE-REPORT.md) · [Tài liệu dự án](docs/README.md)
 
-Trong bảng **Đan Đạo**, chọn đan phương để xem nguyên liệu còn thiếu, thời gian, xác suất và phân bố phẩm. Đan Phòng đặt lò đan ở trung tâm; hoạt cảnh luyện chế hiển thị theo kết quả thành đan, thất bại hoặc nổ lò thực tế. Có thể bật **Giảm hiệu ứng** trong Cài đặt để nhận kết quả ngay và dùng ảnh tĩnh trong Đan Phòng. Tĩnh tọa hoặc dùng Thanh Độc Đan để xử lý đan độc. [Quy tắc Đan Đạo](docs/gameplay/DAN-DAO.md) · [Nghiệm thu V2.3.0](docs/releases/V2.3.0.md).
+V2.7.0 mở rộng Bế quan thành bốn phương thức: **Thường**, **Phục đan**, **Luyện hóa** và **Bế tử quan**. Người chơi chọn thời hạn, điều kiện dừng và tốc độ hiển thị; tuổi vẫn tăng theo tháng trong game. Sự kiện bế quan, tin thế giới, chuẩn bị đột phá và bản tổng kết xuất quan dùng chung bản lưu hiện có. [Hướng dẫn Bế quan](docs/gameplay/SECLUSION.md).
+
+![Bế quan V2.7.0 ở 320×568 trong Chromium](qa/evidence/v270-release/polish-active-320x568.png)
+
+*Ảnh kiểm thử giao diện V2.7.0 ở 320×568 trong Chromium giả lập kích thước mobile.*
+
+![Màn tu hành Thâm Uyên V2.6.1 trên Production, desktop](qa/evidence/v261-release/production-desktop.png)
+
+*Màn tu hành trên Production, ảnh chụp desktop trong đợt nghiệm thu V2.6.1.*
+
+![Màn tu hành Thâm Uyên V2.6.1 trên Production, mobile](qa/evidence/v261-release/production-mobile.png)
+
+*Ảnh chụp Production ở kích thước mobile. Kiểm thử mobile dùng trình duyệt giả lập kích thước màn hình, chưa phải thiết bị vật lý.*
+
+## Trải nghiệm trong game
+
+- **Tu hành và đột phá:** Theo dõi tu vi, cảnh giới, tuổi và thọ nguyên; bế quan để vượt bình cảnh và chuẩn bị cho các lần đột phá lớn.
+- **Khám phá Thiên Địa:** Di chuyển giữa bản đồ và địa điểm, gặp cơ duyên hoặc nguy hiểm qua các sự kiện có lựa chọn.
+- **Dưỡng linh và Đan Đạo:** Trồng, chăm và thu hoạch linh dược; xem nguyên liệu, xác suất và kết quả trước khi luyện đan.
+- **Đạo Cơ:** Chuẩn bị nền móng tại các mốc Trúc Cơ, Kim Đan và Nguyên Anh. Phẩm dự kiến và tỉ lệ đột phá được trình bày riêng.
+- **Luân hồi:** Tiếp tục hành trình qua nhiều kiếp. Khi nhân vật qua đời, bạn có thể tải ảnh thành tích PNG; tính năng chia sẻ và sao chép phụ thuộc khả năng của trình duyệt, thiết bị.
+
+Bản V2.6.1 trước đó đã tinh chỉnh bố cục màn tu hành, Nhật ký, phím tắt cửa sổ phụ và lựa chọn chân dung Nam/Nữ sau khi tải lại trên cùng origin. V2.7.0 tiếp tục giữ các cải tiến này và bổ sung luật Bế quan được mô tả ở trên.
 
 ## Bắt đầu chơi
 
-1. Tải và giải nén dự án, hoặc clone kho mã về máy. Giữ nguyên các thư mục `css/`, `js/` và `img/` cạnh [index.html](index.html).
-2. Mở `index.html` bằng trình duyệt. Game chạy trực tiếp, không cần cài gói phụ thuộc hay khởi động máy chủ.
-3. Nhập danh xưng, chọn chân dung nếu muốn, rồi nhấn **Thức tỉnh linh căn**. Xem linh căn, thể chất và tốc độ tu luyện trước khi chọn **Bắt đầu tu tiên**.
-4. Nếu đã có nhân vật, chọn **Tiếp tục** trên thẻ bản lưu để trở về kiếp đang chơi. Bắt đầu nhân vật mới sẽ yêu cầu xác nhận trước khi thay bản lưu hiện tại.
+### Chơi trực tuyến
 
-## Linh Điền
+Mở **[tham-uyen.vercel.app](https://tham-uyen.vercel.app/)**, nhập danh xưng, chọn chân dung và thức tỉnh linh căn để bắt đầu. Nếu đã có bản lưu tại địa chỉ này, chọn **Tiếp tục** để trở lại hành trình cũ.
 
-Trong **Dưỡng linh**, chọn **Vào Linh Điền**, chọn ô trống và gieo một trong hai hạt Thanh Nguyên ban đầu. Cây lớn theo số tháng nhân vật trải qua. Bạn có thể tưới để thu sớm hoặc để cây lâu năm nhằm tăng dược lực. Mở **Kho Linh Dược** để xem từng lô và **Bình Dưỡng Linh** để xem lượng dịch còn lại.
+### Chạy từ mã nguồn
 
-[Quy tắc Linh Dược hiện hành](docs/gameplay/LINH-DUOC.md) · [Nghiệm thu V2.2.1](docs/releases/V2.2.1.md).
+1. Clone hoặc tải repository; giữ `index.html` cùng các thư mục `css/`, `js/` và `img/`.
+2. Mở `index.html` trong trình duyệt. Game dùng HTML, CSS và JavaScript thuần, không cần cài package để chơi.
+3. Dùng cùng trình duyệt, hồ sơ và địa chỉ khi muốn tiếp tục bản lưu.
 
-## Một kiếp tu hành
+Tiến độ được lưu trong `localStorage` theo origin. Bản lưu ở tên miền khác không tự chuyển sang Production; xóa dữ liệu trang có thể làm mất tiến độ. Với bản lưu cũ không có trường giới tính, game không thể suy ra Nam/Nữ một cách đáng tin cậy; dùng **Đổi chân dung** trên màn Tiếp tục nếu cần.
 
-| Hoạt động | Khi nào nên dùng |
+### Thống kê người chơi
+
+Trên Vercel, bật **Web Analytics** cho dự án `tham-uyen` rồi triển khai phiên bản có `js/analytics.js`. Trong **Analytics → Visitors**, trang `/` cho biết lượt vào web; trang ảo `/gameplay` cho biết lượt vào màn tu hành sau khi tạo hoặc tiếp tục nhân vật. Mỗi phiên trình duyệt chỉ ghi một lượt `/gameplay`; mã thống kê không gửi tên nhân vật hay nội dung bản lưu. Dữ liệu chỉ bắt đầu từ khi bật Analytics và triển khai bản có mã thống kê.
+
+## Game QA · V2.7.0
+
+Kết quả kiểm thử V2.7.0, so sánh cân bằng và giới hạn được ghi trong [báo cáo phát hành](docs/releases/V2.7.0-RELEASE-REPORT.md). Ảnh giao diện thực tế của ứng viên ở [qa/evidence/v270-release/](qa/evidence/v270-release/). Kiểm thử mobile dùng trình duyệt giả lập kích thước màn hình; chưa kiểm thử trên thiết bị vật lý hoặc bằng trình đọc màn hình thực.
+
+### Hồ sơ V2.6.1
+
+Dự án lưu cả kiểm thử hồi quy bằng Node.js lẫn bằng chứng tương tác trên trình duyệt. Số liệu dưới đây được ghi trong [báo cáo phát hành tại tag v2.6.1](https://github.com/nhocsukiem/tu-tien-ky/blob/v2.6.1/V2.6-RELEASE-REPORT.md).
+
+| Phạm vi đã nghiệm thu | Kết quả được báo cáo | Bằng chứng và giới hạn |
+| --- | --- | --- |
+| Hồi quy tích hợp, chạy tuần tự với `node --test --test-concurrency=1 dev/*.test.js dev/*.test.cjs` | **269/269 PASS**, 0 lỗi | Lượt này có thêm **hai tệp QA đã tồn tại nhưng bị Git ignore**, được chép vào worktree phát hành sạch. |
+| Chỉ tính bộ test được Git theo dõi | **264/264 PASS** | Đây là tập test tái lập từ các tệp tracked. Không gọi 269 là số test tracked. |
+| QA trình duyệt tích hợp | **PASS** | Kiểm tra cuộn/cập nhật/mở rộng Nhật ký, tính liên tục của bộ đếm bế quan, cửa sổ phụ, khôi phục bản lưu và giữ chân dung. |
+| Production HTTPS | **PASS** trong đợt phát hành | Kiểm tra tạo nhân vật, khôi phục save, cửa sổ, bộ đếm và điều hướng tại 320×568, 390×844, 768×1024, 1440×900 và 1920×1080. |
+| Production desktop/mobile | **PASS** trong phạm vi kiểm tra | Báo cáo không ghi nhận lỗi console, request HTTP, ảnh thiếu hoặc tràn ngang. Ảnh chụp Production nằm ở đầu README. |
+
+**Phân biệt hai con số:** `269` là tổng ca của lượt hồi quy tích hợp có đưa thêm hai tệp QA bị ignore; `264` là tổng ca của bộ test chỉ gồm tệp được Git theo dõi. Chênh lệch năm ca không phải năm lỗi hay năm ca bị bỏ qua.
+
+### Giới hạn nghiệm thu
+
+- Preview V2.6.1 yêu cầu Vercel Authentication nên kiểm thử trình duyệt ẩn danh trên Preview bị chặn. Mã tích hợp đã được kiểm tra cục bộ trong Chromium, các tệp Preview được đối chiếu qua Vercel CLI, và Production công khai được kiểm thử riêng.
+- Chưa kiểm thử lại trên điện thoại Android/iOS vật lý hoặc ứng dụng nhận chia sẻ gốc của hệ điều hành cho bản UI V2.6.1. Kết quả mobile nêu trên là kiểm thử bằng trình duyệt với kích thước giả lập.
+- Chưa xác minh việc chuyển `localStorage` giữa các origin. Dữ liệu lưu gắn với địa chỉ đã dùng.
+- Với ảnh thành tích, số lần luyện đan thành công và thu hoạch được ghi **“trong nhật ký”** chỉ dựa trên tối đa 120 mục nhật ký gần nhất, không phải tổng số của cả cuộc đời nhân vật.
+
+Các kết quả này chứng minh phạm vi đã chạy trong đợt phát hành; chúng không thay thế một lượt kiểm thử mới cho những thay đổi sau tag `v2.6.1`.
+
+## Cấu trúc và tài liệu
+
+| Mục | Bắt đầu từ |
 | --- | --- |
-| **Tu luyện và bế quan** | Tích lũy tu vi để chuẩn bị đột phá. Theo dõi cả vòng tu vi và số năm thọ nguyên còn lại trước khi bế quan dài ngày. |
-| **Thám hiểm** | Mỗi lượt tốn ba tháng. Chọn ×1, ×5 hoặc ×10; lô dừng khi gặp cơ duyên, nguy hiểm hoặc sắp cạn thọ. Khi sự kiện chờ lựa chọn, bạn có thể đọc kỹ chi phí, phần thưởng và rủi ro trước khi quyết định. |
-| **Dưỡng linh và luyện đan** | Thu nguyên liệu chung ven núi hoặc trồng linh dược và tưới bằng bình trong Linh Điền. Mở **Túi trữ vật** để xem số lượng, phẩm chất và công dụng của từng món. |
-| **Đột phá cảnh giới** | Xem điều kiện còn thiếu và tỉ lệ thành công trong bảng **Đột phá cảnh giới**. Cân nhắc chữa thương và bày Hộ Pháp Trận trước khi thử. |
-| **Chuyển sinh** | Khi một kiếp kết thúc, đạo duyên tích lũy giúp tăng tốc độ tu luyện cho kiếp sau. |
-
-**Đọc thẻ Thọ nguyên:** `20 / 120` nghĩa là nhân vật 20 tuổi và có giới hạn 120 tuổi. Thời gian dùng cho hành động đã được tính khi sự kiện xuất hiện. Riêng thời gian bạn đọc hộp lựa chọn không làm nhân vật già đi.
-
-**Tạm dừng tự tu luyện** và **Chờ đột phá** dừng đồng hồ tự động. Những hành động bạn chủ động chọn vẫn tốn thời gian. Khi tu vi viên mãn, dùng liên kết **Xem điều kiện đột phá** để kiểm tra pháp trận, đan và ngộ đạo.
-
-**Thu nhanh linh thảo** cho nguyên liệu chung và tiêu thời gian trong game. **Thu nhanh ×5** chạy tối đa năm lượt. Trong **Linh Điền**, tưới bằng linh dịch và thu hoạch theo từng loài. Trong **Luyện đan**, chọn số lần rồi chọn công thức để xem nguyên liệu và thời gian tối đa trước khi khai lò. Mỗi lần dùng tỉ lệ hiện hành. Lô dừng khi gặp cơ duyên, cạn thọ nguyên hoặc nổ lò. Hành trang hiển thị số gốc linh thảo theo từng phẩm chất hiện có trong kho.
-
-## Lưu tiến độ và giao diện
-
-Game lưu tiến độ vào `localStorage` của trình duyệt. Dùng nút **Lưu** trước khi thoát. Lần sau, mở game bằng cùng trình duyệt, hồ sơ và đường dẫn để tiếp tục. Xóa dữ liệu trang có thể làm mất bản lưu.
-
-Trong **Cài đặt**, chọn **Thanh Mặc** cho nền giấy sáng hoặc **Huyền Mặc** cho nền mực tối. **Giảm hiệu ứng** rút gọn thu hái, luyện đan, thám hiểm và bế quan; lôi kiếp chuyển thẳng đến kết quả. Nhấn Escape hoặc bấm ra ngoài để đóng Cài đặt. **Nhật ký tu hành** có bộ lọc và nút mở rộng. Trên màn hình hẹp, thanh điều hướng ở đáy trang đưa bạn tới các khu vực chính.
-
-Sau Phi thăng, chọn **Xem lại hành trình** để đọc tổng thời gian tu hành, số lần đột phá thất bại, đạo duyên và các kiếp đã có bản ghi. Bạn có thể chuyển thế ngay từ bảng tổng kết.
-
-Khi một kiếp kết thúc vì nhân vật qua đời, thẻ Luân Hồi tạo **ảnh thành tích PNG** với cảnh giới, thọ nguyên, đạo duyên và các hoạt động có số liệu trong bản lưu. Chọn **Chia sẻ ảnh** để mở danh sách ứng dụng trên thiết bị hỗ trợ chia sẻ tệp. Trên thiết bị khác, chọn **Sao chép ảnh** rồi dán vào ứng dụng muốn đăng; nếu trình duyệt không cho sao chép, ảnh PNG sẽ được tải về. Nút **Tải ảnh PNG** luôn có sẵn. Thao tác chia sẻ chỉ gửi tệp ảnh, không kèm bài viết hay đường dẫn.
-
-## Dành cho người phát triển
-
-Dự án dùng HTML, CSS và JavaScript thuần. Các script được nạp theo thứ tự khai báo trong `index.html`.
-
-Khi kiểm tra hồi quy, chạy `node dev/phase0.js` cho QA-01–09. Runner dùng Python Playwright nếu có, hoặc Node.js Playwright và Chromium đã cài; xem [hướng dẫn kiểm thử](dev/README.md). Để kiểm tra riêng Đan Đạo, chạy `node --test dev/dan-dao.test.js` và `python dev/alchemy-animation-qa.py`.
-
-| Muốn chỉnh | Bắt đầu từ |
-| --- | --- |
-| Cảnh giới, nhân vật và vòng lặp thời gian | [character.js](js/character.js), [game.js](js/game.js) |
-| Điều kiện, lựa chọn, kết quả và chuỗi sự kiện | [event-engine.js](js/event-engine.js), [events-v2.js](js/events-v2.js). Sự kiện đời đầu nằm trong [events.js](js/events.js). |
-| Hành trang, túi trữ vật và phẩm chất đan | [inventory.js](js/inventory.js), [bag.js](js/bag.js), [alchemy.js](js/alchemy.js) |
-| Ảnh minh họa, biểu tượng và hộp kết quả | [assets.js](js/assets.js), [fx.js](js/fx.js), [field-guide.css](css/field-guide.css) |
-
-Khi thêm sự kiện, đăng ký định nghĩa cùng ID ổn định, điều kiện và lựa chọn trong bộ máy sự kiện. Có thể dùng trường `img` để chọn tranh riêng và `presentation` để chọn cỡ hộp (`standard`, `significant`, `major`). Nếu bỏ qua hai trường này, giao diện tự chọn cách trình bày từ dữ liệu sự kiện.
+| Màn hình, vòng lặp game và nhân vật | `index.html`, `js/game.js`, `js/character.js` |
+| Sự kiện và thế giới | `js/event-engine.js`, `js/events-v2.js`, các mô-đun world trong `js/` |
+| Hành trang, linh dược và luyện đan | `js/inventory.js`, `js/bag.js`, `js/alchemy.js` |
+| Hướng dẫn QA | [dev/README.md](dev/README.md) |
+| Báo cáo và ảnh phát hành | [Báo cáo V2.7.0](docs/releases/V2.7.0-RELEASE-REPORT.md), [ảnh V2.7.0](qa/evidence/v270-release/); [V2.6.1 lịch sử](qa/evidence/v261-release/) |
 
 **Tác giả:** nhocsukiem · **Góp ý:** Trinh Dat
-
-## Phát hành V2.5.1
-
-Bản World Exploration được Product Owner phê duyệt **Production GO with known limitations**. [Báo cáo nghiệm thu](qa/GAME-PRODUCTION-ACCEPTANCE-REPORT.md) ghi rõ kết quả kiểm thử, giới hạn còn lại và phương án rollback; [release notes](docs/releases/V2.5.1-RC-RELEASE-NOTES.md) ghi lịch sử candidate. Kiểm tra phiên bản V2.5.2 trên giao diện khi mở [Production](https://tham-uyen.vercel.app/). Bản lưu vẫn ở `localStorage` của chính trình duyệt và hồ sơ đang dùng. Tên miền cũ `tu-tien-ky-omega.vercel.app` vẫn được giữ để người chơi truy cập bản lưu tại địa chỉ đó; bản lưu không tự chuyển sang tên miền mới.

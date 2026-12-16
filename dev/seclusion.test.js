@@ -14,9 +14,27 @@ function session(extra={},seed=73){
 
 test('legacy saves receive a bounded seclusion state and keep original cultivation rate',()=>{
   const game=session();
-  assert.deepEqual(game.val('S.seclusion'),{v:1,active:false,months:0,instability:0,foundationAwards:[0,0,0],stageCleared:0,breakthrough:null});
+  assert.deepEqual(game.val('S.seclusion'),{
+    v:1,active:false,months:0,instability:0,foundationAwards:[0,0,0],stageCleared:0,breakthrough:null,
+    mode:'normal',limitMonths:null,stop:{full:false,lowLife:true,pillOut:false,toxicity:true,injury:true,breakthrough:true},
+    pillId:null,pillInterval:12,refineTarget:'purity',speed:1,paused:false,stopReason:null,
+    lifeDamage:0,session:null,lastSummary:null
+  });
   assert.equal(game.run("cultivationGain(1,'cultivation')"),game.run("gain()*(1+DaoCo.bonus(S))"));
   assert.equal(game.run('load().seclusion.active'),false);
+});
+
+test('cave presentation follows the current location without changing cultivation balance',()=>{
+  const game=session();
+  game.click('bYear');
+  const baseBonus=game.run('Seclusion.bonus(S)');
+  const ranks=game.val("['location:loirung','location:coctu','location:sonmon','location:vanhai','location:quantinh'].map(id=>Seclusion.caveFor({world:{currentLocationId:id}}).rank)");
+  assert.deepEqual(ranks,['Phàm','Hoàng','Huyền','Địa','Thiên']);
+  for(const id of ['location:loirung','location:coctu','location:sonmon','location:vanhai','location:quantinh']){
+    game.run(`S.world.currentLocationId=${JSON.stringify(id)}`);
+    assert.equal(game.run('Seclusion.bonus(S)'),baseBonus);
+  }
+  assert.equal(game.run('Seclusion.caveFor({}).rank'),'Phàm');
 });
 
 test('entry costs no time, one shared timer advances age and qi, and voluntary exit stops it',()=>{
@@ -52,6 +70,7 @@ test('a critical event blocks exit and its exit choice releases seclusion',()=>{
   assert.equal(game.run('Seclusion.exit(S)'),false);
   assert.equal(game.run("EventEngine.choose(S,'exit').ok"),true);
   assert.equal(game.run('S.seclusion.active'),false);
+  assert.equal(game.run('S.seclusion.lastSummary.months'),0);
 });
 
 test('seclusion draws only seclusion events and defers ordinary passive events until exit',()=>{
@@ -127,6 +146,24 @@ test('a full-Qi cultivator may start seclusion without a fixed duration',()=>{
   assert.equal(game.run('S.qi'),1200);
 });
 
+test('the ready-to-breakthrough cultivation hint opens seclusion',()=>{
+  const game=session({qi:1200,bdp:{0:1},insightRealm:0});
+  assert.equal(game.run('canBreak()'),true);
+  assert.equal(game.el('nextAction').dataset.target,'prepareBreakthrough');
+  game.click('nextAction');
+  assert.equal(game.run('S.seclusion.active'),true);
+});
+
+test('one life-and-death month consumes three months of remaining lifespan in total',()=>{
+  const game=session();
+  assert.equal(game.run("Seclusion.enter(S,{mode:'death',limitMonths:1})"),true);
+  const before=game.val('({age:S.m,remaining:Seclusion.remainingLifeMonths(S)})');
+  game.run('seclusionTick()');
+  assert.equal(game.run('S.m')-before.age,1);
+  assert.equal(game.run('S.seclusion.lifeDamage'),2);
+  assert.equal(before.remaining-game.run('Seclusion.remainingLifeMonths(S)'),3);
+});
+
 test('seclusion consumes the last lifespan month and reincarnation starts outside seclusion',()=>{
   const game=session({m:120*12-1,life:120,qi:100});
   game.click('bYear');
@@ -150,7 +187,7 @@ test('full qi at a higher realm completes preparation once and exits if insight 
   assert.equal(game.run('S.seclusion.active'),true);
   assert.equal(game.run('load().seclusion.active'),true);
   game.run('EventEngine.setEnabled(false);Math.random=()=>.99;S.evT=1e9;S.pT=1e9');
-  game.run('seclusionTick();seclusionTick();seclusionTick()');
+  game.run('for(let i=0;i<24;i++)seclusionTick()');
   assert.equal(game.run('S.m'),before+24);
   assert.equal(game.run('S.qi'),324000);
   assert.equal(game.run('S.insightRealm'),undefined);
@@ -172,8 +209,9 @@ test('qi deviation offers a safe exit and costly continuation without duplicate 
   assert.equal(game.run("EventEngine.choose(S,'stabilize_exit').ok"),true);
   assert.equal(game.run('S.seclusion.active'),false);
   assert.equal(game.run('S.m'),month+1);
+  assert.equal(game.run('S.seclusion.lastSummary.months'),1);
   assert.ok(game.run('S.qi')<qi);
-  assert.equal(game.run('S.seclusion.instability'),32);
+  assert.equal(game.run('S.seclusion.instability'),32.45);
   assert.equal(game.run("EventEngine.choose(S,'stabilize_exit').ok"),false);
 });
 

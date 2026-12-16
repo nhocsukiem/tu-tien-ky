@@ -23,6 +23,22 @@
   });
 
   EE.register({
+    id:'ee_world_retreat_secret',title:'Bí cảnh sau năm tháng bế quan',
+    description:'Tin tức ngươi nghe khi xuất quan dẫn tới một khe đá mới lộ ở Cốc Tụ Linh. Linh khí bên trong sẽ sớm tan đi.',
+    img:'worldCoc',presentation:'significant',category:'explore',group:'ancient_site',activity:'explore',
+    world:{locationId:'location:coctu'},
+    conditions:(s,ee)=>ee.pending==='ee_world_retreat_secret'||global.WorldEngine.hasSeclusionOpportunity(s),
+    cooldown:{turns:8,months:36},weight:4,maxPerLife:1,
+    choices:[
+      {id:'enter',label:'Vào bí cảnh tìm cơ duyên',chance:.6,
+        success:{effects:{herb:2,qiScale:6,log:'Ngươi tìm được linh thảo và lĩnh hội một đoạn đạo vận trong bí cảnh.',logColor:'g'}},
+        failure:{effects:{months:2,hurt:1,log:'Lối đá sụp xuống; ngươi thoát ra nhưng bị thương nhẹ.',logColor:'b'}}},
+      {id:'observe',label:'Chỉ quan sát lối vào',effects:{qiScale:2,log:'Ngươi quan sát linh khí bên ngoài rồi rời đi.',logColor:'g'}},
+      {id:'leave',label:'Bỏ qua bí cảnh',effects:{log:'Ngươi giữ an toàn và để cơ duyên trôi qua.'}}
+    ]
+  });
+
+  EE.register({
     id:'ee_world_sonmon_fellow_cultivator',
     title:'Gặp tu sĩ đồng đạo',
     description:'Trước Sơn Môn, một tu sĩ đồng đạo dừng chân trao đổi điều tâm đắc trên đường tu hành.',

@@ -53,7 +53,7 @@
   register({id:'action:coctu-explore',locationId:'location:coctu',label:'Thám hiểm linh cốc',
     description:'Đi sâu theo dòng linh khí và dấu vết cổ trong cốc.',cost:{months:3,stone:0},eligibility:{realmMin:0},
     reward:{qiRate:.65,herb:0},encounterChance:.35,risk:.04,
-    eventIds:['ee_explore_spirit_vein','ee_seed_found','ee_world_coctu_echo']});
+    eventIds:['ee_explore_spirit_vein','ee_seed_found','ee_world_coctu_echo','ee_world_retreat_secret']});
   register({id:'action:coctu-herbs',locationId:'location:coctu',label:'Tìm kiếm linh dược',
     description:'Lần theo dấu cây thuốc và hạt giống lạ ven vách núi.',cost:{months:2,stone:0},eligibility:{realmMin:0},
     reward:{qiRate:0,herb:1},encounterChance:.22,risk:.02,

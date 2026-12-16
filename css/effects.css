@@ -295,3 +295,7 @@ button:active:not(:disabled){transform:scale(.97)}
 .death-share-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px}
 .death-share-actions button{width:auto;flex:1 1 0;min-width:0;min-height:44px}
 #deathShareStatus{min-height:1.4em;margin:7px 0 0;color:var(--mute);font-size:13px;line-height:1.4}
+@media(min-width:700px){
+  #fx.reincarnation .fxbox{max-width:620px}
+  #fx.reincarnation #deathSharePreview{max-height:min(50dvh,520px,calc(92dvh - 390px))}
+}

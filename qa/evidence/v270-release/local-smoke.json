@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "url": "http://127.0.0.1:8765/index.html",
+  "rows": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "name": "V2.7.0 Production QA",
+      "active": false,
+      "summary": true,
+      "overflow": 0,
+      "version": "v2.7.0",
+      "errors": 0,
+      "failed": 0
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "name": "V2.7.0 Production QA",
+      "active": false,
+      "summary": true,
+      "overflow": 0,
+      "version": "v2.7.0",
+      "errors": 0,
+      "failed": 0
+    },
+    {
+      "viewport": {
+        "width": 360,
+        "height": 640
+      },
+      "name": "V2.7.0 Production QA",
+      "active": false,
+      "summary": true,
+      "overflow": 0,
+      "version": "v2.7.0",
+      "errors": 0,
+      "failed": 0
+    }
+  ]
+}

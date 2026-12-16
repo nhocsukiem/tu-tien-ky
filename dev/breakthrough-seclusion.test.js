@@ -18,6 +18,10 @@ test('full cultivation is a bottleneck; one seclusion resolves the major attempt
   game.click('bYear');
   assert.deepEqual(game.val('({kind:S.seclusion.breakthrough.kind,required:S.seclusion.breakthrough.required})'),{kind:'realm',required:3});
   game.run('seclusionTick();seclusionTick();seclusionTick()');
+  assert.equal(game.run('S.realm'),0);
+  assert.equal(game.run('S.seclusion.breakthrough.resolved'),true);
+  assert.equal(game.run('S.seclusion.breakthrough.attempted'),false);
+  game.run('resolveSeclusionBreakthrough()');
   assert.equal(game.run('S.realm'),1);
   assert.equal(game.run('S.seclusion.active'),true);
   assert.equal(game.run('S.seclusion.breakthrough.attempted'),true);
@@ -28,6 +32,7 @@ test('full cultivation is a bottleneck; one seclusion resolves the major attempt
   assert.equal(game.el('seclusionAction').textContent,'Xuất quan');
   game.click('bYear');
   assert.equal(game.run('S.seclusion.active'),false);
+  assert.equal(game.run('S.seclusion.lastSummary.breakthroughReady'),false);
 });
 
 test('Trúc Cơ minor bottleneck takes one month and grants no realm reward',()=>{
@@ -39,10 +44,13 @@ test('Trúc Cơ minor bottleneck takes one month and grants no realm reward',()=
   game.click('bYear');
   assert.equal(game.run('S.seclusion.breakthrough.required'),1);
   game.run('seclusionTick();render()');
+  assert.equal(game.run('S.seclusion.stageCleared'),0);
+  game.run('resolveSeclusionBreakthrough();render()');
   assert.equal(game.run('S.seclusion.stageCleared'),1);
   assert.equal(game.run('S.realm'),1);
   assert.equal(game.run('S.milestones.length'),0);
-  assert.equal(game.el('cultivationPercent').textContent,'100%');
+  assert.equal(game.el('cultivationPercent').textContent,'0%');
+  assert.equal(game.el('cultivationPrepProgress').value,100);
   game.click('bYear');
   assert.equal(game.run('ProgressiveCultivation.target(S)'),1920);
 });
@@ -70,6 +78,7 @@ test('interrupting seclusion discards preparation without granting a stage',()=>
   assert.equal(game.run('S.seclusion.breakthrough'),null);
   game.click('bYear');
   game.run('seclusionTick()');
+  game.run('resolveSeclusionBreakthrough()');
   assert.equal(game.run('S.seclusion.stageCleared'),1);
 });
 
@@ -81,8 +90,11 @@ test('major preparation event offers a slower recovery choice; save resumes one 
   assert.equal(game.run("EventEngine.choose(S,'steady').ok"),true);
   assert.equal(game.run('S.m'),195);
   game.run('seclusionTick();save()');
-  assert.equal(game.run('S.seclusion.breakthrough.months'),12);
-  game.run('S=load();S.evT=1e9;S.pT=1e9;seclusionTick()');
+  assert.equal(game.run('S.seclusion.breakthrough.months'),4);
+  game.run('S=load();S.evT=1e9;S.pT=1e9;for(let i=0;i<20;i++)seclusionTick()');
+  assert.equal(game.run('S.realm'),2);
+  assert.equal(game.run('S.seclusion.breakthrough.resolved'),true);
+  game.run('resolveSeclusionBreakthrough()');
   assert.equal(game.run('S.realm'),3);
   assert.equal(game.run('S.seclusion.breakthrough.attempted'),true);
   assert.equal(game.run('S.milestones.length'),1);
@@ -90,11 +102,13 @@ test('major preparation event offers a slower recovery choice; save resumes one 
   assert.equal(game.run('S.milestones.length'),1);
 });
 
-test('restoring a completed breakthrough timer resolves an inconsistent save once',()=>{
+test('restoring a completed breakthrough timer waits for an explicit attempt once',()=>{
   const game=session({realm:1,life:250,qi:960,seclusion:{v:1,active:true,months:1,stageCleared:0,
     breakthrough:{kind:'minor',months:1,required:1,resolved:false,attempted:false}}});
   assert.equal(game.run('S.seclusion.breakthrough.resolved'),true);
   game.run('seclusionTick()');
+  assert.equal(game.run('S.seclusion.stageCleared'),0);
+  game.run('resolveSeclusionBreakthrough()');
   assert.equal(game.run('S.seclusion.stageCleared'),1);
   assert.equal(game.run('S.seclusion.breakthrough.attempted'),true);
   game.run('seclusionTick()');
@@ -104,7 +118,7 @@ test('restoring a completed breakthrough timer resolves an inconsistent save onc
 test('failed major breakthrough reports loss and leaves a recovery path',()=>{
   const game=session({qi:1200,bdp:{0:1}});
   game.run('Math.random=()=>.99');game.click('bYear');
-  game.run('seclusionTick();seclusionTick();seclusionTick();render()');
+  game.run('seclusionTick();seclusionTick();seclusionTick();resolveSeclusionBreakthrough();render()');
   assert.equal(game.run('S.realm'),0);
   assert.equal(game.run('S.fails'),1);
   assert.ok(game.run('S.qi')<1200);

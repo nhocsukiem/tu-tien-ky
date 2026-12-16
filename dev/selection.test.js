@@ -24,8 +24,8 @@ test('Legacy switch and real catalogue share stable identifiers', () => {
   assert.equal(legacy.engine.isEnabled(), false);
   assert.equal(legacy.engine.trigger(legacy.state), null);
   assert.deepEqual(Array.from(current.engine.list(), e => e.id), Array.from(legacy.engine.list(), e => e.id));
-  assert.equal(current.engine.list().length, 76);
-  assert.equal(current.engine.list().reduce((n, e) => n + e.choices.length, 0), 168);
+  assert.equal(current.engine.list().length, 76+24);
+  assert.equal(current.engine.list().reduce((n, e) => n + e.choices.length, 0), 168+56);
 });
 
 test('Timed effects refresh once, survive reload and affect only overlapping activity months', () => {

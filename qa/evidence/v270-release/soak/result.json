@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "cycles": 60,
+  "operations": 480,
+  "coldMs": 9421,
+  "warmMs": 730,
+  "durationMs": 183706,
+  "saveVisible": false,
+  "saveRestored": true,
+  "rows": [
+    {
+      "cycle": 0,
+      "dom": 963,
+      "heap": 4598447,
+      "storage": 1333,
+      "saves": 3,
+      "intervals": 0,
+      "listenerAdds": 46,
+      "listenerRemoves": 0,
+      "screen": "cultivation"
+    },
+    {
+      "cycle": 10,
+      "dom": 1125,
+      "heap": 5443586,
+      "storage": 1333,
+      "saves": 4,
+      "intervals": 0,
+      "listenerAdds": 46,
+      "listenerRemoves": 0,
+      "screen": "cultivation"
+    },
+    {
+      "cycle": 20,
+      "dom": 1124,
+      "heap": 5024297,
+      "storage": 1333,
+      "saves": 5,
+      "intervals": 0,
+      "listenerAdds": 46,
+      "listenerRemoves": 0,
+      "screen": "cultivation"
+    },
+    {
+      "cycle": 30,
+      "dom": 1125,
+      "heap": 4970370,
+      "storage": 1333,
+      "saves": 6,
+      "intervals": 0,
+      "listenerAdds": 46,
+      "listenerRemoves": 0,
+      "screen": "cultivation"
+    },
+    {
+      "cycle": 40,
+      "dom": 1125,
+      "heap": 5561374,
+      "storage": 1333,
+      "saves": 7,
+      "intervals": 0,
+      "listenerAdds": 46,
+      "listenerRemoves": 0,
+      "screen": "cultivation"
+    },
+    {
+      "cycle": 50,
+      "dom": 1124,
+      "heap": 4818321,
+      "storage": 1333,
+      "saves": 8,
+      "intervals": 0,
+      "listenerAdds": 46,
+      "listenerRemoves": 0,
+      "screen": "cultivation"
+    },
+    {
+      "cycle": 60,
+      "dom": 1126,
+      "heap": 5038072,
+      "storage": 1333,
+      "saves": 9,
+      "intervals": 0,
+      "listenerAdds": 46,
+      "listenerRemoves": 0,
+      "screen": "cultivation"
+    }
+  ],
+  "errors": []
+}
