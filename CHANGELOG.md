@@ -1,5 +1,20 @@
 # Lịch sử cập nhật Thâm Uyên
 
+## V2.6.1 · Tinh chỉnh giao diện tu hành — phát hành 15/12/2026
+
+- Căn lại bố cục màn tu hành desktop, đưa “Gợi ý tu hành” về cuối bảng, cho Nhật ký cuộn riêng và xếp bốn phím tắt cửa sổ phụ trên cùng một hàng.
+- Giữ lựa chọn chân dung Nam/Nữ của nhân vật mới qua lần tải lại trang và lần đổi build URL trên cùng origin, trong khi bản lưu đang tiếp tục vẫn được giữ nguyên. Bản lưu cũ thiếu dữ liệu giới tính tiếp tục dùng **Đổi chân dung** để khôi phục lựa chọn.
+- Giữ nguyên phép tính gameplay và định dạng bản lưu chính.
+- Nghiệm thu phát hành: hồi quy tích hợp **269/269 PASS**, gồm hai tệp QA bị Git ignore được chép vào worktree sạch; bộ test chỉ gồm tệp tracked **264/264 PASS**. Kiểm thử Production ở năm kích thước màn hình đạt trong phạm vi tạo nhân vật, khôi phục save, cửa sổ, bộ đếm và điều hướng.
+- Giới hạn: Preview cần Vercel Authentication nên chưa có smoke ẩn danh; chưa kiểm thử lại thiết bị Android/iOS vật lý, đích chia sẻ gốc của hệ điều hành hoặc chuyển bản lưu giữa các origin. [Báo cáo phát hành](https://github.com/nhocsukiem/tu-tien-ky/blob/v2.6.1/V2.6-RELEASE-REPORT.md) · [Production](https://tham-uyen.vercel.app/).
+
+## V2.6.0 · Tu hành và Bế quan — phát hành 15/12/2026
+
+- Tích hợp giao diện V2.6, tiến trình tu luyện, bế quan để vượt bình cảnh và đột phá, các cửa sổ phụ, khám phá thế giới, qua đời, chuyển sinh và ảnh thành tích PNG.
+- Sửa việc đột phá đã đủ thời gian bế quan trong bản lưu được xử lý đúng một lần sau khôi phục; sửa thao tác thứ ba ở Cốc Tụ Linh hiển thị tại 390×844 mà không tràn ngang.
+- Hồi quy tuần tự **266/266 PASS**; smoke HTTPS Preview đạt trên Chromium desktop, Firefox desktop, Android Chromium giả lập và iOS WebKit giả lập. Production được kiểm tra riêng sau phát hành.
+- Giới hạn: chưa kiểm thử trên thiết bị Android/iOS vật lý hoặc đích nhận chia sẻ gốc của hệ điều hành. [Báo cáo phát hành](V2.6-RELEASE-REPORT.md).
+
 ## V2.5.0 · World Foundation — được duyệt phát hành
 
 - Thêm ba màn Khởi đầu, Tu hành và Thiên Địa trên cùng nhân vật, game state, timer, Event Engine và khóa save `tutien_save_v2`. Thiên Địa có breadcrumb, vị trí hiện tại và hai địa điểm mẫu; chuyển màn/chọn vị trí không tiêu thời gian hoặc tài nguyên.
