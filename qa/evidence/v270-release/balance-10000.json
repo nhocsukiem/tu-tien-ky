@@ -1,0 +1,587 @@
+{
+  "status": "COMPARED",
+  "productionCommit": "41486986039e47b78c7e3e0b6a76630ea23e8daa",
+  "protocol": "same root, policy and seed; two complete lives per row; Production rows reused for five candidate modes",
+  "candidateLives": 10000,
+  "productionUniqueLives": 2000,
+  "pairedLifeComparisons": 10000,
+  "reports": [
+    {
+      "mode": "normal",
+      "pairedLives": 2000,
+      "uniqueSeeds": 1000,
+      "candidate": {
+        "lives": 2000,
+        "ascensions": 328,
+        "ascensionRate": 0.164,
+        "meanMaxRealm": 5.5175,
+        "meanAge": 2995.35,
+        "meanToxicity": 6.2839000000000125,
+        "meanPurity": 15.05,
+        "meanLifeDamage": 0,
+        "meanWorldDevelopments": 3.5355,
+        "meanResources": {
+          "stone": 12.22,
+          "herb": 35.286,
+          "pill": 0.671
+        },
+        "reachedRealm": {
+          "0": 1,
+          "1": 0.9715,
+          "2": 0.9195,
+          "3": 0.8495,
+          "4": 0.7745,
+          "5": 0.659,
+          "6": 0.5285,
+          "7": 0.397,
+          "8": 0.254,
+          "9": 0.164
+        },
+        "quality": {
+          "trucCo": {
+            "none": 57,
+            "thien": 1943
+          },
+          "kimDan": {
+            "9": 1839,
+            "none": 161
+          },
+          "nguyenAnh": {
+            "nguy": 4,
+            "none": 301,
+            "tuPhu": 1695
+          }
+        },
+        "death": {
+          "ascended": 328,
+          "breakthrough": 1482,
+          "lifespan": 190
+        }
+      },
+      "production": {
+        "lives": 2000,
+        "ascensions": 345,
+        "ascensionRate": 0.1725,
+        "meanMaxRealm": 5.6575,
+        "meanAge": 3064.3385,
+        "meanToxicity": 6.245225000000005,
+        "meanPurity": 13.05,
+        "meanLifeDamage": 0,
+        "meanWorldDevelopments": 0,
+        "meanResources": {
+          "stone": 12.0915,
+          "herb": 36.5045,
+          "pill": 0.687
+        },
+        "reachedRealm": {
+          "0": 1,
+          "1": 0.978,
+          "2": 0.9305,
+          "3": 0.8695,
+          "4": 0.7965,
+          "5": 0.672,
+          "6": 0.542,
+          "7": 0.415,
+          "8": 0.2815,
+          "9": 0.1725
+        },
+        "quality": {
+          "trucCo": {
+            "none": 44,
+            "thien": 1956
+          },
+          "kimDan": {
+            "9": 1861,
+            "none": 139
+          },
+          "nguyenAnh": {
+            "nguy": 3,
+            "none": 261,
+            "tuPhu": 1736
+          }
+        },
+        "death": {
+          "ascended": 345,
+          "breakthrough": 1478,
+          "lifespan": 177
+        }
+      },
+      "pairedDelta": {
+        "ascensions": -17,
+        "meanMaxRealm": -0.13999999999999968,
+        "meanAge": -68.98849999999993,
+        "meanToxicity": 0.038675000000007564,
+        "meanWorldDevelopments": 3.5355
+      },
+      "modesUsed": {
+        "normal": 43037,
+        "pill": 0,
+        "refine": 0,
+        "death": 0
+      }
+    },
+    {
+      "mode": "pill",
+      "pairedLives": 2000,
+      "uniqueSeeds": 1000,
+      "candidate": {
+        "lives": 2000,
+        "ascensions": 366,
+        "ascensionRate": 0.183,
+        "meanMaxRealm": 5.6365,
+        "meanAge": 3214.6765,
+        "meanToxicity": 6.720025000000028,
+        "meanPurity": 14.85,
+        "meanLifeDamage": 0,
+        "meanWorldDevelopments": 64.156,
+        "meanResources": {
+          "stone": 22.6525,
+          "herb": 34.703,
+          "pill": 0.5135
+        },
+        "reachedRealm": {
+          "0": 1,
+          "1": 0.9665,
+          "2": 0.918,
+          "3": 0.8515,
+          "4": 0.7895,
+          "5": 0.674,
+          "6": 0.554,
+          "7": 0.424,
+          "8": 0.276,
+          "9": 0.183
+        },
+        "quality": {
+          "trucCo": {
+            "none": 67,
+            "pham": 2,
+            "thien": 1931
+          },
+          "kimDan": {
+            "3": 6,
+            "9": 1830,
+            "none": 164
+          },
+          "nguyenAnh": {
+            "nguy": 8,
+            "none": 297,
+            "tuPhu": 1695
+          }
+        },
+        "death": {
+          "ascended": 366,
+          "breakthrough": 1459,
+          "lifespan": 175
+        }
+      },
+      "production": {
+        "lives": 2000,
+        "ascensions": 345,
+        "ascensionRate": 0.1725,
+        "meanMaxRealm": 5.6575,
+        "meanAge": 3064.3385,
+        "meanToxicity": 6.245225000000005,
+        "meanPurity": 13.05,
+        "meanLifeDamage": 0,
+        "meanWorldDevelopments": 0,
+        "meanResources": {
+          "stone": 12.0915,
+          "herb": 36.5045,
+          "pill": 0.687
+        },
+        "reachedRealm": {
+          "0": 1,
+          "1": 0.978,
+          "2": 0.9305,
+          "3": 0.8695,
+          "4": 0.7965,
+          "5": 0.672,
+          "6": 0.542,
+          "7": 0.415,
+          "8": 0.2815,
+          "9": 0.1725
+        },
+        "quality": {
+          "trucCo": {
+            "none": 44,
+            "thien": 1956
+          },
+          "kimDan": {
+            "9": 1861,
+            "none": 139
+          },
+          "nguyenAnh": {
+            "nguy": 3,
+            "none": 261,
+            "tuPhu": 1736
+          }
+        },
+        "death": {
+          "ascended": 345,
+          "breakthrough": 1478,
+          "lifespan": 177
+        }
+      },
+      "pairedDelta": {
+        "ascensions": 21,
+        "meanMaxRealm": -0.020999999999999908,
+        "meanAge": 150.3380000000002,
+        "meanToxicity": 0.4748000000000232,
+        "meanWorldDevelopments": 64.156
+      },
+      "modesUsed": {
+        "normal": 38419,
+        "pill": 234345,
+        "refine": 0,
+        "death": 0
+      }
+    },
+    {
+      "mode": "refine",
+      "pairedLives": 2000,
+      "uniqueSeeds": 1000,
+      "candidate": {
+        "lives": 2000,
+        "ascensions": 322,
+        "ascensionRate": 0.161,
+        "meanMaxRealm": 5.4985,
+        "meanAge": 2976.175,
+        "meanToxicity": 5.63385,
+        "meanPurity": 16.1,
+        "meanLifeDamage": 0,
+        "meanWorldDevelopments": 3.928,
+        "meanResources": {
+          "stone": 12.153,
+          "herb": 35.5375,
+          "pill": 0.644
+        },
+        "reachedRealm": {
+          "0": 1,
+          "1": 0.972,
+          "2": 0.9105,
+          "3": 0.839,
+          "4": 0.7695,
+          "5": 0.652,
+          "6": 0.5275,
+          "7": 0.3965,
+          "8": 0.2705,
+          "9": 0.161
+        },
+        "quality": {
+          "trucCo": {
+            "none": 56,
+            "thien": 1944
+          },
+          "kimDan": {
+            "9": 1821,
+            "none": 179
+          },
+          "nguyenAnh": {
+            "nguy": 7,
+            "none": 322,
+            "tuPhu": 1671
+          }
+        },
+        "death": {
+          "ascended": 322,
+          "breakthrough": 1465,
+          "lifespan": 213
+        }
+      },
+      "production": {
+        "lives": 2000,
+        "ascensions": 345,
+        "ascensionRate": 0.1725,
+        "meanMaxRealm": 5.6575,
+        "meanAge": 3064.3385,
+        "meanToxicity": 6.245225000000005,
+        "meanPurity": 13.05,
+        "meanLifeDamage": 0,
+        "meanWorldDevelopments": 0,
+        "meanResources": {
+          "stone": 12.0915,
+          "herb": 36.5045,
+          "pill": 0.687
+        },
+        "reachedRealm": {
+          "0": 1,
+          "1": 0.978,
+          "2": 0.9305,
+          "3": 0.8695,
+          "4": 0.7965,
+          "5": 0.672,
+          "6": 0.542,
+          "7": 0.415,
+          "8": 0.2815,
+          "9": 0.1725
+        },
+        "quality": {
+          "trucCo": {
+            "none": 44,
+            "thien": 1956
+          },
+          "kimDan": {
+            "9": 1861,
+            "none": 139
+          },
+          "nguyenAnh": {
+            "nguy": 3,
+            "none": 261,
+            "tuPhu": 1736
+          }
+        },
+        "death": {
+          "ascended": 345,
+          "breakthrough": 1478,
+          "lifespan": 177
+        }
+      },
+      "pairedDelta": {
+        "ascensions": -23,
+        "meanMaxRealm": -0.1589999999999998,
+        "meanAge": -88.16349999999966,
+        "meanToxicity": -0.6113750000000051,
+        "meanWorldDevelopments": 3.928
+      },
+      "modesUsed": {
+        "normal": 19823,
+        "pill": 0,
+        "refine": 23302,
+        "death": 0
+      }
+    },
+    {
+      "mode": "death",
+      "pairedLives": 2000,
+      "uniqueSeeds": 1000,
+      "candidate": {
+        "lives": 2000,
+        "ascensions": 300,
+        "ascensionRate": 0.15,
+        "meanMaxRealm": 5.3625,
+        "meanAge": 2843.783,
+        "meanToxicity": 8.397950000000014,
+        "meanPurity": 16.5525,
+        "meanLifeDamage": 419.706,
+        "meanWorldDevelopments": 1.805,
+        "meanResources": {
+          "stone": 11.3705,
+          "herb": 35.6485,
+          "pill": 0.7025
+        },
+        "reachedRealm": {
+          "0": 1,
+          "1": 0.978,
+          "2": 0.9105,
+          "3": 0.8305,
+          "4": 0.7505,
+          "5": 0.629,
+          "6": 0.4965,
+          "7": 0.373,
+          "8": 0.2445,
+          "9": 0.15
+        },
+        "quality": {
+          "trucCo": {
+            "dia": 1,
+            "none": 44,
+            "thien": 1955
+          },
+          "kimDan": {
+            "9": 1821,
+            "none": 179
+          },
+          "nguyenAnh": {
+            "chan": 27,
+            "nguy": 2,
+            "none": 339,
+            "tuPhu": 1632
+          }
+        },
+        "death": {
+          "ascended": 300,
+          "breakthrough": 1428,
+          "lifespan": 272
+        }
+      },
+      "production": {
+        "lives": 2000,
+        "ascensions": 345,
+        "ascensionRate": 0.1725,
+        "meanMaxRealm": 5.6575,
+        "meanAge": 3064.3385,
+        "meanToxicity": 6.245225000000005,
+        "meanPurity": 13.05,
+        "meanLifeDamage": 0,
+        "meanWorldDevelopments": 0,
+        "meanResources": {
+          "stone": 12.0915,
+          "herb": 36.5045,
+          "pill": 0.687
+        },
+        "reachedRealm": {
+          "0": 1,
+          "1": 0.978,
+          "2": 0.9305,
+          "3": 0.8695,
+          "4": 0.7965,
+          "5": 0.672,
+          "6": 0.542,
+          "7": 0.415,
+          "8": 0.2815,
+          "9": 0.1725
+        },
+        "quality": {
+          "trucCo": {
+            "none": 44,
+            "thien": 1956
+          },
+          "kimDan": {
+            "9": 1861,
+            "none": 139
+          },
+          "nguyenAnh": {
+            "nguy": 3,
+            "none": 261,
+            "tuPhu": 1736
+          }
+        },
+        "death": {
+          "ascended": 345,
+          "breakthrough": 1478,
+          "lifespan": 177
+        }
+      },
+      "pairedDelta": {
+        "ascensions": -45,
+        "meanMaxRealm": -0.29499999999999993,
+        "meanAge": -220.55549999999994,
+        "meanToxicity": 2.152725000000009,
+        "meanWorldDevelopments": 1.805
+      },
+      "modesUsed": {
+        "normal": 15950,
+        "pill": 0,
+        "refine": 0,
+        "death": 44002
+      }
+    },
+    {
+      "mode": "mixed",
+      "pairedLives": 2000,
+      "uniqueSeeds": 1000,
+      "candidate": {
+        "lives": 2000,
+        "ascensions": 320,
+        "ascensionRate": 0.16,
+        "meanMaxRealm": 5.6,
+        "meanAge": 3174.006,
+        "meanToxicity": 6.6232750000000316,
+        "meanPurity": 12.7575,
+        "meanLifeDamage": 329.476,
+        "meanWorldDevelopments": 62.788,
+        "meanResources": {
+          "stone": 22.6815,
+          "herb": 34.893,
+          "pill": 0.5085
+        },
+        "reachedRealm": {
+          "0": 1,
+          "1": 0.982,
+          "2": 0.931,
+          "3": 0.8705,
+          "4": 0.799,
+          "5": 0.6635,
+          "6": 0.5275,
+          "7": 0.393,
+          "8": 0.2735,
+          "9": 0.16
+        },
+        "quality": {
+          "trucCo": {
+            "none": 36,
+            "pham": 1,
+            "thien": 1963
+          },
+          "kimDan": {
+            "3": 4,
+            "9": 1858,
+            "none": 138
+          },
+          "nguyenAnh": {
+            "chan": 4,
+            "nguy": 6,
+            "none": 259,
+            "tuPhu": 1731
+          }
+        },
+        "death": {
+          "ascended": 320,
+          "breakthrough": 1483,
+          "lifespan": 197
+        }
+      },
+      "production": {
+        "lives": 2000,
+        "ascensions": 345,
+        "ascensionRate": 0.1725,
+        "meanMaxRealm": 5.6575,
+        "meanAge": 3064.3385,
+        "meanToxicity": 6.245225000000005,
+        "meanPurity": 13.05,
+        "meanLifeDamage": 0,
+        "meanWorldDevelopments": 0,
+        "meanResources": {
+          "stone": 12.0915,
+          "herb": 36.5045,
+          "pill": 0.687
+        },
+        "reachedRealm": {
+          "0": 1,
+          "1": 0.978,
+          "2": 0.9305,
+          "3": 0.8695,
+          "4": 0.7965,
+          "5": 0.672,
+          "6": 0.542,
+          "7": 0.415,
+          "8": 0.2815,
+          "9": 0.1725
+        },
+        "quality": {
+          "trucCo": {
+            "none": 44,
+            "thien": 1956
+          },
+          "kimDan": {
+            "9": 1861,
+            "none": 139
+          },
+          "nguyenAnh": {
+            "nguy": 3,
+            "none": 261,
+            "tuPhu": 1736
+          }
+        },
+        "death": {
+          "ascended": 345,
+          "breakthrough": 1478,
+          "lifespan": 177
+        }
+      },
+      "pairedDelta": {
+        "ascensions": -25,
+        "meanMaxRealm": -0.05750000000000011,
+        "meanAge": 109.66750000000002,
+        "meanToxicity": 0.37805000000002664,
+        "meanWorldDevelopments": 62.788
+      },
+      "modesUsed": {
+        "normal": 34019,
+        "pill": 232393,
+        "refine": 1552,
+        "death": 21550
+      }
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 # Lịch sử cập nhật Thâm Uyên
 
-## V2.7.0 · Mở rộng Bế quan — 16/12/2026
+## V2.7.0 · Mở rộng Bế quan — 17/12/2026
 
 - Bốn phương thức Bế quan: Thường, Phục đan, Luyện hóa và Bế tử quan. Thêm thời hạn, điều kiện dừng, tốc độ hiển thị, lựa chọn sự kiện, chuẩn bị đột phá và tổng kết Xuất quan.
 - Bế tử quan tiêu thêm sinh cơ, có rủi ro thương thế/Đạo Cơ và thưởng có trần cho lần đột phá đã chuẩn bị. Tin thế giới theo lịch bế quan được lưu để không lặp sau tải lại.
 - Giữ nhật ký đúng kiếp hiện tại và lưu mục lịch sử vượt tuổi trong `historicalLog`; bản lưu cũ vẫn dùng khóa `tutien_save_v2`.
+- Sửa hao sinh cơ Bế tử quan ở nhân vật mới/chuyển sinh; kiểm tra 10.000 cặp kiếp so với V2.6.1, 293/293 ca tự động và Chromium/WebKit desktop/mobile.
 - [Hướng dẫn](docs/gameplay/SECLUSION.md) · [Cân bằng](docs/releases/V2.7.0-BALANCE.md) · [Báo cáo phát hành](docs/releases/V2.7.0-RELEASE-REPORT.md).
 
 ## V2.6.1 · Tinh chỉnh giao diện tu hành — phát hành 15/12/2026
