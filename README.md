@@ -48,7 +48,7 @@ Trên các tên miền Production được cấu hình, `js/analytics.js` dùng 
 
 ## Game QA · V2.7.0
 
-Kết quả kiểm thử V2.7.0, so sánh cân bằng và giới hạn được ghi trong [báo cáo phát hành](docs/releases/V2.7.0-RELEASE-REPORT.md). Ảnh giao diện bản phát hành ở [qa/evidence/v270-release/](qa/evidence/v270-release/). Kiểm thử mobile dùng trình duyệt giả lập kích thước màn hình; chưa kiểm thử trên thiết bị vật lý hoặc bằng trình đọc màn hình thực.
+Kết quả kiểm thử V2.7.0, so sánh cân bằng và giới hạn được ghi trong [báo cáo phát hành](docs/releases/V2.7.0-RELEASE-REPORT.md). Bản vá cuối khôi phục đúng cửa sổ Bế quan sau tải lại khi script giao diện tải chậm. Ảnh giao diện bản phát hành ở [qa/evidence/v270-release/](qa/evidence/v270-release/). Kiểm thử mobile dùng trình duyệt giả lập kích thước màn hình; chưa kiểm thử trên thiết bị vật lý hoặc bằng trình đọc màn hình thực.
 
 ### Hồ sơ V2.6.1
 

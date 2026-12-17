@@ -1676,19 +1676,32 @@ ScreenManager.configure({
   leave:()=>stopAuto(),
   enter:to=>{if(to==='cultivation')setTimeout(startAuto,0)}
 });
-addEventListener("pagehide",()=>{save();SaveManager.relinquishWriter()});
+addEventListener("pagehide",()=>{try{save()}finally{SaveManager.relinquishWriter()}});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
 showMenu();
 if(SaveManager.supportsWriterLock()){
-  SaveManager.claimWriter().then(acquired=>{
-    if(!acquired){blockStaleSession('occupied');return}
-    if(saveConflict)clearSaveConflict();
-    if(!menuIntent&&isResumableSave(load())&&!SaveManager.readPendingAwakening()){
-      let lastScreen='cultivation';
-      try{lastScreen=sessionStorage.getItem('tutien_last_screen')||lastScreen}catch(e){}
-      $("continueGame").click();
-      if(lastScreen==='world')WorldUI.open();
-    }
+  SaveManager.claimWriter().then(async firstClaim=>{
+      let acquired=firstClaim;
+      // A reload may start the next document before the old page's Web Lock
+      // has been released. Retry briefly, then show the existing conflict UI.
+      for(const delay of [100,250,500,1000]){
+        if(acquired)break;
+        await new Promise(resolve=>setTimeout(resolve,delay));
+        acquired=await SaveManager.claimWriter();
+      }
+      const finish=()=>{
+        if(!acquired){blockStaleSession('occupied');return}
+        if(saveConflict)clearSaveConflict();
+        if(!menuIntent&&isResumableSave(load())&&!SaveManager.readPendingAwakening()){
+          let lastScreen='cultivation';
+          try{lastScreen=sessionStorage.getItem('tutien_last_screen')||lastScreen}catch(e){}
+          $("continueGame").click();
+          if(lastScreen==='world')WorldUI.open();
+        }
+      };
+      // seclusion-ui.js loads after game.js. Resume only after all scripts load.
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',finish,{once:true});
+      else finish();
   });
 }
 else if(typeof navigator!=='undefined')blockStaleSession('unsupported');

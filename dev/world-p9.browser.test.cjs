@@ -12,6 +12,7 @@ fs.mkdirSync(OUT,{recursive:true});
 
 async function start(page){
   await page.goto(URL);
+  await page.waitForFunction(()=>window.SaveManager?.hasWriter?.()===true);
   await page.locator('#rAuto').click();
   await page.locator('#nameIn').fill('Lữ Khách');
   await page.locator('#rGo').click();

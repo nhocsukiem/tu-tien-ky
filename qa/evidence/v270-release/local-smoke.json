@@ -13,7 +13,8 @@
       "overflow": 0,
       "version": "v2.7.0",
       "errors": 0,
-      "failed": 0
+      "failed": 0,
+      "aborted": 0
     },
     {
       "viewport": {
@@ -26,7 +27,8 @@
       "overflow": 0,
       "version": "v2.7.0",
       "errors": 0,
-      "failed": 0
+      "failed": 0,
+      "aborted": 0
     },
     {
       "viewport": {
@@ -39,7 +41,8 @@
       "overflow": 0,
       "version": "v2.7.0",
       "errors": 0,
-      "failed": 0
+      "failed": 0,
+      "aborted": 1
     }
   ]
 }
