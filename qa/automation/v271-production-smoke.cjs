@@ -1,0 +1,64 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const crypto=require('node:crypto');
+const {chromium}=require('playwright');
+const root=path.resolve(__dirname,'../..');
+const out=path.join(root,'qa/evidence/v271-remediation/production-smoke.json');
+const url='https://tham-uyen.vercel.app/';
+
+(async()=>{
+  const response=await fetch(url);
+  assert.equal(response.status,200);
+  const headers=Object.fromEntries([...response.headers].filter(([key])=>
+    ['content-security-policy','x-frame-options','x-content-type-options','referrer-policy','permissions-policy','access-control-allow-origin','strict-transport-security'].includes(key)));
+  for(const key of ['content-security-policy','x-frame-options','x-content-type-options','referrer-policy','permissions-policy'])assert.ok(headers[key],key);
+  assert.equal(headers['access-control-allow-origin'],url.slice(0,-1));
+  const html=await response.text();
+  assert.match(html,/v2\.7\.1/);
+  const digest=data=>crypto.createHash('sha256').update(data).digest('hex');
+  const gameResponse=await fetch(url+'js/game.js');
+  assert.equal(gameResponse.status,200);
+  const deployedGame=Buffer.from(await gameResponse.arrayBuffer());
+  const localGame=fs.readFileSync(path.join(root,'js/game.js'));
+  assert.equal(digest(deployedGame),digest(localGame),'deployed game.js matches the release checkout');
+  const browser=await chromium.launch({headless:true});
+  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  const page=await context.newPage();
+  const errors=[],analyticsRequests=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
+  page.on('request',request=>{if(/googletagmanager\.com|google-analytics\.com/.test(request.url()))analyticsRequests.push(request.url()+' '+(request.postData()||''))});
+  const result={url,headers,version:null,gameJsSha256:digest(deployedGame),analytics:{before:0,afterDecline:0,afterAccept:0},gameplay:false,errors:[]};
+  try{
+    await page.goto(url,{waitUntil:'networkidle'});
+    await page.waitForFunction(()=>window.SaveManager?.hasWriter?.()===true);
+    result.version=await page.locator('#verBadge').textContent();
+    assert.equal(result.version,'v2.7.1');
+    result.analytics.before=analyticsRequests.length;
+    assert.equal(result.analytics.before,0,'analytics before consent');
+    await page.locator('[data-analytics-choice="declined"]').first().click();
+    await page.waitForTimeout(500);
+    result.analytics.afterDecline=analyticsRequests.length;
+    assert.equal(result.analytics.afterDecline,0,'analytics after decline');
+    await page.reload({waitUntil:'networkidle'});
+    assert.equal(await page.locator('#analyticsStatus').innerText(),'Đã từ chối');
+    assert.equal(analyticsRequests.length,0,'decline persisted through reload');
+    await page.locator('[data-analytics-choice="accepted"]').first().click();
+    await page.waitForTimeout(1200);
+    result.analytics.afterAccept=analyticsRequests.length;
+    assert.ok(result.analytics.afterAccept>0,'analytics request after acceptance');
+    await page.locator('#rAuto').click();
+    await page.locator('#nameIn').fill('QA Production');
+    await page.locator('#rGo').click();
+    assert.equal(await page.locator('#cultivationPanel').isVisible(),true);
+    await page.locator('#bYear').click();
+    assert.equal(await page.locator('#scPrepare').isVisible(),true);
+    assert.equal(analyticsRequests.some(value=>/QA(?:%20|\+| )Production|tutien_save_v2|%7B%22name/i.test(value)),false,'analytics payload excludes character name and save');
+    result.gameplay=true;
+    result.errors=errors;
+    assert.deepEqual(errors,[]);
+  }finally{await browser.close();fs.writeFileSync(out,JSON.stringify(result,null,2)+'\n')}
+  console.log(JSON.stringify(result));
+})().catch(error=>{console.error(error);process.exitCode=1});

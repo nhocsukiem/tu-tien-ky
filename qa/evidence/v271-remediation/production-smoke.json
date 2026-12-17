@@ -1,0 +1,21 @@
+{
+  "url": "https://tham-uyen.vercel.app/",
+  "headers": {
+    "access-control-allow-origin": "https://tham-uyen.vercel.app",
+    "content-security-policy": "default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY"
+  },
+  "version": "v2.7.1",
+  "gameJsSha256": "e3a08bea0191220a966d62c6f9878e9d998566cf36a12521452a415fc6375414",
+  "analytics": {
+    "before": 0,
+    "afterDecline": 0,
+    "afterAccept": 2
+  },
+  "gameplay": true,
+  "errors": []
+}
