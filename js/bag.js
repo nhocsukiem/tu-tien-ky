@@ -131,3 +131,5 @@ function openBag(){
   renderBag();$('bag').hidden=false;
 }
 function closeBag(){$('bag').hidden=true;bagOpen=false;render();startAuto()}
+for(const id of ['bagTitleClose','bCloseBag'])document.getElementById(id).onclick=closeBag;
+document.getElementById('bBag').onclick=openBag;

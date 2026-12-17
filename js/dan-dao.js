@@ -133,7 +133,9 @@ const DanDao=(()=>{
   function dose(s,id){
     const r=recipe(s,id);
     if(!r)return null;
-    const d=read(s),grade=nextGrade(s,r.stock),tier=Math.max(0,grades.indexOf(grade));
+    const available=pillGradesFor(s,r.stock,stock(s,r.stock));
+    const preferred=id==='bd'&&s.breakthroughGrade;
+    const d=read(s),grade=preferred&&available[preferred]?preferred:nextGrade(s,r.stock),tier=Math.max(0,grades.indexOf(grade));
     const resistance=d.resistance[r.family]||0;
     const factor=clamp((1-resistance*.006)*(1-penalty(d.toxicity)/2),.45,1);
     const detoxWait=Math.max(0,d.detoxReadyAt-s.m);
@@ -145,6 +147,8 @@ const DanDao=(()=>{
   function takeDose(s,id){
     const effect=dose(s,id);
     if(!effect?.useful||!stock(s,effect.r.stock))return null;
+    const recorded=s.pillGrades?.[effect.r.stock];
+    if(recorded?.[effect.grade]>0)recorded[effect.grade]--;
     setStock(s,effect.r.stock,stock(s,effect.r.stock)-1);
     normalizePillGrades(s);
     const d=settle(s);

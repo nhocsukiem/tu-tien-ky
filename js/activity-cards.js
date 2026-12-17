@@ -110,13 +110,13 @@ function recordBatchEncounter(choice,prior){
   result.className='batch-encounter-result';
   result.textContent=choice+(outcome?' — '+outcome:'.');
   text.append(result);
-  time.textContent='Tháng '+start+'–'+fmtDecimal(S.m-b.month);
+  time.textContent='Tháng '+fmtDecimal(Math.max(1,Number(start)))+'–'+fmtDecimal(Math.max(1,S.m-b.month));
   b.encounterRow=null;
   b.scrollLog=true;
 }
 function appendBatchRow(b,month,message,state){
   const row=document.createElement('li'),time=document.createElement('small'),text=document.createElement('span');
-  const start=fmtDecimal(month-b.month),end=fmtDecimal(S.m-b.month);
+  const start=fmtDecimal(Math.max(1,month-b.month)),end=fmtDecimal(Math.max(1,S.m-b.month));
   time.textContent='Tháng '+start+'–'+end;
   text.textContent=message;
   row.dataset.state=state;

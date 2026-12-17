@@ -11,8 +11,30 @@ const SeclusionUI=(()=>{
     const years=Math.floor(value/12),remainder=value%12;
     return [years?years+' năm':'',remainder?remainder+' tháng':''].filter(Boolean).join(' ')||'0 tháng';
   };
-  const ageText=months=>yearsMonths(months).replace(' năm',' tuổi');
+  const ageText=months=>Math.floor(months/12)+' tuổi, tháng '+(Math.floor(months)%12+1);
   const shouldPause=()=>isOpen()&&(preparing||paused||S.seclusion?.paused||awaitContinue);
+  function renderGrades(selectId){
+    const select=byId(selectId),rows=pillQualityRows(S,'bdp:'+S.realm);
+    select.replaceChildren(...rows.map(row=>{
+      const option=document.createElement('option');option.value=row.id;
+      option.textContent=row.name+' · '+row.quantity+' viên';return option;
+    }));
+    const chosen=DanDao.dose(S,'bd')?.grade;
+    select.value=rows.some(row=>row.id===chosen)?chosen:rows[0]?.id||'';
+    return rows.length>0;
+  }
+  const breakthroughDetails=bonus=>{
+    const dose=DanDao.dose(S,'bd');
+    const stock=bdHave();
+    const pill=BDAN[S.realm]+' — có '+stock+', cần 1; dùng '+(ITEM_QUALITY[dose?.grade]||'chưa phân phẩm')+'.';
+    const chance=Math.round(Math.min(.95,DanDao.breakthroughChance(S)+bonus)*100);
+    const lost=5+S.realm*5;
+    return 'Tu vi '+fmtCompact(Math.floor(S.qi))+' / '+fmtCompact(ProgressiveCultivation.target(S))+
+      '. '+pill+' '+(stock?'Xác suất thực tế ':'Xác suất nếu đủ điều kiện ')+chance+'%. Thất bại: mất 1 viên đan, '+lost+
+      ' năm thọ nguyên, '+Math.round((1-Math.min(.7,.7-.03*S.realm))*100)+
+      '% tu vi và chịu thương; thất bại lần thứ ba cùng cảnh giới có thể tử vong.'+
+      (S.realm>=4?' Cảnh giới này còn có nguy cơ tâm ma.':'');
+  };
   function pending(){return S.ev!=null||EventEngine.isEnabled()&&EventEngine.hasPending(S)}
   function close(force=false){
     if(!isOpen()||S.seclusion?.active&&!force)return;
@@ -34,6 +56,7 @@ const SeclusionUI=(()=>{
   function prepare(){
     if(S.seclusion?.active||S.dead||S.rolling)return;
     stopAuto();preparing=true;finished=false;selectedMode='normal';
+    if(ProgressiveCultivation.bottleneck(S))byId('scDuration').value='3';
     panel.hidden=false;
     setJournalExpanded(!matchMedia('(max-width:700px)').matches);
     render();
@@ -65,6 +88,17 @@ const SeclusionUI=(()=>{
     for(const button of panel.querySelectorAll('[data-sc-mode]'))
       button.setAttribute('aria-pressed',String(button.dataset.scMode===selectedMode));
     const config=configuration();
+    const realmBreak=ProgressiveCultivation.realmBottleneck(S);
+    const minorBreak=ProgressiveCultivation.minorBottleneck(S);
+    byId('scPrepareTitle').textContent=realmBreak?'Chuẩn bị đột phá '+REALMS[S.realm+1]:
+      minorBreak?'Chuẩn bị vượt bình cảnh':'Thiết lập bế quan';
+    byId('scBreakthroughPlan').hidden=!realmBreak&&!minorBreak;
+    byId('scGradeWrap').hidden=!realmBreak||!renderGrades('scGrade');
+    if(realmBreak)byId('scBreakthroughPlan').textContent='Từ '+REALMS[S.realm]+' đến '+REALMS[S.realm+1]+
+      '. Cần chuẩn bị '+yearsMonths((S.realm===0?3:S.realm===1?12:24)*
+      (selectedMode==='death'?Seclusion.rules.deathPrepFactor:1))+' trong bế quan. '+
+      breakthroughDetails(0)+(canBreak()?' Đã đủ điều kiện.':' Chưa đủ điều kiện; hãy kiểm tra bảng Đột phá.');
+    else if(minorBreak)byId('scBreakthroughPlan').textContent='Vượt bình cảnh tiểu cảnh giới sau 1 tháng chuẩn bị; không dùng đan đột phá.';
     const validDuration=config.limitMonths===null||Number.isSafeInteger(config.limitMonths)&&config.limitMonths>=1&&config.limitMonths<=6000;
     const selectedDose=DanDao.dose(S,config.pillId);
     const pillAvailable=selectedMode!=='pill'||DanDao.stock(S,selectedDose?.r.stock)>0&&!!selectedDose?.useful;
@@ -74,14 +108,16 @@ const SeclusionUI=(()=>{
         DanDao.read(S).toxicity<=0?'Đan độc đã thanh tịnh.':''):
       DaoCo.quote(S,config.refineTarget).reason):'';
     byId('scStart').disabled=!validDuration||!pillAvailable||!lifeAvailable||!!refineReason||selectedMode==='death'&&!byId('scDeathAgree').checked;
-    const durationText=config.limitMonths===null?byId('scDuration').selectedOptions[0].textContent:yearsMonths(config.limitMonths);
+    const durationText=config.limitMonths===null?byId('scDuration').selectedOptions[0].textContent:
+      validDuration?yearsMonths(config.limitMonths):'chưa hợp lệ';
     const pillStock=selectedMode==='pill'?DanDao.stock(S,selectedDose?.r.stock):0;
     const pillText=selectedMode==='pill'?' Đan hiện có: '+pillStock+' viên.'+
       (config.limitMonths===null?' Tự dùng mỗi '+yearsMonths(Seclusion.rules.pillInterval)+'.':
         ' Dự kiến dùng tối đa '+Math.min(pillStock,Math.ceil(config.limitMonths/Seclusion.rules.pillInterval))+' viên.'):
       '';
     const deathText=selectedMode==='death'?' Mỗi tháng hao thêm '+Seclusion.rules.deathVitalityCost+' tháng sinh cơ.':'';
-    byId('scEstimate').textContent='Thời gian dự kiến: '+durationText+'. Tuổi tăng đúng một tháng mỗi tháng bế quan.'+pillText+deathText+
+    byId('scEstimate').textContent=(validDuration?'Dự kiến: '+durationText+' (tuổi tăng tương ứng).':'Nhập số nguyên từ 1 đến 6.000 tháng.')+
+      (validDuration&&config.limitMonths!==null&&config.limitMonths>=Seclusion.remainingLifeMonths(S)?' Cảnh báo: thời hạn có thể vượt quá thọ nguyên còn lại.':'')+pillText+deathText+
       (!pillAvailable?' Chưa có đan phù hợp hoặc chưa thể dùng an toàn.':'')+
       (refineReason?' '+refineReason:'');
   }
@@ -212,8 +248,11 @@ const SeclusionUI=(()=>{
       (awaitContinue?'Đã xử lý cơ duyên':paused||S.seclusion.paused?'Đã tạm dừng':'Đang bế quan tu luyện…');
     byId('scModeStatus').textContent=({normal:'Bế quan thường',pill:'Bế quan phục đan',refine:'Bế quan luyện hóa',death:'Bế tử quan'})[S.seclusion.mode]+
       (S.seclusion.mode==='pill'?' · Đã dùng '+(S.seclusion.session?.pillsUsed||0)+' viên đan':'')+
-      (S.seclusion.limitMonths===null?' · Không định hạn':' · Thời hạn '+yearsMonths(S.seclusion.limitMonths));
-    byId('scProgressText').textContent=fmtCompact(Math.floor(S.qi))+' / '+fmtCompact(ProgressiveCultivation.target(S));
+      (S.seclusion.limitMonths===null?(S.seclusion.stop.full?' · Đến khi đầy tu vi':' · Đến khi gặp điều kiện dừng'):' · Thời hạn '+yearsMonths(S.seclusion.limitMonths));
+    const previousQi=S.realm===1?need(S)*(S.seclusion.stageCleared??0)/9:0;
+    byId('scProgressText').textContent=fmtCompact(Math.floor(Math.max(0,S.qi-previousQi)))+' / '+
+      fmtCompact(Math.floor(ProgressiveCultivation.target(S)-previousQi));
+    byId('scProgress').setAttribute('aria-label',S.realm===1?'Tiến độ tu vi bước '+ProgressiveCultivation.stage(S)+'/9':'Tiến độ tu vi cảnh giới');
     byId('scProgressPercent').textContent=fmtDecimal(progress)+'%';
     byId('scProgress').value=progress;
     byId('scPreparation').hidden=!b||finished;
@@ -243,7 +282,11 @@ const SeclusionUI=(()=>{
       byId('scQuiet').querySelectorAll('p')[1].textContent='Sự kiện và lựa chọn sẽ xuất hiện tại đây.';
     }
     byId('scAttempt').hidden=finished||hasEvent||!b?.resolved||b.attempted;
-    byId('scAttempt').textContent=b?.kind==='minor'?'Vượt bình cảnh':'Thử đột phá';
+    byId('scAttemptDetails').hidden=byId('scAttempt').hidden||b?.kind==='minor';
+    byId('scReadyGradeWrap').hidden=byId('scAttemptDetails').hidden||!renderGrades('scReadyGrade');
+    if(!byId('scAttemptDetails').hidden)byId('scAttemptDetails').textContent=breakthroughDetails(Seclusion.breakthroughBonus(S));
+    byId('scAttempt').textContent=b?.kind==='minor'?'Vượt bình cảnh':
+      'Thử đột phá · '+Math.round(Math.min(.95,DanDao.breakthroughChance(S)+Seclusion.breakthroughBonus(S))*100)+'%';
     byId('scSummary').hidden=!finished;
     if(finished)renderSummary();
     if(finished&&!wasFinished&&matchMedia('(max-width:700px)').matches)
@@ -269,6 +312,7 @@ const SeclusionUI=(()=>{
       fraction<=.25?'Thọ nguyên còn dưới 25%.':ProgressiveCultivation.daoHeart(S)?
         S.seclusion.instability>=70?'Tâm cảnh dao động mạnh. Cân nhắc xuất quan để tránh tẩu hỏa nhập ma.':
           'Tâm cảnh có thể bất ổn khi bế quan kéo dài.':'Thọ nguyên vẫn trôi trong lúc bế quan.';
+    if(!finished&&!b&&S.qi>=ProgressiveCultivation.target(S))byId('scRisk').textContent='Tu vi đã viên mãn. Tiếp tục bế quan chỉ hao thọ nguyên.';
     byId('scRisk').dataset.warning=fraction<=.10||S.seclusion.instability>=70?'high':'normal';
   }
   byId('scClose').onclick=()=>close();
@@ -283,9 +327,15 @@ const SeclusionUI=(()=>{
     toggleSeclusion(options);
     if(!S.seclusion?.active){preparing=true;render()}
   };
+  for(const id of ['scGrade','scReadyGrade'])byId(id).onchange=()=>{
+    S.breakthroughGrade=byId(id).value;render();save();
+  };
   for(const button of panel.querySelectorAll('[data-sc-mode]'))button.onclick=()=>{selectedMode=button.dataset.scMode;render()};
   for(const id of ['scDuration','scCustomMonths','scPill','scRefine','scDeathAgree','scStopFull','scStopLife','scStopPills','scStopToxicity','scStopInjury'])
     byId(id).addEventListener('input',render);
+  byId('scDuration').addEventListener('change',()=>{
+    byId('scStopFull').checked=byId('scDuration').value==='full';render();
+  });
   byId('scOpen').onclick=open;
   byId('scExit').onclick=()=>{if(finished)close(true);else if(!pending())toggleSeclusion()};
   byId('scAttempt').onclick=()=>{

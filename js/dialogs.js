@@ -1,5 +1,5 @@
 // Keep keyboard navigation inside the uppermost visible overlay.
-const overlays=["saveConflict","cf","bag","journalDialog","fx","gardenDialog","tribu","ev","batchDialog","roll","ddPanel","statsDialog","exploreDialog","settingsDialog","seclusionDialog"].map($);
+const overlays=["saveConflict","cf","bag","journalDialog","fx","gardenDialog","tribu","ev","eventResult","batchDialog","roll","ddPanel","statsDialog","exploreDialog","settingsDialog","seclusionDialog"].map($);
 function markUnavailableAsset(image){
   if(image.id==="evim"||image.id==="fxim")return;
   image.hidden=true;
@@ -22,6 +22,7 @@ function controls(panel){
 }
 function syncDialogs(){
   const top=overlays.find(panel=>!panel.hidden);
+  if(top&&top!==$("seclusionDialog"))stopAuto();
   if(top&&!activeOverlay){
     returnFocus=top===$("fx")&&fxTransient?fxTransient.focusAfterClose:document.activeElement;
   }
@@ -34,14 +35,15 @@ function syncDialogs(){
       const first=top===$("cf")&&top.classList.contains("intuition")?$("cfn"):
         top===$("fx")&&top.classList.contains("reincarnation")?$("fxt"):controls(top)[0];
       const batchAction=top===$("batchDialog")&&($("batchNext").hidden?$("batchEnd"):$("batchNext"));
-      (batchAction||first||top).focus();
+      (batchAction||first||top).focus({preventScroll:true});
     }
   }else if(activeOverlay){
     const target=returnFocus?.getClientRects().length&&!returnFocus.disabled?returnFocus:
       !$("journeySummary").hidden?$("journeySummary"):!$("bBag").disabled?$("bBag"):$("backToMenu");
-    target.focus();
+    target.focus({preventScroll:true});
   }
   activeOverlay=top;
+  if(!top)queueMicrotask(()=>{if(typeof startAuto==='function')startAuto()});
 }
 const dialogObserver=new MutationObserver(syncDialogs);
 overlays.forEach(panel=>dialogObserver.observe(panel,{subtree:true,attributes:true,attributeFilter:["hidden"],childList:true}));
@@ -74,6 +76,7 @@ document.addEventListener("keydown",e=>{
     if(activeOverlay===$("statsDialog"))closeStats();
     if(activeOverlay===$("exploreDialog"))closeExplore();
     if(activeOverlay===$("settingsDialog"))closeSettings();
+    if(activeOverlay===$("eventResult"))$("eventResultClose").click();
     if(activeOverlay===$("cf"))$("cfn").click();
     if(activeOverlay===$("fx")){
       if(!$("fxskip").hidden)$("fxskip").click();

@@ -50,5 +50,7 @@ assert.equal(medicine.lot,true);
 assert.equal(medicine.harvest,'thanh-nguyen');
 assert.equal(medicine.able,1);
 assert.ok(medicine.gains.every((n,i)=>!i||n<medicine.gains[i-1]));
-assert.ok(medicine.after<medicine.first&&medicine.recovered===0&&medicine.res===0);
+assert.ok(medicine.after<medicine.first);
+assert.ok(medicine.recovered<medicine.after&&medicine.recovered>0);
+assert.ok(medicine.res<80&&medicine.res>0);
 console.log('Linh Điền → luyện thuốc → dùng đan → hồi phục:',medicine);

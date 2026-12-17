@@ -111,7 +111,7 @@
             button.setAttribute('type','button');
             button.disabled=!available;
             button.setAttribute('aria-label',action.label+' tại '+location.name);
-            button.onclick=()=>exploreWorld(action.id);
+            button.onclick=event=>{if(event.detail>1)return;exploreWorld(action.id)};
             const icon=document.createElement('span');
             icon.className='world-action-icon';
             icon.setAttribute('aria-hidden','true');

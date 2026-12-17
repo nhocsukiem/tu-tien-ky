@@ -1,5 +1,13 @@
 # Lịch sử cập nhật Thâm Uyên
 
+## V2.7.1 · Khắc phục QA độc lập — 17/12/2026
+
+- Làm rõ luồng đột phá: lối vào trực tiếp, điều kiện, thời gian chuẩn bị, phẩm đan, xác suất và hậu quả thất bại; giữ hai nút hành động trong khung mobile.
+- Giữ lựa chọn tạm dừng của người chơi qua bế quan, xuất quan và tải lại; tạm dừng thời gian tự động khi đọc cửa sổ phụ hoặc kết quả; tránh click lặp gây thêm lượt Ngoại Du.
+- Sửa nhãn tu vi, tốc độ, nhật ký và trạng thái; làm rõ kết quả cơ duyên, thao tác Linh Điền, thời hạn bế quan và lời cảnh báo khi đã đầy tu vi.
+- Thêm xuất/nhập bản lưu, sao lưu trước khi thay thế, và khôi phục quyền tab; Analytics cần được đồng ý trước khi tải; bổ sung header bảo mật trên Vercel.
+- [Báo cáo phát hành](docs/releases/V2.7.1-RELEASE-REPORT.md) · [Theo dõi QA](qa/V271-REMEDIATION-TRACKER.md).
+
 ## V2.7.0 · Mở rộng Bế quan — 17/12/2026
 
 - Bốn phương thức Bế quan: Thường, Phục đan, Luyện hóa và Bế tử quan. Thêm thời hạn, điều kiện dừng, tốc độ hiển thị, lựa chọn sự kiện, chuẩn bị đột phá và tổng kết Xuất quan.

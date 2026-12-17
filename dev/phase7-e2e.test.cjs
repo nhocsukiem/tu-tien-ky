@@ -53,10 +53,12 @@ test('Phase 7: một hành trình UI từ tạo nhân vật đến chuyển sinh
     await page.locator('#cfy').click();
     if(await page.locator('#fxres').isVisible())await page.locator('#fxok').click();
     assert.ok(await page.evaluate(()=>S.herb<10),'Đan Đạo phải tiêu nguyên liệu qua UI');
+    if(await page.locator('#ddPanel').isVisible())await page.locator('#ddClose').click();
     await page.locator('#shortcutExplore').click();
     await page.locator('#bExp').click();
     if(await page.locator('#fxres').isVisible())await page.locator('#fxok').click();
     if(await page.locator('#ev').isVisible())await page.locator('#evO button:enabled').first().click();
+    if(await page.locator('#eventResult').isVisible())await page.locator('#eventResultClose').click();
     assert.ok(await page.evaluate(month=>S.m>month+3,before.month));
     await page.evaluate(()=>{stopAuto();S.qi=need();S.bdp[0]=1;S.hurt=0;S.life=5000;render();save()});
     assert.match(await page.locator('#trialQuality').innerText(),/Phẩm dự kiến/);

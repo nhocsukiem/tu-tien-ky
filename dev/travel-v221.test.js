@@ -115,7 +115,7 @@ test('cơ duyên khi luyện đan giữ nguyên mẻ đã tính và cộng đún
   game.el('evO').children[0].click();
   assert.deepEqual(game.val('[activeBatch.phase,activeBatch.done,S.alch,S.herb,S.m]'),['paused',1,1,27,200]);
   assert.match(game.el('batchLog').children[0].children[1].children[0].textContent,/nghiền ngẫm/);
-  assert.equal(game.el('batchLog').children[0].children[0].textContent,'Tháng 0–8');
+  assert.equal(game.el('batchLog').children[0].children[0].textContent,'Tháng 1–8');
   game.run('S.evT=10000');
   game.click('batchNext');
   assert.deepEqual(game.val('[activeBatch.phase,activeBatch.done,S.alch,S.herb,S.m]'),['finished',5,5,15,208]);

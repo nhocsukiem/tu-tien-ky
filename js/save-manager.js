@@ -1,6 +1,7 @@
 // One LocalStorage slot for the existing game state and additive world progress.
 (function(global){
   const key='tutien_save_v2';
+  const backupKey=key+'_recovery_backup';
   const pendingKey=key+'_pending_awakening';
   const maxLocations=512;
   const idPattern=/^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$/;
@@ -126,6 +127,7 @@
     if(localStorage.getItem(key)!==expectedRaw){
       const error=new Error('save conflict');error.code='SAVE_CONFLICT';throw error;
     }
+    backupCurrent();
     restoreWorld(state);
     prepare?.();
     state._saveRevision=1;
@@ -133,6 +135,28 @@
     localStorage.setItem(key,replacement);
     expectedRevision=1;
     return true;
+  }
+  function backupCurrent(){
+    assertWriter();
+    const raw=localStorage.getItem(key);
+    if(raw!==null)localStorage.setItem(backupKey,raw);
+    return raw;
+  }
+  function importSave(text,validate,expectedRaw){
+    assertWriter();
+    if(localStorage.getItem(key)!==expectedRaw){const error=new Error('save conflict');error.code='SAVE_CONFLICT';throw error}
+    if(typeof text!=='string'||text.length>1048576)throw new Error('save file is too large');
+    const state=JSON.parse(text);
+    if(!validate(state))throw new Error('invalid save');
+    assertSupportedWorld(state);
+    backupCurrent();
+    restoreWorld(state);
+    let previousRevision=0;
+    try{previousRevision=expectedRaw?revision(JSON.parse(expectedRaw)):0}catch(e){}
+    state._saveRevision=previousRevision+1;
+    localStorage.setItem(key,JSON.stringify(state));
+    expectedRevision=state._saveRevision;
+    return state;
   }
   function patchStored(validate,mutate){
     assertWriter();
@@ -165,7 +189,7 @@
     return true;
   }
   function clearPendingAwakening(){localStorage.removeItem(pendingKey)}
-  global.SaveManager={key,read,write,replaceUnreadable,patchStored,freshWorld,restoreWorld,
+  global.SaveManager={key,backupKey,read,write,replaceUnreadable,importSave,backupCurrent,patchStored,freshWorld,restoreWorld,
     readPendingAwakening,writePendingAwakening,clearPendingAwakening,
     supportsWriterLock,claimWriter,relinquishWriter,hasWriter:()=>typeof navigator==='undefined'||supportsWriterLock()&&writerHeld,
     isCurrent:()=>{try{return currentRevision()===expectedRevision}catch(e){return false}}};

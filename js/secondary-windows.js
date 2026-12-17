@@ -26,6 +26,8 @@ function renderStatsWindow(){
   const copy=(to,from)=>{$secondary(to).textContent=$secondary(from).textContent.trim()};
   for(const [to,from] of [['statsName','pname'],['statsQi','qi'],['statsLife','age'],['statsRoot','root'],
     ['statsPhysique','physique'],['statsRate','cultRate'],['statsStone','stone'],['statsLegacy','legacy']])copy(to,from);
+  $secondary('statsQi').textContent=$secondary('statsQi').textContent.replace(/^Tổng cảnh giới\s*/, '').replace(/^Tu vi\s*/, '');
+  $secondary('statsPhysique').textContent=$secondary('statsPhysique').textContent.replace(/^Thể chất:\s*/, '');
   $secondary('statsRealm').textContent=[$secondary('realm').textContent,$secondary('stage').textContent].filter(Boolean).join(' · ');
   $secondary('statsStatus').textContent=$secondary('seclusionStatus').textContent||$secondary('cultivationStatus').textContent;
   $secondary('statsPortrait').src=$secondary('profilePortrait').src;
@@ -58,9 +60,7 @@ $secondary('closeExplore').onclick=closeExplore;
 $secondary('closeSettings').onclick=closeSettings;
 $secondary('mobileWorld').onclick=()=>$secondary('openWorld').click();
 
-// Actions that can lead to a result or decision leave their utility window first.
-for(const id of ['bPlant','bPlantBatch'])$secondary(id).addEventListener('click',closeGarden,true);
-for(const id of ['bAlch','bAlchH','bAlchB'])$secondary(id).addEventListener('click',closeDanDao,true);
+// Keep the player's context behind any result or event overlay.
 $secondary('bExp').addEventListener('click',closeExplore,true);
 syncSecondaryShortcuts();
 }

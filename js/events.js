@@ -89,7 +89,7 @@ function giveDan(){if(Math.random()<.5){S.heal++;return 'Hồi Thương Đan'}S.
 function stoneBonus(s0,state=S){const d=state.stone-s0,k=Math.floor(state.realm/2);if(d>0&&k>0){const x=d*k;state.stone+=x;if(state===S)say('Cơ duyên ở cảnh giới cao dày hơn: nhận thêm '+fmtNum(x)+' linh thạch.','y')}}
 function raiseEvent(){const ok=[];EV.forEach((e,i)=>{if(!e.c||e.c())ok.push(i)});S.ev=ok[rnd(ok.length)];S.evT=nextEv();stopAuto()}
 function pick(i){
-  const option=EV[S.ev].o[i];
+  const title=EV[S.ev].title,option=EV[S.ev].o[i];
   if(option.ok&&!option.ok())return;
   const prior=S.log[0],stone=S.stone;
   S.ev=null;
@@ -98,7 +98,7 @@ function pick(i){
   if(!option.nb)stoneBonus(stone);
   recordBatchEncounter(option.l,prior);
   if(!S.dead&&age()>=S.life)die();
-  render();save();startAuto();
+  render();showEventResult(title,S.log[0]?.t);save();startAuto();
 }
 // Phần thưởng tu vi từ kỳ ngộ: tính theo % thanh tu vi, cảnh giới càng cao kỳ ngộ càng quan trọng.
 function kyngo(n,state=S){return Math.floor(need(state)*n*0.0015*(1+.4*state.realm))}

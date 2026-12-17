@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/world.css">
 <link rel="stylesheet" href="css/ux-v260.css">
 <link rel="stylesheet" href="css/seclusion-ui.css">
-<meta name="application-name" content="Thâm Uyên V2.7.0 · Tu Hành & Bế Quan">
+<meta name="application-name" content="Thâm Uyên V2.7.1 · Tu Hành & Bế Quan">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Thâm Uyên.">
 <meta property="og:title" content="Thâm Uyên">
 <meta property="og:image" content="https://tham-uyen.vercel.app/img/bi-canh.jpg">
@@ -27,14 +27,14 @@
 
 <div id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" tabindex="-1" hidden>
   <div class="card">
-    <header class="bag-title"><h2 id="bagTitle">Túi trữ vật</h2><button onclick="closeBag()" aria-label="Đóng túi">×</button></header>
+    <header class="bag-title"><h2 id="bagTitle">Túi trữ vật</h2><button id="bagTitleClose" aria-label="Đóng túi">×</button></header>
     <div class="bag-tools">
       <div id="bagFilter" role="group" aria-label="Loại vật phẩm"></div>
       <label class="bag-sort" title="Sắp xếp vật phẩm"><span aria-hidden="true">⇅</span><select id="bagSort" aria-label="Sắp xếp vật phẩm"><option value="default">Mặc định</option><option value="name">Tên A–Z</option><option value="count">Số lượng giảm dần</option></select></label>
     </div>
     <div id="bagl"></div>
     <small id="bagTotal" aria-live="polite"></small>
-    <button id="bCloseBag" class="close main" onclick="closeBag()">Đóng túi</button>
+    <button id="bCloseBag" class="close main">Đóng túi</button>
   </div>
 </div>
 <div id="cf" role="dialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cft" tabindex="-1" hidden><div class="card"><div id="cfTitle" hidden>Xác nhận</div><div id="cft"></div><div class="acts"><button class="seal" id="cfy">Đồng ý</button><button id="cfn">Hủy</button></div></div></div>
@@ -61,6 +61,7 @@
 <p id="evDesc" hidden></p>
 <div class="acts" id="evO"></div></div>
 </div>
+<div id="eventResult" role="dialog" aria-modal="true" aria-labelledby="eventResultTitle" tabindex="-1" hidden><div class="card story-panel"><div class="evh">Kết quả cơ duyên</div><h2 id="eventResultTitle"></h2><p id="eventResultText"></p><button id="eventResultClose" type="button">Tiếp tục tu hành</button></div></div>
 <div id="seclusionDialog" role="dialog" aria-modal="true" aria-labelledby="scTitle" tabindex="-1" hidden>
   <section class="sc-shell">
     <header class="sc-header"><div class="sc-brand">Thâm Uyên <span>│</span> <strong id="scTitle">Bế quan</strong></div><div class="sc-header-actions"><span id="scCaveRank" class="sc-rank"></span><button id="scClose" type="button" hidden>Về Tu hành</button></div></header>
@@ -77,6 +78,8 @@
         <section id="scPrepare" class="sc-prepare" aria-labelledby="scPrepareTitle" hidden>
           <h2 id="scPrepareTitle">Thiết lập bế quan</h2>
           <p>Chọn cách tu luyện và thời hạn trước khi nhập quan.</p>
+          <div id="scBreakthroughPlan" class="sc-breakthrough-plan" hidden role="status"></div>
+          <label id="scGradeWrap" hidden>Phẩm đan dùng khi đột phá <select id="scGrade"></select></label>
           <fieldset class="sc-mode-list"><legend>Phương thức</legend>
             <button type="button" data-sc-mode="normal" aria-pressed="true"><strong>Bế quan thường</strong><small>Tu luyện ổn định, không hao thêm sinh cơ.</small></button>
             <button type="button" data-sc-mode="pill" aria-pressed="false"><strong>Bế quan phục đan</strong><small>Tự dùng đan dược đã chọn khi đủ điều kiện.</small></button>
@@ -105,7 +108,7 @@
           <div class="sc-state-row"><strong id="scState" role="status"></strong><div class="sc-speed"><span>Tốc độ</span><div role="group" aria-label="Tốc độ bế quan"><button type="button" data-sc-speed="1" aria-pressed="true">×1</button><button type="button" data-sc-speed="2" aria-pressed="false">×2</button><button type="button" data-sc-speed="5" aria-pressed="false">×5</button></div></div></div><p id="scModeStatus" class="sc-mode-status"></p>
           <div class="sc-path"><span id="scCurrent"></span><span id="scTarget"></span></div>
           <div class="sc-progress-section"><h3>Tu vi</h3><div class="sc-progress-copy"><strong id="scProgressText"></strong><span id="scProgressPercent"></span></div><progress id="scProgress" max="100" value="0" aria-label="Tiến độ tu vi"></progress></div>
-          <div id="scPreparation" class="sc-progress-section sc-preparation" hidden><h3>Chuẩn bị đột phá</h3><div class="sc-progress-copy"><strong id="scPrepText"></strong><span id="scPrepPercent"></span></div><progress id="scPrepProgress" max="100" value="0" aria-label="Tiến độ chuẩn bị đột phá"></progress><p id="scPrepBonus" class="sc-prep-bonus" hidden></p><button id="scAttempt" class="sc-attempt" type="button" hidden>Thử đột phá</button></div>
+          <div id="scPreparation" class="sc-progress-section sc-preparation" hidden><h3>Chuẩn bị đột phá</h3><div class="sc-progress-copy"><strong id="scPrepText"></strong><span id="scPrepPercent"></span></div><progress id="scPrepProgress" max="100" value="0" aria-label="Tiến độ chuẩn bị đột phá"></progress><p id="scPrepBonus" class="sc-prep-bonus" hidden></p><label id="scReadyGradeWrap" hidden>Phẩm đan sẽ dùng <select id="scReadyGrade"></select></label><p id="scAttemptDetails" class="sc-breakthrough-plan" hidden></p><button id="scAttempt" class="sc-attempt" type="button" hidden>Thử đột phá</button></div>
           <div class="sc-measures"><span id="scElapsed"></span><span id="scGain"></span><span id="scInstability"></span></div>
           <section id="scEvent" class="sc-event" aria-labelledby="scEventTitle" hidden><img id="scEventArt" alt="Minh họa sự kiện"><div><small id="scEventHeading"></small><h3 id="scEventTitle"></h3><p id="scEventDescription"></p><div id="scEventChoices" class="sc-event-choices"></div></div></section>
           <div id="scQuiet" class="sc-quiet"><h3>Diễn biến bế quan</h3><p>Linh khí đang vận chuyển ổn định...</p><p>Sự kiện và lựa chọn sẽ xuất hiện tại đây.</p></div>
@@ -165,7 +168,8 @@
 </div>
 </div>
 <div class="entry-primary-action"><button class="main" id="rGo">Bắt đầu tu tiên</button></div>
-<p class="entry-privacy">Trang này dùng Google Analytics để thống kê lượt xem và lượt vào chơi. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></p>
+<div class="entry-privacy">Thống kê lượt xem và lượt vào chơi chỉ bật khi bạn đồng ý. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a><div id="analyticsChoice" role="group" aria-label="Lựa chọn thống kê"><button type="button" data-analytics-choice="declined">Không đồng ý</button><button type="button" data-analytics-choice="accepted">Đồng ý</button><span id="analyticsStatus" role="status"></span></div></div>
+<div class="save-recovery"><button type="button" id="exportSave">Xuất bản lưu</button><label>Nhập bản lưu <input id="importSave" type="file" accept=".json,application/json"></label><span id="saveRecoveryStatus" role="status"></span></div>
 </div>
 </div>
 <div id="journalDialog" role="dialog" aria-modal="true" aria-labelledby="journalDialogTitle" tabindex="-1" hidden>
@@ -287,7 +291,7 @@
   <section class="secondary-shell explore-shell"><header><h2 id="exploreDialogTitle">Ngoại du</h2><button id="closeExplore" type="button">Đóng</button></header><div id="exploreWindowBody"></div></section>
 </div>
 <div id="settingsDialog" class="secondary-window" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle" tabindex="-1" hidden>
-  <section class="secondary-shell settings-shell"><header><h2 id="settingsDialogTitle">Cài đặt</h2><button id="closeSettings" type="button">Đóng</button></header><div id="settingsWindowBody"></div></section>
+  <section class="secondary-shell settings-shell"><header><h2 id="settingsDialogTitle">Cài đặt</h2><button id="closeSettings" type="button">Đóng</button></header><div id="settingsWindowBody"></div><div class="analytics-setting"><p>Thống kê ẩn danh <span id="analyticsSettingsStatus"></span></p><button type="button" data-analytics-choice="declined">Không đồng ý</button><button type="button" data-analytics-choice="accepted">Đồng ý</button><p><button type="button" id="exportSaveSettings">Xuất bản lưu</button></p></div></section>
 </div>
 <main>
 <header class="masthead">
@@ -351,7 +355,7 @@
       <p id="emptyInventory" class="sub" hidden>Chưa có vật phẩm.</p>
       <span id="stockNotes"></span>
     </div>
-    <button id="bBag" class="bag-btn" onclick="openBag()">Túi trữ vật <span aria-hidden="true">›</span></button>
+    <button id="bBag" class="bag-btn">Túi trữ vật <span aria-hidden="true">›</span></button>
   </div>
   <section id="eventStatuses" aria-labelledby="eventStatusHeading" hidden>
     <h3 id="eventStatusHeading" class="section-cap">Trạng thái tu hành</h3>
@@ -379,7 +383,7 @@
   <figure class="cultivation-scene" aria-hidden="true"><img src="img/nhap-dao.jpg" alt="" width="800" height="1200" decoding="async"></figure>
   <details class="first-life-guide" id="firstLifeGuide"><summary>Hướng dẫn tu hành</summary>
     <p>Tự tu luyện tăng tu vi theo thời gian. Vào bế quan để chuyên tâm tu hành; thời gian và thọ nguyên vẫn trôi. Ngươi có thể xuất quan sau khi giải quyết sự kiện đang diễn ra. Thu linh thảo, luyện Tụ Linh Đan trong Đan Đạo, rồi mở Túi trữ vật để dùng đan.</p>
-    <p>Tu vi là tiến độ trong cảnh giới hiện tại; thọ nguyên là số năm còn có thể tu hành. Linh thảo dùng để luyện đan. Chuẩn bị Đạo Cơ giúp cải thiện phẩm chất khi đột phá.</p>
+    <p>Linh căn và thể chất quyết định tốc độ tu luyện; tu vi là tiến độ trong cảnh giới hiện tại. Thọ nguyên là số năm còn có thể tu hành. Linh thảo và linh thạch là tài nguyên để luyện đan, nâng cấp; đan có thể tăng tu vi hoặc hỗ trợ đột phá nhưng dùng nhiều sẽ tích đan độc. Chuẩn bị Đạo Cơ và tăng tinh thuần linh lực giúp cải thiện phẩm chất khi đột phá.</p>
   </details>
   <div class="cultivation-dashboard">
     <div class="cultivation-metrics">
@@ -425,6 +429,7 @@
     <div class="trial-call">
       <div id="trialOdds" class="trial-odds"><span id="trialOddsLabel">Tỉ lệ dự kiến</span><strong id="trialPercent"></strong></div>
       <div id="trialQuality" class="trial-quality" hidden><span>Phẩm dự kiến nếu thành công</span><strong id="trialQualityName"></strong></div>
+      <button class="seal" id="trialPrepare" type="button" hidden>Bế quan chuẩn bị đột phá</button>
       <button class="seal" id="bBreak">Đột phá</button>
     </div>
   </div>
@@ -539,7 +544,7 @@
   <a href="#cultivationPanel">Tu hành</a><a id="mobileTrial" href="#trialPanel">Đột phá</a><a href="#secondaryShortcuts">Khu vực</a><button id="mobileWorld" type="button">Thiên Địa</button>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
-<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh · <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></span><span id="verBadge" title="Tu Hành & Bế Quan" aria-label="Phiên bản v2.7.0">v2.7.0</span></footer>
+<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh · <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></span><span id="verBadge" title="Tu Hành & Bế Quan" aria-label="Phiên bản v2.7.1">v2.7.1</span></footer>
 </main>
 <section id="worldScreen" class="world-screen" tabindex="-1" aria-labelledby="worldTitle" hidden>
   <header class="world-topbar">

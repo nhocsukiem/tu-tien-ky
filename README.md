@@ -1,8 +1,10 @@
-# Thâm Uyên · V2.7.0
+# Thâm Uyên · V2.7.1
 
 **Một kiếp tu tiên bắt đầu bằng linh căn, thể chất và thọ nguyên hữu hạn.** Tu luyện để vượt cảnh giới, khám phá Thiên Địa, trồng linh dược và luyện đan. Mỗi lần bế quan đưa bạn gần hơn tới đột phá, đồng thời tiêu đi thời gian của một kiếp. Khi hành trình kết thúc, đạo duyên tích lũy mở đường cho lần chuyển sinh tiếp theo.
 
-**[Chơi trên Production](https://tham-uyen.vercel.app/)** · [Lịch sử cập nhật](CHANGELOG.md) · [Báo cáo V2.7.0](docs/releases/V2.7.0-RELEASE-REPORT.md) · [Tài liệu dự án](docs/README.md)
+**[Chơi trên Production](https://tham-uyen.vercel.app/)** · [Lịch sử cập nhật](CHANGELOG.md) · [Báo cáo V2.7.1](docs/releases/V2.7.1-RELEASE-REPORT.md) · [Tài liệu dự án](docs/README.md)
+
+V2.7.1 sửa các phát hiện của đợt QA độc lập: màn đột phá hiển thị điều kiện, phẩm đan và xác suất thực tế; thời gian tự tu luyện dừng khi mở cửa sổ phụ; kết quả cơ duyên rõ ràng hơn; bản lưu có thể xuất, nhập và sao lưu trước khi thay thế. Analytics mặc định tắt cho đến khi người chơi đồng ý. [Theo dõi QA-001–030](qa/V271-REMEDIATION-TRACKER.md).
 
 V2.7.0 mở rộng Bế quan thành bốn phương thức: **Thường**, **Phục đan**, **Luyện hóa** và **Bế tử quan**. Người chơi chọn thời hạn, điều kiện dừng và tốc độ hiển thị; tuổi vẫn tăng theo tháng trong game. Sự kiện bế quan, tin thế giới, chuẩn bị đột phá và bản tổng kết xuất quan dùng chung bản lưu hiện có. [Hướng dẫn Bế quan](docs/gameplay/SECLUSION.md).
 

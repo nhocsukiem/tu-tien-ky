@@ -1136,7 +1136,7 @@
       if(fx.gardenReward==='seed'||fx.gardenReward==='ancient')rewards.push(fx.gardenReward==='seed'?'1 hạt giống Linh Điền':'1 hạt cổ Linh Điền');
       if(fx.months)consequences.push('Qua '+fmtT(fx.months));
       if(fx.qiScale>0||fx.qi>0||fx.qiPct>0){
-        if(s.realm>=TOP||s.qi<getNeed(s))consequences.push('Tăng tu vi');
+        if(s.realm>=TOP||s.qi<getNeed(s))consequences.push(fx.qiScale>0&&fx.qiScale<=6&&!fx.qi&&!fx.qiPct?'Tăng nhẹ tu vi':'Tăng tu vi');
       }
       if(fx.qiLoss||fx.qi<0||fx.qiPct<0)consequences.push('Mất tu vi');
       if(fx.recipe&&!DanDao.known(s,fx.recipe))rewards.push('đan phương '+DanDao.recipe(s,fx.recipe).name);

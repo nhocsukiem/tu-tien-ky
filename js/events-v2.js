@@ -436,8 +436,8 @@
       },
       {
         id:'cautious',
-        label:'Cẩn thận điều độ, không ân cần',
-        effects:{qiScale:6,log:'Ngươi cẩn thận điều độ, tránh được rủi ro khi kinh mạch vừa mở.'}
+        label:'Thận trọng điều tức, không nóng vội',
+        effects:{qiScale:6,log:'Ngươi thận trọng điều tức, tránh được rủi ro khi kinh mạch vừa mở.'}
       }
     ]
   });
@@ -727,7 +727,7 @@
     category:'quan',
     group:'foundation',
     title:'Căn cơ được củng cố',
-    description:'Thời gian bế quan giúp ngươi củng cố căn cơ, chuẩn bị tốt hơn cho lần đột phá tiếp theo.',
+    description:'Thời gian tĩnh tu giúp ngươi củng cố căn cơ, chuẩn bị tốt hơn cho lần đột phá tiếp theo.',
     conditions:{realm:{min:0}},
     cooldown:{turns:5,months:24},
     weight:2,
@@ -1495,7 +1495,7 @@
         id:'force',
         label:'Cưỡng ép luyện',
         chance:0.5,
-        success:{effects:{pill:1,alch:+1,log:'May mắn, đan vẫn thành công dù hỏa lực bất ổn.',logColor:'y'}},
+        success:{effects:{pill:1,alch:+1,log:'May mắn, ngươi thu được 1 Tụ Linh Đan phụ phẩm dù hỏa lực bất ổn.',logColor:'y'}},
         failure:{effects:{herb:-3,log:'Hỏa lực quá lớn, đan bị hỏng, mất 3 gốc linh thảo.',logColor:'b'}}
       }
     ]
