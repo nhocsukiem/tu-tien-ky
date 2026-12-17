@@ -1,7 +1,5 @@
 # Thâm Uyên · V2.7.0
 
-> V2.7.0 đang ở nhánh phát triển và chưa phát hành. Liên kết Production bên dưới vẫn phục vụ V2.6.1 cho tới khi hoàn tất kiểm thử và triển khai.
-
 **Một kiếp tu tiên bắt đầu bằng linh căn, thể chất và thọ nguyên hữu hạn.** Tu luyện để vượt cảnh giới, khám phá Thiên Địa, trồng linh dược và luyện đan. Mỗi lần bế quan đưa bạn gần hơn tới đột phá, đồng thời tiêu đi thời gian của một kiếp. Khi hành trình kết thúc, đạo duyên tích lũy mở đường cho lần chuyển sinh tiếp theo.
 
 **[Chơi trên Production](https://tham-uyen.vercel.app/)** · [Lịch sử cập nhật](CHANGELOG.md) · [Báo cáo V2.7.0](docs/releases/V2.7.0-RELEASE-REPORT.md) · [Tài liệu dự án](docs/README.md)
@@ -50,7 +48,7 @@ Trên các tên miền Production được cấu hình, `js/analytics.js` dùng 
 
 ## Game QA · V2.7.0
 
-Kết quả kiểm thử V2.7.0, so sánh cân bằng và giới hạn được ghi trong [báo cáo phát hành](docs/releases/V2.7.0-RELEASE-REPORT.md). Ảnh giao diện thực tế của ứng viên ở [qa/evidence/v270-release/](qa/evidence/v270-release/). Kiểm thử mobile dùng trình duyệt giả lập kích thước màn hình; chưa kiểm thử trên thiết bị vật lý hoặc bằng trình đọc màn hình thực.
+Kết quả kiểm thử V2.7.0, so sánh cân bằng và giới hạn được ghi trong [báo cáo phát hành](docs/releases/V2.7.0-RELEASE-REPORT.md). Ảnh giao diện bản phát hành ở [qa/evidence/v270-release/](qa/evidence/v270-release/). Kiểm thử mobile dùng trình duyệt giả lập kích thước màn hình; chưa kiểm thử trên thiết bị vật lý hoặc bằng trình đọc màn hình thực.
 
 ### Hồ sơ V2.6.1
 

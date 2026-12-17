@@ -15,7 +15,7 @@ const output=path.resolve(__dirname,'../qa/evidence/v270-release/production-smok
       const page=await context.newPage(),errors=[],failed=[];
       page.on('pageerror',error=>errors.push(error.message));
       page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
-      page.on('requestfailed',request=>failed.push(request.url()));
+      page.on('requestfailed',request=>failed.push({url:request.url(),error:String(request.failure())}));
       try{
         const response=await page.goto(url,{waitUntil:'networkidle'});
         assert.equal(response.status(),200);
