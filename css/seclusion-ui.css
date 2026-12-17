@@ -139,7 +139,7 @@
   .sc-lifespan{font-size:11px;line-height:1.2}.sc-lifespan progress{margin:2px 0}
   .sc-condition summary{display:flex;align-items:center;min-height:44px}
   .sc-condition-desktop{display:none}.sc-condition-mobile,.sc-journal h2 button span{display:inline}
-  .sc-journal h2{margin:0;padding:0;border:0}.sc-journal h2 button{min-height:44px}
+  .sc-journal h2{margin:0;padding:0;border:0}.sc-journal h2 button{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding-inline:28px}.sc-journal h2 button span{position:absolute;right:8px;float:none}
   .sc-actions{position:fixed;z-index:3;inset:auto 0 0;margin:0;padding:8px max(9px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-right));border-top:1px solid #a78954;background:#061f19f5;box-shadow:0 -6px 20px #0008;grid-template-columns:repeat(2,minmax(0,1fr))}
   .sc-actions button,.sc-actions .sc-primary{min-height:44px}
   #seclusionDialog[data-has-event=true] .sc-actions{display:none}

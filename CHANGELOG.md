@@ -6,6 +6,7 @@
 - Bế tử quan tiêu thêm sinh cơ, có rủi ro thương thế/Đạo Cơ và thưởng có trần cho lần đột phá đã chuẩn bị. Tin thế giới theo lịch bế quan được lưu để không lặp sau tải lại.
 - Giữ nhật ký đúng kiếp hiện tại và lưu mục lịch sử vượt tuổi trong `historicalLog`; bản lưu cũ vẫn dùng khóa `tutien_save_v2`.
 - Sửa hao sinh cơ Bế tử quan ở nhân vật mới/chuyển sinh. Sửa khôi phục cửa sổ Bế quan sau tải lại khi khóa ghi được cấp trước lúc script giao diện tải xong; giữ quyền ghi một tab và thử nhận lại khóa ngắn khi trang cũ vừa đóng.
+- Sửa tiêu đề Nhật ký Bế quan trên mobile: mũi tên thu gọn không còn đè lên chữ; bổ sung hồi quy ở 320×568, 360×640 và 480 px.
 - Kiểm tra 10.000 cặp kiếp so với V2.6.1, hồi quy tự động, Chromium/WebKit desktop/mobile và smoke Production; số liệu chi tiết nằm trong báo cáo phát hành.
 - [Hướng dẫn](docs/gameplay/SECLUSION.md) · [Cân bằng](docs/releases/V2.7.0-BALANCE.md) · [Báo cáo phát hành](docs/releases/V2.7.0-RELEASE-REPORT.md).
 
