@@ -46,7 +46,7 @@ Tiến độ được lưu trong `localStorage` theo origin. Bản lưu ở tên
 
 ### Thống kê người chơi
 
-Trên Vercel, bật **Web Analytics** cho dự án `tham-uyen` rồi triển khai phiên bản có `js/analytics.js`. Trong **Analytics → Visitors**, trang `/` cho biết lượt vào web; trang ảo `/gameplay` cho biết lượt vào màn tu hành sau khi tạo hoặc tiếp tục nhân vật. Mỗi phiên trình duyệt chỉ ghi một lượt `/gameplay`; mã thống kê không gửi tên nhân vật hay nội dung bản lưu. Dữ liệu chỉ bắt đầu từ khi bật Analytics và triển khai bản có mã thống kê.
+Trên các tên miền Production được cấu hình, `js/analytics.js` dùng Google Analytics 4 để ghi lượt xem trang và sự kiện `gameplay_entry` khi vào màn tu hành. Mỗi phiên trình duyệt chỉ gửi một sự kiện vào chơi; game không gửi tên nhân vật hay nội dung bản lưu trong sự kiện này. Xem [Quyền riêng tư](privacy.html) để biết thêm.
 
 ## Game QA · V2.7.0
 

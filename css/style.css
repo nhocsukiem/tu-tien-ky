@@ -29,6 +29,8 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+.entry-privacy{margin:0.75rem 1rem;text-align:center;font-size:0.78rem;line-height:1.4;color:var(--mute)}
+.entry-privacy a,.field-footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 html,body{width:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 html.modal-open,html.modal-open body{overflow:hidden;overscroll-behavior:none}
 body{
