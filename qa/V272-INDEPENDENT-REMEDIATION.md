@@ -27,15 +27,19 @@ Before/after evidence: the original consent dialog is `qa/evidence/independent-v
 
 | Finding | Assessment on current worktree |
 |---|---|
-| SEC-001 | Local consent choice repaired; staging network and cookie verification pending. |
-| SEC-002 | Local fixture and browser reproduction repaired; longer soak pending. |
-| SEC-003 | Fixed ACAO header removed from `vercel.json`; static HTML did not demonstrate an exploitable cross-origin issue. Staging response still needs checking. |
+| SEC-001 | Local and staging consent choice repaired; fresh staging browser contexts showed 0 GA requests/cookies before choice and after decline/reload, 2 requests and 2 cookies after acceptance, and 0 cookies after withdrawal. |
+| SEC-002 | Local and staging browser reproduction repaired; longer natural-play soak pending. |
+| SEC-003 | The fixed ACAO header was removed from `vercel.json`, but the deployed staging HTML still responds with `Access-Control-Allow-Origin: *`. Its source is not yet identified. No exploitable cross-origin issue was demonstrated for static HTML. |
 | SEC-004 | `style-src 'unsafe-inline'` remains. The page and dynamic UI use inline styles; removing it without migrating those styles would break rendering. `script-src` remains restricted to self and Google Tag Manager. This is a hardening recommendation, not a demonstrated exploit. |
 | SEC-005 | Editable local saves are an expected single-player limitation. Imported saves are validated and dangerous keys stripped; no backend or anti-cheat system added. |
 | SEC-006 | Controlled HTML marker in a valid local save's journal rendered as literal text, with no image element or executed marker, in Chromium/WebKit. The external QA's rejected FIX-06 alone does not prove all accepted journal/history fields safe. Achievement and historical text paths still need separate import tests. |
 
-The application has no local `package.json`; there is no application dependency tree to audit with npm. The project QA runner uses an installed Playwright package. No secret or complete-security claim is made here. Production bundles, live HTTPS/HSTS/CSP response headers, and actual third-party requests remain staging checks.
+The application has no local `package.json`; there is no application dependency tree to audit with npm. The project QA runner uses an installed Playwright package. No secret or complete-security claim is made here. Live staging returned HTTP 200 over HTTPS, HSTS, CSP, X-Frame-Options and nosniff. Production bundle content and exhaustive third-party traffic were not audited.
+
+## Staging verification
+
+Git commit `d387027626fb5cf22e2f0165122672fde7c6d1e8` was pushed to `codex/v272-omega`. Vercel built it as a ready preview deployment `dpl_ERyy42mA8zp22HJy7TvRiqiRrkai`; only `tu-tien-ky-omega.vercel.app` was assigned to that preview. Fresh Chromium staging contexts at 390×844 verified both consent decisions, no GA before acceptance, persistence after rejection, cookie deletion on withdrawal, gameplay enabled, and V2.7.2 metadata. A disposable 959/960 save reached the 960/960 minor bottleneck at month 1047; revision stayed 2→2 over 1.3 seconds, reload restored the paused explanation, and minor preparation completed in one month with stageCleared 1. Light and dark theme selection both worked with no page exceptions. These are fixture-based staging checks. Production alias `tham-uyen.vercel.app` still targeted deployment `dpl_6LHTSzkbr5sdZdY7Uy6yyoRTni9J` after staging verification.
 
 ## Remaining gates
 
-The matrix records partial verification for QA-053, QA-057, QA-060 and QA-061, with other UI and security paths still unverified. Natural gameplay through repeated breakthrough failure, death, reincarnation, achievements and sharing; full imported-save security cases; and staging smoke must be completed before a GO decision. Production acceptance is independent and has not occurred.
+The matrix records partial verification for QA-053, QA-057, QA-060 and QA-061, with other UI and security paths still unverified. Natural gameplay through repeated breakthrough failure, death, reincarnation, achievements and sharing; all imported-save text paths; multiple-tab browser ownership on staging; longer soak; and the origin of the wildcard ACAO header remain. The technical decision is **ready for independent staging retest, NO-GO for Production**. Independent acceptance has not occurred.

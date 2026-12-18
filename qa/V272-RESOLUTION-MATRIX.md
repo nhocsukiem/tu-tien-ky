@@ -58,8 +58,8 @@ Nguồn có thẩm quyền cho các mục mới: `qa/evidence/independent-v272/B
 
 | ID | Phân loại | Kết quả hiện tại | Bằng chứng / phần còn thiếu |
 |---|---|---|---|
-| QA-046 | Khiếm khuyết quyền riêng tư; tái diễn QA-023/041 | Đã sửa local | Hai lựa chọn; Chromium/WebKit sạch profile, từ chối, reload, đồng ý, rút đồng ý và cookie: `v272-remediation/consent-results.json`; staging chưa kiểm |
-| QA-047 | Khiếm khuyết core; tái diễn QA-003/012/032 | Đã sửa local | Cap 960/960 với `condition` và 6000 tháng: 4/4 Chromium/WebKit; revision 2→2 sau 1,3 giây; refresh giữ stop reason: `v272-remediation/blocker-results.json`; gameplay dài hơn còn cần |
+| QA-046 | Khiếm khuyết quyền riêng tư; tái diễn QA-023/041 | Đã sửa, kiểm staging | Hai lựa chọn; Chromium/WebKit local sạch profile, từ chối, reload, đồng ý, rút đồng ý và cookie: `v272-remediation/consent-results.json`. Staging Chromium 390×844 xác nhận 0 GA/cookie khi từ chối, 2 request/cookie sau đồng ý, 0 cookie sau rút đồng ý |
+| QA-047 | Khiếm khuyết core; tái diễn QA-003/012/032 | Đã sửa, kiểm staging | Cap 960/960 với `condition` và 6000 tháng: 4/4 Chromium/WebKit local; revision 2→2 sau 1,3 giây; refresh giữ stop reason: `v272-remediation/blocker-results.json`. Staging Chromium với fixture 959/960 xác nhận cùng kết quả; gameplay dài hơn còn cần |
 | QA-048 | Khiếm khuyết accessibility của consent | Đã sửa local | Nền `inert`, bẫy Tab, không đánh thức linh căn ẩn; kiểm đường từ chối và focus trong browser; chưa dùng screen reader thật |
 | QA-049 | Khiếm khuyết trình bày công tắc | Đã kiểm local | Chromium/WebKit xác nhận hình công tắc đổi theo trạng thái; `v272-remediation/safety-ui-results.json`; ảnh QA thuộc bản staging cũ |
 | QA-050 | Khiếm khuyết trạng thái Linh Điền; tái diễn QA-007/031 | Đã kiểm local | Gieo hai ô, Thu nhanh ×5, ô hiện “Có thể thu hoạch” ngay trong cửa sổ; Chromium/WebKit `v272-remediation/browser-results.json` |
