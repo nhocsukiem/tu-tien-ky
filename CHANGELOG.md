@@ -2,6 +2,7 @@
 
 ## V2.7.2 · Bản vá QA và bảo mật — Preview 18/12/2026
 
+- Thanh Mặc: sửa chữ trạng thái thống kê khó đọc và nút bế quan bị khóa thiếu tương phản; chọn Đồng ý hoặc Tắt thống kê trong Cài đặt giờ đóng hộp sau khi lưu.
 - Màn xin phép Analytics khi vào game chỉ còn nút **Đồng ý và tiếp tục** theo yêu cầu chủ dự án; vẫn có **Tắt thống kê** trong Cài đặt để rút lựa chọn.
 - Khôi phục thu hái trong Linh Điền; sửa chuẩn bị đột phá khi tu vi đầy và chặn đột phá thiếu đan.
 - Làm rõ chất lượng căn cơ, số đan đã dùng, tiến độ và lỗi thời hạn bế quan; điều chỉnh giao diện sáng và bố cục mobile.

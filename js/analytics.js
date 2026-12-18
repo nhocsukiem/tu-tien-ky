@@ -23,7 +23,7 @@ function loadAnalytics() {
   document.head.appendChild(script);
 }
 function renderAnalyticsChoice() {
-  const label = analyticsChoice === 'accepted' ? 'Đã đồng ý' : analyticsChoice === 'declined' ? 'Đã từ chối' : 'Chưa chọn · mặc định tắt';
+  const label = analyticsChoice === 'accepted' ? 'Đã đồng ý' : analyticsChoice === 'declined' ? 'Đã tắt' : 'Chưa chọn · mặc định tắt';
   for (const id of ['analyticsStatus','analyticsSettingsStatus']) {
     const el = document.getElementById(id);
     if (el) el.textContent = label;
@@ -50,7 +50,14 @@ function setAnalyticsChoice(choice) {
 }
 if (typeof HTMLElement !== 'undefined')
   for (const button of document.querySelectorAll('[data-analytics-choice]'))
-    button.addEventListener('click', () => setAnalyticsChoice(button.dataset.analyticsChoice));
+    button.addEventListener('click', () => {
+      setAnalyticsChoice(button.dataset.analyticsChoice);
+      const dialog = button.closest('#settingsDialog');
+      if (dialog) {
+        dialog.hidden = true;
+        document.getElementById('openSettings')?.focus();
+      }
+    });
 renderAnalyticsChoice();
 const analyticsConsent = document.getElementById('analyticsConsent');
 const acceptAnalyticsConsent = document.getElementById('acceptAnalyticsConsent');

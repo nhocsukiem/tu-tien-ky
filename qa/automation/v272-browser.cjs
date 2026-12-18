@@ -42,6 +42,16 @@ async function scenario(browserType,name,viewport,fixture,caseName,run){
     await page.waitForFunction(()=>ScreenManager.current()==='cultivation'||!document.getElementById('continueGame').hidden);
     if(await page.evaluate(()=>ScreenManager.current()!=='cultivation'))
       await page.locator('#continueGame').click({timeout:10000});
+    await page.evaluate(()=>applyTheme('light'));
+    await page.locator('#openSettings').click();
+    assert.equal(await page.locator('#analyticsSettingsStatus').evaluate(el=>getComputedStyle(el).color),'rgb(28, 43, 41)');
+    await page.locator('#settingsDialog [data-analytics-choice="accepted"]').click();
+    assert.equal(await page.locator('#settingsDialog').isHidden(),true);
+    await page.locator('#openSettings').click();
+    await page.locator('#settingsDialog [data-analytics-choice="declined"]').click();
+    assert.equal(await page.locator('#settingsDialog').isHidden(),true);
+    assert.equal(await page.evaluate(()=>localStorage.getItem('thamuyen_analytics_choice')),'declined');
+    await page.evaluate(()=>applyTheme('dark'));
     await run(page);
     assert.deepEqual(errors,[]);
     results.push({browser:name,viewport,caseName,status:'PASS',errors,failedRequests});

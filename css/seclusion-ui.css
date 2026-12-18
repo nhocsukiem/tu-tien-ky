@@ -76,7 +76,7 @@
 .sc-prepare{padding:14px;color:#e8e9d8}.sc-prepare h2{margin:0 0 3px;color:#f2d791;font-size:23px}.sc-prepare>p{margin:0 0 10px;font-size:13px;line-height:1.4}
 .sc-breakthrough-plan{margin:9px 0;padding:10px 12px;border:1px solid #a78954;border-radius:6px;background:#123b2e;color:#f4e9c7;font-size:13px;line-height:1.5}
 #scGradeWrap,#scReadyGradeWrap{display:block;margin:8px 0;color:#e8d39c;font-size:13px;font-weight:700}#scGradeWrap[hidden],#scReadyGradeWrap[hidden]{display:none}#scGrade,#scReadyGrade{display:block;width:100%;min-height:44px;margin-top:4px;padding:7px;border:1px solid #9f8554;border-radius:5px;background:#08261d;color:#fff0d0}
-.entry-privacy [data-analytics-choice],.analytics-setting [data-analytics-choice]{min-height:44px;margin:4px;padding:6px 10px;border:1px solid #a78954;border-radius:5px;background:#123b2e;color:#f4e9c7}.entry-privacy [aria-pressed=true],.analytics-setting [aria-pressed=true]{background:#2b815e;color:#fff}.analytics-setting{padding:12px;color:#e8e9d8}.analytics-setting p{margin:0 0 6px}
+.entry-privacy [data-analytics-choice],.analytics-setting [data-analytics-choice]{min-height:44px;margin:4px;padding:6px 10px;border:1px solid #a78954;border-radius:5px;background:#123b2e;color:#f4e9c7}.entry-privacy [aria-pressed=true],.analytics-setting [aria-pressed=true]{background:#2b815e;color:#fff}.analytics-setting{padding:12px;color:var(--ink)}.analytics-setting p{margin:0 0 6px}
 .save-recovery{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;font-size:13px}.save-recovery button,.save-recovery label{min-height:44px;padding:8px;border:1px solid #a78954;border-radius:5px;background:#123b2e;color:#f4e9c7}.save-recovery label{cursor:pointer}.save-recovery input{max-width:150px;color:inherit}.save-recovery [role=status]{flex-basis:100%}
 #roll .entry-utilities{grid-column:1/-1;min-width:0;border-top:1px solid var(--line);background:var(--panel)}
 #roll .entry-utilities>summary{display:none}
@@ -220,6 +220,7 @@ body:has(#analyticsConsent:not([hidden])){overflow:hidden}
 :root[data-theme=light] #seclusionDialog :is(.sc-character p,.sc-facts dt,.sc-path,.sc-measures,.sc-quiet p,.sc-event p,.sc-journal li,.sc-summary dt,.sc-risk,.sc-prepare>p,.sc-condition,.sc-condition dd,.sc-lifespan,.sc-lifespan small){color:#40544a}
 :root[data-theme=light] #seclusionDialog :is(.sc-mode-list button,.sc-actions button,.sc-summary-next button,.sc-speed button,#scClose,.sc-prepare select,.sc-prepare input[type=number],#scGrade,#scReadyGrade){background:#e4eadc;color:#203d30;border-color:#728a70}
 :root[data-theme=light] #seclusionDialog :is(.sc-mode-list button[aria-pressed=true],.sc-speed button[aria-pressed=true],.sc-actions .sc-primary,.sc-start){background:#27694d;color:#fff;border-color:#27694d}
+:root[data-theme=light] #seclusionDialog .sc-start:disabled{background:#e1e6dc!important;color:#345744!important;border-color:#869d89;opacity:1}
 :root[data-theme=light] #seclusionDialog .sc-actions{background:#f6f0e0}
 :root[data-theme=light] #scCustomError{color:#9c382d}
 .secondary-quick-result:not(:empty){margin:8px 12px 12px;padding:9px 11px;border:1px solid var(--jade);border-radius:6px;background:var(--retreat-bg);color:var(--retreat-ink);font-size:13px;line-height:1.4}
@@ -227,6 +228,7 @@ body:has(#analyticsConsent:not([hidden])){overflow:hidden}
 @media(max-width:700px){
   #seclusionDialog:has(.sc-prepare:not([hidden])) .sc-shell{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   #seclusionDialog:has(.sc-prepare:not([hidden])) #scStart{position:fixed;z-index:5;left:max(9px,env(safe-area-inset-left));right:max(9px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));width:auto;min-height:48px;box-shadow:0 0 0 8px #061f19f2,0 -5px 18px #0008}
+  :root[data-theme=light] #seclusionDialog:has(.sc-prepare:not([hidden])) #scStart{box-shadow:0 0 0 8px #f6f0e0,0 -5px 18px #263b3229}
 }
 .sc-advanced summary{min-height:36px;display:flex;align-items:center;cursor:pointer;color:#e8d39c;font-size:13px;font-weight:700}
 .sc-advanced:where([open]) .sc-mode-list{margin-top:8px}
