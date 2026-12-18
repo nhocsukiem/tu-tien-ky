@@ -68,7 +68,7 @@ function plantOnce(){
   return yieldCount;
 }
 function plant(count=1){
-  if(count<1||S.dead||S.rolling||fxBusy||gardenOpen||activeBatch||pendingEncounter())return;
+  if(count<1||S.dead||S.rolling||fxBusy||activeBatch||pendingEncounter())return;
   const m0=S.m;
   let done=0,harvested=0;
   while(done<count&&!S.dead&&!pendingEncounter()){
@@ -77,6 +77,10 @@ function plant(count=1){
   }
   const summary='Thu '+fmtNum(harvested)+' gốc linh thảo chung · Hạ phẩm · '+fmtT(S.m-m0)+'.';
   if(S.dead)return;
+  if(gardenOpen){
+    const feedback=document.getElementById('quickHarvestStatus');
+    if(feedback)feedback.textContent=summary;
+  }
   if(reducedEffects()){announceActivity(summary);return}
   fxShow('forage',['Tìm linh thảo ven núi…','Phát hiện linh thảo bên sườn đá…','Thu gom dược liệu.'],
     {img:'itemHerb',glow:QC[0],title:'Thu gom dược liệu',lines:[summary,'Nguyên liệu chung dùng cho các công thức luyện đan.']});
@@ -124,6 +128,8 @@ function alchemy(kind='qi',count=1,batch=count>1){
   if(reducedEffects()){
     const name=quote.r.name;
     announceActivity(name+' · '+(produced?1:0)+'/1 lần thành công · '+produced+' viên · Tốn '+fmtNum(quote.r.cost)+' linh thảo'+(res.boom?' · Lò nổ, bị thương nhẹ.':'.'));
+    const feedback=document.getElementById('quickAlchemyStatus');
+    if(feedback)feedback.textContent=res.title+' · '+res.lines.join(' · ');
     return;
   }
   const ending=res.boom?'burst':produced?'pill':'ash';

@@ -3,6 +3,7 @@ const SeclusionUI=(()=>{
   if(typeof HTMLElement==='undefined')return {open(){},close(){},render(){},isOpen:()=>false,shouldPause:()=>false,speed:()=>1};
   const byId=id=>document.getElementById(id);
   const panel=byId('seclusionDialog');
+  byId('scAdvanced').append(panel.querySelector('.sc-mode-list'),panel.querySelector('.sc-stop-list'));
   let rate=1,paused=false,awaitContinue=false,outcome='',finished=false,preparing=false,selectedMode='normal',lastEventKey='';
   const isOpen=()=>!panel.hidden;
   const speed=()=>isOpen()?rate:1;
@@ -27,10 +28,12 @@ const SeclusionUI=(()=>{
     const dose=DanDao.dose(S,'bd');
     const stock=bdHave();
     const pill=BDAN[S.realm]+' — có '+stock+', cần 1; dùng '+(ITEM_QUALITY[dose?.grade]||'chưa phân phẩm')+'.';
+    const eligible=canBreak();
     const chance=Math.round(Math.min(.95,DanDao.breakthroughChance(S)+bonus)*100);
     const lost=5+S.realm*5;
     return 'Tu vi '+fmtCompact(Math.floor(S.qi))+' / '+fmtCompact(ProgressiveCultivation.target(S))+
-      '. '+pill+' '+(stock?'Xác suất thực tế ':'Xác suất nếu đủ điều kiện ')+chance+'%. Thất bại: mất 1 viên đan, '+lost+
+      '. '+pill+' '+(eligible?'Xác suất thực tế '+chance+'%. ':'Chưa thể thử đột phá. ')+
+      'Thất bại: mất 1 viên đan, '+lost+
       ' năm thọ nguyên, '+Math.round((1-Math.min(.7,.7-.03*S.realm))*100)+
       '% tu vi và chịu thương; thất bại lần thứ ba cùng cảnh giới có thể tử vong.'+
       (S.realm>=4?' Cảnh giới này còn có nguy cơ tâm ma.':'');
@@ -56,6 +59,7 @@ const SeclusionUI=(()=>{
   function prepare(){
     if(S.seclusion?.active||S.dead||S.rolling)return;
     stopAuto();preparing=true;finished=false;selectedMode='normal';
+    byId('scAdvanced').open=!ProgressiveCultivation.bottleneck(S);
     if(ProgressiveCultivation.bottleneck(S))byId('scDuration').value='3';
     panel.hidden=false;
     setJournalExpanded(!matchMedia('(max-width:700px)').matches);
@@ -100,6 +104,10 @@ const SeclusionUI=(()=>{
       breakthroughDetails(0)+(canBreak()?' Đã đủ điều kiện.':' Chưa đủ điều kiện; hãy kiểm tra bảng Đột phá.');
     else if(minorBreak)byId('scBreakthroughPlan').textContent='Vượt bình cảnh tiểu cảnh giới sau 1 tháng chuẩn bị; không dùng đan đột phá.';
     const validDuration=config.limitMonths===null||Number.isSafeInteger(config.limitMonths)&&config.limitMonths>=1&&config.limitMonths<=6000;
+    const customInvalid=byId('scDuration').value==='custom'&&!validDuration;
+    byId('scCustomMonths').setAttribute('aria-invalid',String(customInvalid));
+    byId('scCustomError').hidden=!customInvalid;
+    byId('scCustomError').textContent=customInvalid?'Nhập số nguyên từ 1 đến 6.000 tháng.':'';
     const selectedDose=DanDao.dose(S,config.pillId);
     const pillAvailable=selectedMode!=='pill'||DanDao.stock(S,selectedDose?.r.stock)>0&&!!selectedDose?.useful;
     const lifeAvailable=selectedMode!=='death'||Seclusion.remainingLifeMonths(S)>=12;
@@ -107,7 +115,8 @@ const SeclusionUI=(()=>{
       (!ProgressiveCultivation.purification(S)?'Cảnh giới này chưa cần thanh lọc đan độc.':
         DanDao.read(S).toxicity<=0?'Đan độc đã thanh tịnh.':''):
       DaoCo.quote(S,config.refineTarget).reason):'';
-    byId('scStart').disabled=!validDuration||!pillAvailable||!lifeAvailable||!!refineReason||selectedMode==='death'&&!byId('scDeathAgree').checked;
+    byId('scStart').disabled=!validDuration||!pillAvailable||!lifeAvailable||!!refineReason||
+      realmBreak&&!canBreak()||selectedMode==='death'&&!byId('scDeathAgree').checked;
     const durationText=config.limitMonths===null?byId('scDuration').selectedOptions[0].textContent:
       validDuration?yearsMonths(config.limitMonths):'chưa hợp lệ';
     const pillStock=selectedMode==='pill'?DanDao.stock(S,selectedDose?.r.stock):0;
@@ -119,7 +128,8 @@ const SeclusionUI=(()=>{
     byId('scEstimate').textContent=(validDuration?'Dự kiến: '+durationText+' (tuổi tăng tương ứng).':'Nhập số nguyên từ 1 đến 6.000 tháng.')+
       (validDuration&&config.limitMonths!==null&&config.limitMonths>=Seclusion.remainingLifeMonths(S)?' Cảnh báo: thời hạn có thể vượt quá thọ nguyên còn lại.':'')+pillText+deathText+
       (!pillAvailable?' Chưa có đan phù hợp hoặc chưa thể dùng an toàn.':'')+
-      (refineReason?' '+refineReason:'');
+      (refineReason?' '+refineReason:'')+
+      (realmBreak&&!canBreak()?(bdHave()<1?' Thiếu '+BDAN[S.realm]+' ('+bdHave()+'/1).':' Chưa đủ điều kiện đột phá; xem bảng Đột phá.'):'');
   }
   function finish(){
     stopAuto();panel.hidden=false;finished=true;paused=true;awaitContinue=false;rate=1;
@@ -138,7 +148,8 @@ const SeclusionUI=(()=>{
       ['Tu vi tích lũy','+'+fmtCompact(Math.floor(summary.qiGain))],
       ['Thọ nguyên còn',yearsMonths(Seclusion.remainingLifeMonths(S))],
       ['Sinh cơ hao thêm',yearsMonths(summary.lifeDamage)],
-      ['Đan đã dùng',summary.pillsUsed+' viên'],
+      ['Đan đã dùng',Math.max(summary.pillsUsed,-(summary.resourceChange?.breakthroughPills||0))+' viên'+
+        (summary.pillLabel?' ('+summary.pillLabel+')':'')],
       ['Đan độc',summary.toxicityChange>=0?'+'+fmtDecimal(summary.toxicityChange):fmtDecimal(summary.toxicityChange)],
       ['Tinh thuần',summary.purityChange>=0?'+'+summary.purityChange:summary.purityChange],
       ['Kinh mạch',summary.foundationChange?.meridians>=0?'+'+(summary.foundationChange?.meridians||0):(summary.foundationChange?.meridians||0)],
@@ -227,7 +238,8 @@ const SeclusionUI=(()=>{
     const toxicity=DanDao.read(S).toxicity;
     byId('scPurity').textContent=fmtDecimal(S.daoCo?.preparation?.purity||0)+'/100';
     byId('scToxicity').textContent=fmtDecimal(toxicity)+'/100 · '+(toxicity>=90?'Bộc phát':toxicity>=75?'Công tâm':toxicity>=50?'Tắc nghẽn':toxicity>=20?'Tích tụ':'Thanh tịnh');
-    byId('scFoundationState').textContent=DaoCo.predict(S)?.name||DaoCo.history(S).at(-1)||'Đang bồi dưỡng';
+    byId('scFoundationState').textContent=(DaoCo.history(S).at(-1)||'Chưa có phẩm Đạo Cơ')+
+      ' · Dự kiến '+(DaoCo.predict(S)?.name||'đang bồi dưỡng');
     const art=byId('scScene');if(art.getAttribute('src')!==cave.art)art.src=cave.art;
     byId('scSceneCaption').textContent=cave.name+' · '+cave.detail;
     renderRoomJournal();
@@ -282,10 +294,12 @@ const SeclusionUI=(()=>{
       byId('scQuiet').querySelectorAll('p')[1].textContent='Sự kiện và lựa chọn sẽ xuất hiện tại đây.';
     }
     byId('scAttempt').hidden=finished||hasEvent||!b?.resolved||b.attempted;
+    byId('scAttempt').disabled=b?.kind==='realm'&&!canBreak();
     byId('scAttemptDetails').hidden=byId('scAttempt').hidden||b?.kind==='minor';
     byId('scReadyGradeWrap').hidden=byId('scAttemptDetails').hidden||!renderGrades('scReadyGrade');
     if(!byId('scAttemptDetails').hidden)byId('scAttemptDetails').textContent=breakthroughDetails(Seclusion.breakthroughBonus(S));
-    byId('scAttempt').textContent=b?.kind==='minor'?'Vượt bình cảnh':
+    byId('scAttempt').textContent=b?.kind==='minor'?'Vượt bình cảnh':!canBreak()?
+      'Chưa thể đột phá · '+(bdHave()<1?'thiếu '+BDAN[S.realm]:'thiếu điều kiện'):
       'Thử đột phá · '+Math.round(Math.min(.95,DanDao.breakthroughChance(S)+Seclusion.breakthroughBonus(S))*100)+'%';
     byId('scSummary').hidden=!finished;
     if(finished)renderSummary();

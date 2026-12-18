@@ -23,7 +23,7 @@ function htmlInfo(){
     const cm=/\bclass="([^"]*)"/.exec(attrs),om=/\bonclick="([^"]*)"/.exec(attrs);
     ids[idm[1]]={tag:m[1].toLowerCase(),hidden:/(^|\s)hidden(\s|=|$)/.test(attrs),disabled:/(^|\s)disabled(\s|=|$)/.test(attrs),classes:cm?cm[1].split(/\s+/).filter(Boolean):[],onclickAttr:om?om[1]:null};
   }
-  const scripts=[...html.matchAll(/<script src="(js\/[^"]+)"/g)].map(m=>m[1]);
+  const scripts=[...html.matchAll(/<script src="(js\/[^"]+)"/g)].map(m=>m[1].split('?')[0]);
   return {ids,scripts};
 }
 

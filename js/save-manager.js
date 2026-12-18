@@ -2,10 +2,14 @@
 (function(global){
   const key='tutien_save_v2';
   const backupKey=key+'_recovery_backup';
+  const preRecoveryKey=key+'_pre_recovery';
   const pendingKey=key+'_pending_awakening';
   const maxLocations=512;
   const idPattern=/^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$/;
   const isObject=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+  const dangerousKeys=new Set(['__proto__','prototype','constructor']);
+  const importKeys=new Set(('_saveRevision saveSchemaVersion alch ascensionReviewed bdp boost breakthroughGrade completedLives danDao daoCo dead demon dmsg ee ev evT explorationYears fails garden gen gender heal herb herbGrades historicalLog hm hqs hurt insightRealm legacy life log m milestones mult name pT passiveCooldowns paused pill pillGrades previousMonths pts qi realm restM rolled rolling rolls root seclusion stone tl tname totalFailures world').split(' '));
+  const parseSave=text=>JSON.parse(text,(property,value)=>dangerousKeys.has(property)?undefined:value);
   let expectedRevision=0;
   const supportsWriterLock=()=>typeof navigator!=='undefined'&&!!navigator.locks?.request;
   let writerHeld=false,releaseWriter=null,claiming=null;
@@ -65,7 +69,7 @@
   function read(validate){
     const value=localStorage.getItem(key);
     if(!value){expectedRevision=0;return null}
-    const raw=JSON.parse(value);
+    const raw=parseSave(value);
     if(!validate(raw))throw new Error('invalid save');
     assertSupportedWorld(raw);
     expectedRevision=revision(raw);
@@ -117,6 +121,7 @@
     assertCurrent();
     restoreWorld(state);
     prepare?.();
+    state.saveSchemaVersion=1;
     state._saveRevision=expectedRevision+1;
     localStorage.setItem(key,JSON.stringify(state));
     expectedRevision=state._saveRevision;
@@ -130,6 +135,7 @@
     backupCurrent();
     restoreWorld(state);
     prepare?.();
+    state.saveSchemaVersion=1;
     state._saveRevision=1;
     const replacement=JSON.stringify(state);
     localStorage.setItem(key,replacement);
@@ -142,15 +148,42 @@
     if(raw!==null)localStorage.setItem(backupKey,raw);
     return raw;
   }
+  function readBackup(validate){
+    try{
+      const raw=localStorage.getItem(backupKey);
+      if(!raw)return null;
+      const state=parseSave(raw);
+      if(!validate(state))return null;
+      assertSupportedWorld(state);
+      return state;
+    }catch(e){return null}
+  }
+  function restoreBackup(validate,expectedRaw){
+    assertWriter();
+    if(localStorage.getItem(key)!==expectedRaw){const error=new Error('save conflict');error.code='SAVE_CONFLICT';throw error}
+    const state=readBackup(validate);
+    if(!state)throw new Error('invalid backup');
+    restoreWorld(state);
+    let previousRevision=0;
+    try{previousRevision=expectedRaw?revision(JSON.parse(expectedRaw)):0}catch(e){}
+    state.saveSchemaVersion=1;
+    state._saveRevision=previousRevision+1;
+    if(expectedRaw!==null)localStorage.setItem(preRecoveryKey,expectedRaw);
+    localStorage.setItem(key,JSON.stringify(state));
+    expectedRevision=state._saveRevision;
+    return state;
+  }
   function importSave(text,validate,expectedRaw){
     assertWriter();
     if(localStorage.getItem(key)!==expectedRaw){const error=new Error('save conflict');error.code='SAVE_CONFLICT';throw error}
     if(typeof text!=='string'||text.length>1048576)throw new Error('save file is too large');
-    const state=JSON.parse(text);
+    const state=parseSave(text);
+    for(const property of Object.keys(state))if(!importKeys.has(property))delete state[property];
     if(!validate(state))throw new Error('invalid save');
     assertSupportedWorld(state);
     backupCurrent();
     restoreWorld(state);
+    state.saveSchemaVersion=1;
     let previousRevision=0;
     try{previousRevision=expectedRaw?revision(JSON.parse(expectedRaw)):0}catch(e){}
     state._saveRevision=previousRevision+1;
@@ -189,7 +222,7 @@
     return true;
   }
   function clearPendingAwakening(){localStorage.removeItem(pendingKey)}
-  global.SaveManager={key,backupKey,read,write,replaceUnreadable,importSave,backupCurrent,patchStored,freshWorld,restoreWorld,
+  global.SaveManager={key,backupKey,preRecoveryKey,read,write,replaceUnreadable,importSave,backupCurrent,readBackup,restoreBackup,patchStored,freshWorld,restoreWorld,
     readPendingAwakening,writePendingAwakening,clearPendingAwakening,
     supportsWriterLock,claimWriter,relinquishWriter,hasWriter:()=>typeof navigator==='undefined'||supportsWriterLock()&&writerHeld,
     isCurrent:()=>{try{return currentRevision()===expectedRevision}catch(e){return false}}};

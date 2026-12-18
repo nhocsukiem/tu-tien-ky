@@ -1,5 +1,12 @@
 # Lịch sử cập nhật Thâm Uyên
 
+## V2.7.2 · Bản vá QA và bảo mật — Preview 18/12/2026
+
+- Khôi phục thu hái trong Linh Điền; sửa chuẩn bị đột phá khi tu vi đầy và chặn đột phá thiếu đan.
+- Làm rõ chất lượng căn cơ, số đan đã dùng, tiến độ và lỗi thời hạn bế quan; điều chỉnh giao diện sáng và bố cục mobile.
+- Kiểm tra phiên bản và nội dung bản lưu nhập; lọc khóa nguy hiểm, hỗ trợ phục hồi bản sao lưu có xác thực; dọn cookie Analytics khi từ chối.
+- [Báo cáo và giới hạn xác minh](docs/releases/V2.7.2-RELEASE-REPORT.md) · [Ma trận QA](qa/V272-RESOLUTION-MATRIX.md). Production vẫn ở V2.7.1.
+
 ## V2.7.1 · Khắc phục QA độc lập — 17/12/2026
 
 - Làm rõ luồng đột phá: lối vào trực tiếp, điều kiện, thời gian chuẩn bị, phẩm đan, xác suất và hậu quả thất bại; giữ hai nút hành động trong khung mobile.

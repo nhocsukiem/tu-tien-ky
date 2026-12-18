@@ -1,6 +1,6 @@
 // ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
 const KEY=SaveManager.key;
-const APP_VERSION="v2.7.1";
+const APP_VERSION="v2.7.2";
 let S,auto=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -16,6 +16,8 @@ function sane(o){
   if(o.hurt!=null&&(!Number.isInteger(o.hurt)||o.hurt>2))return false;
   if(o.bdp!=null&&(typeof o.bdp!=='object'||Array.isArray(o.bdp)||
     !Object.values(o.bdp).every(n=>Number.isInteger(n)&&n>=0)))return false;
+  if(o.saveSchemaVersion!==undefined&&o.saveSchemaVersion!==1)return false;
+  if(o.name!==undefined&&(typeof o.name!=='string'||o.name.length>20||/[\u0000-\u001f\u007f]/.test(o.name)))return false;
   return ['name','tname','dmsg'].every(k=>!(k in o)||typeof o[k]==='string')&&
     ['rolling','rolled','paused','dead','tl'].every(k=>!(k in o)||typeof o[k]==='boolean');
 }
@@ -186,6 +188,7 @@ addEventListener('keydown',event=>{
 },true);
 function save(){
   if(previewingNewLife||unreadableSlot)return false;
+  if(S?.rolling&&!S.rolled&&S.gen===1&&!S.completedLives?.length)return true;
   if(replacingUnreadableRaw!==null){
     if(!SaveManager.hasWriter()){blockStaleSession('occupied');return false}
     try{
@@ -406,7 +409,11 @@ function breakthrough(extraChance=0){
   stopAuto();
   const p=Math.min(.95,DanDao.breakthroughChance(S)+extraChance);
   const daoQuality=DaoCo.predict(S);
-  DanDao.takeDose(S,"bd");
+  const breakthroughDose=DanDao.takeDose(S,"bd");
+  if(breakthroughDose&&S.seclusion?.active&&S.seclusion.session){
+    S.seclusion.session.pillsUsed++;
+    S.seclusion.session.pillLabel=BDAN[S.realm]+' '+(ITEM_QUALITY[breakthroughDose.grade]||'chưa phân phẩm');
+  }
   S.boost=0;
   if(Math.random()<p){
     S.realm++;S.qi=0;S.fails=0;S.demon=0;S.restM=0;S.explorationYears=0;
@@ -518,7 +525,8 @@ function startLife(){
   S.name=name;stopRoll();S.rolling=false;Seclusion.restore(S);
   ScreenManager.navigate('cultivation',{force:true});setTimeout(startAuto,0);
   setMenuIntent(false);
-  say("Năm 16 tuổi, "+S.name+" mang "+S.root+", thể chất "+S.tname+" (×"+fmtDecimal(S.mult)+"), bước lên đường tu hành. Trong tay có chiếc bình xanh kỳ lạ, có thể thúc linh thảo mau lớn.","y",'cultivation');
+  say("Năm 16 tuổi, "+S.name+" mang "+S.root+", thể chất "+S.tname+" (hệ số tu luyện ×"+
+    fmtDecimal(cultivationAptitude()*Math.min(10,1+.05*S.legacy))+"), bước lên đường tu hành. Trong tay có chiếc bình xanh kỳ lạ, có thể thúc linh thảo mau lớn.","y",'cultivation');
   render();
   const saved=save();
   if(saved)clearGenderDraft();
@@ -580,6 +588,7 @@ function seclusionTick(){
 function resolveSeclusionBreakthrough(){
   const b=S.seclusion?.breakthrough;
   if(!S.seclusion?.active||!b?.resolved||b.attempted||S.dead||pendingEncounter())return false;
+  if(b.kind==='realm'&&!canBreak())return false;
   const preparationBonus=Seclusion.breakthroughBonus(S);
   b.attempted=true;
   stopAuto();
@@ -865,8 +874,11 @@ function render(){
   const displayProgress=ProgressiveCultivation.progress(S);
   const previousQi=S.realm===1?need()*(S.seclusion?.stageCleared??0)/9:0;
   $("cultivationMetricLabel").textContent=S.realm===1?'Tu vi bước '+ProgressiveCultivation.stage(S)+'/9':'Tu vi cảnh giới hiện tại';
-  $("cultivationAmount").textContent=fmtCompact(Math.floor(Math.max(0,S.qi-previousQi)))+' / '+
-    fmtCompact(Math.floor(ProgressiveCultivation.target(S)-previousQi));
+  const stepDeficit=Math.max(0,previousQi-S.qi);
+  $("cultivationAmount").textContent=stepDeficit?
+    'Thiếu '+fmtCompact(Math.ceil(stepDeficit))+' tu vi để trở lại mốc bước '+ProgressiveCultivation.stage(S):
+    fmtCompact(Math.floor(Math.max(0,S.qi-previousQi)))+' / '+
+      fmtCompact(Math.floor(ProgressiveCultivation.target(S)-previousQi));
   $("cultivationPercent").textContent=Math.floor(displayProgress)+'%';
   $("cultivationSpeed").textContent=breakthroughSession?breakthroughSession.resolved?'Đã giải quyết bình cảnh':'Đang tham ngộ bình cảnh':
     '+'+fmtDecimal(bottleneck?0:cultivationGain(1,secluded?'quan':'cultivation'))+' tu vi/tháng';
@@ -906,7 +918,7 @@ function render(){
     S.pill>0?['Có Tụ Linh Đan · mở túi và chọn Dùng để tăng tu vi.','bag']:
     progress>=75&&S.realm<=2?['Chuẩn bị Đạo Cơ để cải thiện phẩm chất đột phá.','daoCoPanel']:
     S.herb<3&&S.realm===0?['Thu linh thảo để luyện Tụ Linh Đan.','nurturePanel']:
-    ['Tự tu luyện đang tăng tu vi theo thời gian.','bYear'];
+    [S.paused?'Tự tu luyện đang tạm dừng. Bật lại để tiếp tục tăng tu vi.':'Tự tu luyện đang tăng tu vi theo thời gian.',S.paused?'bAuto':'bYear'];
   $("nextAction").hidden=dead;
   $("nextActionText").textContent=step[0];
   $("nextAction").setAttribute('aria-label','Gợi ý tu hành: '+step[0]);
@@ -1584,6 +1596,7 @@ function showMenu(){
   $("savedPortraitStatus").textContent="";
   $("saveInfo").textContent=playable?[saved.name,REALMS[saved.realm],"Kiếp "+saved.gen].join(" · "):"Chưa có nhân vật để tiếp tục";
   $("emptySlotText").textContent=unreadableSlot?"Bản lưu hiện có chưa thể đọc bằng phiên bản này.":"Chưa có nhân vật để tiếp tục";
+  $("restoreBackup").hidden=!SaveManager.readBackup(sane);
   previewingNewLife=!!playable;
   S=saved&&(saved.rolling||saved.dead)?saved:newLife(0,1);
   if(previewingNewLife){
@@ -1657,6 +1670,16 @@ function exportSave(){
   $("saveRecoveryStatus").textContent='Đã xuất bản lưu. Hãy giữ tệp ở nơi an toàn.';
 }
 $("exportSave").onclick=$("exportSaveSettings").onclick=exportSave;
+$("restoreBackup").onclick=()=>{
+  const backup=SaveManager.readBackup(sane);
+  if(!backup){$("saveRecoveryStatus").textContent='Bản sao lưu không hợp lệ hoặc không còn.';return}
+  const expectedRaw=localStorage.getItem(KEY);
+  askConfirm('Khôi phục bản sao lưu'+(backup.name?' của '+backup.name:'')+'? Bản hiện tại sẽ được giữ riêng trong trình duyệt.',()=>{
+    try{SaveManager.restoreBackup(sane,expectedRaw);unreadableSlot=false;replacingUnreadableRaw=null;showMenu();
+      $("saveRecoveryStatus").textContent='Đã khôi phục bản sao lưu. Bản trước vẫn được giữ riêng.'}
+    catch(e){$("saveRecoveryStatus").textContent='Chưa khôi phục được; bản hiện tại được giữ nguyên.'}
+  },'Khôi phục','Hủy');
+};
 $("importSave").onchange=async event=>{
   const file=event.target.files?.[0];event.target.value='';
   if(!file)return;

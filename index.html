@@ -7,18 +7,29 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/effects.css?v=231204b">
 <link rel="stylesheet" href="css/bag.css">
-<link rel="stylesheet" href="css/field-guide.css?v=2601">
+<link rel="stylesheet" href="css/field-guide.css?v=272">
 <link rel="stylesheet" href="css/garden.css">
 <link rel="stylesheet" href="css/world.css">
 <link rel="stylesheet" href="css/ux-v260.css">
-<link rel="stylesheet" href="css/seclusion-ui.css">
-<meta name="application-name" content="Thâm Uyên V2.7.1 · Tu Hành & Bế Quan">
+<link rel="stylesheet" href="css/seclusion-ui.css?v=272">
+<meta name="application-name" content="Thâm Uyên V2.7.2 · Tu Hành & Bế Quan">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Thâm Uyên.">
 <meta property="og:title" content="Thâm Uyên">
 <meta property="og:image" content="https://tham-uyen.vercel.app/img/bi-canh.jpg">
 <link rel="icon" href="img/bicanh-icon.png" type="image/png" sizes="32x32"><link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
+<div id="analyticsConsent" role="dialog" aria-modal="true" aria-labelledby="analyticsConsentTitle" aria-describedby="analyticsConsentText" tabindex="-1">
+  <section class="analytics-consent-card">
+    <img src="img/mountain-retreat.webp" alt="" class="analytics-consent-art">
+    <div class="analytics-consent-body">
+      <h2 id="analyticsConsentTitle">Một lời nhắn trước khi nhập đạo</h2>
+      <p id="analyticsConsentText">Thâm Uyên dùng Google Analytics để thống kê lượt mở trang và lượt vào chơi. Game không gửi tên nhân vật hay nội dung bản lưu của bạn. Google có thể dùng cookie và thông tin thiết bị để đo lường. <a href="privacy.html" target="_blank" rel="noopener">Xem quyền riêng tư</a>.</p>
+      <button type="button" id="declineAnalyticsConsent">Không đồng ý · tiếp tục chơi</button>
+      <button type="button" id="acceptAnalyticsConsent">Đồng ý và tiếp tục</button>
+    </div>
+  </section>
+</div>
 <div id="saveConflict" class="save-conflict" role="alertdialog" aria-modal="true" aria-labelledby="saveConflictTitle" aria-describedby="saveConflictText" hidden>
   <div class="save-conflict-card"><h2 id="saveConflictTitle">Phiên chơi đã thay đổi</h2>
   <p id="saveConflictText">Một tab khác đã lưu tiến trình mới hơn. Tab này đã dừng để tránh ghi đè dữ liệu.</p>
@@ -80,6 +91,7 @@
           <p>Chọn cách tu luyện và thời hạn trước khi nhập quan.</p>
           <div id="scBreakthroughPlan" class="sc-breakthrough-plan" hidden role="status"></div>
           <label id="scGradeWrap" hidden>Phẩm đan dùng khi đột phá <select id="scGrade"></select></label>
+          <details id="scAdvanced" class="sc-advanced"><summary>Phương thức và điều kiện dừng (nâng cao)</summary></details>
           <fieldset class="sc-mode-list"><legend>Phương thức</legend>
             <button type="button" data-sc-mode="normal" aria-pressed="true"><strong>Bế quan thường</strong><small>Tu luyện ổn định, không hao thêm sinh cơ.</small></button>
             <button type="button" data-sc-mode="pill" aria-pressed="false"><strong>Bế quan phục đan</strong><small>Tự dùng đan dược đã chọn khi đủ điều kiện.</small></button>
@@ -88,7 +100,7 @@
           </fieldset>
           <div class="sc-prepare-grid">
             <label>Thời hạn<select id="scDuration"><option value="3">3 tháng</option><option value="6">6 tháng</option><option value="12" selected>1 năm</option><option value="36">3 năm</option><option value="60">5 năm</option><option value="custom">Tùy chỉnh</option><option value="full">Đến khi đầy tu vi</option><option value="condition">Đến khi gặp điều kiện dừng</option></select></label>
-            <label id="scCustomWrap" hidden>Số tháng<input id="scCustomMonths" type="number" min="1" max="6000" value="12" inputmode="numeric"></label>
+            <label id="scCustomWrap" hidden>Số tháng<input id="scCustomMonths" type="number" min="1" max="6000" value="12" inputmode="numeric" aria-describedby="scCustomError"><span id="scCustomError" role="status" hidden></span></label>
             <label id="scPillWrap" hidden>Đan tự dùng<select id="scPill"><option value="qi">Tụ Linh Đan</option><option value="essence">Tinh Nguyên Đan</option><option value="detox">Thanh Độc Đan</option></select></label>
             <label id="scRefineWrap" hidden>Hướng luyện hóa<select id="scRefine"><option value="purity">Tinh luyện linh lực</option><option value="compression">Nén tu vi</option><option value="meridians">Cường hóa kinh mạch</option><option value="stability">Ổn định Đạo Cơ</option><option value="detox">Tĩnh tọa giảm đan độc</option></select></label>
           </div>
@@ -168,8 +180,17 @@
 </div>
 </div>
 <div class="entry-primary-action"><button class="main" id="rGo">Bắt đầu tu tiên</button></div>
-<div class="entry-privacy">Thống kê lượt xem và lượt vào chơi chỉ bật khi bạn đồng ý. <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a><div id="analyticsChoice" role="group" aria-label="Lựa chọn thống kê"><button type="button" data-analytics-choice="declined">Không đồng ý</button><button type="button" data-analytics-choice="accepted">Đồng ý</button><span id="analyticsStatus" role="status"></span></div></div>
-<div class="save-recovery"><button type="button" id="exportSave">Xuất bản lưu</button><label>Nhập bản lưu <input id="importSave" type="file" accept=".json,application/json"></label><span id="saveRecoveryStatus" role="status"></span></div>
+<details class="entry-utilities" open>
+  <summary><strong>Bản lưu &amp; khôi phục</strong><span>Giữ lại hành trình</span></summary>
+  <div class="entry-utilities-content">
+    <div class="save-recovery">
+      <strong>Giữ lại hành trình</strong>
+      <p>Bản lưu ở trên thiết bị này. Xuất tệp để cất giữ, hoặc nhập tệp cũ để tiếp tục.</p>
+      <div class="save-recovery-actions"><button type="button" id="exportSave">Xuất bản lưu</button><button type="button" id="importSaveButton">Nhập bản lưu</button><input id="importSave" type="file" accept=".json,application/json" hidden><button type="button" id="restoreBackup" hidden>Khôi phục bản sao lưu</button></div>
+      <span id="saveRecoveryStatus" role="status"></span>
+    </div>
+  </div>
+</details>
 </div>
 </div>
 <div id="journalDialog" role="dialog" aria-modal="true" aria-labelledby="journalDialogTitle" tabindex="-1" hidden>
@@ -335,7 +356,7 @@
       <p id="cultRate" class="sub"></p>
       <p id="toxicityStatus" class="sub" hidden></p>
     </div>
-    <div class="ring" id="ring"><div><strong id="qiPercent"></strong><span class="sub">Tu vi</span></div></div>
+    <div class="ring" id="ring"><div><strong id="qiPercent"></strong><span class="sub">Cảnh giới</span></div></div>
   </div>
   <div class="profile-progress traits-strip"><span id="root"></span><span id="physique"></span></div>
   <div class="stats">
@@ -544,7 +565,7 @@
   <a href="#cultivationPanel">Tu hành</a><a id="mobileTrial" href="#trialPanel">Đột phá</a><a href="#secondaryShortcuts">Khu vực</a><button id="mobileWorld" type="button">Thiên Địa</button>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
-<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh · <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></span><span id="verBadge" title="Tu Hành & Bế Quan" aria-label="Phiên bản v2.7.1">v2.7.1</span></footer>
+<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh · <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></span><span id="verBadge" title="Tu Hành & Bế Quan" aria-label="Phiên bản v2.7.2">v2.7.2</span></footer>
 </main>
 <section id="worldScreen" class="world-screen" tabindex="-1" aria-labelledby="worldTitle" hidden>
   <header class="world-topbar">
@@ -651,12 +672,13 @@
 <script src="js/save-manager.js"></script>
 <script src="js/seclusion.js"></script>
 <script src="js/world-ui.js"></script>
-<script src="js/analytics.js"></script>
+<script src="js/analytics.js?v=272"></script>
 <script src="js/game.js"></script>
 <script src="js/garden-ui.js"></script>
 <script src="js/secondary-windows.js"></script>
 <script src="js/seclusion-ui.js"></script>
 <script src="js/dialogs.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/entry-utilities.js?v=272"></script>
 </body>
 </html>

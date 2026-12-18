@@ -5,6 +5,7 @@ const gaEnabled = /^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID) && GA_HOSTS.has(locati
 let analyticsChoice = 'unset';
 let gaLoaded = false;
 let gameplayTracked = false;
+window['ga-disable-' + GA_MEASUREMENT_ID] = true;
 try { analyticsChoice = localStorage.getItem(ANALYTICS_KEY) || 'unset'; } catch (e) {}
 if (!['accepted','declined'].includes(analyticsChoice)) analyticsChoice = 'unset';
 
@@ -36,6 +37,14 @@ function setAnalyticsChoice(choice) {
   analyticsChoice = choice;
   try { localStorage.setItem(ANALYTICS_KEY, choice); } catch (e) {}
   window['ga-disable-' + GA_MEASUREMENT_ID] = choice !== 'accepted';
+  if(choice==='declined'){
+    for(const part of (document.cookie||'').split(';')){
+      const name=part.trim().split('=')[0];
+      if(!/^_ga(?:_|$)/.test(name))continue;
+      document.cookie=name+'=; Max-Age=0; Path=/; SameSite=Lax';
+      document.cookie=name+'=; Max-Age=0; Path=/; Domain='+location.hostname+'; SameSite=Lax';
+    }
+  }
   if (choice === 'accepted') loadAnalytics();
   renderAnalyticsChoice();
 }
@@ -43,6 +52,29 @@ if (typeof HTMLElement !== 'undefined')
   for (const button of document.querySelectorAll('[data-analytics-choice]'))
     button.addEventListener('click', () => setAnalyticsChoice(button.dataset.analyticsChoice));
 renderAnalyticsChoice();
+const analyticsConsent = document.getElementById('analyticsConsent');
+const acceptAnalyticsConsent = document.getElementById('acceptAnalyticsConsent');
+const declineAnalyticsConsent = document.getElementById('declineAnalyticsConsent');
+if (analyticsConsent && acceptAnalyticsConsent) {
+  analyticsConsent.hidden=!gaEnabled||analyticsChoice!=='unset';
+  declineAnalyticsConsent.addEventListener('click',()=>{
+    setAnalyticsChoice('declined');
+    analyticsConsent.hidden=true;
+  });
+  acceptAnalyticsConsent.addEventListener('click', () => {
+    setAnalyticsChoice('accepted');
+    analyticsConsent.hidden = true;
+    if (document.getElementById('roll')?.hidden) trackGameplayEntry();
+  });
+  analyticsConsent.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const items = [analyticsConsent.querySelector('a'),declineAnalyticsConsent, acceptAnalyticsConsent];
+    const first = items[0], last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  window.addEventListener('load', () => {if(!analyticsConsent.hidden)declineAnalyticsConsent.focus()}, { once: true });
+}
 loadAnalytics();
 function trackGameplayEntry() {
   if (!gaEnabled || analyticsChoice !== 'accepted' || gameplayTracked) return;

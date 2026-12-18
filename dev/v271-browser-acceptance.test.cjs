@@ -76,6 +76,7 @@ test('V2.7.1 save recovery UI preserves progress on invalid import and backs up 
     assert.equal(await page.evaluate(()=>localStorage.getItem('tutien_save_v2')),before);
     assert.match(await page.locator('#saveRecoveryStatus').innerText(),/không phải bản lưu hợp lệ/i);
     await page.locator('#importSave').setInputFiles({name:'valid.json',mimeType:'application/json',buffer:Buffer.from(before)});
+    await page.locator('#cfy').waitFor({state:'visible'});
     await page.locator('#cfy').click();
     assert.equal(await page.evaluate(()=>localStorage.getItem('tutien_save_v2_recovery_backup')),before);
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('tutien_save_v2')).name),'Bản lưu QA');
@@ -99,6 +100,7 @@ test('V2.7.1 configured CSP permits core gameplay',async()=>{
     await page.waitForFunction(()=>window.SaveManager?.hasWriter?.()===true);
     await page.locator('#rAuto').click();
     await page.locator('#nameIn').fill('Kiểm CSP');
+    await page.waitForFunction(()=>typeof S!=='undefined'&&S.rolled===true&&document.getElementById('rGo')?.disabled===false);
     await page.locator('#rGo').click();
     assert.equal(await page.locator('#cultivationPanel').isVisible(),true);
     await page.locator('#bYear').click();

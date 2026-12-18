@@ -1,0 +1,68 @@
+[
+  {
+    "browser": "chromium",
+    "viewport": {
+      "width": 360,
+      "height": 640
+    },
+    "caseName": "garden quick forage",
+    "status": "PASS",
+    "errors": [],
+    "failedRequests": []
+  },
+  {
+    "browser": "chromium",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "caseName": "missing pill breakthrough",
+    "status": "PASS",
+    "errors": [],
+    "failedRequests": []
+  },
+  {
+    "browser": "chromium",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "caseName": "breakthrough preparation",
+    "status": "PASS",
+    "errors": [],
+    "failedRequests": []
+  },
+  {
+    "browser": "webkit",
+    "viewport": {
+      "width": 360,
+      "height": 640
+    },
+    "caseName": "garden quick forage",
+    "status": "PASS",
+    "errors": [],
+    "failedRequests": []
+  },
+  {
+    "browser": "webkit",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "caseName": "missing pill breakthrough",
+    "status": "PASS",
+    "errors": [],
+    "failedRequests": []
+  },
+  {
+    "browser": "webkit",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "caseName": "breakthrough preparation",
+    "status": "PASS",
+    "errors": [],
+    "failedRequests": []
+  }
+]
