@@ -26,7 +26,7 @@ Nguồn: `Tham-Uyen-V2.7.1-QA-Evidence.zip`, `BAO-CAO-RETEST-V2.7.1.md`, ma tr�
 | QA-020 | Đã sửa câu chữ từ V2.7.1 | Mức tăng nhỏ được diễn đạt rõ hơn |
 | QA-021 | Một phần | Các câu được trích đã sửa; chưa kiểm toàn bộ văn bản và định dạng |
 | QA-022 | Đã kiểm header Production (đọc) | CSP, XFO, nosniff, Referrer, Permissions, HSTS hiện có; Preview cần kiểm riêng |
-| QA-023 | Đã kiểm | Chromium/WebKit trên HTTPS omega từ chối và tiếp tục chơi; kiểm luồng chỉ tải GA sau đồng ý bằng hostname omega giả lập |
+| QA-023 | Điều chỉnh theo chủ dự án | Màn mở đầu chỉ còn Đồng ý; trạng thái mặc định vẫn tắt trước khi chọn. Tiêu chí cũ “từ chối vẫn chơi được” không còn đáp ứng; Tắt thống kê còn trong Cài đặt |
 | QA-024 | Đã kiểm bằng Node | Import fixtures, sao lưu và phục hồi có kiểm tra xung đột; UI Preview cần smoke |
 | QA-025 | Đã sửa từ V2.7.1 | Chọn phẩm đan; pill consumption V2.7.2 test PASS |
 | QA-026 | Đã sửa | Trạng thái menu nói rõ chưa có nhân vật có thể tiếp tục; chặn lưu nháp ban đầu |
@@ -37,7 +37,7 @@ Nguồn: `Tham-Uyen-V2.7.1-QA-Evidence.zip`, `BAO-CAO-RETEST-V2.7.1.md`, ma tr�
 | QA-031 | Đã kiểm | Thu hái một lần và 5 lần, tháng/tài nguyên/nhật ký/phản hồi đúng; ảnh trước/sau |
 | QA-032 | Đã kiểm | Chuẩn bị đủ 3 tháng khi tu vi đầy; Node + Chromium/WebKit |
 | QA-033 | Đã kiểm | Thiếu Trúc Cơ Đan khóa hành động, ẩn xác suất có thể thực hiện; không tiêu hao lần thử |
-| QA-034 | Đã kiểm cục bộ | Ảnh `chromium-consent-light.png` cho nút đồng ý/từ chối dễ đọc trên giao diện sáng; Preview thật cần đăng nhập SSO |
+| QA-034 | Đã kiểm cục bộ | Ảnh `chromium-consent-light.png` cho nút Đồng ý dễ đọc trên giao diện sáng |
 | QA-035 | Đã kiểm | 7 fixture nhập; tên dài, schema tương lai và khóa nguy hiểm bị chặn/lọc |
 | QA-036 | Đã kiểm | Tổng kết tính thêm đan đột phá; test Node |
 | QA-037 | Đã sửa, kiểm mã | Ghi rõ căn cơ hiện tại và dự kiến; chưa chạy mọi phẩm cấp |

@@ -54,13 +54,8 @@ if (typeof HTMLElement !== 'undefined')
 renderAnalyticsChoice();
 const analyticsConsent = document.getElementById('analyticsConsent');
 const acceptAnalyticsConsent = document.getElementById('acceptAnalyticsConsent');
-const declineAnalyticsConsent = document.getElementById('declineAnalyticsConsent');
 if (analyticsConsent && acceptAnalyticsConsent) {
   analyticsConsent.hidden=!gaEnabled||analyticsChoice!=='unset';
-  declineAnalyticsConsent.addEventListener('click',()=>{
-    setAnalyticsChoice('declined');
-    analyticsConsent.hidden=true;
-  });
   acceptAnalyticsConsent.addEventListener('click', () => {
     setAnalyticsChoice('accepted');
     analyticsConsent.hidden = true;
@@ -68,12 +63,12 @@ if (analyticsConsent && acceptAnalyticsConsent) {
   });
   analyticsConsent.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
-    const items = [analyticsConsent.querySelector('a'),declineAnalyticsConsent, acceptAnalyticsConsent];
+    const items = [analyticsConsent.querySelector('a'),acceptAnalyticsConsent];
     const first = items[0], last = items[items.length - 1];
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   });
-  window.addEventListener('load', () => {if(!analyticsConsent.hidden)declineAnalyticsConsent.focus()}, { once: true });
+  window.addEventListener('load', () => {if(!analyticsConsent.hidden)acceptAnalyticsConsent.focus()}, { once: true });
 }
 loadAnalytics();
 function trackGameplayEntry() {

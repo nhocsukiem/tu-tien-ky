@@ -25,7 +25,6 @@
     <div class="analytics-consent-body">
       <h2 id="analyticsConsentTitle">Một lời nhắn trước khi nhập đạo</h2>
       <p id="analyticsConsentText">Thâm Uyên dùng Google Analytics để thống kê lượt mở trang và lượt vào chơi. Game không gửi tên nhân vật hay nội dung bản lưu của bạn. Google có thể dùng cookie và thông tin thiết bị để đo lường. <a href="privacy.html" target="_blank" rel="noopener">Xem quyền riêng tư</a>.</p>
-      <button type="button" id="declineAnalyticsConsent">Không đồng ý · tiếp tục chơi</button>
       <button type="button" id="acceptAnalyticsConsent">Đồng ý và tiếp tục</button>
     </div>
   </section>
@@ -312,7 +311,7 @@
   <section class="secondary-shell explore-shell"><header><h2 id="exploreDialogTitle">Ngoại du</h2><button id="closeExplore" type="button">Đóng</button></header><div id="exploreWindowBody"></div></section>
 </div>
 <div id="settingsDialog" class="secondary-window" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle" tabindex="-1" hidden>
-  <section class="secondary-shell settings-shell"><header><h2 id="settingsDialogTitle">Cài đặt</h2><button id="closeSettings" type="button">Đóng</button></header><div id="settingsWindowBody"></div><div class="analytics-setting"><p>Thống kê ẩn danh <span id="analyticsSettingsStatus"></span></p><button type="button" data-analytics-choice="declined">Không đồng ý</button><button type="button" data-analytics-choice="accepted">Đồng ý</button><p><button type="button" id="exportSaveSettings">Xuất bản lưu</button></p></div></section>
+  <section class="secondary-shell settings-shell"><header><h2 id="settingsDialogTitle">Cài đặt</h2><button id="closeSettings" type="button">Đóng</button></header><div id="settingsWindowBody"></div><div class="analytics-setting"><p>Thống kê ẩn danh <span id="analyticsSettingsStatus"></span></p><button type="button" data-analytics-choice="declined">Tắt thống kê</button><button type="button" data-analytics-choice="accepted">Đồng ý</button><p><button type="button" id="exportSaveSettings">Xuất bản lưu</button></p></div></section>
 </div>
 <main>
 <header class="masthead">
@@ -672,7 +671,7 @@
 <script src="js/save-manager.js"></script>
 <script src="js/seclusion.js"></script>
 <script src="js/world-ui.js"></script>
-<script src="js/analytics.js?v=272"></script>
+<script src="js/analytics.js?v=272-consent-2"></script>
 <script src="js/game.js"></script>
 <script src="js/garden-ui.js"></script>
 <script src="js/secondary-windows.js"></script>

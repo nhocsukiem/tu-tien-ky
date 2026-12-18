@@ -231,8 +231,6 @@ body:has(#analyticsConsent:not([hidden])){overflow:hidden}
 .sc-advanced summary{min-height:36px;display:flex;align-items:center;cursor:pointer;color:#e8d39c;font-size:13px;font-weight:700}
 .sc-advanced:where([open]) .sc-mode-list{margin-top:8px}
 :root[data-theme=light] .sc-advanced summary{color:#284b3b}
-.analytics-consent-body button+button{margin-top:9px}
-.analytics-consent-body #declineAnalyticsConsent{background:#e4eadc;color:#193e32;border-color:#a4c294}
 :root[data-theme=light] #seclusionDialog :is(.sc-character-copy small,.sc-lifespan strong,.sc-character .sc-cave-bonus,.sc-prepare-grid label,#scGradeWrap,#scReadyGradeWrap,.sc-mode-status,.sc-mode-list small,.sc-journal small,.sc-condition dd,.sc-summary dd){color:#345744}
 :root[data-theme=light] #seclusionDialog :is(.sc-event-choices button,.sc-attempt){color:#fff7e6}
 :root[data-theme=light] #seclusionDialog .sc-mode-list button[aria-pressed=true] small{color:#ecf5e9}

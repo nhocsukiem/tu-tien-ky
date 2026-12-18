@@ -13,6 +13,7 @@ async function scenario(browserType,name,viewport,fixture,caseName,run){
   const browser=await browserType.launch({headless:true});
   const context=await browser.newContext({viewport,reducedMotion:'reduce'});
   if(!process.env.V272_TEST_URL)await staticBundle.install(context);
+  await context.route('https://www.googletagmanager.com/**',route=>route.fulfill({status:200,contentType:'application/javascript',body:''}));
   await context.addInitScript(({state})=>{
     localStorage.setItem('tutien_save_v2',JSON.stringify(state));
     localStorage.setItem('tutien_reduce_fx','1');
@@ -27,8 +28,9 @@ async function scenario(browserType,name,viewport,fixture,caseName,run){
     const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
     assert.equal(response.status(),200);
     if(await page.locator('#analyticsConsent').isVisible()){
-      await page.locator('#declineAnalyticsConsent').click();
-      assert.equal(await page.evaluate(()=>localStorage.getItem('thamuyen_analytics_choice')),'declined');
+      assert.equal(await page.locator('#declineAnalyticsConsent').count(),0);
+      await page.locator('#acceptAnalyticsConsent').click();
+      assert.equal(await page.evaluate(()=>localStorage.getItem('thamuyen_analytics_choice')),'accepted');
     }
     const cookieCleanup=await page.evaluate(()=>{
       document.cookie='_ga=disposable-test; Path=/';
