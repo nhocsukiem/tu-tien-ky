@@ -25,6 +25,34 @@ test('quick forage consumes explicit game time while the garden window pauses au
   assert.equal(game.run('canAuto()'),false);
 });
 
+test('QA-060 one quick-gather action writes one grouped journal result',()=>{
+  const game=session();
+  game.run("$('reduceFx').checked=true;plant(5)");
+  const entries=game.val("S.log.filter(entry=>/linh thảo chung/.test(entry.t)).map(entry=>entry.t)");
+  assert.equal(entries.length,1);
+  assert.match(entries[0],/Thu 5 gốc/);
+});
+
+test('QA-047 long seclusion stops at Trúc Cơ sub-realm cap without a save loop',()=>{
+  for(const limitMonths of [null,6000]){
+    const game=session({realm:1,qi:959,m:900,life:250,paused:false});
+    game.run(`Seclusion.enter(S,{mode:'normal',limitMonths:${limitMonths},stop:{full:false,lowLife:false}});S.evT=1e9;S.pT=1e9;Math.random=()=>.99`);
+    game.run('seclusionTick()');
+    assert.equal(game.run('S.qi'),960);
+    assert.equal(game.run('S.seclusion.paused'),true);
+    assert.match(game.run('S.seclusion.stopReason'),/Xuất quan.*bế quan đột phá/);
+    const before=game.val('({m:S.m,qi:S.qi,months:S.seclusion.months})');
+    game.run('save();startAuto()');
+    const writes=game.stats.saves;
+    game.advance(3000);
+    assert.deepEqual(game.val('({m:S.m,qi:S.qi,months:S.seclusion.months})'),before);
+    assert.equal(game.stats.saves,writes);
+    game.run('S=load()');
+    assert.equal(game.run('S.seclusion.paused'),true);
+    assert.match(game.run('S.seclusion.stopReason'),/Xuất quan/);
+  }
+});
+
 test('full Qi stop does not interrupt mandatory three-month breakthrough preparation',()=>{
   const game=session({qi:1200,bdp:{0:1}});
   game.run("Seclusion.enter(S,{mode:'normal',limitMonths:3,stop:{full:true}})");

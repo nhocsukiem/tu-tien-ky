@@ -71,7 +71,8 @@ const Seclusion=(()=>{
             return [key,Number.isFinite(value)&&value>=0?value:resources(state)[key]];
           })),
           startMilestones:Number.isInteger(raw.session.startMilestones)?Math.max(0,raw.session.startMilestones):state.milestones?.length||0,
-          qiGained:clamp(Number(raw.session.qiGained)||0,0,Number.MAX_SAFE_INTEGER)
+          qiGained:clamp(Number(raw.session.qiGained)||0,0,Number.MAX_SAFE_INTEGER),
+          eventHistory:Array.isArray(raw.session.eventHistory)?raw.session.eventHistory.filter(e=>e&&typeof e.title==='string'&&typeof e.choice==='string'&&typeof e.outcome==='string'&&Number.isFinite(e.month)).slice(-20).map(e=>({title:e.title.slice(0,100),choice:e.choice.slice(0,100),outcome:e.outcome.slice(0,200),month:Math.max(0,Math.min(state.m,e.month))})):[]
         }:null;
       if(raw.lastSummary&&typeof raw.lastSummary==='object'&&Number.isSafeInteger(raw.lastSummary.months)&&raw.lastSummary.months>=0)
         next.lastSummary={months:raw.lastSummary.months,startAge:Number(raw.lastSummary.startAge)||state.m,
@@ -80,6 +81,7 @@ const Seclusion=(()=>{
           pillLabel:typeof raw.lastSummary.pillLabel==='string'?raw.lastSummary.pillLabel.slice(0,100):null,
           toxicityChange:Number(raw.lastSummary.toxicityChange)||0,purityChange:Number(raw.lastSummary.purityChange)||0,
           events:Math.max(0,Number(raw.lastSummary.events)||0),
+          eventHistory:Array.isArray(raw.lastSummary.eventHistory)?raw.lastSummary.eventHistory.filter(e=>e&&typeof e.title==='string'&&typeof e.choice==='string'&&typeof e.outcome==='string'&&Number.isFinite(e.month)).slice(-20).map(e=>({title:e.title.slice(0,100),choice:e.choice.slice(0,100),outcome:e.outcome.slice(0,200),month:Math.max(0,Math.min(state.m,e.month))})):[],
           foundationChange:Object.fromEntries(['compression','meridians','instability'].map(key=>
             [key,clamp(Number(raw.lastSummary.foundationChange?.[key])||0,-100,100)])),
           breakthroughReady:raw.lastSummary.breakthroughReady===true,
@@ -124,7 +126,7 @@ const Seclusion=(()=>{
       startPurity:state.daoCo?.preparation?.purity||0,
       startFoundation:Object.fromEntries(['compression','meridians','instability'].map(key=>
         [key,state.daoCo?.preparation?.[key]||0])),
-      startLifeDamage:data.lifeDamage,pillsUsed:0,events:0,qiGained:0,
+      startLifeDamage:data.lifeDamage,pillsUsed:0,events:0,qiGained:0,eventHistory:[],
       startRealm:state.realm,startResources:resources(state),startMilestones:state.milestones?.length||0};
     const preparationTime=months=>chosen.mode==='death'?Math.max(1,Math.ceil(months*rules.deathPrepFactor)):months;
     if(ProgressiveCultivation.minorBottleneck(state))data.breakthrough={kind:'minor',months:0,required:1,resolved:false,attempted:false};
@@ -145,6 +147,7 @@ const Seclusion=(()=>{
       endAge:state.m,qiGain:session.qiGained,lifeDamage:state.seclusion.lifeDamage-session.startLifeDamage,
       pillsUsed:session.pillsUsed,pillLabel:session.pillLabel||null,toxicityChange:DanDao.read(state).toxicity-session.startToxicity,
       purityChange:(state.daoCo?.preparation?.purity||0)-session.startPurity,events:session.events,
+      eventHistory:session.eventHistory||[],
       foundationChange:Object.fromEntries(['compression','meridians','instability'].map(key=>
         [key,(state.daoCo?.preparation?.[key]||0)-(session.startFoundation?.[key]||0)])),
       breakthroughReady,realmFrom:session.startRealm,realmTo:state.realm,

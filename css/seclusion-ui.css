@@ -98,6 +98,8 @@
 .analytics-consent-body a{color:#aee4cd;text-decoration:underline;text-underline-offset:2px}
 .analytics-consent-body button{width:100%;min-height:48px;background:#28745a;border-color:#a4c294;color:#fff7df;font-weight:700}
 .analytics-consent-body button:hover:not(:disabled){background:#32896a;color:#fff}
+.analytics-consent-body #declineAnalyticsConsent{margin-top:10px;background:transparent;border-color:#a4c294;color:#fff7df}
+.analytics-consent-body #declineAnalyticsConsent:hover{background:#244d3d}
 body:has(#analyticsConsent:not([hidden])){overflow:hidden}
 @media(max-width:680px){
  #roll .roll-card{position:relative}

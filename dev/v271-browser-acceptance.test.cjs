@@ -74,7 +74,7 @@ test('V2.7.1 save recovery UI preserves progress on invalid import and backs up 
     const before=await page.evaluate(()=>localStorage.getItem('tutien_save_v2'));
     await page.locator('#importSave').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{bad')});
     assert.equal(await page.evaluate(()=>localStorage.getItem('tutien_save_v2')),before);
-    assert.match(await page.locator('#saveRecoveryStatus').innerText(),/không phải bản lưu hợp lệ/i);
+    assert.match(await page.locator('#saveRecoveryStatus').innerText(),/không đúng định dạng JSON/i);
     await page.locator('#importSave').setInputFiles({name:'valid.json',mimeType:'application/json',buffer:Buffer.from(before)});
     await page.locator('#cfy').waitFor({state:'visible'});
     await page.locator('#cfy').click();

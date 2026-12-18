@@ -43,11 +43,11 @@ test('cơ duyên ghi đúng lượng tu vi nhận được khi sắp đầy', ()
   assert.doesNotMatch(game.run('S.log[0].t'), /tu vi tăng/i);
 });
 
-test('đan gần viên mãn giữ tu vi thật và ghi số nguyên', () => {
+test('đan gần viên mãn giữ tu vi thật và hiển thị phần lẻ', () => {
   const game = journey();
   game.run('S.qi=need()-12.125; S.pill=1; eatPill()');
   assert.equal(game.run('S.qi'), game.run('need()'));
-  assert.match(game.run('S.log[0].t'), /tu vi tăng 12\./);
+  assert.match(game.run('S.log[0].t'), /tu vi tăng 12,1/);
 });
 
 test('mỗi mẻ trong lô có cùng chi phí, xác suất và tiến trình như luyện lần lượt', () => {
@@ -76,9 +76,9 @@ test('lô dừng ở cơ duyên, nổ lò và cạn thọ nguyên', () => {
   assert.deepEqual(last.val('[S.dead,S.herb]'), [true,1]);
 });
 
-test('thời lượng lớn dùng dấu hàng nghìn và dấu thập phân tiếng Việt', () => {
+test('thời lượng lớn dùng năm và tháng với dấu hàng nghìn tiếng Việt', () => {
   const game = journey();
-  assert.equal(game.run('fmtT(99673.2)'), '8.306,1 năm');
+  assert.equal(game.run('fmtT(99673.2)'), '8.306 năm 1 tháng');
   assert.equal(game.run('fmtT(1.25)'), '1,25 tháng');
 });
 

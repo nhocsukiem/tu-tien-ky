@@ -11,7 +11,8 @@ function fmtT(m){
   if(m<=0)return '0 tháng';
   if(m<1)return fmtNum(Math.max(1,Math.round(m*4)))+' tuần';
   if(m<12)return fmtDecimal(m)+' tháng';
-  return fmtDecimal(m/12)+' năm';
+  const months=Math.floor(m),years=Math.floor(months/12),remainder=months%12;
+  return fmtNum(years)+' năm'+(remainder?' '+remainder+' tháng':'');
 }
 // Kho linh thảo: S.herb là số lượng, S.hqs là tổng điểm phẩm chất (0 Hạ ... 4 Biến dị) để tính phẩm chất trung bình.
 function addHerb(n,q){LinhDuoc.addGeneric(S,n,q)}
@@ -62,7 +63,6 @@ function plantOnce(){
   const t=plantT();
   const yieldCount=PLANT_YIELD+(S.realm>=EXTRA_HERB_REALM&&Math.random()<EXTRA_HERB_CHANCE?1:0);
   addHerb(yieldCount,0);
-  say('Thu nhanh '+yieldCount+' gốc linh thảo chung · Hạ phẩm · '+fmtT(t)+'.','g','herb');
   advance(t);
   finishActivity('plant');
   return yieldCount;
@@ -76,12 +76,13 @@ function plant(count=1){
     done++;
   }
   const summary='Thu '+fmtNum(harvested)+' gốc linh thảo chung · Hạ phẩm · '+fmtT(S.m-m0)+'.';
+  say(summary,'g','herb');
   if(S.dead)return;
   if(gardenOpen){
     const feedback=document.getElementById('quickHarvestStatus');
     if(feedback)feedback.textContent=summary;
   }
-  if(reducedEffects()){announceActivity(summary);return}
+  if(reducedEffects())return;
   fxShow('forage',['Tìm linh thảo ven núi…','Phát hiện linh thảo bên sườn đá…','Thu gom dược liệu.'],
     {img:'itemHerb',glow:QC[0],title:'Thu gom dược liệu',lines:[summary,'Nguyên liệu chung dùng cho các công thức luyện đan.']});
 }
@@ -114,7 +115,9 @@ function alchemyOnce(kind,quote=DanDao.quote(S,kind)){
     res={img:boom?'ldFail':'fail',card:boom,glow:boom?'255,70,60':'150,110,200',filter:boom?'saturate(1.4) hue-rotate(-15deg)':'',bad:true,boom,title:boom?'Luyện đan thất bại · Lò đan nổ':'Luyện đan thất bại',
       lines:['Đan dược: '+r.name,'Kinh nghiệm luyện đan: +1',use+' (mất trắng)',rate].concat(boom?['Hậu quả: bị thương nhẹ.']:['Linh thảo đã bị cháy hỏng.'])};
   }
+  const resultEntry=S.log?.[0];
   advance(months);
+  if(resultEntry)resultEntry.m=S.m;
   finishActivity('alchemy');
   return {res,produced,grade,cost:H,months};
 }
@@ -126,8 +129,6 @@ function alchemy(kind='qi',count=1,batch=count>1){
   const {res,produced,grade}=alchemyOnce(kind,quote);
   if(S.dead)return;
   if(reducedEffects()){
-    const name=quote.r.name;
-    announceActivity(name+' · '+(produced?1:0)+'/1 lần thành công · '+produced+' viên · Tốn '+fmtNum(quote.r.cost)+' linh thảo'+(res.boom?' · Lò nổ, bị thương nhẹ.':'.'));
     const feedback=document.getElementById('quickAlchemyStatus');
     if(feedback)feedback.textContent=res.title+' · '+res.lines.join(' · ');
     return;

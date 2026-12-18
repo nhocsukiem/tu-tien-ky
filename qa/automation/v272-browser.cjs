@@ -28,9 +28,9 @@ async function scenario(browserType,name,viewport,fixture,caseName,run){
     const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:20000});
     assert.equal(response.status(),200);
     if(await page.locator('#analyticsConsent').isVisible()){
-      assert.equal(await page.locator('#declineAnalyticsConsent').count(),0);
-      await page.locator('#acceptAnalyticsConsent').click();
-      assert.equal(await page.evaluate(()=>localStorage.getItem('thamuyen_analytics_choice')),'accepted');
+      assert.equal(await page.locator('#declineAnalyticsConsent').count(),1);
+      await page.locator('#declineAnalyticsConsent').click();
+      assert.equal(await page.evaluate(()=>localStorage.getItem('thamuyen_analytics_choice')),'declined');
     }
     const cookieCleanup=await page.evaluate(()=>{
       document.cookie='_ga=disposable-test; Path=/';
@@ -62,7 +62,9 @@ async function scenario(browserType,name,viewport,fixture,caseName,run){
 (async()=>{
   for(const [name,type] of [['chromium',chromium],['webkit',webkit]].filter(([name])=>!process.env.V272_BROWSER||process.env.V272_BROWSER===name)){
     await scenario(type,name,{width:360,height:640},{},'garden quick forage',async page=>{
+      await page.evaluate(()=>{stopAuto();S.evT=1e9;S.pT=1e9;EventEngine.setEnabled(false)});
       await page.locator('#shortcutGarden').click();
+      await page.getByRole('button',{name:'Gieo mọi ô trống'}).click();
       await page.locator('.secondary-quick').filter({hasText:'Thu hái ven núi'}).locator('summary').click();
       await page.screenshot({path:path.join(out,name+'-garden-before.png')});
       const before=await page.evaluate(()=>({m:S.m,herb:S.herb,log:S.log.length}));
@@ -77,6 +79,10 @@ async function scenario(browserType,name,viewport,fixture,caseName,run){
       const batch=await page.evaluate(()=>({m:S.m,herb:S.herb}));
       assert.equal(batch.m-after.m,5);
       assert.equal(batch.herb-after.herb,5);
+      const garden=await page.evaluate(()=>({open:gardenOpen,hidden:document.getElementById('gardenDialog').hidden,text:document.getElementById('gardenBody').textContent}));
+      assert.equal(garden.open,true,JSON.stringify(garden));
+      assert.equal(garden.hidden,false,JSON.stringify(garden));
+      assert.match(garden.text,/Có thể thu hoạch/,JSON.stringify(garden));
     });
     await scenario(type,name,{width:1366,height:768},{qi:1200},'missing pill breakthrough',async page=>{
       await page.locator('#bYear').click();
@@ -104,6 +110,11 @@ async function scenario(browserType,name,viewport,fixture,caseName,run){
       assert.equal(await page.evaluate(()=>S.seclusion.breakthrough.months),3);
       assert.notEqual(await page.evaluate(()=>S.seclusion.stopReason),'Tu vi đã viên mãn.');
       await page.screenshot({path:path.join(out,name+'-breakthrough-ready.png')});
+      await page.evaluate(()=>{Math.random=()=>0});
+      await page.locator('#scAttempt').click();
+      assert.equal(await page.evaluate(()=>S.realm),1);
+      assert.match(await page.locator('#scOutcome').innerText(),/Cảnh giới mới: Trúc Cơ/);
+      await page.screenshot({path:path.join(out,name+'-breakthrough-success.png')});
     });
   }
   fs.writeFileSync(path.join(out,'browser-results.json'),JSON.stringify(results,null,2));

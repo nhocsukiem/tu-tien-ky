@@ -1,0 +1,138 @@
+[
+  {
+    "engine": "chromium",
+    "mode": "normal",
+    "status": "PASS",
+    "before": {
+      "m": 192,
+      "qi": 20,
+      "pill": 3,
+      "life": 1248
+    },
+    "after": {
+      "m": 193,
+      "qi": 22.688,
+      "pill": 3,
+      "life": 1247
+    }
+  },
+  {
+    "engine": "chromium",
+    "mode": "pill",
+    "status": "PASS",
+    "before": {
+      "m": 192,
+      "qi": 20,
+      "pill": 3,
+      "life": 1248
+    },
+    "after": {
+      "m": 193,
+      "qi": 202.688,
+      "pill": 2,
+      "life": 1247
+    }
+  },
+  {
+    "engine": "chromium",
+    "mode": "refine",
+    "status": "PASS",
+    "before": {
+      "m": 192,
+      "qi": 900,
+      "pill": 3,
+      "life": 1248
+    },
+    "after": {
+      "m": 193,
+      "qi": 900,
+      "pill": 3,
+      "life": 1247
+    }
+  },
+  {
+    "engine": "chromium",
+    "mode": "death",
+    "status": "PASS",
+    "before": {
+      "m": 192,
+      "qi": 20,
+      "pill": 3,
+      "life": 1248
+    },
+    "after": {
+      "m": 193,
+      "qi": 23.12,
+      "pill": 3,
+      "life": 1245
+    }
+  },
+  {
+    "engine": "webkit",
+    "mode": "normal",
+    "status": "PASS",
+    "before": {
+      "m": 192,
+      "qi": 20,
+      "pill": 3,
+      "life": 1248
+    },
+    "after": {
+      "m": 193,
+      "qi": 22.688,
+      "pill": 3,
+      "life": 1247
+    }
+  },
+  {
+    "engine": "webkit",
+    "mode": "pill",
+    "status": "PASS",
+    "before": {
+      "m": 192,
+      "qi": 20,
+      "pill": 3,
+      "life": 1248
+    },
+    "after": {
+      "m": 193,
+      "qi": 202.688,
+      "pill": 2,
+      "life": 1247
+    }
+  },
+  {
+    "engine": "webkit",
+    "mode": "refine",
+    "status": "PASS",
+    "before": {
+      "m": 192,
+      "qi": 900,
+      "pill": 3,
+      "life": 1248
+    },
+    "after": {
+      "m": 193,
+      "qi": 900,
+      "pill": 3,
+      "life": 1247
+    }
+  },
+  {
+    "engine": "webkit",
+    "mode": "death",
+    "status": "PASS",
+    "before": {
+      "m": 192,
+      "qi": 20,
+      "pill": 3,
+      "life": 1248
+    },
+    "after": {
+      "m": 193,
+      "qi": 23.12,
+      "pill": 3,
+      "life": 1245
+    }
+  }
+]

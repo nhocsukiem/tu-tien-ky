@@ -61,19 +61,30 @@ if (typeof HTMLElement !== 'undefined')
 renderAnalyticsChoice();
 const analyticsConsent = document.getElementById('analyticsConsent');
 const acceptAnalyticsConsent = document.getElementById('acceptAnalyticsConsent');
-if (analyticsConsent && acceptAnalyticsConsent) {
+const declineAnalyticsConsent = document.getElementById('declineAnalyticsConsent');
+if (analyticsConsent && acceptAnalyticsConsent && declineAnalyticsConsent) {
   analyticsConsent.hidden=!gaEnabled||analyticsChoice!=='unset';
-  acceptAnalyticsConsent.addEventListener('click', () => {
-    setAnalyticsChoice('accepted');
+  const background=[...(document.body?.children||[])].filter(element=>element!==analyticsConsent);
+  const previousInert=new Map();
+  if(!analyticsConsent.hidden)for(const element of background){previousInert.set(element,element.inert);element.inert=true}
+  function finishConsent(choice){
+    setAnalyticsChoice(choice);
     analyticsConsent.hidden = true;
-    if (document.getElementById('roll')?.hidden) trackGameplayEntry();
-  });
+    for(const [element,wasInert] of previousInert)element.inert=wasInert;
+    if(choice==='accepted'&&document.getElementById('roll')?.hidden)trackGameplayEntry();
+    document.getElementById('roll')?.querySelector('input,button')?.focus();
+  }
+  acceptAnalyticsConsent.addEventListener('click', () => finishConsent('accepted'));
+  declineAnalyticsConsent.addEventListener('click', () => finishConsent('declined'));
   analyticsConsent.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
-    const items = [analyticsConsent.querySelector('a'),acceptAnalyticsConsent];
+    const items = [analyticsConsent.querySelector('a'),acceptAnalyticsConsent,declineAnalyticsConsent];
     const first = items[0], last = items[items.length - 1];
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  document.addEventListener('focusin',event=>{
+    if(!analyticsConsent.hidden&&!analyticsConsent.contains(event.target))acceptAnalyticsConsent.focus();
   });
   window.addEventListener('load', () => {if(!analyticsConsent.hidden)acceptAnalyticsConsent.focus()}, { once: true });
 }

@@ -1,0 +1,82 @@
+[
+  {
+    "engine": "chromium",
+    "limitMonths": null,
+    "status": "PASS",
+    "before": {
+      "m": 1047,
+      "qi": 960,
+      "rev": 2
+    },
+    "after": {
+      "m": 1047,
+      "qi": 960,
+      "rev": 2
+    },
+    "restored": {
+      "paused": true,
+      "reason": "Đã tới bình cảnh tiểu cảnh giới. Xuất quan rồi bế quan đột phá để vượt qua.",
+      "m": 1047
+    }
+  },
+  {
+    "engine": "chromium",
+    "limitMonths": 6000,
+    "status": "PASS",
+    "before": {
+      "m": 1047,
+      "qi": 960,
+      "rev": 2
+    },
+    "after": {
+      "m": 1047,
+      "qi": 960,
+      "rev": 2
+    },
+    "restored": {
+      "paused": true,
+      "reason": "Đã tới bình cảnh tiểu cảnh giới. Xuất quan rồi bế quan đột phá để vượt qua.",
+      "m": 1047
+    }
+  },
+  {
+    "engine": "webkit",
+    "limitMonths": null,
+    "status": "PASS",
+    "before": {
+      "m": 1047,
+      "qi": 960,
+      "rev": 2
+    },
+    "after": {
+      "m": 1047,
+      "qi": 960,
+      "rev": 2
+    },
+    "restored": {
+      "paused": true,
+      "reason": "Đã tới bình cảnh tiểu cảnh giới. Xuất quan rồi bế quan đột phá để vượt qua.",
+      "m": 1047
+    }
+  },
+  {
+    "engine": "webkit",
+    "limitMonths": 6000,
+    "status": "PASS",
+    "before": {
+      "m": 1047,
+      "qi": 960,
+      "rev": 2
+    },
+    "after": {
+      "m": 1047,
+      "qi": 960,
+      "rev": 2
+    },
+    "restored": {
+      "paused": true,
+      "reason": "Đã tới bình cảnh tiểu cảnh giới. Xuất quan rồi bế quan đột phá để vượt qua.",
+      "m": 1047
+    }
+  }
+]

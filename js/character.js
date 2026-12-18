@@ -34,7 +34,7 @@ const compactFormat=new Intl.NumberFormat('vi-VN',{notation:'compact',compactDis
 const fmtNum=n=>integerFormat.format(Math.floor(n));
 const fmtDecimal=n=>decimalFormat.format(n);
 const fmtCompact=n=>n>=1e6?compactFormat.format(n):fmtNum(n);
-const fmtQiAmount=n=>n>0&&n<1?'dưới 1':fmtNum(n);
+const fmtQiAmount=n=>n>0&&n<1?'dưới 1':fmtDecimal(n);
 // Stable monthly rate for balance caps; wounds and other temporary effects are excluded.
 // Close part of the first-life gap for weak roots without changing saved traits or stronger roots.
 const cultivationAptitude=()=>S.mult<1?S.mult+(1-S.mult)*.625:S.mult;

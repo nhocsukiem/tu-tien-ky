@@ -1,4 +1,4 @@
-# V2.7.2 · ma trận QA-001–045
+# V2.7.2 · ma trận QA-001–064
 
 Nguồn: `Tham-Uyen-V2.7.1-QA-Evidence.zip`, `BAO-CAO-RETEST-V2.7.1.md`, ma trận CSV và ảnh do QA độc lập cung cấp. “Đã kiểm” chỉ áp dụng cho hành vi thực sự chạy lại trên bản local V2.7.2. Các phát hiện V2.7.1 đã đóng trước đây vẫn cần smoke trên Preview mới.
 
@@ -51,3 +51,31 @@ Nguồn: `Tham-Uyen-V2.7.1-QA-Evidence.zip`, `BAO-CAO-RETEST-V2.7.1.md`, ma tr�
 | QA-045 | Đã kiểm | Lỗi thời hạn đặt sát ô nhập, `aria-invalid`; Chromium/WebKit |
 
 PASS Node/browser ở đây là local. Không có xác nhận thiết bị vật lý hoặc trình đọc màn hình. Các mục “một phần”, “cần kiểm” không được xem là đã đóng hoàn toàn.
+
+## QA độc lập V2.7.2: QA-046–064
+
+Nguồn có thẩm quyền cho các mục mới: `qa/evidence/independent-v272/BUG-REPORTS.md`. Bản tổng quan ghi **2 High, 4 Medium, 13 Low** nhưng chi tiết và `BUG-SUMMARY.csv` ghi **2 High, 3 Medium, 14 Low**; mức theo chi tiết được dùng dưới đây. “PASS” chỉ cho phép thử đã thực thi trên bản local hiện tại. Ảnh gốc trong archive là bằng chứng *trước* sửa.
+
+| ID | Phân loại | Kết quả hiện tại | Bằng chứng / phần còn thiếu |
+|---|---|---|---|
+| QA-046 | Khiếm khuyết quyền riêng tư; tái diễn QA-023/041 | Đã sửa local | Hai lựa chọn; Chromium/WebKit sạch profile, từ chối, reload, đồng ý, rút đồng ý và cookie: `v272-remediation/consent-results.json`; staging chưa kiểm |
+| QA-047 | Khiếm khuyết core; tái diễn QA-003/012/032 | Đã sửa local | Cap 960/960 với `condition` và 6000 tháng: 4/4 Chromium/WebKit; revision 2→2 sau 1,3 giây; refresh giữ stop reason: `v272-remediation/blocker-results.json`; gameplay dài hơn còn cần |
+| QA-048 | Khiếm khuyết accessibility của consent | Đã sửa local | Nền `inert`, bẫy Tab, không đánh thức linh căn ẩn; kiểm đường từ chối và focus trong browser; chưa dùng screen reader thật |
+| QA-049 | Khiếm khuyết trình bày công tắc | Đã kiểm local | Chromium/WebKit xác nhận hình công tắc đổi theo trạng thái; `v272-remediation/safety-ui-results.json`; ảnh QA thuộc bản staging cũ |
+| QA-050 | Khiếm khuyết trạng thái Linh Điền; tái diễn QA-007/031 | Đã kiểm local | Gieo hai ô, Thu nhanh ×5, ô hiện “Có thể thu hoạch” ngay trong cửa sổ; Chromium/WebKit `v272-remediation/browser-results.json` |
+| QA-051 | Khiếm khuyết bản địa hóa | Đã sửa mã | `say()` dịch khóa `meridians`; sự kiện cụ thể chưa chạy browser |
+| QA-052 | Khiếm khuyết nhãn; tái diễn QA-012 | Đã sửa mã | Nút mở ghi “Chọn thời hạn khi nhập quan”; cần screenshot sau sửa |
+| QA-053 | Khiếm khuyết trình bày/định nghĩa tổng | Một phần | Tổng kết phân biệt tu vi do tu luyện và cơ duyên; các hiển thị làm tròn khác còn mở |
+| QA-054 | Khuyến nghị UX mobile | Đã sửa mã | Nút sticky hiện thời hạn; responsive 320×568 cần kiểm sau sửa |
+| QA-055 | Khuyến nghị thông tin rủi ro | Đã kiểm local | Ngoại du chính mô tả thưởng/rủi ro ngẫu nhiên và thời gian tối thiểu; Chromium/WebKit `safety-ui-results.json` |
+| QA-056 | Khiếm khuyết thông tin rủi ro | Đã sửa mã | Xem trước nổ lò nói rõ thương nhẹ/tốc độ; browser tương tác còn mở |
+| QA-057 | Khiếm khuyết thuật ngữ/thời gian | Một phần | `fmtT` dùng năm + tháng với giá trị >=12; tên Đan đột phá/Trúc Cơ Đan chưa hợp nhất |
+| QA-058 | Khiếm khuyết diễn biến sự kiện | Đã kiểm local | Chromium/WebKit: chọn sự kiện, tạm dừng, tiếp tục, lịch sử và refresh; `v272-remediation/event-results.json` |
+| QA-059 | Khuyến nghị UX đột phá | Đã kiểm local | Chromium/WebKit: thành công fixture hiện cảnh giới mới trong vùng phản hồi; `v272-remediation/browser-results.json` |
+| QA-060 | Khuyến nghị nhật ký | Một phần | Thu nhanh có một dòng nhóm trong Node; kết quả luyện đan giảm hiệu ứng bỏ dòng lặp; các biến cố khác cần soát |
+| QA-061 | Khiếm khuyết accessibility được báo cáo | Đã kiểm inert, giới hạn | Chromium/WebKit xác nhận `main.inert` khi Nhật ký/Cài đặt; chưa kiểm screen reader thật hoặc mọi modal |
+| QA-062 | Khiếm khuyết chân dung | Đã kiểm local | Fallback trung tính thống nhất trong Chromium/WebKit `safety-ui-results.json` |
+| QA-063 | Khiếm khuyết validation | Đã kiểm local | Chromium/WebKit: tên toàn dấu cách có `aria-invalid`, thông báo và nút bị khóa |
+| QA-064 | Khiếm khuyết phản hồi import | Đã sửa mã | Tách JSON hỏng, schema tương lai, tên sai, cấu trúc sai; fixture UI cần kiểm |
+
+Các trạng thái QA-001–045 phía trên là lịch sử với các giới hạn đã ghi, không tự động chuyển thành PASS của candidate mới. Các mục một phần/chưa kiểm browser chưa được xem là đóng.

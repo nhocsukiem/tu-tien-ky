@@ -1,0 +1,20 @@
+Bug ID,Title,Category,Severity,Priority,Repro rate,Release blocker,Evidence
+QA-046,Analytics consent gate has no decline option; play requires accepting GA,Privacy,High,P1,1/1,Yes (Privacy),screenshots/QA-046-consent-dialog-no-reject-1280.jpg
+QA-047,Long seclusion stalls at sub-realm bottleneck while UI says running; continuous save writes,Functional/Gameplay,High,P1,2/2,Yes (Functional),screenshots/QA-047-*.jpg; logs/QA-047-stall-measurements.json
+QA-048,Keyboard focus escapes consent dialog; one-time awakening triggered invisibly,Accessibility/Functional,Medium,P2,1/1,No,screenshots/QA-048-awakening-triggered-behind-consent-modal.jpg
+QA-049,Settings toggle switch graphic identical in both states,UI,Low,P2,1/1,No,screenshots/QA-049-*
+QA-050,Garden window shows stale plots after Thu nhanh x5,Functional/UI,Medium,P2,1/1,No,screenshots/QA-050-*
+QA-051,"Untranslated key ""meridians"" in journal",Localization,Low,P2,1/1,No,screenshots/QA-051-*
+QA-052,"""Không giới hạn thời gian"" button opens fixed-duration default",UX,Low,P3,3/3,No,screenshots/QA-052-seclusion-setup-default-1-year.jpg
+QA-053,"Displayed totals/rounding inconsistent (tu vi, lifespan, summaries)",Data presentation,Low,P3,4 observations,No,screenshots/QA-053-*
+QA-054,320px: sticky start button visible before duration selector,Responsive/UX,Low,P2,1/1,No,screenshots/QA-054-320x568-seclusion-start-before-duration.jpg
+QA-055,Main Ngoại du dialog lacks reward/risk info,UX,Low,P3,1/1,No,screenshots/QA-055-explore-modal-no-reward-risk-info.jpg
+QA-056,Alchemy preview does not state explosion consequence (injury),UX,Low,P2,4 explosions/8 brews,No,screenshots/QA-056-*
+QA-057,Inconsistent terminology and decimal-year formats,Localization,Low,P3,observed,No,screenshots/QA-057-recipe-name-truc-co-dan.jpg
+QA-058,Seclusion event resume inconsistent; Diễn biến panel never lists events,UX,Low,P3,observed,No,screenshots/QA-058-event-resolved-manual-continue.jpg
+QA-059,Breakthrough success has minimal feedback,UX,Low,P3,1/1,No,screenshots/QA-059-breakthrough-success-minimal-feedback.jpg
+QA-060,Journal double-reports single actions,UX,Low,P3,observed,No,logs/session-notes.md
+QA-061,Background content exposed to AT while dialogs open,Accessibility,Medium,P2,3 dialogs,No,logs/QA-061-a11y-tree-excerpt.txt
+QA-062,Portrait inconsistent when gender not chosen,UI,Low,P3,1/1,No,screenshots/QA-062-*
+QA-063,Whitespace-only name disables Start without explanation,UX,Low,P3,1/1,No,logs/session-notes.md
+QA-064,"Import error message generic, no reason",UX/Save,Low,P3,7/7,No,screenshots/SEC-S03-invalid-import-rejected.jpg

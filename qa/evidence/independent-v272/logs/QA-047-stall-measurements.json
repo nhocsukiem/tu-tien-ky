@@ -1,0 +1,8 @@
+{
+  "description": "Read-only localStorage observations while seclusion appeared to run (Trúc Cơ tầng 1, qi 960/960, duration='Đến khi gặp điều kiện dừng', low-life stop unchecked)",
+  "sample_1_speed_x5": {"interval_ms": 8000, "before": {"m": 1047, "qi": 960, "active": true, "paused": false, "stopReason": null, "rev": 1246}, "after": {"m": 1047, "qi": 960, "active": true, "paused": false, "stopReason": null, "rev": 1335}},
+  "sample_2_after_reload_speed_x5": {"interval_ms": 5000, "before": {"m": 1047, "rev": 1436}, "after": {"m": 1047, "rev": 1491}},
+  "sample_3_speed_x1": {"interval_ms": 5000, "before": {"m": 1047, "rev": 1547}, "after": {"m": 1047, "rev": 1558}},
+  "ui_status": ["Đang bế quan tu luyện…", "Đã tới bình cảnh tiểu cảnh giới. Bế quan ngắn để vượt qua.", "Tu vi đã viên mãn. Tiếp tục bế quan chỉ hao thọ nguyên."],
+  "recovery": "Clicking 'Xuất quan' ended seclusion: 'Ngươi tự nguyện xuất quan sau 10 năm.' m stayed 1047."
+}

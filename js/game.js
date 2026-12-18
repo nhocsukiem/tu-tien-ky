@@ -202,6 +202,7 @@ function save(){
   catch(e){if(e.code==='SAVE_CONFLICT')blockStaleSession();if(e.code==='SAVE_LOCKED')blockStaleSession('occupied');return false}
 }
 function say(t,c,source){
+  t=t.replace(/\bmeridians\b/g,'Kinh mạch');
   S.log.unshift({t:t,c:c||"",kind:journalKind(source,c,t),m:S.m});
   S.log=S.log.slice(0,120);
   $("journalAnnouncement").textContent=t;
@@ -554,9 +555,22 @@ function canAuto(){
     !S.seclusion?.paused&&!(typeof HTMLElement!=='undefined'&&typeof SeclusionUI!=='undefined'&&SeclusionUI.shouldPause())&&
     !utilityWindowOpen()&&!fxBusy&&!tribuOn;
 }
+function seclusionBottleneckReason(){
+  if(S.seclusion?.breakthrough||!['normal','pill'].includes(S.seclusion?.mode))return null;
+  if(ProgressiveCultivation.minorBottleneck(S))
+    return 'Đã tới bình cảnh tiểu cảnh giới. Xuất quan rồi bế quan đột phá để vượt qua.';
+  return null;
+}
 function seclusionTick(){
   const b=S.seclusion?.breakthrough;
   if(b?.resolved)return;
+  const initialBottleneck=seclusionBottleneckReason();
+  if(initialBottleneck){
+    S.seclusion.paused=true;
+    S.seclusion.stopReason=initialBottleneck;
+    stopAuto();
+    return;
+  }
   const beforeQi=S.qi;
   const remaining=Math.ceil(Seclusion.remainingLifeMonths(S));
   if(remaining<=0){die();return}
@@ -568,7 +582,7 @@ function seclusionTick(){
   const step=Math.min(1,remaining,remainingDuration);
   const duration=b?Math.min(step,b.required-b.months):S.qi>=need()?step:monthsUntilFull(step,'quan');
   const previous=S.m;
-  if(mode==='refine'||b||S.qi>=need()){advance(duration,false,'quan');if(!S.dead)restTrack(duration)}
+  if(mode==='refine'||b||S.qi>=ProgressiveCultivation.target(S)){advance(duration,false,'quan');if(!S.dead)restTrack(duration)}
   else cult(duration,'quan',true);
   if(S.dead)return;
   Seclusion.progress(S,S.m-previous);
@@ -582,6 +596,13 @@ function seclusionTick(){
     return;
   }
   if(!pendingEncounter())finishActivity('quan');
+  const reachedBottleneck=seclusionBottleneckReason();
+  if(reachedBottleneck){
+    S.seclusion.paused=true;
+    S.seclusion.stopReason=reachedBottleneck;
+    stopAuto();
+    return;
+  }
   const reason=Seclusion.stopReason(S);
   if(reason){S.seclusion.paused=true;S.seclusion.stopReason=reason;stopAuto()}
 }
@@ -605,10 +626,11 @@ function startAuto(){
   if(auto||!canAuto())return;
   auto=setInterval(()=>{
     if(!canAuto()){stopAuto();render();return}
+    const previousSave=JSON.stringify(S);
     if(S.seclusion?.active)seclusionTick();
     else cult(monthsUntilFull(STEP(),'cultivation'));
     if(!canAuto())stopAuto();
-    render();save();
+    render();if(JSON.stringify(S)!==previousSave)save();
   },Math.max(60,Math.round(AUTOMS()/(S.seclusion?.active&&typeof HTMLElement!=='undefined'&&typeof SeclusionUI!=='undefined'?SeclusionUI.speed():1))));
   render();
 }
@@ -811,6 +833,8 @@ function render(){
   if(S.rolled&&S.mult<1)$("rMult").textContent+=" Tư chất thấp được điều hòa khi tu luyện; hệ số hiệu lực thể hiện ở trên.";
   const pendingReady=!previewingNewLife||!S.rolled||!!SaveManager.readPendingAwakening();
   $("rGo").disabled=!S.rolled||!$("nameIn").value.trim()||!pendingReady;
+  $("nameIn").setAttribute('aria-invalid',String(!!$("nameIn").value&&!$("nameIn").value.trim()));
+  $("nameError").textContent=$("nameIn").value&&!$("nameIn").value.trim()?'Nhập danh xưng từ 1 đến 20 ký tự, không chỉ có khoảng trắng.':'';
   if(!pendingReady){$("rAuto").disabled=false;$("rAuto").textContent='Thử lưu linh căn'}
   $("realm").textContent=REALMS[S.realm];
   if($("stage")){
@@ -825,8 +849,8 @@ function render(){
     $("stage").textContent=stTxt;
     $("stage").hidden=!stTxt;
   }
-  $("qi").textContent=S.realm<TOP?"Tổng cảnh giới "+fmtCompact(S.qi)+" / "+fmtCompact(max):"Đã phi thăng";
-  $("qi").title=S.realm<TOP?"Tu vi "+fmtNum(S.qi)+" / "+fmtNum(max):"";
+  $("qi").textContent=S.realm<TOP?"Tổng cảnh giới "+fmtDecimal(S.qi)+" / "+fmtCompact(max):"Đã phi thăng";
+  $("qi").title=S.realm<TOP?"Tu vi "+fmtDecimal(S.qi)+" / "+fmtNum(max):"";
   const progress=S.realm<TOP?Math.min(100,S.qi/max*100):100;
   $("ring").style.setProperty("--p",progress);
   $("qiPercent").textContent=Math.floor(progress)+"%";
@@ -854,7 +878,7 @@ function render(){
   $("gen").textContent=S.gen;
   $("lifebar").style.width=(S.life>=99999?100:Math.max(0,100-age()/S.life*100))+"%";
   const warn=!dead&&S.life<99999&&S.life-age()<=5;
-  $("lifeRemaining").textContent=S.life>=99999?"Vô hạn":"Còn "+fmtNum(Math.max(0,S.life-age()))+" năm";
+  $("lifeRemaining").textContent=S.life>=99999?"Vô hạn":"Còn "+fmtT(Seclusion.remainingLifeMonths(S));
   $("lifeRemaining").dataset.warning=warn?"yes":"no";
   $("lifebar").classList.toggle("warn",warn);$("age").classList.toggle("warn",warn);
   const full=S.qi>=max&&S.realm<TOP;
@@ -877,7 +901,7 @@ function render(){
   const stepDeficit=Math.max(0,previousQi-S.qi);
   $("cultivationAmount").textContent=stepDeficit?
     'Thiếu '+fmtCompact(Math.ceil(stepDeficit))+' tu vi để trở lại mốc bước '+ProgressiveCultivation.stage(S):
-    fmtCompact(Math.floor(Math.max(0,S.qi-previousQi)))+' / '+
+    fmtDecimal(Math.max(0,S.qi-previousQi))+' / '+
       fmtCompact(Math.floor(ProgressiveCultivation.target(S)-previousQi));
   $("cultivationPercent").textContent=Math.floor(displayProgress)+'%';
   $("cultivationSpeed").textContent=breakthroughSession?breakthroughSession.resolved?'Đã giải quyết bình cảnh':'Đang tham ngộ bình cảnh':
@@ -931,7 +955,7 @@ function render(){
     secluded?breakthroughSession?'Gián đoạn bế quan':'Xuất quan':
     bottleneck?'Bế quan đột phá':'Bế quan tu luyện';
   $("retreatTime").textContent=breakthroughSession?fmtT(breakthroughSession.months)+' / '+fmtT(breakthroughSession.required):
-    secluded?'Đã bế quan '+fmtT(S.seclusion.months):'Không giới hạn thời gian';
+    secluded?'Đã bế quan '+fmtT(S.seclusion.months):'Chọn thời hạn khi nhập quan';
   $("seclusionInfo").hidden=dead||S.rolling||S.realm>=TOP;
   if(typeof HTMLElement!=='undefined')$("scOpen").hidden=!secluded;
   if(secluded){
@@ -1268,7 +1292,7 @@ for(const [id,buttonId] of Object.entries(daoCoButtons)){
 }
 $("bExp").onclick=()=>thamhiem(Number($("expeditionCount").value));
 function requestPlant(count){
-  const act=()=>{plant(count);render();save();startAuto()};
+  const act=()=>{plant(count);render();if(gardenOpen)drawGarden();save();startAuto()};
   const time=count*plantT();
   if(count>1&&time>=Seclusion.remainingLifeMonths(S)){
     askConfirm("Thu hái "+count+" lượt mất tối đa "+fmtT(time)+" và có thể làm cạn thọ nguyên. Tiếp tục?",act,"Vẫn thu hái","Hủy");
@@ -1529,7 +1553,7 @@ function requestAlchemy(kind,allowPreview=false){
     [...usage].map(([key,n])=>{const lot=(S.garden?.lots||[]).find(item=>LinhDuoc.lotKey(item)===key);
       return n+' '+LinhDuoc.byId.get(lot.id).name+' '+lot.age+' năm '+QN[lot.q];}).map(x=>' · '+x).join('')+'.\n';
   const gradeText=odds.map((n,i)=>ITEM_QUALITY[QUALITY_IDS[i]]+' '+fmtPercent(n)).join(' · ');
-  const forecast=(ready?"Lần đầu":"Ước tính mỗi lần")+" · "+chance+" thành công · "+fmtPercent(1-success)+" thất bại · Nổ lò "+fmtPercent(blast)+" khi thất bại.\n"
+  const forecast=(ready?"Lần đầu":"Ước tính mỗi lần")+" · "+chance+" thành công · "+fmtPercent(1-success)+" thất bại · Nổ lò "+fmtPercent(blast)+" khi thất bại. Nổ lò làm mất nguyên liệu, gây thương nhẹ và giảm tốc độ tu luyện.\n"
     +"Khi thành đan: "+gradeText+".\n"
     +(mix?.bonus?"Dược lực lần đầu: "+fmtDecimal(mix.potency)+" trung bình · +"+fmtDecimal(mix.bonus*100)+" điểm % thành công (tối đa 92%).\n":"");
   const text=ready?forecast+"Số lần: "+count+" · "+fmtNum(r.cost)+" linh thảo/lần\n"+ingredients
@@ -1685,8 +1709,15 @@ $("importSave").onchange=async event=>{
   if(!file)return;
   if(file.size>1048576){$("saveRecoveryStatus").textContent='Tệp quá lớn (tối đa 1 MB).';return}
   let text,parsed;
-  try{text=await file.text();parsed=JSON.parse(text);if(!sane(parsed))throw new Error('invalid save')}
-  catch(e){$("saveRecoveryStatus").textContent='Tệp không phải bản lưu hợp lệ. Tiến trình hiện tại được giữ nguyên.';return}
+  try{text=await file.text();parsed=JSON.parse(text)}
+  catch(e){$("saveRecoveryStatus").textContent='Tệp không đọc được hoặc không đúng định dạng JSON. Tiến trình hiện tại được giữ nguyên.';return}
+  if(!sane(parsed)){
+    const reason=parsed?.saveSchemaVersion!==undefined&&parsed.saveSchemaVersion!==1?
+      'Phiên bản bản lưu này chưa được hỗ trợ.':typeof parsed?.name!=='string'||!parsed.name.trim()||parsed.name.length>20?
+      'Danh xưng trong bản lưu không hợp lệ (1–20 ký tự).':'Cấu trúc hoặc dữ liệu bản lưu không hợp lệ.';
+    $("saveRecoveryStatus").textContent=reason+' Tiến trình hiện tại được giữ nguyên.';
+    return;
+  }
   const expectedRaw=localStorage.getItem(KEY);
   const install=()=>{
     try{SaveManager.importSave(text,sane,expectedRaw);unreadableSlot=false;replacingUnreadableRaw=null;showMenu();

@@ -26,6 +26,7 @@
       <h2 id="analyticsConsentTitle">Một lời nhắn trước khi nhập đạo</h2>
       <p id="analyticsConsentText">Thâm Uyên dùng Google Analytics để thống kê lượt mở trang và lượt vào chơi. Game không gửi tên nhân vật hay nội dung bản lưu của bạn. Google có thể dùng cookie và thông tin thiết bị để đo lường. <a href="privacy.html" target="_blank" rel="noopener">Xem quyền riêng tư</a>.</p>
       <button type="button" id="acceptAnalyticsConsent">Đồng ý và tiếp tục</button>
+      <button type="button" id="declineAnalyticsConsent">Từ chối và tiếp tục</button>
     </div>
   </section>
 </div>
@@ -98,7 +99,7 @@
             <button type="button" data-sc-mode="death" aria-pressed="false"><strong>Bế tử quan</strong><small>Tiến nhanh hơn nhưng hao sinh cơ, có thể trọng thương hoặc tọa hóa.</small></button>
           </fieldset>
           <div class="sc-prepare-grid">
-            <label>Thời hạn<select id="scDuration"><option value="3">3 tháng</option><option value="6">6 tháng</option><option value="12" selected>1 năm</option><option value="36">3 năm</option><option value="60">5 năm</option><option value="custom">Tùy chỉnh</option><option value="full">Đến khi đầy tu vi</option><option value="condition">Đến khi gặp điều kiện dừng</option></select></label>
+            <label>Thời hạn<select id="scDuration"><option value="1">1 tháng</option><option value="3">3 tháng</option><option value="6">6 tháng</option><option value="12" selected>1 năm</option><option value="36">3 năm</option><option value="60">5 năm</option><option value="custom">Tùy chỉnh</option><option value="full">Đến khi đầy tu vi</option><option value="condition">Đến khi gặp điều kiện dừng</option></select></label>
             <label id="scCustomWrap" hidden>Số tháng<input id="scCustomMonths" type="number" min="1" max="6000" value="12" inputmode="numeric" aria-describedby="scCustomError"><span id="scCustomError" role="status" hidden></span></label>
             <label id="scPillWrap" hidden>Đan tự dùng<select id="scPill"><option value="qi">Tụ Linh Đan</option><option value="essence">Tinh Nguyên Đan</option><option value="detox">Thanh Độc Đan</option></select></label>
             <label id="scRefineWrap" hidden>Hướng luyện hóa<select id="scRefine"><option value="purity">Tinh luyện linh lực</option><option value="compression">Nén tu vi</option><option value="meridians">Cường hóa kinh mạch</option><option value="stability">Ổn định Đạo Cơ</option><option value="detox">Tĩnh tọa giảm đan độc</option></select></label>
@@ -122,7 +123,7 @@
           <div id="scPreparation" class="sc-progress-section sc-preparation" hidden><h3>Chuẩn bị đột phá</h3><div class="sc-progress-copy"><strong id="scPrepText"></strong><span id="scPrepPercent"></span></div><progress id="scPrepProgress" max="100" value="0" aria-label="Tiến độ chuẩn bị đột phá"></progress><p id="scPrepBonus" class="sc-prep-bonus" hidden></p><label id="scReadyGradeWrap" hidden>Phẩm đan sẽ dùng <select id="scReadyGrade"></select></label><p id="scAttemptDetails" class="sc-breakthrough-plan" hidden></p><button id="scAttempt" class="sc-attempt" type="button" hidden>Thử đột phá</button></div>
           <div class="sc-measures"><span id="scElapsed"></span><span id="scGain"></span><span id="scInstability"></span></div>
           <section id="scEvent" class="sc-event" aria-labelledby="scEventTitle" hidden><img id="scEventArt" alt="Minh họa sự kiện"><div><small id="scEventHeading"></small><h3 id="scEventTitle"></h3><p id="scEventDescription"></p><div id="scEventChoices" class="sc-event-choices"></div></div></section>
-          <div id="scQuiet" class="sc-quiet"><h3>Diễn biến bế quan</h3><p>Linh khí đang vận chuyển ổn định...</p><p>Sự kiện và lựa chọn sẽ xuất hiện tại đây.</p></div>
+          <div id="scQuiet" class="sc-quiet"><h3>Diễn biến bế quan</h3><p>Linh khí đang vận chuyển ổn định...</p><p id="scEventPlaceholder">Sự kiện và lựa chọn sẽ xuất hiện tại đây.</p><ol id="scEventHistory" aria-label="Sự kiện bế quan đã xử lý"></ol></div>
           <p id="scOutcome" class="sc-outcome" role="status" hidden></p>
           <section id="scSummary" class="sc-summary" aria-labelledby="scSummaryTitle" hidden><h3 id="scSummaryTitle">Tổng kết xuất quan</h3><dl id="scSummaryRows"></dl><div class="sc-summary-next"><button id="scReenter" type="button">Bế quan tiếp</button><button id="scFoundation" type="button">Luyện Đạo Cơ</button><button id="scBreakthrough" type="button">Chuẩn bị đột phá</button></div></section>
           <div class="sc-actions"><button id="scContinue" class="sc-primary" type="button">Tạm dừng bế quan</button><button id="scExit" type="button">Xuất quan</button></div>
@@ -154,6 +155,7 @@
 <div id="rCont" class="sub"></div>
 <label class="entry-label" for="nameIn">Danh xưng</label>
 <input id="nameIn" maxlength="20" placeholder="Nhập tên nhân vật" required autocomplete="off">
+<p id="nameError" role="status"></p>
 <fieldset class="character-gender">
   <legend>Giới tính nhân vật <span>(tùy chọn)</span></legend>
   <div class="character-gender-options">
@@ -311,7 +313,7 @@
   <section class="secondary-shell explore-shell"><header><h2 id="exploreDialogTitle">Ngoại du</h2><button id="closeExplore" type="button">Đóng</button></header><div id="exploreWindowBody"></div></section>
 </div>
 <div id="settingsDialog" class="secondary-window" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle" tabindex="-1" hidden>
-  <section class="secondary-shell settings-shell"><header><h2 id="settingsDialogTitle">Cài đặt</h2><button id="closeSettings" type="button">Đóng</button></header><div id="settingsWindowBody"></div><div class="analytics-setting"><p>Thống kê ẩn danh <span id="analyticsSettingsStatus"></span></p><button type="button" data-analytics-choice="declined">Tắt thống kê</button><button type="button" data-analytics-choice="accepted">Đồng ý</button><p><button type="button" id="exportSaveSettings">Xuất bản lưu</button></p></div></section>
+  <section class="secondary-shell settings-shell"><header><h2 id="settingsDialogTitle">Cài đặt</h2><button id="closeSettings" type="button">Đóng</button></header><div id="settingsWindowBody"></div><div class="analytics-setting"><p>Thống kê sử dụng <span id="analyticsSettingsStatus"></span></p><button type="button" data-analytics-choice="declined">Tắt thống kê</button><button type="button" data-analytics-choice="accepted">Đồng ý</button><p><button type="button" id="exportSaveSettings">Xuất bản lưu</button></p></div></section>
 </div>
 <main>
 <header class="masthead">
@@ -528,7 +530,8 @@
     </div>
   </div>
   <figure class="scenic-frame"><img src="img/tham-hiem-bi-canh.jpg" alt="" width="960" height="717" decoding="async"></figure>
-  <button id="bExp" aria-describedby="expeditionTime"><strong>Thám hiểm</strong><span class="action-meta" id="expeditionTime">3 tháng/lượt</span></button>
+  <p id="expeditionRisk">Mỗi lượt tốn ít nhất 3 tháng. Có thể nhận tu vi, linh thạch, linh thảo hoặc cơ duyên; cũng có thể mất tài nguyên, tu vi, thêm thời gian và chịu thương. Kết quả ngẫu nhiên.</p>
+  <button id="bExp" aria-describedby="expeditionTime expeditionRisk"><strong>Thám hiểm</strong><span class="action-meta" id="expeditionTime">3 tháng/lượt</span></button>
 </section>
 <section id="nurturePanel" class="field-panel activity-panel nurture-panel" aria-labelledby="nurtureHeading" tabindex="-1">
   <div class="panel-heading"><h2 id="nurtureHeading">Dưỡng linh</h2><button id="openGarden" aria-haspopup="dialog" aria-controls="gardenDialog">Vào Linh Điền ›</button></div>
@@ -671,7 +674,7 @@
 <script src="js/save-manager.js"></script>
 <script src="js/seclusion.js"></script>
 <script src="js/world-ui.js"></script>
-<script src="js/analytics.js?v=272-consent-3"></script>
+<script src="js/analytics.js?v=272-consent-4"></script>
 <script src="js/game.js"></script>
 <script src="js/garden-ui.js"></script>
 <script src="js/secondary-windows.js"></script>
