@@ -262,3 +262,12 @@ body:has(#analyticsConsent:not([hidden])){overflow:hidden}
   #seclusionDialog:has(.sc-prepare:not([hidden])) .sc-block-reason:not([hidden]){position:fixed;z-index:5;left:max(9px,env(safe-area-inset-left));right:max(9px,env(safe-area-inset-right));bottom:calc(64px + env(safe-area-inset-bottom));margin:0;max-height:74px;overflow:auto;box-shadow:0 -3px 14px #0005}
   #seclusionDialog #scJournalToggle span{margin-left:12px}
 }
+@media(max-width:480px){
+  .sc-advanced summary{font-size:14px}
+  .sc-mode-list strong,.sc-prepare-grid label{font-size:13px}
+  .sc-mode-list small{font-size:12px;line-height:1.35}
+  .sc-stop-list label,.sc-death-confirm{font-size:13px}
+  .sc-event-choices .sc-choice-label{font-size:14px}
+  .sc-event-choices .event-choice-detail{font-size:12px;line-height:1.4}
+  .sc-journal li{font-size:12px}
+}

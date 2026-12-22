@@ -65,7 +65,7 @@ const SeclusionUI=(()=>{
     for(const [id,key] of [['scStopFull','full'],['scStopLife','lowLife'],['scStopPills','pillOut'],
       ['scStopToxicity','toxicity'],['scStopInjury','injury']])
       byId(id).checked=S.seclusion?.stop?.[key]??Seclusion.fresh().stop[key];
-    byId('scAdvanced').open=!ProgressiveCultivation.bottleneck(S);
+    byId('scAdvanced').open=!matchMedia('(max-width:700px)').matches&&!ProgressiveCultivation.bottleneck(S);
     if(ProgressiveCultivation.bottleneck(S))byId('scDuration').value=ProgressiveCultivation.minorBottleneck(S)?'1':
       S.realm===0?'3':S.realm===1?'12':'custom';
     if(ProgressiveCultivation.realmBottleneck(S)&&S.realm>=2)byId('scCustomMonths').value='24';

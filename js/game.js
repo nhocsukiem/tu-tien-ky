@@ -864,7 +864,7 @@ function render(){
     $("stage").textContent=stTxt;
     $("stage").hidden=!stTxt;
   }
-  $("qi").textContent=S.realm<TOP?"Tổng cảnh giới "+fmtDecimal(S.qi)+" / "+fmtCompact(max):"Đã phi thăng";
+  $("qi").textContent=S.realm<TOP?"Tu vi "+fmtDecimal(S.qi)+" / "+fmtCompact(max):"Đã phi thăng";
   $("qi").title=S.realm<TOP?"Tu vi "+fmtDecimal(S.qi)+" / "+fmtNum(max):"";
   const progress=S.realm<TOP?Math.min(100,S.qi/max*100):100;
   $("ring").style.setProperty("--p",progress);
