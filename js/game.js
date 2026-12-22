@@ -1705,9 +1705,9 @@ $("saveNow").onclick=()=>{$("saveStatus").textContent=save()?"Đã lưu":"Chưa 
 function exportSave(){
   const raw=localStorage.getItem(KEY);
   if(raw===null){$("saveRecoveryStatus").textContent='Chưa có bản lưu để xuất.';return}
-  const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+  const url=URL.createObjectURL(new Blob([raw],{type:'application/octet-stream'}));
   const link=document.createElement('a');
-  link.href=url;link.download='tham-uyen-save-'+new Date().toISOString().slice(0,10)+'.json';
+  link.href=url;link.download='tham-uyen-save-'+new Date().toISOString().slice(0,10)+'.save';
   document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   $("saveRecoveryStatus").textContent='Đã xuất bản lưu. Hãy giữ tệp ở nơi an toàn.';
 }
@@ -1728,7 +1728,7 @@ $("importSave").onchange=async event=>{
   if(file.size>1048576){$("saveRecoveryStatus").textContent='Tệp quá lớn (tối đa 1 MB).';return}
   let text,parsed;
   try{text=await file.text();parsed=JSON.parse(text)}
-  catch(e){$("saveRecoveryStatus").textContent='Tệp không đọc được hoặc không đúng định dạng JSON. Tiến trình hiện tại được giữ nguyên.';return}
+  catch(e){$("saveRecoveryStatus").textContent='Tệp không đọc được hoặc không đúng định dạng bản lưu. Tiến trình hiện tại được giữ nguyên.';return}
   if(!sane(parsed)){
     const reason=parsed?.saveSchemaVersion!==undefined&&parsed.saveSchemaVersion!==1?
       'Phiên bản bản lưu này chưa được hỗ trợ.':typeof parsed?.name!=='string'||!parsed.name.trim()||parsed.name.length>20?
