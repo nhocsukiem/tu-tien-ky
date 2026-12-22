@@ -802,7 +802,7 @@ function render(){
           const prior=S.log[0];
           const result=EventEngine.choose(S,choice.id);
           if(result.ok)recordBatchEncounter(choice.label,prior);
-          if(result.ok&&result.summary)announceActivity(result.summary);
+          if(result.ok&&result.summary&&!S.log[0]?.t?.includes(result.summary))announceActivity(result.summary);
           if(result.ok&&!S.dead&&Seclusion.remainingLifeMonths(S)<=0)die();
           render();
           if(result.ok)showEventResult(eeEv.title,result.summary||S.log[0]?.t);

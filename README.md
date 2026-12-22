@@ -1,10 +1,12 @@
-# Thâm Uyên · V2.7.2 Preview
+# Thâm Uyên · V2.7.2
 
 **Một kiếp tu tiên bắt đầu bằng linh căn, thể chất và thọ nguyên hữu hạn.** Tu luyện để vượt cảnh giới, khám phá Thiên Địa, trồng linh dược và luyện đan. Mỗi lần bế quan đưa bạn gần hơn tới đột phá, đồng thời tiêu đi thời gian của một kiếp. Khi hành trình kết thúc, đạo duyên tích lũy mở đường cho lần chuyển sinh tiếp theo.
 
-**[Chơi trên Production (V2.7.1)](https://tham-uyen.vercel.app/)** · [Lịch sử cập nhật](CHANGELOG.md) · [Báo cáo V2.7.2](docs/releases/V2.7.2-RELEASE-REPORT.md) · [Tài liệu dự án](docs/README.md)
+**[Chơi thử V2.7.2 trên staging](https://tu-tien-ky-omega.vercel.app/)** · [Production](https://tham-uyen.vercel.app/) · [Lịch sử cập nhật](CHANGELOG.md) · [Báo cáo V2.7.2](docs/releases/V2.7.2-RELEASE-REPORT.md) · [Tài liệu dự án](docs/README.md)
 
-V2.7.2 hiện dành cho Vercel Preview `omega`; Production chưa được triển khai bản này.
+Vercel Preview `omega` là nơi kiểm tra V2.7.2 trước phát hành; trạng thái Production và giới hạn kiểm thử được ghi trong báo cáo phát hành.
+
+Bản hoàn thiện chất lượng V2.7.2 làm rõ lý do nút Bế quan bị khóa, trạng thái tốc độ đã chọn và tỉ lệ cơ duyên ở giao diện Thanh Mặc. Thông báo tệp lưu Thiên Địa không được hỗ trợ dùng tiếng Việt; nhật ký không ghi lặp phần thưởng cơ duyên. [Ma trận QA-001–083](qa/V272-FINAL-QA-001-083.csv) phân biệt nghiệm thu độc lập và kiểm chứng của nhóm phát triển.
 
 V2.7.1 sửa các phát hiện của đợt QA độc lập: màn đột phá hiển thị điều kiện, phẩm đan và xác suất thực tế; thời gian tự tu luyện dừng khi mở cửa sổ phụ; kết quả cơ duyên rõ ràng hơn; bản lưu có thể xuất, nhập và sao lưu trước khi thay thế. Analytics mặc định tắt cho đến khi người chơi đồng ý. [Theo dõi QA-001–030](qa/V271-REMEDIATION-TRACKER.md).
 

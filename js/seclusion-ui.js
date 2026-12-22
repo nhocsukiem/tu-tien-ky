@@ -123,8 +123,17 @@ const SeclusionUI=(()=>{
       (!ProgressiveCultivation.purification(S)?'Cảnh giới này chưa cần thanh lọc đan độc.':
         DanDao.read(S).toxicity<=0?'Đan độc đã thanh tịnh.':''):
       DaoCo.quote(S,config.refineTarget).reason):'';
-    byId('scStart').disabled=!validDuration||!pillAvailable||!lifeAvailable||!!refineReason||
-      realmBreak&&selectedMode==='normal'&&!canBreak()||selectedMode==='death'&&!byId('scDeathAgree').checked;
+    const blockReason=!validDuration?'Nhập thời hạn hợp lệ từ 1 đến 6.000 tháng.':
+      !pillAvailable?'Thiếu đan phù hợp hoặc chưa thể dùng an toàn.':
+      !lifeAvailable?'Thọ nguyên còn lại chưa đủ cho Bế tử quan.':
+      refineReason||
+      (realmBreak&&selectedMode==='normal'&&!canBreak()?
+        (bdHave()<1?'Thiếu '+BDAN[S.realm]+' ('+bdHave()+'/1).':'Chưa đủ điều kiện đột phá; xem bảng Đột phá.'):null)||
+      (selectedMode==='death'&&!byId('scDeathAgree').checked?'Xác nhận rủi ro Bế tử quan trước khi bắt đầu.':'');
+    byId('scStart').disabled=!!blockReason;
+    byId('scStart').setAttribute('aria-describedby',blockReason?'scBlockReason':'scEstimate');
+    byId('scBlockReason').textContent=blockReason;
+    byId('scBlockReason').hidden=!blockReason;
     const durationText=config.limitMonths===null?byId('scDuration').selectedOptions[0].textContent:
       validDuration?yearsMonths(config.limitMonths):'chưa hợp lệ';
     byId('scStart').textContent='Bắt đầu bế quan · '+durationText;

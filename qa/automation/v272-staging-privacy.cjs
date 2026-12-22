@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
 const site='https://tu-tien-ky-omega.vercel.app/';
-const evidence=path.resolve(__dirname,'../evidence/v272-final');
+const evidence=path.resolve(__dirname,'../evidence/v272-release');
 fs.mkdirSync(evidence,{recursive:true});
 const analyticsHost=host=>/(^|\.)(google-analytics|googletagmanager)\.com$/.test(host);
 
@@ -40,6 +40,9 @@ const analyticsHost=host=>/(^|\.)(google-analytics|googletagmanager)\.com$/.test
       await page.waitForTimeout(2500);
       const after={network:[...network],cookies:(await context.cookies()).map(c=>c.name),choice:await page.evaluate(()=>localStorage.getItem('thamuyen_analytics_choice'))};
       if(scenario==='settings-accept-withdraw'){
+        await page.locator('#rAuto').click();
+        await page.locator('#nameIn').fill('An Test');
+        await page.locator('#rGo').click();
         await page.locator('#openSettings').click();
         await page.locator('#settingsDialog [data-analytics-choice="accepted"]').click();
         await page.waitForTimeout(2500);
@@ -51,6 +54,14 @@ const analyticsHost=host=>/(^|\.)(google-analytics|googletagmanager)\.com$/.test
       await page.reload({waitUntil:'domcontentloaded'});
       await page.waitForTimeout(700);
       const reload={network:[...network],cookies:(await context.cookies()).map(c=>c.name),choice:await page.evaluate(()=>localStorage.getItem('thamuyen_analytics_choice'))};
+      if(scenario==='accept')assert.ok(after.network.some(entry=>entry.path==='/g/collect'||entry.path==='/gtag/js'));
+      if(scenario==='reject')assert.equal(reload.network.length,0);
+      if(scenario==='settings-accept-withdraw'){
+        assert.ok(after.settingsAccept.network.some(entry=>entry.path==='/g/collect'||entry.path==='/gtag/js'));
+        assert.equal(reload.network.length,after.withdraw.network.length);
+        assert.ok(!after.withdraw.cookies.some(name=>/^_ga(?:_|$)/.test(name)));
+      }
+      assert.deepEqual(errors,[]);
       results.push({scenario,before,after,reload,errors});
     }catch(e){results.push({scenario,error:e.message,network,errors});process.exitCode=1}
     await context.close();

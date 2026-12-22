@@ -46,6 +46,16 @@ test('invalid top-level and nested schemas do not change either save slot',()=>{
   }
 });
 
+test('QA-080: unsupported world version is rejected in Vietnamese without changing saves',()=>{
+  const raw=JSON.stringify(valid),backup=JSON.stringify({...valid,name:'Recovery'});
+  const game=loadGame({storage:{[key]:raw,[backupKey]:backup}});
+  game.ctx.importText=JSON.stringify({...valid,world:{v:999}});
+  game.ctx.expectedRaw=raw;
+  assert.throws(()=>game.run('SaveManager.importSave(importText,sane,expectedRaw)'),/Phiên bản Thiên Địa chưa được hỗ trợ/);
+  assert.equal(game.storage.get(key),raw);
+  assert.equal(game.storage.get(backupKey),backup);
+});
+
 test('failed storage writes leave the active save and prior backup intact',()=>{
   for(const blocked of [key,backupKey]){
     const raw=JSON.stringify(valid),backup=JSON.stringify({...valid,name:'Recovery'});

@@ -1,13 +1,15 @@
 # Lịch sử cập nhật Thâm Uyên
 
-## V2.7.2 · Bản vá QA và bảo mật — Preview 18/12/2026
+## V2.7.2 · Bản vá QA, bảo mật và hoàn thiện chất lượng — 22/12/2026
 
+- Hoàn thiện QA-080–083: thông báo nhập save Thiên Địa bằng tiếng Việt; tỉ lệ thành công/thất bại của cơ duyên dễ đọc trong Thanh Mặc; tốc độ Bế quan được chọn có trạng thái rõ; nút Start bị khóa hiển thị lý do ngay cạnh trên mobile.
+- Sửa QA-060: kết quả phần thưởng cơ duyên chỉ ghi một dòng nhật ký, chỉ cộng chỉ số một lần. QA-065 và QA-074 tiếp tục được QA độc lập xác nhận đã sửa. [Ma trận QA-001–083](qa/V272-FINAL-QA-001-083.csv).
 - Thanh Mặc: sửa chữ trạng thái thống kê khó đọc và nút bế quan bị khóa thiếu tương phản; chọn Đồng ý hoặc Tắt thống kê trong Cài đặt giờ đóng hộp sau khi lưu.
-- Màn xin phép Analytics khi vào game chỉ còn nút **Đồng ý và tiếp tục** theo yêu cầu chủ dự án; vẫn có **Tắt thống kê** trong Cài đặt để rút lựa chọn.
+- Màn xin phép Analytics cho phép **Đồng ý** hoặc **Từ chối** bằng chuột và bàn phím; vẫn có thể đổi lựa chọn trong Cài đặt.
 - Khôi phục thu hái trong Linh Điền; sửa chuẩn bị đột phá khi tu vi đầy và chặn đột phá thiếu đan.
 - Làm rõ chất lượng căn cơ, số đan đã dùng, tiến độ và lỗi thời hạn bế quan; điều chỉnh giao diện sáng và bố cục mobile.
 - Kiểm tra phiên bản và nội dung bản lưu nhập; lọc khóa nguy hiểm, hỗ trợ phục hồi bản sao lưu có xác thực; dọn cookie Analytics khi từ chối.
-- [Báo cáo và giới hạn xác minh](docs/releases/V2.7.2-RELEASE-REPORT.md) · [Ma trận QA](qa/V272-RESOLUTION-MATRIX.md). Production vẫn ở V2.7.1.
+- [Báo cáo và giới hạn xác minh](docs/releases/V2.7.2-RELEASE-REPORT.md) · [Ma trận QA-001–083](qa/V272-FINAL-QA-001-083.csv).
 
 ## V2.7.1 · Khắc phục QA độc lập — 17/12/2026
 

@@ -13,6 +13,7 @@ test('mobile seclusion journal label and toggle do not overlap',async()=>{
       try{
         await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'networkidle'});
         await page.waitForFunction(()=>window.SaveManager?.hasWriter?.()===true);
+        if(await page.locator('#analyticsConsent').isVisible())await page.locator('#declineAnalyticsConsent').click();
         await page.locator('#rAuto').click();
         await page.locator('#nameIn').fill('Journal regression');
         await page.locator('#rGo').click();

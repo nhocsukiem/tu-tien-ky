@@ -1,0 +1,80 @@
+ID,Summary,Previous status,Current status,Retested this session,Observation,Evidence
+QA-001,Breakthrough entry hidden,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","Dedicated setup screen; method choice now collapsed under ""nâng cao""",Previous package: QA-054-320-seclusion.jpg
+QA-002,No odds / pill cost at breakthrough,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","Pill, odds and penalties shown before the attempt",Previous package: QA-069-078-setup-consequences-text.jpg
+QA-003,Two totals for the same cultivation value,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","Ring is labelled ""Cảnh giới""; step and realm totals add up through 9/9 steps",Previous package: GAME-9-of-9-steps.jpg
+QA-004,Events steal clicks from open windows,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",No unintended choice in about 40 events,Previous package: LONG-SESSION-REPORT.md
+QA-005,Rapid clicks in Thiên Địa run several times,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Triple-click ran once,Previous package: QA-005-thiendia-single-run.jpg
+QA-006,Pause resets after seclusion,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","Pause kept through seclusion, breakthrough and reload",Previous package: Session observation
+QA-007,"Linh Điền stale / ""Tưới"" has no effect",VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","State correct on opening; full-age plot shows ""Đã đạt trần tuổi""",Previous package: Session observation
+QA-008,Time runs while reading windows,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Main time stopped while windows were open,Previous package: Session observation
+QA-009,Inconsistent rate rounding,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Header and panel matched on every screen viewed,Previous package: GAME-9-of-9-steps.jpg
+QA-010,Main and seclusion journals differ by a month,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Same dates in both journals,Previous package: QA-069-failure-panel-no-mention.jpg
+QA-011,Invalid custom duration not explained,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",-5 rejected with inline message; 6000 months warns,Previous package: QA-011-045-custom-duration-invalid.jpg
+QA-012,"""Until full"" shown as unlimited",NOT TESTED,NOT TESTED,"No, status carried over",That exact option was not selected in this session,
+QA-013,No warning when continuing at 100%,PARTIALLY FIXED,PARTIALLY FIXED,Yes,"Default now stops at full (QA-066). If the player turns the stop off, only a small line below the buttons warns",QA-066-older-session-stop-off-still-ages.jpg
+QA-014,Attributes window labels/status wrong,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Labels and status correct,Previous package: Session observation
+QA-015,Status sentence never changes,PARTIALLY FIXED,PARTIALLY FIXED,Yes,"Seclusion panel still says ""ổn định"" after it has stopped",QA-066-stopped-at-1200-of-1200.jpg
+QA-016,Pill resistance 0/8 vs 0/80,NOT REPRODUCED,NOT REPRODUCED,"No, status carried over",All three show 0/80,Previous package: Session observation
+QA-017,Gather/brew feedback inconsistent,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Inline gather message and full brewing result,Previous package: Session observation
+QA-018,Event result not shown,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Result dialog after every main-screen event,Previous package: Session observation
+QA-019,Repeated or out-of-context events,PARTIALLY FIXED,PARTIALLY FIXED,"No, status carried over","""Đạo hữu qua đời"" still early; ""Chuẩn bị đột phá ngay"" offered at 21%; ""trước lần kết đan"" shown before Nguyên Anh",Previous package: Session observation
+QA-020,"""Tăng tu vi"" label exaggerates",PARTIALLY FIXED,PARTIALLY FIXED,"No, status carried over","Outcome sizes still vague: ""Tăng nhẹ"" gave +3 to +4.276",Previous package: Session observation
+QA-021,Wording and number formats,PARTIALLY FIXED,PARTIALLY FIXED,Yes,"""(Đã sẵn sàng đột phá.)"" is still logged after a failure",QA-069-failure-summary.jpg
+QA-022,Missing security headers,VERIFIED FIXED,VERIFIED FIXED,Yes,Header set confirmed on six paths including a 404,network/headers-focused.txt
+QA-023,Analytics loads before consent,NOT TESTED,VERIFIED FIXED,Yes,0 external requests before consent; positive control passed after opting in,network/browser-observations.txt
+QA-024,No export/import/backup,VERIFIED FIXED,VERIFIED FIXED,Yes,"Import, automatic backup and restore re-verified; export not retested",QA-074-12-restored.jpg
+QA-025,Cannot choose pill grade,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Grade choice changed odds from 70% to 75%,Previous package: QA-075-default-3m-needs-1y.jpg
+QA-026,Save written on first load,NOT TESTED,VERIFIED FIXED,Yes,localStorage empty on first load before any choice,network/browser-observations.txt
+QA-027,Regaining tab ownership drops to menu,VERIFIED FIXED,VERIFIED FIXED,Yes,Ownership moved both ways with state kept,SAVE-ownership-moved.jpg
+QA-028,Small layout issues,PARTIALLY FIXED,PARTIALLY FIXED,"No, status carried over",768px duplicate fixed; still duplicated at 390px and below; double-click still selects text,Previous package: VP-390-main-light.jpg
+QA-029,Alchemy event gives wrong pill (suspected),NOT REPRODUCED,NOT REPRODUCED,"No, status carried over",No such event in the 15 brewing attempts counted,
+QA-030,Gender not saved (suspected),VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","""Nữ"" preselected after reincarnation",Previous package: GAME-reincarnation-screen.jpg
+QA-031,Quick gathering does nothing,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","x5 gathering gave exactly 5 herbs each time, 10 times in the long session",Previous package: Session observation
+QA-032,Preparation stops every month,VERIFIED FIXED,VERIFIED FIXED,Yes,3 months and 1 year of preparation completed,QA-075-preparation-complete.jpg
+QA-033,Can start breakthrough without pill,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","Start disabled with ""Thiếu Trúc Cơ Đan (0/1)""",Previous package: QA-072-all-methods-blocked-without-pill.jpg
+QA-034,Light theme consent button invisible,PARTIALLY FIXED,VERIFIED FIXED,Yes,First-visit dialog readable with the light theme active,QA-065-light-320x568-first-visit.jpg
+QA-035,Import accepts bad names / unknown keys,PARTIALLY FIXED,PARTIALLY FIXED,"No, status carried over","Over-long name rejected; unknown and __proto__ keys accepted without a notice, no effect seen",Previous package: SECURITY-RETEST-REPORT.md
+QA-036,Summary shows 0 pills used,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","""1 viên (Trúc Cơ Đan…)"" shown",Previous package: QA-069-summary-after-failure.jpg
+QA-037,Side panel shows next realm quality,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","Projection now labelled ""Phẩm dự kiến nếu thành công""",Previous package: VP-768-main-light.jpg
+QA-038,Step progress desync after loss,VERIFIED FIXED,VERIFIED FIXED,Yes,After losing 2.852 tu vi the main screen states the shortfall to the step,GAME-progress-after-failure.jpg
+QA-039,Name overlaps portrait,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Names tested stay readable; five-digit cultivation totals wrap onto the portrait edge at 390px and 1366px,Previous package: VP-1366-main-light.jpg
+QA-040,Rebirth multiplier mismatch,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","×0,89 on both screens",Previous package: Session observation
+QA-041,_ga cookies remain after withdrawal,NOT TESTED,VERIFIED FIXED,Yes,_ga cookies removed on withdrawal,network/browser-observations.txt
+QA-042,Hint contradicts paused state,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Hint now says cultivation is paused,Previous package: QA-042-hint-when-paused.jpg
+QA-043,Mixed time/number formats,PARTIALLY FIXED,PARTIALLY FIXED,"No, status carried over",Years and months are now written out; two date styles and three sub-realm names remain,Previous package: Session observation
+QA-044,Light theme only partly applied,PARTIALLY FIXED,PARTIALLY FIXED,Yes,"Remaining light-theme faults: QA-076, QA-081, QA-082, QA-083",QA-081-odds-default-state.png
+QA-045,Validation far from field,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Message directly under the field,Previous package: QA-011-045-custom-duration-invalid.jpg
+QA-046,Consent offers no way to decline,PARTIALLY FIXED,VERIFIED FIXED,Yes,Decline works by mouse and keyboard; network proof obtained,QA-065-dark-after-enter-on-decline.jpg
+QA-047,Long seclusion stalls at sub-realm bottleneck,VERIFIED FIXED,VERIFIED FIXED,Yes,Minor bottleneck crossed with one step per double-click; save writes stop at a major bottleneck,GAME-minor-bottleneck-double-click-one-step.jpg
+QA-048,Focus escapes consent; hidden awakening,VERIFIED FIXED,VERIFIED FIXED,Yes,Focus stays inside; QA-065 side effect resolved,QA-065-dark-after-escape-and-background-click.jpg
+QA-049,Pause toggle looks the same in both states,PARTIALLY FIXED,PARTIALLY FIXED,"No, status carried over","States now differ, but ON has no visible knob",Previous package: QA-049-toggle-on.png
+QA-050,Plots stale after gather x5,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Plots refresh; old footer line remains,Previous package: Session observation
+QA-051,"""meridians"" key in journal",NOT TESTED,NOT TESTED,"No, status carried over",That event did not occur again. A similar leak is QA-068,Previous package: QA-068-untranslated-low-key.png
+QA-052,"""Unlimited"" opens a fixed duration",VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","Now ""Chọn thời hạn khi nhập quan""",Previous package: VP-1366-main-light.jpg
+QA-053,Numbers do not add up,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Summary excludes events and says so; sums matched,Previous package: Session observation
+QA-054,320x568 start button before duration,VERIFIED FIXED,VERIFIED FIXED,Yes,Sticky button includes the duration; see QA-083 for its disabled look,VP-320x568-seclusion-light.jpg
+QA-055,Expedition has no risk/reward text,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Description lists rewards and risks,Previous package: Session observation
+QA-056,Explosion effect not explained,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","Preview states lost materials, injury and slower cultivation",Previous package: Session observation
+QA-057,Inconsistent terminology,PARTIALLY FIXED,PARTIALLY FIXED,"No, status carried over","Recipe list still says ""Đan đột phá"" for Trúc Cơ Đan and Kết Kim Đan",Previous package: Session observation
+QA-058,Inconsistent event flow / empty log panel,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over","Every event waits for ""Tiếp tục""; panel lists events",Previous package: QA-066-still-running-at-1200-of-1200.jpg
+QA-059,Breakthrough success has no feedback,VERIFIED FIXED,VERIFIED FIXED,Yes,Success and failure both reported,QA-069-failure-panel.jpg
+QA-060,Journal reports one action twice,STILL REPRODUCIBLE,STILL REPRODUCIBLE,Yes,Events with a tu vi gain log two lines; the gain is applied once. Low impact,QA-066-stopped-at-1200-of-1200.jpg
+QA-061,Background exposed to assistive tech,STILL REPRODUCIBLE,NOT REPRODUCED,Yes,Background is inert during dialogs; 13 Tab presses stayed inside. Earlier result was a tool limitation,QA-061-focus-stays-in-event-dialog.jpg
+QA-062,Portrait inconsistent without gender,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Neutral portrait everywhere,Previous package: Session observation
+QA-063,Blank name silently disables start,VERIFIED FIXED,VERIFIED FIXED,"No, status carried over",Inline message,Previous package: Session observation
+QA-064,Import errors give no reason,VERIFIED FIXED,VERIFIED FIXED,Yes,Reasons shown for each rejected file; one untranslated text is QA-080,QA-074-03-FX-12-rejected-first.jpg
+QA-065,Keyboard users cannot decline analytics,NEW (open),VERIFIED FIXED,Yes,"Clean profile, both themes, Tab, Shift+Tab, Enter and Space",QA-065-dark-tab-to-decline.jpg
+QA-066,Open-ended seclusion burns lifespan at a major bottleneck,NEW (open),VERIFIED FIXED,Yes,Natural run stopped at 1.200/1.200; stop is ticked by default,QA-066-stopped-at-1200-of-1200.jpg
+QA-067,Refinement requirement unclear,NEW (open),VERIFIED FIXED,Yes,States 75% of the realm and the current 22% while the step bar shows 100%,QA-067-75-percent-of-realm-now-22.jpg
+QA-068,"Untranslated key ""low""",NEW (open),VERIFIED FIXED,Yes,"Journal shows ""(Hạ phẩm)"" for a pill brewed in the test",QA-068-journal-ha-pham.jpg
+QA-069,Failed breakthrough not reported,NEW (open),VERIFIED FIXED,Yes,Panel and summary list the losses; 2 failures (fixtures),QA-069-failure-summary.jpg
+QA-070,Injured character stops after one month,NEW (open),VERIFIED FIXED,Yes,3 months completed with defaults (fixture),QA-070-three-months-completed.jpg
+QA-071,Share image stamped V2.6.0,NEW (open),VERIFIED FIXED,Yes,Image shows V2.7.2,QA-071-share-image-version-zoom.png
+QA-072,All methods blocked without the pill,NEW (open),VERIFIED FIXED,Yes,Refinement ran without the pill (natural),QA-072-refinement-completed.jpg
+QA-073,Stop settings leak between saves,NEW (open),VERIFIED FIXED,Yes,"Defaults kept after restore, new character and reincarnation",QA-073-after-restore-option-on.jpg
+QA-074,Invalid nested version accepted; backup destroyed,NEW (open),VERIFIED FIXED,Yes,"FX-12 twice, FX-20 and four other sections rejected; both save slots unchanged",QA-074-04-FX-12-rejected-second.jpg
+QA-075,Wrong default preparation time,NEW (open),VERIFIED FIXED,Yes,Kết Đan defaults to 1 year and completes; Nguyên Anh not retested,QA-075-default-one-year.jpg
+QA-076,Light-theme labels unreadable in seclusion,NEW (open),PARTIALLY FIXED,Yes,Listed labels above 6:1; small event heading is 1.27:1,QA-076-seclusion-labels-light.jpg
+QA-077,Double-click refines twice,NEW (open),VERIFIED FIXED,Yes,Double and triple click ran once,QA-077-after-double-click.jpg
+QA-078,Fatal third failure not shown,NEW (open),VERIFIED FIXED,Yes,Explicit 2/3 warning at setup and at the attempt; death followed,QA-078-attempt-at-2-of-3.jpg
+QA-079,Event choices invisible on hover (light),NEW (open),PARTIALLY FIXED,Yes,"Title and effects readable in all states on a natural event; odds are not, see QA-081",QA-079-hover-first-choice.png

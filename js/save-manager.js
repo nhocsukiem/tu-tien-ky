@@ -64,7 +64,7 @@
   }
   function assertSupportedWorld(raw){
     if(raw.world===undefined)return;
-    if(!isObject(raw.world)||raw.world.v!==1)throw new Error('unsupported world save');
+    if(!isObject(raw.world)||raw.world.v!==1)throw new Error('Phiên bản Thiên Địa chưa được hỗ trợ');
   }
   function assertSupportedNested(raw){
     if(raw.seclusion!=null&&(!isObject(raw.seclusion)||raw.seclusion.v!==1))

@@ -244,3 +244,21 @@ body:has(#analyticsConsent:not([hidden])){overflow:hidden}
 :root[data-theme=light] #seclusionDialog .sc-event-choices button:disabled{background:#dfe6da;color:#345744;opacity:1}
 :root[data-theme=light] #seclusionDialog .sc-event-choices button:disabled .event-choice-detail{color:#405b49}
 :root[data-theme=light] #seclusionDialog .sc-mode-list button[aria-pressed=true] small{color:#ecf5e9}
+/* Final acceptance: preserve readable event odds and unmistakable action states. */
+#seclusionDialog .sc-event-choices button:not(:disabled) .choice-benefit{color:#f3ffdb}
+#seclusionDialog .sc-event-choices button:not(:disabled) .choice-risk{color:#ffe4d6}
+:root[data-theme=light] #seclusionDialog .sc-event-choices button:disabled :is(.choice-benefit,.choice-risk){color:#244732}
+:root[data-theme=light] #seclusionDialog .sc-event small{color:#36583f}
+#seclusionDialog .sc-speed button[aria-pressed=true]{border:2px solid #f4d67d;box-shadow:0 0 0 2px #153c2d,inset 0 0 0 1px #fff9d8}
+#seclusionDialog .sc-speed button[aria-pressed=true]::before{content:'✓ ';font-weight:900}
+:root[data-theme=light] #seclusionDialog .sc-speed button[aria-pressed=true]{background:#205b40!important;color:#fff!important;border-color:#9b6524!important;box-shadow:0 0 0 2px #f8f3e8,inset 0 0 0 1px #fff}
+#seclusionDialog #scStart:disabled{background:#3a4d43!important;color:#d7dfd8!important;border:2px dashed #98aa9b;box-shadow:none;cursor:not-allowed;opacity:1}
+:root[data-theme=light] #seclusionDialog #scStart:disabled{background:#d5d9d1!important;color:#3b4c3f!important;border:2px dashed #6d8070;box-shadow:none;cursor:not-allowed;opacity:1}
+#seclusionDialog .sc-block-reason{margin:8px 0;padding:8px 10px;border:1px solid #e7bf75;border-radius:5px;background:#382a1b;color:#fff0d2;font-size:13px;line-height:1.4}
+:root[data-theme=light] #seclusionDialog .sc-block-reason{background:#fff4da;color:#5b351d;border-color:#9b632e}
+#seclusionDialog .sc-block-reason[hidden]{display:none}
+@media(max-width:700px){
+  #seclusionDialog:has(.sc-prepare:not([hidden])):has(.sc-block-reason:not([hidden])) .sc-shell{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
+  #seclusionDialog:has(.sc-prepare:not([hidden])) .sc-block-reason:not([hidden]){position:fixed;z-index:5;left:max(9px,env(safe-area-inset-left));right:max(9px,env(safe-area-inset-right));bottom:calc(64px + env(safe-area-inset-bottom));margin:0;max-height:74px;overflow:auto;box-shadow:0 -3px 14px #0005}
+  #seclusionDialog #scJournalToggle span{margin-left:12px}
+}
