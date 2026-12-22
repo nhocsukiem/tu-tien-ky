@@ -78,10 +78,12 @@ if (analyticsConsent && acceptAnalyticsConsent && declineAnalyticsConsent) {
   declineAnalyticsConsent.addEventListener('click', () => finishConsent('declined'));
   analyticsConsent.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;
-    const items = [analyticsConsent.querySelector('a'),acceptAnalyticsConsent,declineAnalyticsConsent];
-    const first = items[0], last = items[items.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    const items = [analyticsConsent.querySelector('a'),acceptAnalyticsConsent,declineAnalyticsConsent]
+      .filter(item => item && !item.disabled && !item.hidden);
+    const current = items.indexOf(document.activeElement);
+    event.preventDefault();
+    event.stopPropagation();
+    items[(current + (event.shiftKey ? items.length - 1 : 1)) % items.length]?.focus();
   });
   document.addEventListener('focusin',event=>{
     if(!analyticsConsent.hidden&&!analyticsConsent.contains(event.target))acceptAnalyticsConsent.focus();

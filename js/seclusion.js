@@ -59,6 +59,7 @@ const Seclusion=(()=>{
         Number.isFinite(raw.session.startQi)?{
           startMonth:clamp(raw.session.startMonth,0,state.m),startQi:clamp(raw.session.startQi,0,Math.max(state.qi,need(state))),
           startToxicity:clamp(Number(raw.session.startToxicity)||0,0,100),
+          startInjury:Number.isInteger(raw.session.startInjury)?clamp(raw.session.startInjury,0,2):state.hurt||0,
           startPurity:clamp(Number(raw.session.startPurity)||0,0,100),
           startFoundation:Object.fromEntries(['compression','meridians','instability'].map(key=>
             [key,clamp(Number(raw.session.startFoundation?.[key])||0,0,100)])),
@@ -72,6 +73,13 @@ const Seclusion=(()=>{
           })),
           startMilestones:Number.isInteger(raw.session.startMilestones)?Math.max(0,raw.session.startMilestones):state.milestones?.length||0,
           qiGained:clamp(Number(raw.session.qiGained)||0,0,Number.MAX_SAFE_INTEGER),
+          breakthroughOutcome:raw.session.breakthroughOutcome&&typeof raw.session.breakthroughOutcome==='object'?{
+            success:raw.session.breakthroughOutcome.success===true,
+            qiLost:Math.max(0,Number(raw.session.breakthroughOutcome.qiLost)||0),
+            yearsLost:Math.max(0,Number(raw.session.breakthroughOutcome.yearsLost)||0),
+            hurt:clamp(Number(raw.session.breakthroughOutcome.hurt)||0,0,2),
+            fails:clamp(Number(raw.session.breakthroughOutcome.fails)||0,0,3),
+            dead:raw.session.breakthroughOutcome.dead===true}:null,
           eventHistory:Array.isArray(raw.session.eventHistory)?raw.session.eventHistory.filter(e=>e&&typeof e.title==='string'&&typeof e.choice==='string'&&typeof e.outcome==='string'&&Number.isFinite(e.month)).slice(-20).map(e=>({title:e.title.slice(0,100),choice:e.choice.slice(0,100),outcome:e.outcome.slice(0,200),month:Math.max(0,Math.min(state.m,e.month))})):[]
         }:null;
       if(raw.lastSummary&&typeof raw.lastSummary==='object'&&Number.isSafeInteger(raw.lastSummary.months)&&raw.lastSummary.months>=0)
@@ -81,6 +89,7 @@ const Seclusion=(()=>{
           pillLabel:typeof raw.lastSummary.pillLabel==='string'?raw.lastSummary.pillLabel.slice(0,100):null,
           toxicityChange:Number(raw.lastSummary.toxicityChange)||0,purityChange:Number(raw.lastSummary.purityChange)||0,
           events:Math.max(0,Number(raw.lastSummary.events)||0),
+          breakthroughOutcome:raw.lastSummary.breakthroughOutcome||null,
           eventHistory:Array.isArray(raw.lastSummary.eventHistory)?raw.lastSummary.eventHistory.filter(e=>e&&typeof e.title==='string'&&typeof e.choice==='string'&&typeof e.outcome==='string'&&Number.isFinite(e.month)).slice(-20).map(e=>({title:e.title.slice(0,100),choice:e.choice.slice(0,100),outcome:e.outcome.slice(0,200),month:Math.max(0,Math.min(state.m,e.month))})):[],
           foundationChange:Object.fromEntries(['compression','meridians','instability'].map(key=>
             [key,clamp(Number(raw.lastSummary.foundationChange?.[key])||0,-100,100)])),
@@ -122,7 +131,7 @@ const Seclusion=(()=>{
     data.active=true;
     data.months=0;
     data.paused=false;data.stopReason=null;
-    data.session={startMonth:state.m,startQi:state.qi,startToxicity:DanDao.read(state).toxicity,
+    data.session={startMonth:state.m,startQi:state.qi,startToxicity:DanDao.read(state).toxicity,startInjury:state.hurt||0,
       startPurity:state.daoCo?.preparation?.purity||0,
       startFoundation:Object.fromEntries(['compression','meridians','instability'].map(key=>
         [key,state.daoCo?.preparation?.[key]||0])),
@@ -147,7 +156,7 @@ const Seclusion=(()=>{
       endAge:state.m,qiGain:session.qiGained,lifeDamage:state.seclusion.lifeDamage-session.startLifeDamage,
       pillsUsed:session.pillsUsed,pillLabel:session.pillLabel||null,toxicityChange:DanDao.read(state).toxicity-session.startToxicity,
       purityChange:(state.daoCo?.preparation?.purity||0)-session.startPurity,events:session.events,
-      eventHistory:session.eventHistory||[],
+      eventHistory:session.eventHistory||[],breakthroughOutcome:session.breakthroughOutcome||null,
       foundationChange:Object.fromEntries(['compression','meridians','instability'].map(key=>
         [key,(state.daoCo?.preparation?.[key]||0)-(session.startFoundation?.[key]||0)])),
       breakthroughReady,realmFrom:session.startRealm,realmTo:state.realm,
@@ -194,7 +203,7 @@ const Seclusion=(()=>{
     data.session.pillsUsed++;
     if(effect.r.family==='qi')state.qi=Math.min(ProgressiveCultivation.target(state),
       state.qi+DanDao.doseGain(effect,ProgressiveCultivation.target(state),state.qi));
-    say('Bế quan phục đan: dùng '+effect.r.name+' ('+effect.grade+').','g','alchemy');
+    say('Bế quan phục đan: dùng '+effect.r.name+' ('+(ITEM_QUALITY[effect.grade]||effect.grade)+').','g','alchemy');
     return true;
   }
   function stopReason(state){
@@ -203,7 +212,7 @@ const Seclusion=(()=>{
     if(data.limitMonths!==null&&data.months>=data.limitMonths)return 'Đã hết thời hạn bế quan.';
     if(data.stop.full&&!data.breakthrough&&state.qi>=ProgressiveCultivation.target(state))return 'Tu vi đã viên mãn.';
     if(data.stop.lowLife&&remainingLifeMonths(state)<=state.life*12*rules.lifeWarningFraction)return 'Thọ nguyên sắp cạn.';
-    if(data.stop.injury&&state.hurt>=2)return 'Thương thế đã trở nặng.';
+    if(data.stop.injury&&state.hurt>=2&&state.hurt>(data.session?.startInjury??state.hurt))return 'Thương thế đã trở nặng.';
     if(data.stop.toxicity&&DanDao.read(state).toxicity>=90)return 'Đan độc đã tới ngưỡng nguy hiểm.';
     return null;
   }

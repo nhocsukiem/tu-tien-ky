@@ -66,12 +66,24 @@
     if(raw.world===undefined)return;
     if(!isObject(raw.world)||raw.world.v!==1)throw new Error('unsupported world save');
   }
+  function assertSupportedNested(raw){
+    if(raw.seclusion!=null&&(!isObject(raw.seclusion)||raw.seclusion.v!==1))
+      throw new Error('Phiên bản Bế quan chưa được hỗ trợ');
+    for(const [field,label] of [['danDao','Đan Đạo'],['daoCo','Đạo Cơ']]){
+      const value=raw[field];
+      if(value!=null&&(!isObject(value)||(value.v!==undefined&&value.v!==1)))
+        throw new Error('Phiên bản '+label+' chưa được hỗ trợ');
+    }
+    if(raw.garden!=null&&(!isObject(raw.garden)||(raw.garden.v!==undefined&&raw.garden.v!==1)))
+      throw new Error('Phiên bản Linh Điền chưa được hỗ trợ');
+    assertSupportedWorld(raw);
+  }
   function read(validate){
     const value=localStorage.getItem(key);
     if(!value){expectedRevision=0;return null}
     const raw=parseSave(value);
     if(!validate(raw))throw new Error('invalid save');
-    assertSupportedWorld(raw);
+    assertSupportedNested(raw);
     expectedRevision=revision(raw);
     return raw;
   }
@@ -145,7 +157,17 @@
   function backupCurrent(){
     assertWriter();
     const raw=localStorage.getItem(key);
-    if(raw!==null)localStorage.setItem(backupKey,raw);
+    if(raw!==null){
+      let valid=false;
+      try{
+        const state=parseSave(raw);
+        if(isObject(state)&&(!global.sane||global.sane(state))){
+          assertSupportedNested(state);
+          valid=true;
+        }
+      }catch(e){}
+      if(valid)localStorage.setItem(backupKey,raw);
+    }
     return raw;
   }
   function readBackup(validate){
@@ -154,7 +176,7 @@
       if(!raw)return null;
       const state=parseSave(raw);
       if(!validate(state))return null;
-      assertSupportedWorld(state);
+      assertSupportedNested(state);
       return state;
     }catch(e){return null}
   }
@@ -173,21 +195,39 @@
     expectedRevision=state._saveRevision;
     return state;
   }
+  function inspectImport(text,validate){
+    if(typeof text!=='string'||text.length>1048576)throw new Error('Tệp quá lớn (tối đa 1 MB).');
+    const state=parseSave(text);
+    if(!isObject(state))throw new Error('Cấu trúc bản lưu không hợp lệ.');
+    for(const property of Object.keys(state))if(!importKeys.has(property))delete state[property];
+    if(!validate(state))throw new Error('Cấu trúc hoặc dữ liệu bản lưu không hợp lệ.');
+    assertSupportedNested(state);
+    restoreWorld(state);
+    return state;
+  }
   function importSave(text,validate,expectedRaw){
     assertWriter();
     if(localStorage.getItem(key)!==expectedRaw){const error=new Error('save conflict');error.code='SAVE_CONFLICT';throw error}
-    if(typeof text!=='string'||text.length>1048576)throw new Error('save file is too large');
-    const state=parseSave(text);
-    for(const property of Object.keys(state))if(!importKeys.has(property))delete state[property];
-    if(!validate(state))throw new Error('invalid save');
-    assertSupportedWorld(state);
-    backupCurrent();
-    restoreWorld(state);
+    const state=inspectImport(text,validate);
     state.saveSchemaVersion=1;
     let previousRevision=0;
     try{previousRevision=expectedRaw?revision(JSON.parse(expectedRaw)):0}catch(e){}
     state._saveRevision=previousRevision+1;
-    localStorage.setItem(key,JSON.stringify(state));
+    const replacement=JSON.stringify(state);
+    const previousBackup=localStorage.getItem(backupKey);
+    if(expectedRaw!==null){
+      let validPrevious=false;
+      try{
+        const previous=parseSave(expectedRaw);
+        if(validate(previous)){assertSupportedNested(previous);validPrevious=true}
+      }catch(e){}
+      if(validPrevious)localStorage.setItem(backupKey,expectedRaw);
+    }
+    try{localStorage.setItem(key,replacement)}
+    catch(e){
+      try{if(previousBackup===null)localStorage.removeItem(backupKey);else localStorage.setItem(backupKey,previousBackup)}catch(_){}
+      throw e;
+    }
     expectedRevision=state._saveRevision;
     return state;
   }
@@ -222,7 +262,7 @@
     return true;
   }
   function clearPendingAwakening(){localStorage.removeItem(pendingKey)}
-  global.SaveManager={key,backupKey,preRecoveryKey,read,write,replaceUnreadable,importSave,backupCurrent,readBackup,restoreBackup,patchStored,freshWorld,restoreWorld,
+  global.SaveManager={key,backupKey,preRecoveryKey,read,write,replaceUnreadable,inspectImport,importSave,backupCurrent,readBackup,restoreBackup,patchStored,freshWorld,restoreWorld,
     readPendingAwakening,writePendingAwakening,clearPendingAwakening,
     supportsWriterLock,claimWriter,relinquishWriter,hasWriter:()=>typeof navigator==='undefined'||supportsWriterLock()&&writerHeld,
     isCurrent:()=>{try{return currentRevision()===expectedRevision}catch(e){return false}}};

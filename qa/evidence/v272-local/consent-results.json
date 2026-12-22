@@ -5,8 +5,32 @@
     "gaRequests": 1
   },
   {
+    "engine": "chromium",
+    "scenario": "clean-first-visit",
+    "status": "PASS",
+    "focus": [
+      "accept",
+      "decline",
+      "privacy-link",
+      "decline"
+    ],
+    "rejectedBySpace": true
+  },
+  {
     "engine": "webkit",
     "status": "PASS",
     "gaRequests": 1
+  },
+  {
+    "engine": "webkit",
+    "scenario": "clean-first-visit",
+    "status": "PASS",
+    "focus": [
+      "accept",
+      "decline",
+      "privacy-link",
+      "decline"
+    ],
+    "rejectedBySpace": true
   }
 ]

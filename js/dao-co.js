@@ -21,7 +21,7 @@ const DaoCo=(()=>{
     const prep=state.daoCo?.preparation;
     let reason='';
     if(state.dead||state.rolling||state.realm>2||!prep||prep.realm!==state.realm)reason='Không thể chuẩn bị Đạo Cơ ở trạng thái này.';
-    else if(state.qi<need(state)*.75)reason='Cần ít nhất 75% tu vi hiện tại.';
+    else if(state.qi<need(state)*.75)reason='Cần 75% tổng tu vi cảnh giới (hiện '+Math.floor(state.qi/need(state)*100)+'%).';
     else if(state.m+action.months>=state.life*12)reason='Không đủ thọ nguyên.';
     else if(id==='compression'&&prep.purity<55)reason='Cần Tinh thuần từ 55/100.';
     else if(id==='stability'&&prep.instability===0)reason='Bất ổn bằng 0.';

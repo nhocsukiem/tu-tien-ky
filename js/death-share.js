@@ -104,7 +104,7 @@ const DeathShare=(()=>{
     radar(ctx,info);
     text(ctx,'Kiếp này dẫu dừng lại, nhưng đạo tâm vẫn còn.',600,1162,31,cream,{weight:'400',align:'center',maxWidth:1060});
     text(ctx,'Luân hồi tái khởi, lại một hành trình mới.',600,1204,31,cream,{weight:'400',align:'center',maxWidth:1060});
-    text(ctx,`THÂM UYÊN  ·  V2.6.0  ·  KIẾP ${fmtNum(info.gen)}`,600,1274,22,gold,{align:'center',family:'Arial,sans-serif'});
+    text(ctx,`THÂM UYÊN  ·  ${APP_VERSION.toUpperCase()}  ·  KIẾP ${fmtNum(info.gen)}`,600,1274,22,gold,{align:'center',family:'Arial,sans-serif'});
     const data=canvas.toDataURL('image/png');
     const binary=atob(data.slice(data.indexOf(',')+1)),bytes=Uint8Array.from(binary,char=>char.charCodeAt(0));
     return {file:new File([bytes],`tham-uyen-kiep-${info.gen}.png`,{type:'image/png'}),data,summary:info};

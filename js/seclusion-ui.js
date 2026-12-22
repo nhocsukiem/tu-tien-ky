@@ -31,11 +31,14 @@ const SeclusionUI=(()=>{
     const eligible=canBreak();
     const chance=Math.round(Math.min(.95,DanDao.breakthroughChance(S)+bonus)*100);
     const lost=5+S.realm*5;
+    const failures=S.fails||0;
+    const fatal=failures>=2?' Đã thất bại '+failures+'/3. Thất bại lần này sẽ tọa hóa.':
+      ' Đã thất bại '+failures+'/3. Thất bại lần thứ ba cùng cảnh giới sẽ tọa hóa.';
     return 'Tu vi '+fmtCompact(Math.floor(S.qi))+' / '+fmtCompact(ProgressiveCultivation.target(S))+
       '. '+pill+' '+(eligible?'Xác suất thực tế '+chance+'%. ':'Chưa thể thử đột phá. ')+
       'Thất bại: mất 1 viên đan, '+lost+
       ' năm thọ nguyên, '+Math.round((1-Math.min(.7,.7-.03*S.realm))*100)+
-      '% tu vi và chịu thương; thất bại lần thứ ba cùng cảnh giới có thể tử vong.'+
+      '% tu vi và chịu thương.'+fatal+
       (S.realm>=4?' Cảnh giới này còn có nguy cơ tâm ma.':'');
   };
   function pending(){return S.ev!=null||EventEngine.isEnabled()&&EventEngine.hasPending(S)}
@@ -59,8 +62,13 @@ const SeclusionUI=(()=>{
   function prepare(){
     if(S.seclusion?.active||S.dead||S.rolling)return;
     stopAuto();preparing=true;finished=false;selectedMode='normal';
+    for(const [id,key] of [['scStopFull','full'],['scStopLife','lowLife'],['scStopPills','pillOut'],
+      ['scStopToxicity','toxicity'],['scStopInjury','injury']])
+      byId(id).checked=S.seclusion?.stop?.[key]??Seclusion.fresh().stop[key];
     byId('scAdvanced').open=!ProgressiveCultivation.bottleneck(S);
-    if(ProgressiveCultivation.bottleneck(S))byId('scDuration').value=ProgressiveCultivation.minorBottleneck(S)?'1':'3';
+    if(ProgressiveCultivation.bottleneck(S))byId('scDuration').value=ProgressiveCultivation.minorBottleneck(S)?'1':
+      S.realm===0?'3':S.realm===1?'12':'custom';
+    if(ProgressiveCultivation.realmBottleneck(S)&&S.realm>=2)byId('scCustomMonths').value='24';
     panel.hidden=false;
     setJournalExpanded(!matchMedia('(max-width:700px)').matches);
     render();
@@ -116,7 +124,7 @@ const SeclusionUI=(()=>{
         DanDao.read(S).toxicity<=0?'Đan độc đã thanh tịnh.':''):
       DaoCo.quote(S,config.refineTarget).reason):'';
     byId('scStart').disabled=!validDuration||!pillAvailable||!lifeAvailable||!!refineReason||
-      realmBreak&&!canBreak()||selectedMode==='death'&&!byId('scDeathAgree').checked;
+      realmBreak&&selectedMode==='normal'&&!canBreak()||selectedMode==='death'&&!byId('scDeathAgree').checked;
     const durationText=config.limitMonths===null?byId('scDuration').selectedOptions[0].textContent:
       validDuration?yearsMonths(config.limitMonths):'chưa hợp lệ';
     byId('scStart').textContent='Bắt đầu bế quan · '+durationText;
@@ -143,6 +151,11 @@ const SeclusionUI=(()=>{
     if(!summary)return;
     const entries=[
       ['Thời gian bế quan',yearsMonths(summary.months)],
+      ...(summary.breakthroughOutcome?[['Kết quả đột phá',summary.breakthroughOutcome.success?'Thành công':'Thất bại'],
+        ['Hậu quả',summary.breakthroughOutcome.success?'Không có':
+          'Mất '+fmtNum(summary.breakthroughOutcome.qiLost)+' tu vi · '+summary.breakthroughOutcome.yearsLost+
+          ' năm thọ nguyên · thương '+['không','nhẹ','nặng'][summary.breakthroughOutcome.hurt]+
+          ' · thất bại '+summary.breakthroughOutcome.fails+'/3']]:[]),
       ['Tuổi',ageText(summary.startAge)+' → '+ageText(summary.endAge)],
       ['Cảnh giới',REALMS[summary.realmFrom??S.realm]+' → '+REALMS[summary.realmTo??S.realm]],
       ['Phẩm mới',summary.quality||'Không có'],
@@ -372,7 +385,7 @@ const SeclusionUI=(()=>{
   for(const id of ['scDuration','scCustomMonths','scPill','scRefine','scDeathAgree','scStopFull','scStopLife','scStopPills','scStopToxicity','scStopInjury'])
     byId(id).addEventListener('input',render);
   byId('scDuration').addEventListener('change',()=>{
-    byId('scStopFull').checked=byId('scDuration').value==='full';render();
+    byId('scStopFull').checked=['full','condition'].includes(byId('scDuration').value);render();
   });
   byId('scOpen').onclick=open;
   byId('scExit').onclick=()=>{if(finished)close(true);else if(!pending())toggleSeclusion()};
@@ -381,7 +394,11 @@ const SeclusionUI=(()=>{
     const previousRealm=S.realm;
     if(resolveSeclusionBreakthrough()){
       outcome=S.realm>previousRealm?'Đột phá thành công! Cảnh giới mới: '+REALMS[S.realm]+'. Thọ nguyên tối đa: '+fmtNum(S.life)+' năm. Phẩm Đạo Cơ: '+((S.milestones||[]).at(-1)?.quality||'Không đổi')+'.':
-        S.dead?'Đột phá thất bại. Kiếp tu hành đã kết thúc.':S.seclusion?.breakthrough?.kind==='minor'?S.log[0]?.t||'Đã vượt bình cảnh.':S.log[0]?.t||'Đột phá thất bại.';
+        S.dead?'Đột phá thất bại. Kiếp tu hành đã kết thúc.':S.seclusion?.breakthrough?.kind==='minor'?S.log[0]?.t||'Đã vượt bình cảnh.':
+          S.seclusion?.session?.breakthroughOutcome&&!S.seclusion.session.breakthroughOutcome.success?
+          'Đột phá thất bại: mất '+fmtNum(S.seclusion.session.breakthroughOutcome.qiLost)+' tu vi, '+
+          S.seclusion.session.breakthroughOutcome.yearsLost+' năm thọ nguyên; thương '+
+          ['không','nhẹ','nặng'][S.hurt||0]+'; thất bại '+S.fails+'/3.':S.log[0]?.t||'Đột phá thất bại.';
       render();save();
     }
   };

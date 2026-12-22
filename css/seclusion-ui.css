@@ -237,4 +237,10 @@ body:has(#analyticsConsent:not([hidden])){overflow:hidden}
 :root[data-theme=light] .sc-advanced summary{color:#284b3b}
 :root[data-theme=light] #seclusionDialog :is(.sc-character-copy small,.sc-lifespan strong,.sc-character .sc-cave-bonus,.sc-prepare-grid label,#scGradeWrap,#scReadyGradeWrap,.sc-mode-status,.sc-mode-list small,.sc-journal small,.sc-condition dd,.sc-summary dd){color:#345744}
 :root[data-theme=light] #seclusionDialog :is(.sc-event-choices button,.sc-attempt){color:#fff7e6}
+:root[data-theme=light] #seclusionDialog :is(.sc-speed,.sc-progress-copy span,.sc-progress-section h3,.sc-prep-bonus,.sc-measures,.sc-path){color:#304f3d}
+:root[data-theme=light] #seclusionDialog .sc-event-choices button{background:#27694d;color:#fff;border-color:#215940}
+:root[data-theme=light] #seclusionDialog .sc-event-choices button:is(:hover,:focus-visible,:active){background:#184a38;color:#fff}
+:root[data-theme=light] #seclusionDialog .sc-event-choices .event-choice-detail{color:#eef8ec}
+:root[data-theme=light] #seclusionDialog .sc-event-choices button:disabled{background:#dfe6da;color:#345744;opacity:1}
+:root[data-theme=light] #seclusionDialog .sc-event-choices button:disabled .event-choice-detail{color:#405b49}
 :root[data-theme=light] #seclusionDialog .sc-mode-list button[aria-pressed=true] small{color:#ecf5e9}

@@ -1,5 +1,5 @@
 // Keep keyboard navigation inside the uppermost visible overlay.
-const overlays=["saveConflict","cf","bag","journalDialog","fx","gardenDialog","tribu","ev","eventResult","batchDialog","roll","ddPanel","statsDialog","exploreDialog","settingsDialog","seclusionDialog"].map($);
+const overlays=["analyticsConsent","saveConflict","cf","bag","journalDialog","fx","gardenDialog","tribu","ev","eventResult","batchDialog","roll","ddPanel","statsDialog","exploreDialog","settingsDialog","seclusionDialog"].map($);
 function markUnavailableAsset(image){
   if(image.id==="evim"||image.id==="fxim")return;
   image.hidden=true;

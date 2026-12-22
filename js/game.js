@@ -21,6 +21,17 @@ function sane(o){
   return ['name','tname','dmsg'].every(k=>!(k in o)||typeof o[k]==='string')&&
     ['rolling','rolled','paused','dead','tl'].every(k=>!(k in o)||typeof o[k]==='boolean');
 }
+function importable(o){
+  if(!sane(o))return false;
+  const state={...newLife(o.legacy||0,o.gen||1),...structuredClone(o)};
+  LinhDuoc.restore(state);
+  DanDao.restore(state);
+  DaoCo.restore(state);
+  Seclusion.restore(state);
+  if(typeof EventEngine!=='undefined')EventEngine.restoreState(state);
+  SaveManager.restoreWorld(state);
+  return true;
+}
 let unreadableSlot=false;
 function load(){
   unreadableSlot=false;
@@ -617,7 +628,11 @@ function resolveSeclusionBreakthrough(){
     S.seclusion.stageCleared=Math.min(8,(S.seclusion.stageCleared||0)+1);
     say('Vượt qua bình cảnh Trúc Cơ, tiến vào bước '+(S.seclusion.stageCleared+1)+'/9. Xuất quan để tiếp tục tu luyện.','g','breakthrough');
   }else if(canBreak()){
+    const before={realm:S.realm,qi:S.qi,m:S.m};
     breakthrough(preparationBonus);
+    if(S.seclusion?.session)S.seclusion.session.breakthroughOutcome={
+      success:S.realm>before.realm,qiLost:Math.max(0,before.qi-S.qi),
+      yearsLost:Math.max(0,(S.m-before.m)/12),hurt:S.hurt||0,fails:S.fails||0,dead:!!S.dead};
     if(!S.dead)say('Lượt bế quan đột phá đã kết thúc. Xuất quan để tiếp tục hành trình.','y','breakthrough');
   }else say('Bế quan đã đủ thời gian nhưng còn thiếu điều kiện đột phá. Xuất quan, chuẩn bị và thử lại.','b','breakthrough');
   return true;
@@ -1233,7 +1248,7 @@ function daoCoJournalText(text){
   return text.replace(/ · (purity|compression|meridians|instability)(?= \d+ → \d+)/g,
     (_,field)=>' · '+daoCoStatNames[field]);
 }
-let daoCoBusy=false;
+let daoCoBusy=false,lastDaoCoClickAt=0,lastDaoCoClickId=null;
 function daoCoReason(id){
   if(daoCoBusy||activeBatch||pendingEncounter()||fxBusy||tribuOn||gardenOpen||bagOpen||journalOpen||
     !$("cf").hidden||!$("ddPanel").hidden)return 'Đang có thao tác khác cần hoàn tất.';
@@ -1286,6 +1301,9 @@ function daoCoResultDetails(id,before,after,months){
 for(const [id,buttonId] of Object.entries(daoCoButtons)){
   const button=$(buttonId);
   button.onclick=()=>{
+    const now=Date.now();
+    if(id===lastDaoCoClickId&&now-lastDaoCoClickAt<450)return;
+    lastDaoCoClickAt=now;lastDaoCoClickId=id;
     if(!prepareDaoCo(id)||pendingEncounter()||S.dead)return;
     startAuto();
   };
@@ -1718,9 +1736,11 @@ $("importSave").onchange=async event=>{
     $("saveRecoveryStatus").textContent=reason+' Tiến trình hiện tại được giữ nguyên.';
     return;
   }
+  try{SaveManager.inspectImport(text,importable)}
+  catch(e){$("saveRecoveryStatus").textContent=(e.message||'Bản lưu không thể đọc được')+'. Tiến trình hiện tại được giữ nguyên.';return}
   const expectedRaw=localStorage.getItem(KEY);
   const install=()=>{
-    try{SaveManager.importSave(text,sane,expectedRaw);unreadableSlot=false;replacingUnreadableRaw=null;showMenu();
+    try{SaveManager.importSave(text,importable,expectedRaw);unreadableSlot=false;replacingUnreadableRaw=null;showMenu();
       $("saveRecoveryStatus").textContent='Đã nhập bản lưu; bản trước được giữ làm bản sao lưu.'}
     catch(e){$("saveRecoveryStatus").textContent='Chưa nhập được bản lưu. Tiến trình hiện tại được giữ nguyên.'}
   };
