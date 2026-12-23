@@ -1,0 +1,37 @@
+.layout-grid .secondary-shortcuts{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dao-nghiep-shell{width:min(920px,calc(100vw - 32px));max-height:min(88vh,880px);overflow:hidden;border-color:#9d8554;background:#122620;color:#f3ead5}
+.dao-nghiep-shell>header{flex:0 0 auto}
+.dao-nghiep-shell header{display:flex;justify-content:center;align-items:center;position:relative;border-bottom:1px solid #75684b;margin-bottom:12px;padding:7px 0}
+.dao-nghiep-shell header h2{font-family:Georgia,serif;letter-spacing:.08em;color:#ead7a4;margin:0;font-size:1.55rem}
+.dao-nghiep-shell header button{position:absolute;right:0;top:0;min-width:40px;min-height:40px}
+#daoNghiepTabs{display:flex;flex:0 0 auto;gap:8px;overflow-x:auto;padding:0 2px 8px;scrollbar-width:thin}
+#daoNghiepBody{flex:1 1 auto;overflow-y:auto;min-height:0;padding:0 2px 12px;overscroll-behavior:contain}
+#daoNghiepTabs button{display:grid;place-items:center;flex:1 0 115px;min-height:44px;padding:8px 12px;line-height:1.35;white-space:nowrap;background:#1d4439;border:1px solid #6f876e;color:#f3ead5}
+#daoNghiepTabs button[aria-current="page"]{background:#27644e;border-color:#d8bd75;box-shadow:inset 0 0 0 1px #a7b581}
+#daoNghiepBody h3{color:#ead7a4;margin:12px 0 7px;font-size:1.1rem}
+#daoNghiepBody p{line-height:1.45;margin:5px 0 9px}
+.dn-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.dn-card{background:#1b3029;border:1px solid #566c5b;border-radius:7px;padding:10px;min-width:0;overflow:hidden}
+.dn-card[aria-selected="true"]{border-color:#b6d18f;box-shadow:inset 0 0 0 1px #99b181}
+.dn-card img{width:100%;height:125px;object-fit:cover;object-position:center 12%;border-radius:5px;border:1px solid #75836f;display:block}
+.dn-card .dn-item-art{width:65px;height:65px;float:left;margin:0 9px 5px 0;object-position:center}
+.dn-card h4{color:#edd39d;font-size:.97rem;margin:8px 0 5px}
+.dn-card p{font-size:.85rem}
+.dn-card small{color:#c7d3c5;display:block;margin-bottom:7px}
+.dn-card button,.dn-actions button{min-height:39px;margin:4px 3px 2px 0}
+.dn-card::after{content:"";display:block;clear:both}
+.dn-muted{color:#bdc9bb}
+.dn-status{border-top:1px solid #526b58;margin:14px 0 9px;padding-top:8px}
+.dn-goals{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.dn-goals button{width:auto;flex:1 1 145px;min-height:40px;padding:7px}
+.dn-goals button[aria-pressed="true"]{background:#27644e;border-color:#d8bd75}
+.dn-progress{width:100%;height:10px;accent-color:#9bc98b}
+.journal-artifact-history{flex:0 1 auto;max-height:145px;overflow:auto;padding:10px 18px;border-top:1px solid #526b58}.journal-artifact-history h3{margin:0 0 7px;color:#ead7a4}.journal-artifact-history ol{margin:0;padding-left:20px}
+.dao-tribulation-shell{width:min(700px,calc(100vw - 24px));max-height:88vh;overflow:auto;background:#122620;border-color:#bb9f69;padding:16px}
+.dao-tribulation-shell img{width:100%;height:200px;object-fit:cover;border-radius:5px}
+.dao-tribulation-shell h2{color:#f2d7a1}
+#daoTribulationChoices{display:grid;gap:8px}
+#daoTribulationChoices button{text-align:left;white-space:normal;min-height:47px}
+@media(max-width:699px){.layout-grid .secondary-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.dao-nghiep-shell{width:100%;max-height:calc(100dvh - 48px);border-radius:12px 12px 0 0}.dn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dn-card img{height:98px}.dao-tribulation-shell img{height:120px}}
+@media(max-width:360px){.dn-grid{grid-template-columns:1fr}.dn-card img{height:110px}}

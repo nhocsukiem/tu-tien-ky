@@ -1,6 +1,6 @@
 // ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
 const KEY=SaveManager.key;
-const APP_VERSION="v2.7.2";
+const APP_VERSION="v2.8.0-rc2";
 let S,auto=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -16,7 +16,7 @@ function sane(o){
   if(o.hurt!=null&&(!Number.isInteger(o.hurt)||o.hurt>2))return false;
   if(o.bdp!=null&&(typeof o.bdp!=='object'||Array.isArray(o.bdp)||
     !Object.values(o.bdp).every(n=>Number.isInteger(n)&&n>=0)))return false;
-  if(o.saveSchemaVersion!==undefined&&o.saveSchemaVersion!==1)return false;
+  if(o.saveSchemaVersion!==undefined&&![1,2].includes(o.saveSchemaVersion))return false;
   if(o.name!==undefined&&(typeof o.name!=='string'||o.name.length>20||/[\u0000-\u001f\u007f]/.test(o.name)))return false;
   return ['name','tname','dmsg'].every(k=>!(k in o)||typeof o[k]==='string')&&
     ['rolling','rolled','paused','dead','tl'].every(k=>!(k in o)||typeof o[k]==='boolean');
@@ -24,10 +24,12 @@ function sane(o){
 function importable(o){
   if(!sane(o))return false;
   const state={...newLife(o.legacy||0,o.gen||1),...structuredClone(o)};
+  if(!Object.hasOwn(o,'daoNghiep'))delete state.daoNghiep;
   LinhDuoc.restore(state);
   DanDao.restore(state);
   DaoCo.restore(state);
   Seclusion.restore(state);
+  DaoNghiep.restore(state,{strict:true});
   if(typeof EventEngine!=='undefined')EventEngine.restoreState(state);
   SaveManager.restoreWorld(state);
   return true;
@@ -38,6 +40,7 @@ function load(){
   try{
     const o=SaveManager.read(sane);if(!o)return null;
     const s={...newLife(o.legacy||0,o.gen||1),...o};
+    if(!Object.hasOwn(o,'daoNghiep'))delete s.daoNghiep;
     if(Object.hasOwn(o,'passiveCooldowns')){
       s.passiveCooldowns=o.passiveCooldowns&&typeof o.passiveCooldowns==='object'&&!Array.isArray(o.passiveCooldowns)
         ?Object.fromEntries(Object.entries(o.passiveCooldowns).filter(([id,month])=>
@@ -88,6 +91,7 @@ function load(){
     if(s.ev!=null&&!(Number.isInteger(s.ev)&&s.ev>=0&&s.ev<EV.length))s.ev=null;
     if(typeof EventEngine!=='undefined')EventEngine.restoreState(s);
     Seclusion.restore(s);
+    DaoNghiep.restore(s);
     SaveManager.restoreWorld(s);
     return s;
   }catch(e){unreadableSlot=true;return null}
@@ -272,6 +276,7 @@ function reborn(){
   const L=S.legacy,G=S.gen+1;
   const previous=S;
   S=newLife(L,G);S.name=previous.name;S.gender=previous.gender;
+  DaoNghiep.onRebirth(previous,S);
   Seclusion.restore(S);
   S.historicalLog=previous.historicalLog||[];
   SaveManager.restoreWorld(S);
@@ -308,7 +313,7 @@ function renderJourney(){
 function cultivationGain(months,activity){
   const adjusted=duration=>DanDao.cultivationMonths(S,duration,activity);
   return gain()*(typeof EventEngine==='undefined'?adjusted(months):EventEngine.effectiveMonths(S,activity,months,adjusted))*
-    (1+DaoCo.bonus(S))*(activity==='quan'?1+Seclusion.bonus(S):1);
+    (1+DaoCo.bonus(S)+DaoNghiep.cultivationBonus(S))*(activity==='quan'?1+Seclusion.bonus(S):1);
 }
 function cult(months,activity='cultivation',deferEvent=false){
   if(S.dead)return;
@@ -327,7 +332,7 @@ function cult(months,activity='cultivation',deferEvent=false){
   if(!deferEvent)finishActivity(activity);
 }
 function explore(){
-  if(S.dead)return;
+  if(S.dead||S.seclusion?.active)return;
   const prior=S.log[0];
   const noEv=S.ev==null&&!(typeof EventEngine!=='undefined'&&EventEngine.hasPending(S));
   const opportunity=noEv&&Math.random()<.5;
@@ -338,10 +343,12 @@ function explore(){
   advance(3);
   if(ProgressiveCultivation.daoHeart(S))Seclusion.recover(S,3);
   finishActivity('explore',opportunity);
+  const manual=DaoNghiep.onExplore(S);
+  if(manual)say('Trong chuyến ngoại du, ngươi tìm được truyền thừa '+manual+'.','g','treasure');
   return outcomes;
 }
 function exploreWorld(actionId){
-  if(ScreenManager.current()!=='world'||S.dead||S.rolling||pendingEncounter()||fxBusy||activeBatch)return false;
+  if(ScreenManager.current()!=='world'||S.dead||S.rolling||S.seclusion?.active||pendingEncounter()||fxBusy||activeBatch)return false;
   const place=WorldEngine.current(S);
   if(!place||!WorldEngine.canAccess(S,place.id))return false;
   const action=WorldActionRegistry.get(actionId);
@@ -388,6 +395,8 @@ function exploreWorld(actionId){
     const eligible=EventEngine.isEnabled()&&EventEngine.hasEligibleEvent(S,'explore',context);
     if(eligible&&Math.random()<action.encounterChance)found=EventEngine.trigger(S,'explore',context);
     say('Ngươi '+action.label.toLowerCase()+' tại '+place.name+' trong '+action.cost.months+' tháng; '+reward+riskText,riskText?'b':'g','explore');
+    const manual=DaoNghiep.onExplore(S);
+    if(manual)say('Ngươi nhặt được truyền thừa '+manual+' khi khám phá '+place.name+'.','g','treasure');
   }
   render();
   WorldUI.render();
@@ -419,7 +428,8 @@ function fatalRisk(){
 function breakthrough(extraChance=0){
   if(S.dead||!canBreak())return;
   stopAuto();
-  const p=Math.min(.95,DanDao.breakthroughChance(S)+extraChance);
+  const baseChance=DanDao.breakthroughChance(S);
+  const p=baseChance>=1?1:Math.max(.05,Math.min(.95,baseChance+extraChance+DaoNghiep.breakthroughBonus(S)));
   const daoQuality=DaoCo.predict(S);
   const breakthroughDose=DanDao.takeDose(S,"bd");
   if(breakthroughDose&&S.seclusion?.active&&S.seclusion.session){
@@ -431,6 +441,7 @@ function breakthrough(extraChance=0){
     S.realm++;S.qi=0;S.fails=0;S.demon=0;S.restM=0;S.explorationYears=0;
     S.breakthroughGrade=null;
     const qualityAwarded=DaoCo.commit(S,daoQuality);
+    DaoNghiep.onBreakthrough(S,true);
     S.life=S.life+LIFE[S.realm]-LIFE[S.realm-1];
     (S.milestones??=[]).push({gen:S.gen,realm:S.realm,name:REALMS[S.realm],age:Math.floor(S.m/12),
       quality:qualityAwarded?daoQuality.name:null});
@@ -453,6 +464,7 @@ function breakthrough(extraChance=0){
     S.qi=Math.floor(S.qi*qiLoss);
     S.m+=lostYears*12;                                  // cộng thẳng vào tuổi
     hurtUp(S.tname==='Bất Diệt Chi Thể'?1:2);
+    DaoNghiep.onBreakthrough(S,false);
 
     // Tâm ma: cảnh giới càng cao, nguy hiểm càng lớn.
     // realm 0-3: không có tâm ma đột tử, chỉ tích lũy fails.
@@ -558,7 +570,7 @@ function showEventResult(title,summary){
 $("eventResultClose").onclick=event=>{if(event?.detail>1)return;$("eventResult").hidden=true;startAuto()};
 function utilityWindowOpen(){
   return ['bag','journalDialog','gardenDialog','ddPanel','statsDialog','exploreDialog','settingsDialog',
-    'cf','fx','batchDialog','saveConflict','eventResult'].some(id=>!$(id).hidden);
+    'cf','fx','batchDialog','saveConflict','eventResult','daoNghiepDialog','daoTribulation'].some(id=>!$(id).hidden);
 }
 function canAuto(){
   return freshSession()&&ScreenManager.current()==='cultivation'&&(typeof activeBatch==="undefined"||!activeBatch)&&(S.seclusion?.active||!S.paused)&&!S.dead&&!S.rolling&&S.realm<TOP&&
@@ -629,7 +641,7 @@ function resolveSeclusionBreakthrough(){
     say('Vượt qua bình cảnh Trúc Cơ, tiến vào bước '+(S.seclusion.stageCleared+1)+'/9. Xuất quan để tiếp tục tu luyện.','g','breakthrough');
   }else if(canBreak()){
     const before={realm:S.realm,qi:S.qi,m:S.m};
-    breakthrough(preparationBonus);
+    breakthrough(preparationBonus+(S.daoNghiep?.tribulation?.bonus||0));
     if(S.seclusion?.session)S.seclusion.session.breakthroughOutcome={
       success:S.realm>before.realm,qiLost:Math.max(0,before.qi-S.qi),
       yearsLost:Math.max(0,(S.m-before.m)/12),hurt:S.hurt||0,fails:S.fails||0,dead:!!S.dead};
@@ -1638,12 +1650,12 @@ function showMenu(){
   $("savedPortraitStatus").textContent="";
   $("saveInfo").textContent=playable?[saved.name,REALMS[saved.realm],"Kiếp "+saved.gen].join(" · "):"Chưa có nhân vật để tiếp tục";
   $("emptySlotText").textContent=unreadableSlot?"Bản lưu hiện có chưa thể đọc bằng phiên bản này.":"Chưa có nhân vật để tiếp tục";
-  $("restoreBackup").hidden=!SaveManager.readBackup(sane);
+  $("restoreBackup").hidden=!SaveManager.readBackup(importable);
   previewingNewLife=!!playable;
   S=saved&&(saved.rolling||saved.dead)?saved:newLife(0,1);
   if(previewingNewLife){
     const pending=SaveManager.readPendingAwakening();
-    if(pending)Object.assign(S,pending,{rolled:true});
+    if(pending){const history=S.daoNghiep?.history||[];Object.assign(S,pending,{rolled:true});S.daoNghiep=DaoNghiep.fresh(S.root);S.daoNghiep.history=history}
   }
   if(S.rolling)S.gender=readGenderDraft()??S.gender;
   $("nameIn").value=S.name||"";
@@ -1685,6 +1697,7 @@ $("continueGame").onclick=()=>{
   $("nameIn").value=S.name;
   ScreenManager.navigate('cultivation',{force:true});
   render();startAuto();
+  if(typeof DaoNghiepUI!=='undefined')DaoNghiepUI.resume();
   if(typeof HTMLElement!=='undefined'&&typeof SeclusionUI!=='undefined'&&S.seclusion?.active){
     SeclusionUI.open();
     setTimeout(()=>{if(S.seclusion?.active&&ScreenManager.current()==='cultivation'&&!SeclusionUI.isOpen())SeclusionUI.open()},50);
@@ -1713,11 +1726,11 @@ function exportSave(){
 }
 $("exportSave").onclick=$("exportSaveSettings").onclick=exportSave;
 $("restoreBackup").onclick=()=>{
-  const backup=SaveManager.readBackup(sane);
+  const backup=SaveManager.readBackup(importable);
   if(!backup){$("saveRecoveryStatus").textContent='Bản sao lưu không hợp lệ hoặc không còn.';return}
   const expectedRaw=localStorage.getItem(KEY);
   askConfirm('Khôi phục bản sao lưu'+(backup.name?' của '+backup.name:'')+'? Bản hiện tại sẽ được giữ riêng trong trình duyệt.',()=>{
-    try{SaveManager.restoreBackup(sane,expectedRaw);unreadableSlot=false;replacingUnreadableRaw=null;showMenu();
+    try{SaveManager.restoreBackup(importable,expectedRaw);unreadableSlot=false;replacingUnreadableRaw=null;showMenu();
       $("saveRecoveryStatus").textContent='Đã khôi phục bản sao lưu. Bản trước vẫn được giữ riêng.'}
     catch(e){$("saveRecoveryStatus").textContent='Chưa khôi phục được; bản hiện tại được giữ nguyên.'}
   },'Khôi phục','Hủy');
@@ -1730,7 +1743,7 @@ $("importSave").onchange=async event=>{
   try{text=await file.text();parsed=JSON.parse(text)}
   catch(e){$("saveRecoveryStatus").textContent='Tệp không đọc được hoặc không đúng định dạng bản lưu. Tiến trình hiện tại được giữ nguyên.';return}
   if(!sane(parsed)){
-    const reason=parsed?.saveSchemaVersion!==undefined&&parsed.saveSchemaVersion!==1?
+    const reason=parsed?.saveSchemaVersion!==undefined&&![1,2].includes(parsed.saveSchemaVersion)?
       'Phiên bản bản lưu này chưa được hỗ trợ.':typeof parsed?.name!=='string'||!parsed.name.trim()||parsed.name.length>20?
       'Danh xưng trong bản lưu không hợp lệ (1–20 ký tự).':'Cấu trúc hoặc dữ liệu bản lưu không hợp lệ.';
     $("saveRecoveryStatus").textContent=reason+' Tiến trình hiện tại được giữ nguyên.';
@@ -1750,6 +1763,11 @@ $("importSave").onchange=async event=>{
 let gardenOpen=false,journalOpen=false;
 let readerFilter,readerOffset=0,inlineOffset=0;
 function syncReader(){
+  const artifactHistory=S.daoNghiep?.history||[];
+  $("journalArtifactHistory").hidden=!artifactHistory.length;
+  $("journalArtifactHistoryList").replaceChildren(...artifactHistory.map(entry=>{
+    const item=document.createElement('li');item.textContent='Kiếp '+entry.gen+' · '+entry.name;return item;
+  }));
   const host=$("readerFilters");
   if(!host.firstChild){
     const filters=document.querySelector(".journal-toolbar fieldset").cloneNode(true);

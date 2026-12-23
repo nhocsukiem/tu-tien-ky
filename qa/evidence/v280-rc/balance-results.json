@@ -1,0 +1,92 @@
+{
+  "seed": 2802026,
+  "method": "seeded formula simulation; varied Dao Co inputs; no forced success",
+  "paths": [
+    {
+      "path": "sword",
+      "samples": 5000,
+      "successRate": 0.746,
+      "meanChance": 0.7374879499999972,
+      "meanBonus": 0.03748794999999966,
+      "successfulGrades": [
+        1669,
+        588,
+        652,
+        467,
+        227,
+        101,
+        24,
+        2,
+        0
+      ]
+    },
+    {
+      "path": "body",
+      "samples": 5000,
+      "successRate": 0.7524,
+      "meanChance": 0.7426572999999932,
+      "meanBonus": 0.04265729999999986,
+      "successfulGrades": [
+        1688,
+        613,
+        638,
+        466,
+        253,
+        80,
+        20,
+        4,
+        0
+      ]
+    },
+    {
+      "path": "magic",
+      "samples": 5000,
+      "successRate": 0.7286,
+      "meanChance": 0.732555400000003,
+      "meanBonus": 0.0325554,
+      "successfulGrades": [
+        1624,
+        595,
+        615,
+        445,
+        242,
+        98,
+        24,
+        0,
+        0
+      ]
+    },
+    {
+      "path": "pill",
+      "samples": 5000,
+      "successRate": 0.7398,
+      "meanChance": 0.732411950000002,
+      "meanBonus": 0.03241194999999997,
+      "successfulGrades": [
+        1631,
+        640,
+        553,
+        490,
+        260,
+        95,
+        28,
+        2,
+        0
+      ]
+    }
+  ],
+  "elitePreparation": {
+    "samples": 5000,
+    "gradeDistribution": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      661,
+      2979,
+      1358
+    ]
+  }
+}

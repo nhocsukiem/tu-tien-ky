@@ -3,7 +3,10 @@ const {chromium,webkit}=require('C:/Program Files/nodejs/node_modules/playwright
 const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'../..'),site='https://tu-tien-ky-omega.vercel.app/';
+const production=process.env.V272_PROD==='1';
+const root=path.resolve(__dirname,'../..'),site=production?'https://tham-uyen.vercel.app/':'https://tu-tien-ky-omega.vercel.app/';
+const live=production||process.env.V272_LIVE==='1';
+const environment=production?'production':live?'staging':'local-route';
 const fixtures=path.join(root,'qa/fixtures/v272-final');
 const results=[];
 
@@ -15,7 +18,7 @@ async function session(engine,fixture,viewport){
     if(!localStorage.getItem('tutien_save_v2'))localStorage.setItem('tutien_save_v2',value);
     if(!localStorage.getItem('thamuyen_analytics_choice'))localStorage.setItem('thamuyen_analytics_choice','declined');
   },raw);
-  await context.route(site+'**',route=>{
+  if(!live)await context.route(site+'**',route=>{
     const u=new URL(route.request().url());
     const file=path.resolve(root,'.'+(u.pathname==='/'?'/index.html':decodeURIComponent(u.pathname)));
     if(!file.startsWith(root+path.sep)||!fs.existsSync(file))return route.fulfill({status:404,body:'Not found'});
@@ -81,11 +84,12 @@ async function session(engine,fixture,viewport){
           assert.equal(after.purity-before.purity,15);
         }
         assert.deepEqual(s.errors,[]);
-        results.push({engine:engineName,scenario:name,status:'PASS'});
+        results.push({engine:engineName,environment,scenario:name,status:'PASS'});
         console.log(engineName,name,'PASS');
-      }catch(e){results.push({engine:engineName,scenario:name,status:'FAIL',error:e.message,errors:s?.errors});console.log(engineName,name,'FAIL',e.message);process.exitCode=1}
+      }catch(e){results.push({engine:engineName,environment,scenario:name,status:'FAIL',error:e.message,errors:s?.errors});console.log(engineName,name,'FAIL',e.message);process.exitCode=1}
       finally{await s?.browser.close()}
     }
   }
+  if(live)fs.writeFileSync(path.join(root,`qa/evidence/v272-release/${environment}-gameplay.json`),JSON.stringify(results,null,2));
   console.log(JSON.stringify(results,null,2));
 })().catch(e=>{console.error(e);process.exitCode=1});

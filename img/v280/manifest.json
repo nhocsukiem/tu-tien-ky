@@ -1,0 +1,265 @@
+{
+  "version": "V2.8.0-rc",
+  "assets": [
+    {
+      "assetId": "artifact-body-damaged",
+      "featureId": "body",
+      "category": "life-bound-artifact",
+      "file": "img/v280/artifact-body-damaged.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 43900,
+      "sha256": "6662e4662eb6a7200122a338195d8b9e9570eb0ad0e2feec51565a0fb70e337e"
+    },
+    {
+      "assetId": "artifact-body-evolved",
+      "featureId": "body",
+      "category": "life-bound-artifact",
+      "file": "img/v280/artifact-body-evolved.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 62980,
+      "sha256": "9cb653fbbb4086f1cab601516498ed5406c7da0f79c6db3c6cf9be570c82182c"
+    },
+    {
+      "assetId": "artifact-body",
+      "featureId": "body",
+      "category": "life-bound-artifact",
+      "file": "img/v280/artifact-body.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 48624,
+      "sha256": "f64fbeaad6c30db16d409ca6e1bad9febcadab62882d506d548c9965496280dd"
+    },
+    {
+      "assetId": "artifact-magic-damaged",
+      "featureId": "magic",
+      "category": "life-bound-artifact",
+      "file": "img/v280/artifact-magic-damaged.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 30451,
+      "sha256": "8f55e56bd1bc8d22b844f8832b7a0aa6a1763c66e557fb62863a014331c08abc"
+    },
+    {
+      "assetId": "artifact-magic-evolved",
+      "featureId": "magic",
+      "category": "life-bound-artifact",
+      "file": "img/v280/artifact-magic-evolved.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 42915,
+      "sha256": "de6c324311bda762dcd0a566891cdee0ead9d855373be49fab0a0c3f293106be"
+    },
+    {
+      "assetId": "artifact-magic",
+      "featureId": "magic",
+      "category": "life-bound-artifact",
+      "file": "img/v280/artifact-magic.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 35211,
+      "sha256": "099cf96460ed8b33fc1a235b89c5bd14c1dd2da63d62ec07e30ada2b3177e0c6"
+    },
+    {
+      "assetId": "artifact-pill-damaged",
+      "featureId": "pill",
+      "category": "life-bound-artifact",
+      "file": "img/v280/artifact-pill-damaged.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 39150,
+      "sha256": "703aeeda56b724a17e0616637bdc3c99431698b78ac636d65ec55438704c2f41"
+    },
+    {
+      "assetId": "artifact-pill-evolved",
+      "featureId": "pill",
+      "category": "life-bound-artifact",
+      "file": "img/v280/artifact-pill-evolved.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 56082,
+      "sha256": "09b1ea23d5657d245d6c938743690ac092ef2de81f4f898eab05ff8df56b1cf1"
+    },
+    {
+      "assetId": "artifact-pill",
+      "featureId": "pill",
+      "category": "life-bound-artifact",
+      "file": "img/v280/artifact-pill.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 42695,
+      "sha256": "54842ce23d035ccdd1ef01393b143aedff9ee16eb3f55c5b1d48468e6cadbab5"
+    },
+    {
+      "assetId": "artifact-sword-damaged",
+      "featureId": "sword",
+      "category": "life-bound-artifact",
+      "file": "img/v280/artifact-sword-damaged.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 24232,
+      "sha256": "25a1137135810d88d213a46259fbb877fdab950179ae819623559c1b9e5b4c8c"
+    },
+    {
+      "assetId": "artifact-sword-evolved",
+      "featureId": "sword",
+      "category": "life-bound-artifact",
+      "file": "img/v280/artifact-sword-evolved.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 34914,
+      "sha256": "29b9c5918b923ccb381f4bed61d67fda7e5924ef9f9d716a8ccf3c12d2fbde3a"
+    },
+    {
+      "assetId": "artifact-sword",
+      "featureId": "sword",
+      "category": "life-bound-artifact",
+      "file": "img/v280/artifact-sword.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 28407,
+      "sha256": "5d98a26497594beaa5a00a81efd4dd6156b468b791efa2f9bd4956ca94a52d65"
+    },
+    {
+      "assetId": "core-condensation",
+      "featureId": "condensation",
+      "category": "golden-core-scene",
+      "file": "img/v280/core-condensation.jpg",
+      "width": 1200,
+      "height": 675,
+      "bytes": 204970,
+      "sha256": "ed9104d7b6b6e804a0a639a2549abc3689592391d37cb1bec4c75ee59cb9782d"
+    },
+    {
+      "assetId": "core-failure",
+      "featureId": "failure",
+      "category": "golden-core-scene",
+      "file": "img/v280/core-failure.jpg",
+      "width": 1200,
+      "height": 675,
+      "bytes": 197288,
+      "sha256": "677d69a368c333dbbeb24df245ef0c1487d852996d53013d3e2c9591ca19dd1c"
+    },
+    {
+      "assetId": "core-inner-demon",
+      "featureId": "inner-demon",
+      "category": "golden-core-scene",
+      "file": "img/v280/core-inner-demon.jpg",
+      "width": 1200,
+      "height": 600,
+      "bytes": 171774,
+      "sha256": "28640890c8244d856b660310b16ce60d46d21d3f482857241df30a481156336a"
+    },
+    {
+      "assetId": "core-lightning",
+      "featureId": "lightning",
+      "category": "golden-core-scene",
+      "file": "img/v280/core-lightning.jpg",
+      "width": 1200,
+      "height": 675,
+      "bytes": 219148,
+      "sha256": "3cb689476b14c0fc6141c8b5acffba7f449687de6a66fd63a572020be433a71a"
+    },
+    {
+      "assetId": "core-preparation",
+      "featureId": "preparation",
+      "category": "golden-core-scene",
+      "file": "img/v280/core-preparation.jpg",
+      "width": 1200,
+      "height": 675,
+      "bytes": 223585,
+      "sha256": "bd03c7771ff764b952f3860c47f76b13b19e1af92244af65d003ffc45d5dae4b"
+    },
+    {
+      "assetId": "core-success",
+      "featureId": "success",
+      "category": "golden-core-scene",
+      "file": "img/v280/core-success.jpg",
+      "width": 1200,
+      "height": 675,
+      "bytes": 181398,
+      "sha256": "9732f47129720ae5970d502e1abfeac3f3a3b987b989c23545123d9d139d8696"
+    },
+    {
+      "assetId": "path-body",
+      "featureId": "body",
+      "category": "cultivation-path",
+      "file": "img/v280/path-body.jpg",
+      "width": 650,
+      "height": 975,
+      "bytes": 181229,
+      "sha256": "633307f4fad04bb1580c973a4d89e6247d6ed22f97be3fa7ff392a5d7c55a07a"
+    },
+    {
+      "assetId": "path-magic",
+      "featureId": "magic",
+      "category": "cultivation-path",
+      "file": "img/v280/path-magic.jpg",
+      "width": 650,
+      "height": 867,
+      "bytes": 161632,
+      "sha256": "292e258b0bcfa46de55613e29cd257d7e9c5e884654939582cfeddb61df14dc1"
+    },
+    {
+      "assetId": "path-pill",
+      "featureId": "pill",
+      "category": "cultivation-path",
+      "file": "img/v280/path-pill.jpg",
+      "width": 650,
+      "height": 726,
+      "bytes": 148909,
+      "sha256": "e1e84fa58797b7544317bd25f54893e5ad8e306c545929a4fe4ccc2d8b19d780"
+    },
+    {
+      "assetId": "path-sword",
+      "featureId": "sword",
+      "category": "cultivation-path",
+      "file": "img/v280/path-sword.jpg",
+      "width": 650,
+      "height": 867,
+      "bytes": 140613,
+      "sha256": "4654797abfcc30a39ee826b3169c1515f046e5acb053dd3dcc8c5b8186fc41ab"
+    },
+    {
+      "assetId": "tech-body",
+      "featureId": "huyen-cot",
+      "category": "technique",
+      "file": "img/v280/tech-body.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 44197,
+      "sha256": "21b2c179f85188cbe9541503b5249a70a5e5c54bdacd1bc0c2ce6173c87dd454"
+    },
+    {
+      "assetId": "tech-magic",
+      "featureId": "huyen-nguyen",
+      "category": "technique",
+      "file": "img/v280/tech-magic.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 44085,
+      "sha256": "6a1e07a1fb769b2fc4be8d4f094b3545e59eb9351ba60d558af61b4754bab547"
+    },
+    {
+      "assetId": "tech-pill",
+      "featureId": "tu-linh",
+      "category": "technique",
+      "file": "img/v280/tech-pill.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 53237,
+      "sha256": "6b62beb08f65320fdba45c4e9aa59cc3892f62fb3cf64d82a121383f85d9f522"
+    },
+    {
+      "assetId": "tech-sword",
+      "featureId": "thanh-phong",
+      "category": "technique",
+      "file": "img/v280/tech-sword.jpg",
+      "width": 450,
+      "height": 450,
+      "bytes": 40818,
+      "sha256": "f91ee618891ed68ddf8e862836e35002606f6687da3de42514f62b3456110134"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "test": "v280-review-save",
+    "exit": 0,
+    "last": "]"
+  },
+  {
+    "test": "v280-review-goals",
+    "exit": 0,
+    "last": "[{\"engine\":\"chromium\",\"status\":\"PASS\",\"id\":\"tu-linh\",\"first\":32.8,\"milestones\":[\"Tụ Linh Đan Pháp · lĩnh ngộ đạt 25%.\"],\"retained\":\"insight\",\"reset\":\"normal\",\"persistedGoal\":\"normal\"},{\"engine\":\"webkit\",\"status\":\"PASS\",\"id\":\"huyen-nguyen\",\"first\":32.8,\"milestones\":[\"Huyền Nguyên Pháp · lĩnh ngộ đạt 25%.\"],\"retained\":\"insight\",\"reset\":\"normal\",\"persistedGoal\":\"normal\"}]"
+  },
+  {
+    "test": "v280-review-cap",
+    "exit": 0,
+    "last": "[{\"engine\":\"chromium\",\"status\":\"PASS\",\"ready\":true,\"base\":1,\"realm\":2},{\"engine\":\"webkit\",\"status\":\"PASS\",\"ready\":true,\"base\":1,\"realm\":2}]"
+  },
+  {
+    "test": "v280-time-boundary",
+    "exit": 0,
+    "last": "[{\"engine\":\"chromium\",\"status\":\"PASS\",\"comparison\":{\"slow\":{\"m\":1440,\"age\":120,\"dead\":true},\"fast\":{\"m\":1440,\"age\":120,\"dead\":true}},\"boundary\":{\"before\":{\"m\":1439,\"age\":119,\"dead\":false},\"after\":{\"m\":1440,\"age\":120,\"dead\":true}}},{\"engine\":\"webkit\",\"status\":\"PASS\",\"comparison\":{\"slow\":{\"m\":1440,\"age\":120,\"dead\":true},\"fast\":{\"m\":1440,\"age\":120,\"dead\":true}},\"boundary\":{\"before\":{\"m\":1439,\"age\":119,\"dead\":false},\"after\":{\"m\":1440,\"age\":120,\"dead\":true}}}]"
+  },
+  {
+    "test": "v280-persistence-matrix",
+    "exit": 0,
+    "last": "[{\"engine\":\"chromium\",\"status\":\"PASS\",\"afterLearning\":{\"stone\":36,\"learned\":[\"thanh-phong\",\"huyen-nguyen\"],\"active\":\"thanh-phong\"},\"active\":\"huyen-nguyen\",\"refined\":{\"count\":1,\"stone\":33,\"herb\":76},\"bound\":{\"id\":\"v280-1-1\",\"stone\":31},\"evolved\":{\"stage\":2,\"growth\":0,\"integrity\":97.5,\"goal\":\"nurture\"},\"repaired\":{\"integrity\":100,\"stone\":30}},{\"engine\":\"webkit\",\"status\":\"PASS\",\"afterLearning\":{\"stone\":36,\"learned\":[\"thanh-phong\",\"huyen-nguyen\"],\"active\":\"thanh-phong\"},\"active\":\"huyen-nguyen\",\"refined\":{\"count\":1,\"stone\":33,\"herb\":76},\"bound\":{\"id\":\"v280-1-1\",\"stone\":31},\"evolved\":{\"stage\":2,\"growth\":0,\"integrity\":97.5,\"goal\":\"nurture\"},\"repaired\":{\"integrity\":100,\"stone\":30}}]"
+  },
+  {
+    "test": "v280-final-phase-resume",
+    "exit": 0,
+    "last": "[{\"engine\":\"chromium\",\"status\":\"PASS\",\"before\":{\"phase\":3,\"stone\":0,\"herb\":0,\"m\":192,\"realm\":1},\"after\":{\"stone\":0,\"herb\":0,\"m\":192,\"realm\":2,\"attempted\":true,\"phase\":null},\"secondReloadStable\":true},{\"engine\":\"webkit\",\"status\":\"PASS\",\"before\":{\"phase\":3,\"stone\":0,\"herb\":0,\"m\":192,\"realm\":1},\"after\":{\"stone\":0,\"herb\":0,\"m\":192,\"realm\":2,\"attempted\":true,\"phase\":null},\"secondReloadStable\":true}]"
+  },
+  {
+    "test": "v280-history-ui",
+    "exit": 0,
+    "last": "[{\"engine\":\"chromium\",\"status\":\"PASS\",\"history\":[{\"gen\":1,\"name\":\"Thanh Huyền Phi Kiếm\"}],\"resetPower\":0,\"refreshStable\":true},{\"engine\":\"webkit\",\"status\":\"PASS\",\"history\":[{\"gen\":1,\"name\":\"Thanh Huyền Phi Kiếm\"}],\"resetPower\":0,\"refreshStable\":true}]"
+  },
+  {
+    "test": "v280-p2-flow",
+    "exit": 0,
+    "last": "{\"engine\":\"webkit\",\"status\":\"PASS\",\"artifactCount\":1,\"tribulation\":\"resumed and resolved\",\"errors\":[]}"
+  },
+  {
+    "test": "v280-failure-recovery",
+    "exit": 0,
+    "last": "{\"engine\":\"webkit\",\"status\":\"PASS\",\"failed\":{\"realm\":1,\"fails\":1,\"dead\":false,\"attempted\":true,\"stone\":0,\"herb\":0},\"exitAfterFailure\":true,\"errors\":[]}"
+  },
+  {
+    "test": "v280-import",
+    "exit": 0,
+    "last": "{\"engine\":\"webkit\",\"status\":\"PASS\",\"invalidRejected\":true,\"legacyImported\":true,\"backupRecovered\":true}"
+  },
+  {
+    "test": "v280-save-conflict",
+    "exit": 0,
+    "last": "{\"engine\":\"webkit\",\"status\":\"PASS\",\"singleWriter\":true,\"staleTabBlocked\":true,\"export\":\"tham-uyen-save-2026-12-23.save\"}"
+  },
+  {
+    "test": "v280-model-check",
+    "exit": 0,
+    "last": "{\"status\":\"PASS\",\"slow\":{\"m\":204,\"age\":17},\"fast\":{\"m\":204,\"age\":17},\"all\":[1,2,3,4,5,6,7,8,9],\"before\":0.04,\"blocked\":{\"learning\":false,\"switching\":false,\"refining\":null}}"
+  },
+  {
+    "test": "v280-development-smoke",
+    "exit": 0,
+    "last": "{\"engine\":\"webkit\",\"title\":\"Thâm Uyên\",\"version\":\"v2.8.0-rc2\",\"dialog\":1,\"errors\":[]}"
+  },
+  {
+    "test": "v280-balance-acceptance",
+    "exit": 0,
+    "last": "{\"status\":\"PASS\",\"scenarios\":8,\"artifact\":[{\"path\":\"sword\",\"samples\":500,\"successes\":388,\"failures\":112,\"evolved\":388,\"repaired\":388},{\"path\":\"body\",\"samples\":500,\"successes\":368,\"failures\":132,\"evolved\":368,\"repaired\":368},{\"path\":\"magic\",\"samples\":500,\"successes\":361,\"failures\":139,\"evolved\":361,\"repaired\":361},{\"path\":\"pill\",\"samples\":500,\"successes\":420,\"failures\":80,\"evolved\":420,\"repaired\":420}],\"guaranteedHeavenlyRootBase\":1}"
+  },
+  {
+    "test": "v280-v272-regression",
+    "exit": 0,
+    "last": "]"
+  }
+]

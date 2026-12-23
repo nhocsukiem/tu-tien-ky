@@ -1,0 +1,42 @@
+[
+  {
+    "engine": "chromium",
+    "status": "PASS",
+    "before": {
+      "phase": 3,
+      "stone": 0,
+      "herb": 0,
+      "m": 192,
+      "realm": 1
+    },
+    "after": {
+      "stone": 0,
+      "herb": 0,
+      "m": 192,
+      "realm": 2,
+      "attempted": true,
+      "phase": null
+    },
+    "secondReloadStable": true
+  },
+  {
+    "engine": "webkit",
+    "status": "PASS",
+    "before": {
+      "phase": 3,
+      "stone": 0,
+      "herb": 0,
+      "m": 192,
+      "realm": 1
+    },
+    "after": {
+      "stone": 0,
+      "herb": 0,
+      "m": 192,
+      "realm": 2,
+      "attempted": true,
+      "phase": null
+    },
+    "secondReloadStable": true
+  }
+]

@@ -22,7 +22,7 @@ function rollTraits(){
 }
 function newLife(legacy,gen){
   const r=rollTraits();
-  return {m:16*12,realm:0,qi:0,stone:0,bdp:{},herb:0,pill:0,heal:0,alch:0,boost:0,root:r.root,tname:r.tname,mult:r.mult,tl:r.tl,gender:null,rolling:true,rolled:false,rolls:1,legacy:legacy,gen:gen,life:LIFE[0],dead:false,log:[],milestones:[],daoCo:{v:1,preparation:DaoCo.defaults(0),quality:{},spent:0},seclusion:{v:1,active:false,months:0,instability:0,foundationAwards:[0,0,0]}};
+  return {m:16*12,realm:0,qi:0,stone:0,bdp:{},herb:0,pill:0,heal:0,alch:0,boost:0,root:r.root,tname:r.tname,mult:r.mult,tl:r.tl,gender:null,rolling:true,rolled:false,rolls:1,legacy:legacy,gen:gen,life:LIFE[0],dead:false,log:[],milestones:[],daoCo:{v:1,preparation:DaoCo.defaults(0),quality:{},spent:0},daoNghiep:DaoNghiep.fresh(r.root),seclusion:{v:1,active:false,months:0,instability:0,foundationAwards:[0,0,0]}};
 }
 // Số năm cần để tu hết một cảnh giới với tốc độ x1 (tương ứng thọ nguyên: cảnh giới càng cao càng lâu).
 // Linh căn/thể chất tốt (hệ số > 1) rút ngắn thời gian này; càng lên cao thiên phú càng quyết định (số mũ tăng theo cảnh giới).
@@ -44,7 +44,7 @@ const gain=()=>Math.max(.5,stableGain()*[1,.6,.3][S.hurt||0]);
 const STEP=()=>S.realm<1?1:S.realm<4?12:S.realm<6?60:120;
 const AUTOMS=()=>S.realm<1?300:450;
 const age=()=>Math.floor(S.m/12);
-function reroll(){const r=rollTraits();S.root=r.root;S.tname=r.tname;S.mult=r.mult;S.tl=r.tl;S.rolls++}
+function reroll(){const r=rollTraits();S.root=r.root;S.tname=r.tname;S.mult=r.mult;S.tl=r.tl;S.rolls++;if(S.rolling){const history=S.daoNghiep?.history||[];S.daoNghiep=DaoNghiep.fresh(S.root);S.daoNghiep.history=history}}
 function hurtUp(n,state=S){state.hurt=Math.max(state.hurt||0,n);state.hm=0}
 // Thất bại thuộc cảnh giới hiện tại; tĩnh dưỡng chỉ giải tầng tâm ma.
 function calmMind(){

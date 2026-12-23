@@ -39,6 +39,14 @@ function journalKind(source,color,text=''){
 }
 const IMG={
   itemDetox:'img/jade/detox.webp',
+  'dn-tech-sword':'img/v280/tech-sword.jpg',
+  'dn-tech-body':'img/v280/tech-body.jpg',
+  'dn-tech-magic':'img/v280/tech-magic.jpg',
+  'dn-tech-pill':'img/v280/tech-pill.jpg',
+  'dn-artifact-sword':'img/v280/artifact-sword.jpg',
+  'dn-artifact-body':'img/v280/artifact-body.jpg',
+  'dn-artifact-magic':'img/v280/artifact-magic.jpg',
+  'dn-artifact-pill':'img/v280/artifact-pill.jpg',
   itemEssence:'img/jade/essence.webp',
   itemBreak:"img/jade/break.jpg",
   mentor:'img/chi-diem.jpg',

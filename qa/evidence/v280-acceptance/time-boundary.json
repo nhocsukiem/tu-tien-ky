@@ -1,0 +1,58 @@
+[
+  {
+    "engine": "chromium",
+    "status": "PASS",
+    "comparison": {
+      "slow": {
+        "m": 1440,
+        "age": 120,
+        "dead": true
+      },
+      "fast": {
+        "m": 1440,
+        "age": 120,
+        "dead": true
+      }
+    },
+    "boundary": {
+      "before": {
+        "m": 1439,
+        "age": 119,
+        "dead": false
+      },
+      "after": {
+        "m": 1440,
+        "age": 120,
+        "dead": true
+      }
+    }
+  },
+  {
+    "engine": "webkit",
+    "status": "PASS",
+    "comparison": {
+      "slow": {
+        "m": 1440,
+        "age": 120,
+        "dead": true
+      },
+      "fast": {
+        "m": 1440,
+        "age": 120,
+        "dead": true
+      }
+    },
+    "boundary": {
+      "before": {
+        "m": 1439,
+        "age": 119,
+        "dead": false
+      },
+      "after": {
+        "m": 1440,
+        "age": 120,
+        "dead": true
+      }
+    }
+  }
+]

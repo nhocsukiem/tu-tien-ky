@@ -1,0 +1,26 @@
+[
+  {
+    "engine": "chromium",
+    "status": "PASS",
+    "history": [
+      {
+        "gen": 1,
+        "name": "Thanh Huyền Phi Kiếm"
+      }
+    ],
+    "resetPower": 0,
+    "refreshStable": true
+  },
+  {
+    "engine": "webkit",
+    "status": "PASS",
+    "history": [
+      {
+        "gen": 1,
+        "name": "Thanh Huyền Phi Kiếm"
+      }
+    ],
+    "resetPower": 0,
+    "refreshStable": true
+  }
+]

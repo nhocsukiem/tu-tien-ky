@@ -1,0 +1,402 @@
+{
+  "classification": "accelerated UI gameplay; unseeded RNG; selected favorable root from normal UI rolls; no gameplay-state, resource or outcome injection",
+  "status": "PASS",
+  "rolls": [
+    {
+      "root": "Ngụy linh căn (Mộc, Thổ, Kim, Hỏa, Thủy)",
+      "mult": 0.6
+    },
+    {
+      "root": "Ngụy linh căn (Mộc, Thủy, Kim, Thổ, Hỏa)",
+      "mult": 0.72
+    },
+    {
+      "root": "Ngụy linh căn (Hỏa, Mộc, Thổ, Thủy, Kim)",
+      "mult": 0.6
+    },
+    {
+      "root": "Ngụy linh căn (Kim, Thủy, Thổ, Hỏa, Mộc)",
+      "mult": 0.6
+    },
+    {
+      "root": "Chân linh căn (Thổ, Kim)",
+      "mult": 1.2
+    },
+    {
+      "root": "Ngụy linh căn (Hỏa, Thổ, Mộc, Thủy, Kim)",
+      "mult": 0.6
+    },
+    {
+      "root": "Chân linh căn (Kim, Mộc)",
+      "mult": 1.2
+    },
+    {
+      "root": "Ngụy linh căn (Thổ, Thủy, Kim, Mộc)",
+      "mult": 0.6
+    },
+    {
+      "root": "Chân linh căn (Mộc, Thổ)",
+      "mult": 1.2
+    },
+    {
+      "root": "Ngụy linh căn (Mộc, Kim, Thủy, Thổ, Hỏa)",
+      "mult": 0.6
+    },
+    {
+      "root": "Chân linh căn (Hỏa, Mộc, Thủy)",
+      "mult": 1.2
+    },
+    {
+      "root": "Ngụy linh căn (Thổ, Kim, Thủy, Hỏa, Mộc)",
+      "mult": 0.6
+    },
+    {
+      "root": "Ngụy linh căn (Mộc, Thủy, Hỏa, Kim, Thổ)",
+      "mult": 0.72
+    },
+    {
+      "root": "Ngụy linh căn (Thủy, Thổ, Kim, Hỏa, Mộc)",
+      "mult": 0.6
+    },
+    {
+      "root": "Ngụy linh căn (Mộc, Hỏa, Thủy, Thổ)",
+      "mult": 0.6
+    },
+    {
+      "root": "Chân linh căn (Hỏa, Kim, Thủy)",
+      "mult": 1.2
+    },
+    {
+      "root": "Ngụy linh căn (Mộc, Hỏa, Thủy, Thổ)",
+      "mult": 0.6
+    },
+    {
+      "root": "Ngụy linh căn (Thổ, Kim, Thủy, Hỏa, Mộc)",
+      "mult": 0.72
+    },
+    {
+      "root": "Chân linh căn (Thủy, Hỏa, Kim)",
+      "mult": 1.2
+    },
+    {
+      "root": "Chân linh căn (Mộc, Thổ)",
+      "mult": 1.2
+    },
+    {
+      "root": "Ngụy linh căn (Kim, Thổ, Mộc, Thủy, Hỏa)",
+      "mult": 0.84
+    },
+    {
+      "root": "Ngụy linh căn (Thủy, Thổ, Mộc, Hỏa, Kim)",
+      "mult": 0.6
+    },
+    {
+      "root": "Chân linh căn (Thủy, Kim)",
+      "mult": 1.2
+    },
+    {
+      "root": "Biến dị linh căn (Lôi)",
+      "mult": 2
+    }
+  ],
+  "elapsedMs": 422717,
+  "milestones": {
+    "character": {
+      "month": 201,
+      "realm": 0,
+      "age": 16,
+      "action": "khởi tạo"
+    },
+    "luyen-khi": {
+      "month": 245,
+      "realm": 0,
+      "age": 20,
+      "action": "#shortcutGarden"
+    },
+    "truc-co": {
+      "month": 519,
+      "realm": 1,
+      "age": 43,
+      "action": "#scAttempt"
+    },
+    "path": {
+      "month": 604,
+      "realm": 1,
+      "age": 50,
+      "action": "#closeDaoNghiep"
+    },
+    "discovery": {
+      "month": 616,
+      "realm": 1,
+      "age": 51,
+      "action": "#bExp"
+    },
+    "learned": {
+      "month": 637,
+      "realm": 1,
+      "age": 53,
+      "action": "#closeDaoNghiep"
+    },
+    "comprehension": {
+      "month": 938,
+      "realm": 1,
+      "age": 78,
+      "action": "#scStart"
+    },
+    "truc-co-stages": {
+      "month": 1154,
+      "realm": 1,
+      "age": 96,
+      "action": "#scAttempt"
+    },
+    "breakthrough-materials": {
+      "month": 1783,
+      "realm": 1,
+      "age": 148,
+      "action": "#cfy"
+    },
+    "core-preparation": {
+      "month": 1800,
+      "realm": 1,
+      "age": 150,
+      "action": "#scContinue"
+    },
+    "core-phase-1": {
+      "month": 1800,
+      "realm": 1,
+      "age": 150,
+      "action": "#daoTribulationChoices button:not([disabled])"
+    },
+    "core-phase-2": {
+      "month": 1800,
+      "realm": 1,
+      "age": 150,
+      "action": "#daoTribulationChoices button:not([disabled])"
+    },
+    "core-phase-3": {
+      "month": 1800,
+      "realm": 2,
+      "age": 150,
+      "action": "#daoTribulationChoices button:not([disabled])"
+    },
+    "ket-dan": {
+      "month": 1800,
+      "realm": 2,
+      "age": 150,
+      "action": "#daoTribulationChoices button:not([disabled])"
+    },
+    "refined": {
+      "month": 2910,
+      "realm": 2,
+      "age": 242,
+      "action": "#closeDaoNghiep"
+    },
+    "bound": {
+      "month": 2910,
+      "realm": 2,
+      "age": 242,
+      "action": "#closeDaoNghiep"
+    },
+    "damaged": {
+      "month": 2928,
+      "realm": 2,
+      "age": 244,
+      "action": "#scEventChoices button:not([disabled])"
+    },
+    "repaired": {
+      "month": 5076,
+      "realm": 3,
+      "age": 423,
+      "action": "#closeDaoNghiep"
+    },
+    "nurtured": {
+      "month": 7344,
+      "realm": 3,
+      "age": 612,
+      "action": "#scStart"
+    },
+    "evolved": {
+      "month": 7381,
+      "realm": 3,
+      "age": 615,
+      "action": "#scStart"
+    },
+    "death": {
+      "month": 12655,
+      "realm": 3,
+      "age": 1054,
+      "action": "#batchEnd"
+    },
+    "reincarnation": {
+      "month": 192,
+      "realm": 0,
+      "age": 16,
+      "action": "#fxok"
+    },
+    "history-and-reset": {
+      "month": 192,
+      "realm": 0,
+      "age": 16,
+      "action": "#fxok"
+    },
+    "save-integrity": {
+      "month": 192,
+      "realm": 0,
+      "age": 16,
+      "action": "#fxok"
+    }
+  },
+  "missing": [],
+  "actions": 978,
+  "recentActions": [
+    "#batchNext",
+    "#evO button:not([disabled])",
+    "#batchNext",
+    "#evO button:not([disabled])",
+    "#batchEnd",
+    "#shortcutExplore",
+    "#bExp",
+    "#evO button:not([disabled])",
+    "#batchNext",
+    "#evO button:not([disabled])",
+    "#batchNext",
+    "#evO button:not([disabled])",
+    "#batchNext",
+    "#evO button:not([disabled])",
+    "#batchNext",
+    "#batchEnd",
+    "#shortcutExplore",
+    "#bExp",
+    "#evO button:not([disabled])",
+    "#batchNext",
+    "#evO button:not([disabled])",
+    "#batchNext",
+    "#evO button:not([disabled])",
+    "#batchNext",
+    "#evO button:not([disabled])",
+    "#batchNext",
+    "#batchNext",
+    "#batchNext",
+    "#batchEnd",
+    "#fxok"
+  ],
+  "clickFailures": [
+    {
+      "selector": "#scClose",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#scStart",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#scStart",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#scStart",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#shortcutExplore",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#shortcutDaoNghiep",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#bYear",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#shortcutDaoNghiep",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#bYear",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#shortcutDaoNghiep",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#bYear",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#scStart",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#batchNext",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#scStart",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#scStart",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#scStart",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#scStart",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#scStart",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#shortcutExplore",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    },
+    {
+      "selector": "#shortcutExplore",
+      "reason": "locator.click: Timeout 750ms exceeded."
+    }
+  ],
+  "last": {
+    "m": 192,
+    "root": "Ngụy linh căn (Mộc, Hỏa, Kim, Thổ, Thủy)",
+    "mult": 0.6,
+    "realm": 0,
+    "qi": 0,
+    "target": 1200,
+    "stone": 0,
+    "boost": 0,
+    "formationCost": 1,
+    "herb": 0,
+    "pill": 0,
+    "dead": false,
+    "gen": 2,
+    "path": null,
+    "explorations": 0,
+    "discovered": [
+      "huyen-nguyen"
+    ],
+    "learned": [],
+    "mastery": {},
+    "stageCleared": 0,
+    "breakthrough": null,
+    "secluded": false,
+    "paused": false,
+    "stop": null,
+    "trial": null,
+    "artifacts": [],
+    "bound": null,
+    "history": [
+      {
+        "gen": 1,
+        "name": "Thanh Huyền Phi Kiếm"
+      }
+    ]
+  },
+  "errors": []
+}

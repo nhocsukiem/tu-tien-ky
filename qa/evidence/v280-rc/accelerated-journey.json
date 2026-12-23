@@ -1,0 +1,25 @@
+{
+  "classification": "accelerated UI gameplay, unseeded RNG, no resource or outcome injection",
+  "status": "INCOMPLETE",
+  "elapsedMs": 101193,
+  "actions": 1,
+  "last": {
+    "realm": 0,
+    "stage": null,
+    "age": 34,
+    "qi": 648.9600000000019,
+    "target": 1200,
+    "herb": 0,
+    "stone": 2,
+    "pill": 0,
+    "boost": 0,
+    "dead": false,
+    "secluded": false,
+    "paused": false,
+    "ready": false,
+    "event": false,
+    "fx": false,
+    "core": false
+  },
+  "errors": []
+}

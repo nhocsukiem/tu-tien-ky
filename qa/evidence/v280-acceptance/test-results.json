@@ -1,0 +1,108 @@
+{
+  "build": "v2.8.0-rc2",
+  "technicalDecision": "GO for final acceptance candidate; no Production deployment",
+  "browserEngines": [
+    "Chromium",
+    "WebKit"
+  ],
+  "targetedAndRegression": [
+    {
+      "script": "v280-review-save",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-review-goals",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-review-cap",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-time-boundary",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-persistence-matrix",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-final-phase-resume",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-history-ui",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-p2-flow",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-failure-recovery",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-import",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-save-conflict",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-model-check",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-development-smoke",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-balance-acceptance",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "script": "v280-v272-regression",
+      "status": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "responsive": {
+    "status": "PASS",
+    "configurations": 10,
+    "viewports": [
+      "320x568",
+      "360x640",
+      "390x844",
+      "1366x768",
+      "1920x1080"
+    ]
+  },
+  "naturalJourney": {
+    "status": "PASS",
+    "completedMilestones": 24,
+    "requiredMilestones": 24,
+    "elapsedMs": 422717,
+    "normalAwakeningRolls": 24,
+    "uiActions": 978,
+    "pageOrNetworkErrors": 0,
+    "transientRecoveredClickFailures": 20
+  },
+  "physicalDevice": "NOT RUN",
+  "humanLongDuration": "NOT RUN"
+}

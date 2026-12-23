@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="css/world.css">
 <link rel="stylesheet" href="css/ux-v260.css">
 <link rel="stylesheet" href="css/seclusion-ui.css?v=272-theme-4">
-<meta name="application-name" content="Thâm Uyên V2.7.2 · Tu Hành & Bế Quan">
+<link rel="stylesheet" href="css/dao-nghiep.css?v=280-rc">
+<meta name="application-name" content="Thâm Uyên V2.8.0 RC2 · Đạo Nghiệp">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Thâm Uyên.">
 <meta property="og:title" content="Thâm Uyên">
 <meta property="og:image" content="https://tham-uyen.vercel.app/img/bi-canh.jpg">
@@ -200,6 +201,7 @@
     <header><h2 id="journalDialogTitle">Nhật ký tu hành</h2><button id="closeJournal">Đóng</button></header>
     <div id="readerFilters"></div>
     <div id="readerLog" tabindex="0" aria-label="Các ghi chép tu hành"></div>
+    <section id="journalArtifactHistory" class="journal-artifact-history" hidden><h3>Pháp bảo tiền kiếp</h3><ol id="journalArtifactHistoryList"></ol></section>
   </section>
 </div>
 <div id="ddPanel" role="dialog" aria-modal="true" aria-labelledby="ddTitle" tabindex="-1" hidden>
@@ -315,6 +317,14 @@
 </div>
 <div id="settingsDialog" class="secondary-window" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle" tabindex="-1" hidden>
   <section class="secondary-shell settings-shell"><header><h2 id="settingsDialogTitle">Cài đặt</h2><button id="closeSettings" type="button">Đóng</button></header><div id="settingsWindowBody"></div><div class="analytics-setting"><p>Thống kê sử dụng <span id="analyticsSettingsStatus"></span></p><button type="button" data-analytics-choice="declined">Tắt thống kê</button><button type="button" data-analytics-choice="accepted">Đồng ý</button><p><button type="button" id="exportSaveSettings">Xuất bản lưu</button></p></div></section>
+</div>
+<div id="daoNghiepDialog" class="secondary-window" role="dialog" aria-modal="true" aria-labelledby="daoNghiepTitle" tabindex="-1" hidden>
+  <section class="secondary-shell dao-nghiep-shell"><header><h2 id="daoNghiepTitle">ĐẠO NGHIỆP</h2><button id="closeDaoNghiep" type="button" aria-label="Đóng Đạo Nghiệp">×</button></header>
+    <nav id="daoNghiepTabs" aria-label="Đạo Nghiệp"><button data-dn-tab="techniques" type="button">Công Pháp</button><button data-dn-tab="paths" type="button">Đạo Đồ</button><button data-dn-tab="artifacts" type="button">Pháp Bảo</button><button data-dn-tab="core" type="button">Kết Đan</button></nav>
+    <div id="daoNghiepBody"></div></section>
+</div>
+<div id="daoTribulation" class="secondary-window" role="alertdialog" aria-modal="true" aria-labelledby="daoTribulationTitle" tabindex="-1" hidden>
+  <section class="secondary-shell dao-tribulation-shell"><img id="daoTribulationArt" alt="" width="720" height="240"><h2 id="daoTribulationTitle"></h2><p id="daoTribulationText"></p><div id="daoTribulationChoices"></div></section>
 </div>
 <main>
 <header class="masthead">
@@ -432,6 +442,7 @@
   <button id="shortcutAlchemy" type="button" aria-haspopup="dialog" aria-controls="ddPanel"><span aria-hidden="true">♜</span>Luyện Đan</button>
   <button id="shortcutGarden" type="button" aria-haspopup="dialog" aria-controls="gardenDialog"><span aria-hidden="true">✿</span>Linh Điền</button>
   <button id="shortcutStats" type="button" aria-haspopup="dialog" aria-controls="statsDialog"><span aria-hidden="true">◈</span>Thuộc Tính</button>
+  <button id="shortcutDaoNghiep" type="button" aria-haspopup="dialog" aria-controls="daoNghiepDialog"><span aria-hidden="true">❖</span>Đạo Nghiệp</button>
   <button id="shortcutExplore" type="button" aria-haspopup="dialog" aria-controls="exploreDialog"><span aria-hidden="true">◇</span>Ngoại Du</button>
 </section>
 <section id="trialPanel" class="field-panel trial-panel" aria-labelledby="trialHeading" tabindex="-1">
@@ -673,12 +684,14 @@
 <script src="js/world-actions.js"></script>
 <script src="js/screen-manager.js"></script>
 <script src="js/save-manager.js"></script>
+<script src="js/dao-nghiep.js?v=280-rc"></script>
 <script src="js/seclusion.js"></script>
 <script src="js/world-ui.js"></script>
 <script src="js/analytics.js?v=272-consent-6"></script>
 <script src="js/game.js"></script>
 <script src="js/garden-ui.js"></script>
 <script src="js/secondary-windows.js"></script>
+<script src="js/dao-nghiep-ui.js?v=280-rc"></script>
 <script src="js/seclusion-ui.js"></script>
 <script src="js/dialogs.js"></script>
 <script src="js/layout.js"></script>

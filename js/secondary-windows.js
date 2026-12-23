@@ -45,7 +45,7 @@ function renderStatsWindow(){
 function syncSecondaryShortcuts(){
   if(!$secondary('shortcutAlchemy'))return;
   const unavailable=S.dead||S.rolling||pendingEncounter();
-  for(const id of ['shortcutAlchemy','shortcutGarden','shortcutStats','shortcutExplore'])
+  for(const id of ['shortcutAlchemy','shortcutGarden','shortcutStats','shortcutExplore','shortcutDaoNghiep'])
     $secondary(id).disabled=unavailable||(S.seclusion?.active&&['shortcutAlchemy','shortcutGarden','shortcutExplore'].includes(id));
   const ripe=(S.garden?.plots||[]).reduce((sum,plot,i)=>sum+(plot&&LinhDuoc.stage(S,i)?.ready?1:0),0);
   $secondary('shortcutGarden').title=ripe?ripe+' cây đã chín trong Linh Điền':'';
@@ -56,6 +56,7 @@ function closeSecondaryForDecision(){
   if(!$secondary('journalDialog').hidden){$secondary('journalDialog').hidden=true;journalOpen=false;$secondary('expandJournal').setAttribute('aria-expanded','false')}
   if(!$secondary('ddPanel').hidden){$secondary('ddPanel').hidden=true;$secondary('ddRoomMotion').hidden=true;$secondary('ddRoomMotion').removeAttribute('src')}
   if(!$secondary('gardenDialog').hidden){$secondary('gardenDialog').hidden=true;gardenOpen=false}
+  if(!$secondary('daoNghiepDialog').hidden)$secondary('daoNghiepDialog').hidden=true;
   closeStats();closeExplore();closeSettings();
 }
 

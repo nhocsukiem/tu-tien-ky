@@ -1,0 +1,66 @@
+[
+  {
+    "engine": "chromium",
+    "status": "PASS",
+    "afterLearning": {
+      "stone": 36,
+      "learned": [
+        "thanh-phong",
+        "huyen-nguyen"
+      ],
+      "active": "thanh-phong"
+    },
+    "active": "huyen-nguyen",
+    "refined": {
+      "count": 1,
+      "stone": 33,
+      "herb": 76
+    },
+    "bound": {
+      "id": "v280-1-1",
+      "stone": 31
+    },
+    "evolved": {
+      "stage": 2,
+      "growth": 0,
+      "integrity": 97.5,
+      "goal": "nurture"
+    },
+    "repaired": {
+      "integrity": 100,
+      "stone": 30
+    }
+  },
+  {
+    "engine": "webkit",
+    "status": "PASS",
+    "afterLearning": {
+      "stone": 36,
+      "learned": [
+        "thanh-phong",
+        "huyen-nguyen"
+      ],
+      "active": "thanh-phong"
+    },
+    "active": "huyen-nguyen",
+    "refined": {
+      "count": 1,
+      "stone": 33,
+      "herb": 76
+    },
+    "bound": {
+      "id": "v280-1-1",
+      "stone": 31
+    },
+    "evolved": {
+      "stage": 2,
+      "growth": 0,
+      "integrity": 97.5,
+      "goal": "nurture"
+    },
+    "repaired": {
+      "integrity": 100,
+      "stone": 30
+    }
+  }
+]

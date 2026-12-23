@@ -1,8 +1,10 @@
-# Thâm Uyên · V2.7.2
+# Thâm Uyên · V2.8.0 RC2 Final Acceptance Candidate
+
+**Bản V2.8.0 RC2 đang chờ nghiệm thu độc lập; Production vẫn là V2.7.2.** Mở `index.html` qua máy chủ HTTP cục bộ để thử Đạo Nghiệp: Công Pháp, Đạo Đồ, Pháp Bảo và ba pha Đan Kiếp. Cửa sổ phụ giữ nguyên màn Tu hành chính. [Báo cáo RC2, giới hạn và hướng dẫn quay lui](docs/releases/V2.8.0-RELEASE-CANDIDATE.md).
 
 **Một kiếp tu tiên bắt đầu bằng linh căn, thể chất và thọ nguyên hữu hạn.** Tu luyện để vượt cảnh giới, khám phá Thiên Địa, trồng linh dược và luyện đan. Mỗi lần bế quan đưa bạn gần hơn tới đột phá, đồng thời tiêu đi thời gian của một kiếp. Khi hành trình kết thúc, đạo duyên tích lũy mở đường cho lần chuyển sinh tiếp theo.
 
-**[Chơi thử V2.7.2 trên staging](https://tu-tien-ky-omega.vercel.app/)** · [Production](https://tham-uyen.vercel.app/) · [Lịch sử cập nhật](CHANGELOG.md) · [Báo cáo V2.7.2](docs/releases/V2.7.2-RELEASE-REPORT.md) · [Tài liệu dự án](docs/README.md)
+**[V2.7.2 trên staging](https://tu-tien-ky-omega.vercel.app/)** · [Production V2.7.2](https://tham-uyen.vercel.app/) · [Lịch sử cập nhật](CHANGELOG.md) · [Báo cáo V2.7.2](docs/releases/V2.7.2-RELEASE-REPORT.md) · [Tài liệu dự án](docs/README.md)
 
 Vercel Preview `omega` là nơi kiểm tra V2.7.2 trước phát hành; trạng thái Production và giới hạn kiểm thử được ghi trong báo cáo phát hành.
 

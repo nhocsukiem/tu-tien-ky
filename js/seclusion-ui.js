@@ -29,7 +29,8 @@ const SeclusionUI=(()=>{
     const stock=bdHave();
     const pill=BDAN[S.realm]+' — có '+stock+', cần 1; dùng '+(ITEM_QUALITY[dose?.grade]||'chưa phân phẩm')+'.';
     const eligible=canBreak();
-    const chance=Math.round(Math.min(.95,DanDao.breakthroughChance(S)+bonus)*100);
+    const baseChance=DanDao.breakthroughChance(S);
+    const chance=Math.round((baseChance>=1?1:Math.min(.95,baseChance+bonus+DaoNghiep.breakthroughBonus(S)))*100);
     const lost=5+S.realm*5;
     const failures=S.fails||0;
     const fatal=failures>=2?' Đã thất bại '+failures+'/3. Thất bại lần này sẽ tọa hóa.':
@@ -340,7 +341,7 @@ const SeclusionUI=(()=>{
     if(!byId('scAttemptDetails').hidden)byId('scAttemptDetails').textContent=breakthroughDetails(Seclusion.breakthroughBonus(S));
     byId('scAttempt').textContent=b?.kind==='minor'?'Vượt bình cảnh':!canBreak()?
       'Chưa thể đột phá · '+(bdHave()<1?'thiếu '+BDAN[S.realm]:'thiếu điều kiện'):
-      'Thử đột phá · '+Math.round(Math.min(.95,DanDao.breakthroughChance(S)+Seclusion.breakthroughBonus(S))*100)+'%';
+      'Thử đột phá · '+Math.round((DanDao.breakthroughChance(S)>=1?1:Math.min(.95,DanDao.breakthroughChance(S)+Seclusion.breakthroughBonus(S)+DaoNghiep.breakthroughBonus(S)))*100)+'%';
     byId('scSummary').hidden=!finished;
     if(finished)renderSummary();
     if(finished&&!wasFinished&&matchMedia('(max-width:700px)').matches)
@@ -398,7 +399,7 @@ const SeclusionUI=(()=>{
   });
   byId('scOpen').onclick=open;
   byId('scExit').onclick=()=>{if(finished)close(true);else if(!pending())toggleSeclusion()};
-  byId('scAttempt').onclick=()=>{
+  function completeAttempt(){
     if(!S.seclusion?.breakthrough?.resolved||pending())return;
     const previousRealm=S.realm;
     if(resolveSeclusionBreakthrough()){
@@ -410,6 +411,12 @@ const SeclusionUI=(()=>{
           ['không','nhẹ','nặng'][S.hurt||0]+'; thất bại '+S.fails+'/3.':S.log[0]?.t||'Đột phá thất bại.';
       render();save();
     }
+  }
+  byId('scAttempt').onclick=()=>{
+    if(S.realm===1&&S.seclusion?.breakthrough?.kind==='realm'){
+      DaoNghiepUI.beginTribulation();return;
+    }
+    completeAttempt();
   };
   byId('scContinue').onclick=()=>{
     if(pending()||S.seclusion?.breakthrough?.resolved||S.seclusion?.stopReason)return;
@@ -423,5 +430,5 @@ const SeclusionUI=(()=>{
     S.seclusion.speed=rate;
     stopAuto();render();save();startAuto();
   };
-  return {open,prepare,close,finish,render,isOpen,shouldPause,speed};
+  return {open,prepare,close,finish,render,isOpen,shouldPause,speed,completeAttempt};
 })();

@@ -1,5 +1,5 @@
 // Keep keyboard navigation inside the uppermost visible overlay.
-const overlays=["analyticsConsent","saveConflict","cf","bag","journalDialog","fx","gardenDialog","tribu","ev","eventResult","batchDialog","roll","ddPanel","statsDialog","exploreDialog","settingsDialog","seclusionDialog"].map($);
+const overlays=["analyticsConsent","saveConflict","daoTribulation","cf","bag","journalDialog","fx","gardenDialog","tribu","ev","eventResult","batchDialog","roll","ddPanel","daoNghiepDialog","statsDialog","exploreDialog","settingsDialog","seclusionDialog"].map($);
 function markUnavailableAsset(image){
   if(image.id==="evim"||image.id==="fxim")return;
   image.hidden=true;
@@ -76,6 +76,7 @@ document.addEventListener("keydown",e=>{
     if(activeOverlay===$("statsDialog"))closeStats();
     if(activeOverlay===$("exploreDialog"))closeExplore();
     if(activeOverlay===$("settingsDialog"))closeSettings();
+    if(activeOverlay===$("daoNghiepDialog"))DaoNghiepUI.close();
     if(activeOverlay===$("eventResult"))$("eventResultClose").click();
     if(activeOverlay===$("cf"))$("cfn").click();
     if(activeOverlay===$("fx")){

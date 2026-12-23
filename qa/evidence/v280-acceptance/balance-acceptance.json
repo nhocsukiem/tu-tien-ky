@@ -1,0 +1,281 @@
+{
+  "seed": 280280,
+  "classification": "seeded production-formula simulation; not full player gameplay",
+  "scenarios": [
+    {
+      "scenario": "basic-unfunded-formula",
+      "path": "sword",
+      "samples": 1500,
+      "successRate": 0.7746666666666666,
+      "meanChance": 0.7820043333333336,
+      "meanMastery": 30,
+      "meanMonths": 18,
+      "grades": [
+        603,
+        250,
+        170,
+        102,
+        33,
+        4,
+        0,
+        0,
+        0
+      ],
+      "choiceCounts": {
+        "root": 1500,
+        "mind": 1500,
+        "endure": 1500
+      },
+      "meanCosts": {
+        "stone": 0,
+        "herb": 0,
+        "heal": 0
+      }
+    },
+    {
+      "scenario": "basic-unfunded-formula",
+      "path": "body",
+      "samples": 1500,
+      "successRate": 0.8213333333333334,
+      "meanChance": 0.8105394999999999,
+      "meanMastery": 21,
+      "meanMonths": 18,
+      "grades": [
+        603,
+        230,
+        208,
+        131,
+        46,
+        13,
+        1,
+        0,
+        0
+      ],
+      "choiceCounts": {
+        "root": 1500,
+        "mind": 1500,
+        "endure": 1500
+      },
+      "meanCosts": {
+        "stone": 0,
+        "herb": 0,
+        "heal": 0
+      }
+    },
+    {
+      "scenario": "basic-unfunded-formula",
+      "path": "magic",
+      "samples": 1500,
+      "successRate": 0.7866666666666666,
+      "meanChance": 0.7783764999999989,
+      "meanMastery": 36,
+      "meanMonths": 18,
+      "grades": [
+        560,
+        239,
+        201,
+        118,
+        45,
+        16,
+        1,
+        0,
+        0
+      ],
+      "choiceCounts": {
+        "root": 1500,
+        "mind": 1500,
+        "endure": 1500
+      },
+      "meanCosts": {
+        "stone": 0,
+        "herb": 0,
+        "heal": 0
+      }
+    },
+    {
+      "scenario": "basic-unfunded-formula",
+      "path": "pill",
+      "samples": 1500,
+      "successRate": 0.7853333333333333,
+      "meanChance": 0.7768996666666659,
+      "meanMastery": 30,
+      "meanMonths": 18,
+      "grades": [
+        586,
+        242,
+        198,
+        112,
+        34,
+        6,
+        0,
+        0,
+        0
+      ],
+      "choiceCounts": {
+        "root": 1500,
+        "mind": 1500,
+        "endure": 1500
+      },
+      "meanCosts": {
+        "stone": 0,
+        "herb": 0,
+        "heal": 0
+      }
+    },
+    {
+      "scenario": "prepared-formula",
+      "path": "sword",
+      "samples": 1500,
+      "successRate": 0.9213333333333333,
+      "meanChance": 0.9124999999999891,
+      "meanMastery": 90,
+      "meanMonths": 30,
+      "grades": [
+        952,
+        223,
+        126,
+        61,
+        18,
+        2,
+        0,
+        0,
+        0
+      ],
+      "choiceCounts": {
+        "stone": 1500,
+        "sword": 1500,
+        "formation": 1500
+      },
+      "meanCosts": {
+        "stone": 4,
+        "herb": 0,
+        "heal": 0
+      }
+    },
+    {
+      "scenario": "prepared-formula",
+      "path": "body",
+      "samples": 1500,
+      "successRate": 0.8946666666666667,
+      "meanChance": 0.9007500000000123,
+      "meanMastery": 63,
+      "meanMonths": 30,
+      "grades": [
+        567,
+        246,
+        267,
+        166,
+        64,
+        31,
+        1,
+        0,
+        0
+      ],
+      "choiceCounts": {
+        "stone": 1500,
+        "pill": 1500,
+        "formation": 1500
+      },
+      "meanCosts": {
+        "stone": 4,
+        "herb": 0,
+        "heal": 1
+      }
+    },
+    {
+      "scenario": "prepared-formula",
+      "path": "magic",
+      "samples": 1500,
+      "successRate": 0.9033333333333333,
+      "meanChance": 0.9000000000000099,
+      "meanMastery": 100,
+      "meanMonths": 30,
+      "grades": [
+        612,
+        276,
+        223,
+        168,
+        54,
+        22,
+        0,
+        0,
+        0
+      ],
+      "choiceCounts": {
+        "stone": 1500,
+        "pill": 1500,
+        "formation": 1500
+      },
+      "meanCosts": {
+        "stone": 4,
+        "herb": 0,
+        "heal": 1
+      }
+    },
+    {
+      "scenario": "prepared-formula",
+      "path": "pill",
+      "samples": 1500,
+      "successRate": 0.906,
+      "meanChance": 0.9024999999999879,
+      "meanMastery": 90,
+      "meanMonths": 30,
+      "grades": [
+        690,
+        291,
+        211,
+        127,
+        34,
+        6,
+        0,
+        0,
+        0
+      ],
+      "choiceCounts": {
+        "herb": 1500,
+        "pill": 1500,
+        "formation": 1500
+      },
+      "meanCosts": {
+        "stone": 2,
+        "herb": 3,
+        "heal": 1
+      }
+    }
+  ],
+  "guaranteedHeavenlyRootBase": 1,
+  "artifact": [
+    {
+      "path": "sword",
+      "samples": 500,
+      "successes": 388,
+      "failures": 112,
+      "evolved": 388,
+      "repaired": 388
+    },
+    {
+      "path": "body",
+      "samples": 500,
+      "successes": 368,
+      "failures": 132,
+      "evolved": 368,
+      "repaired": 368
+    },
+    {
+      "path": "magic",
+      "samples": 500,
+      "successes": 361,
+      "failures": 139,
+      "evolved": 361,
+      "repaired": 361
+    },
+    {
+      "path": "pill",
+      "samples": 500,
+      "successes": 420,
+      "failures": 80,
+      "evolved": 420,
+      "repaired": 420
+    }
+  ]
+}

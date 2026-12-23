@@ -48,7 +48,7 @@ function inventoryRows(){
     if(count||realm===S.realm)rows.push({...EventEngine.itemDefinition('bdp'),id:'bdp:'+realm,n:name,c:count,obsoleteRealm:realm<S.realm?realm:null,
       d:realm===S.realm?'Tự dùng khi đột phá lên '+REALMS[realm+1]+'. '+doseText(DanDao.dose(S,'bd')):realm<S.realm?'Đã qua cảnh giới sử dụng. Có thể bỏ đan này trong Túi trữ vật.':'Dùng để đột phá lên '+REALMS[realm+1]+'.'});
   });
-  return rows.concat(EventEngine.itemRows(S)).filter(row=>row.c>0).map(row=>row.qualityModel==='pill-stock'
+  return rows.concat(EventEngine.itemRows(S),DaoNghiep.inventoryRows(S)).filter(row=>row.c>0).map(row=>row.qualityModel==='pill-stock'
     ?{...row,quality:pillQualityRows(S,row.id)}:row);
 }
 

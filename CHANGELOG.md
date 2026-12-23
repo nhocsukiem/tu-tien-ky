@@ -1,5 +1,20 @@
 # Lịch sử cập nhật Thâm Uyên
 
+## V2.8.0 RC2 · Khắc phục review độc lập — 23/12/2026
+
+- Sửa công pháp khởi đầu theo linh căn thật của bản lưu cũ, lần thức tỉnh và luân hồi; bảo toàn lịch sử pháp bảo qua lần thức tỉnh mới.
+- Chặn ID Đạo Nghiệp giả mạo trong bản nhập, giữ nguyên bản lưu khỏe; kiểm tra lại mục tiêu Bế quan và hiển thị mốc lĩnh ngộ, lịch sử pháp bảo.
+- Chỉnh chiều cao tab Đạo Nghiệp trên mobile; giữ quy tắc đột phá 100% đã có của Thiên linh căn. Bộ test hành trình dùng 24 mốc bắt buộc, phân biệt dữ liệu tự nhiên với dữ liệu có kiểm soát.
+- Gói nghiệm thu có script, fixture, hướng dẫn Playwright, mô phỏng cân bằng, ảnh viewport và manifest SHA-256. Kết luận kỹ thuật và giới hạn ở [báo cáo RC2](docs/releases/V2.8.0-RELEASE-CANDIDATE.md).
+
+## V2.8.0 RC · Đạo Nghiệp — 23/12/2026
+
+- Thêm cửa sổ phụ Đạo Nghiệp trên màn Tu hành hiện hữu: bốn Đạo Đồ, bốn công pháp, luyện khí và pháp bảo bản mệnh.
+- Dùng chung thời gian, linh thảo, linh thạch, Bế Quan, Đạo Cơ, túi đồ, nhật ký và bản lưu. Lĩnh ngộ, ôn dưỡng, tiến hóa, hư hại và tu phục ảnh hưởng hiệu lực thực tế.
+- Kết Đan tại Trúc Cơ bổ sung ba pha lựa chọn Ngưng tụ Kim Đan, Tâm ma và Lôi kiếp; giữ phân phẩm Kim Đan I–IX trong Đạo Cơ hiện có.
+- Save schema 2 bổ sung trường Đạo Nghiệp, đọc được schema 1 và giữ Web Locks, revision, nhập/xuất cùng khôi phục bản sao lưu. 26 ảnh tối ưu được tích hợp; ảnh nguồn không vào payload web.
+- Đây là release candidate cục bộ, chưa triển khai Production. [Báo cáo và giới hạn](docs/releases/V2.8.0-RELEASE-CANDIDATE.md).
+
 ## V2.7.2 · Bản vá QA, bảo mật và hoàn thiện chất lượng — 22/12/2026
 
 - Hoàn thiện QA-080–083: thông báo nhập save Thiên Địa bằng tiếng Việt; tỉ lệ thành công/thất bại của cơ duyên dễ đọc trong Thanh Mặc; tốc độ Bế quan được chọn có trạng thái rõ; nút Start bị khóa hiển thị lý do ngay cạnh trên mobile.

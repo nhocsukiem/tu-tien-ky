@@ -1,0 +1,74 @@
+// Secondary management window for the existing game; all mutations go through the shared state and save path.
+const DaoNghiepUI=(()=>{
+  const dialog=$('daoNghiepDialog'),body=$('daoNghiepBody'),tabs=$('daoNghiepTabs');
+  const trial=$('daoTribulation'),trialChoices=$('daoTribulationChoices');
+  const art=id=>'img/v280/'+id+'.jpg';
+  const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  let tab='paths';
+  function open(name='paths'){
+    if(!S||S.dead||S.rolling||S.seclusion?.active||pendingEncounter()||fxBusy||activeBatch||!freshSession())return false;
+    tab=['techniques','paths','artifacts','core'].includes(name)?name:'paths';
+    dialog.hidden=false;render();return true;
+  }
+  function close(){dialog.hidden=true;startAuto()}
+  function img(id,label,item=false){return `<img ${item?'class="dn-item-art"':''} src="${art(id)}" alt="${esc(label)}" width="320" height="220" loading="lazy" onerror="this.hidden=true">`}
+  function pathsPage(){const d=DaoNghiep.data(S);return `<h3>Đạo Đồ</h3><p class="dn-muted">Chọn một con đường tu luyện; đổi đạo tốn 3 linh thạch và một năm.</p><div class="dn-grid">${Object.entries(DaoNghiep.paths).map(([id,p])=>`<article class="dn-card" aria-selected="${d.path===id}">${img(p.art,p.name)}<h4>${p.name}</h4><p>${p.text}</p><small>Hợp ${DaoNghiep.techniques[p.technique].name} · ${DaoNghiep.recipes[p.artifact].name}</small><button type="button" data-dn-action="path" data-id="${id}" ${d.path===id||S.realm<1||d.path&&S.stone<3?'disabled':''}>${d.path===id?'Đạo đang tu':'Chọn đạo đồ'}</button></article>`).join('')}</div>`}
+  function techniquesPage(){const d=DaoNghiep.data(S);return `<h3>Công Pháp</h3><p class="dn-muted">Truyền thừa tìm được khi ngoại du. Chỉ công pháp chủ tu đang trang bị phát huy hiệu lực.</p><div class="dn-grid">${Object.entries(DaoNghiep.techniques).map(([id,t])=>{const found=d.discovered.includes(id),learned=d.learned.includes(id),mastery=Math.floor(d.mastery[id]||0),compat=Math.round(DaoNghiep.compatibility(S,id)*100);return `<article class="dn-card" aria-selected="${d.active===id}">${img(t.art,t.name,true)}<h4>${t.name}</h4><small>${['','Sơ','Huyền','Địa'][t.grade]} phẩm · ${DaoNghiep.paths[t.path].name} · Linh căn ${t.root}</small><p>${t.text}</p><p>Khế hợp ${compat}% · Lĩnh ngộ ${mastery}%</p><progress class="dn-progress" max="100" value="${mastery}" aria-label="Lĩnh ngộ ${esc(t.name)}"></progress><div>${!found?'<span class="dn-muted">Chưa tìm được truyền thừa</span>':!learned?`<button type="button" data-dn-action="learn" data-id="${id}" ${S.stone<2?'disabled':''}>Học · 2 linh thạch</button>`:`<button type="button" data-dn-action="equip" data-id="${id}" ${d.active===id?'disabled':''}>${d.active===id?'Đang trang bị':'Trang bị'}</button>`}</div></article>`}).join('')}</div>`}
+  function artifactsPage(){const d=DaoNghiep.data(S);return `<h3>Pháp Bảo Bản Mệnh</h3><p>Luyện khí dùng linh thạch và linh thảo trong túi hiện có. Nhận chủ sau khi đạt Kết Đan.</p><p class="dn-muted">Linh thạch ${S.stone} · Linh thảo ${S.herb} · Pháp bảo đã luyện ${d.artifacts.length}</p><div class="dn-grid">${Object.entries(DaoNghiep.recipes).map(([id,r])=>{const c=DaoNghiep.cost(S,id);return `<article class="dn-card">${img(r.art,r.name,true)}<h4>${r.name}</h4><small>Hợp ${DaoNghiep.paths[r.path].name}</small><p>Cần ${c.stone} linh thạch · ${c.herb} linh thảo</p><button type="button" data-dn-action="refine" data-id="${id}" ${S.realm<1||S.stone<c.stone||S.herb<c.herb?'disabled':''}>Luyện khí</button></article>`}).join('')}</div><h3>Pháp bảo sở hữu</h3>${d.artifacts.length?`<div class="dn-grid">${d.artifacts.map(a=>{const r=DaoNghiep.recipes[a.recipe],variant=a.integrity<50?'-damaged':a.stage>1?'-evolved':'';return `<article class="dn-card" aria-selected="${d.bound===a.id}">${img(r.art+variant,r.name,true)}<h4>${r.name}</h4><small>${['','Hạ','Trung','Thượng'][a.quality]} phẩm · Bậc ${a.stage} · Toàn vẹn ${a.integrity}%</small><p>Ôn dưỡng ${Math.floor(a.growth)}% · ${d.path===r.path?'Hợp đạo':'Lệch đạo'}</p><progress class="dn-progress" max="100" value="${a.growth}" aria-label="Ôn dưỡng ${esc(r.name)}"></progress><div>${d.bound===a.id?'<small>Pháp bảo bản mệnh đang dùng</small>':`<button type="button" data-dn-action="bind" data-id="${esc(a.id)}" ${d.bound||S.realm<2||S.stone<2?'disabled':''}>Nhận chủ · 2 linh thạch</button>`}${a.integrity<100?`<button type="button" data-dn-action="repair" data-id="${esc(a.id)}" ${S.stone<1?'disabled':''}>Tu phục · 1 linh thạch</button>`:''}</div></article>`}).join('')}</div>`:'<p class="dn-muted">Chưa có pháp bảo.</p>'}<p class="dn-status">Pháp bảo bản mệnh hiện tại tăng hiệu lực theo phẩm, bậc, độ toàn vẹn và độ hợp đạo. Hiệu lực: ${Math.round(DaoNghiep.power(S)*100)}%.</p>`}
+  function corePage(){const pred=DaoCo.predict(S),prep=S.daoCo?.preparation;return `<h3>Kết Đan & Đan Kiếp</h3><div class="dn-card">${img('core-preparation','Chuẩn bị Kết Đan',true)}<p>Đạo Cơ: Tinh thuần ${Math.floor(prep?.purity||0)} · Mức nén ${Math.floor(prep?.compression||0)} · Kinh mạch ${Math.floor(prep?.meridians||0)} · Bất ổn ${Math.floor(prep?.instability||0)}</p><p>Phẩm dự kiến nếu thành công: <strong>${esc(pred?.name||'Chưa thể dự đoán')}</strong>. Phẩm I–IX khác với tầng cảnh giới.</p><p>Điều kiện đột phá vẫn do mục Đột phá cảnh giới và Bế Quan hiện có quản lý. Ba pha Đan Kiếp xuất hiện khi chuẩn bị xong.</p></div>`}
+  function goalBar(){const d=DaoNghiep.data(S),options=[['normal','Tu luyện'],['insight','Lĩnh ngộ'],['nurture','Ôn dưỡng'],['prepare','Chuẩn bị Kết Đan']];return `<div class="dn-status"><strong>Mục tiêu Bế Quan:</strong><div class="dn-goals">${options.map(([id,label])=>`<button type="button" data-dn-action="goal" data-id="${id}" aria-pressed="${d.goal===id}" ${!DaoNghiep.goalAllowed(S,id)?'disabled':''}>${label}</button>`).join('')}</div><p class="dn-muted">${!DaoNghiep.goalAllowed(S,'insight')?'Lĩnh ngộ: cần học một công pháp chủ tu. ':''}${!DaoNghiep.goalAllowed(S,'nurture')?'Ôn dưỡng: cần nhận chủ pháp bảo. ':''}${!DaoNghiep.goalAllowed(S,'prepare')?'Chuẩn bị Kết Đan: cần đạt Trúc Cơ. ':''}Mục tiêu hợp lệ được giữ giữa các phiên Bế Quan và thực hiện theo từng tháng.</p><button type="button" data-dn-action="seclude">Vào Bế Quan</button></div>`}
+  function render(){if(dialog.hidden||!S)return;for(const button of tabs.querySelectorAll('[data-dn-tab]'))button.setAttribute('aria-current',button.dataset.dnTab===tab?'page':'false');
+    body.innerHTML=({paths:pathsPage,techniques:techniquesPage,artifacts:artifactsPage,core:corePage}[tab])()+goalBar();
+    body.scrollTop=0;
+  }
+  function changed(message){if(message)say(message,'g','cultivation');globalThis.render();save();render()}
+  tabs.onclick=e=>{const b=e.target.closest('[data-dn-tab]');if(!b)return;tab=b.dataset.dnTab;render();b.scrollIntoView({block:'nearest',inline:'nearest'})};
+  body.onclick=e=>{const b=e.target.closest('[data-dn-action]');if(!b||b.disabled||!freshSession())return;const action=b.dataset.dnAction,id=b.dataset.id;
+    if(action==='seclude'){close();SeclusionUI.prepare();return}
+    if(DaoNghiep.blocked(S))return;
+    if(action==='path'&&DaoNghiep.choosePath(S,id))changed('Đã chọn '+DaoNghiep.paths[id].name+'.');
+    else if(action==='learn'&&DaoNghiep.learn(S,id))changed('Đã học '+DaoNghiep.techniques[id].name+'.');
+    else if(action==='equip'&&DaoNghiep.equip(S,id))changed('Đã trang bị '+DaoNghiep.techniques[id].name+'.');
+    else if(action==='goal'&&DaoNghiep.setGoal(S,id))changed('Mục tiêu Bế Quan: '+b.textContent+'.');
+    else if(action==='refine'){const result=DaoNghiep.refine(S,id);if(result){advance(3,true,'alchemy');changed(result.success?'Đã luyện thành '+DaoNghiep.recipes[id].name+' sau ba tháng.':'Luyện khí thất bại sau ba tháng; nguyên liệu đã tiêu hao.')}}
+    else if(action==='bind'&&DaoNghiep.bind(S,id))changed('Đã nhận chủ '+DaoNghiep.recipes[DaoNghiep.artifact(S).recipe].name+'.');
+    else if(action==='repair'&&DaoNghiep.repair(S,id))changed('Pháp bảo đã được tu phục.');
+  };
+  const phases=[
+    {title:'Ngưng tụ Kim Đan',art:'core-condensation',text:'Linh lực hội tụ vào Đan Điền. Giữ căn cơ hay dùng tài nguyên để ổn định?'},
+    {title:'Tâm ma thử đạo',art:'core-inner-demon',text:'Tâm niệm dao động. Chọn cách giữ đạo tâm trước khi lôi kiếp tới.'},
+    {title:'Lôi kiếp',art:'core-lightning',text:'Thiên lôi giáng xuống. Dùng sở trường hoặc vật tư còn lại để ứng kiếp.'}
+  ];
+  const choices=DaoNghiep.tribulationChoices;
+  function renderTrial(){const t=DaoNghiep.data(S).tribulation;if(!t)return;const phase=phases[t.phase];if(!phase)return;
+    $('daoTribulationTitle').textContent=phase.title;$('daoTribulationText').textContent=phase.text;
+    $('daoTribulationArt').src=art(phase.art);trialChoices.replaceChildren();
+    for(const choice of choices[t.phase]){const button=document.createElement('button');button.type='button';button.textContent=choice.label;
+      button.disabled=!!((choice.requires&&!choice.requires(S))||Object.entries(choice.cost||{}).some(([key,amount])=>S[key]<amount));
+      button.onclick=()=>choose(choice.id);trialChoices.append(button)}
+  }
+  function beginTribulation(){if(!freshSession()||S.realm!==1||!S.seclusion?.active||!S.seclusion.breakthrough?.resolved||S.seclusion.breakthrough.attempted||pendingEncounter())return false;
+    const d=DaoNghiep.data(S);if(!d.tribulation)d.tribulation={phase:0,bonus:0,choices:[]};
+    dialog.hidden=true;trial.hidden=false;renderTrial();save();return true;
+  }
+  function choose(id){if(!freshSession())return;const t=DaoNghiep.data(S).tribulation;if(!t||t.phase>2)return;const choice=choices[t.phase].find(x=>x.id===id);if(!choice||choice.requires&&!choice.requires(S)||Object.entries(choice.cost||{}).some(([key,amount])=>S[key]<amount))return;
+    if(choice.cost?.herb){const plan=LinhDuoc.planIngredients(S,choice.cost.herb);if(!plan||!LinhDuoc.consumePlan(S,plan))return}
+    for(const [key,amount] of Object.entries(choice.cost||{}))if(key==='heal')DanDao.takeDose(S,'heal');else if(key!=='herb')S[key]-=amount;
+    choice.effect?.(S);t.bonus=Math.min(.12,t.bonus+choice.bonus(S));t.choices.push(id);t.phase++;
+    say('Đan Kiếp · '+phases[t.phase-1].title+': '+choice.label+'.','y','tribulation');
+    if(t.phase<3){globalThis.render();save();renderTrial();return}
+    trial.hidden=true;save();const before=S.realm;SeclusionUI.completeAttempt();
+    const success=S.realm>before;
+    $('daoTribulationArt').src=art(success?'core-success':'core-failure');
+    $('daoTribulationTitle').textContent=success?'Kết Đan thành công':'Đan Kiếp chưa thành';
+    $('daoTribulationText').textContent=success?'Kim Đan đã ngưng tụ. Phẩm chất được ghi vào Đạo Cơ và nhật ký.':
+      'Căn cơ bị tổn hại; hãy hồi phục, luyện đan và chuẩn bị trước khi thử lại.';
+    trialChoices.replaceChildren();const done=document.createElement('button');done.type='button';done.textContent='Tiếp tục tu hành';done.onclick=()=>{trial.hidden=true;SeclusionUI.render();globalThis.render();save()};
+    trialChoices.append(done);trial.hidden=false;
+  }
+  function resume(){if(S?.daoNghiep?.tribulation&&S.seclusion?.active){
+    if(S.daoNghiep.tribulation.phase===3){SeclusionUI.completeAttempt();return}
+    trial.hidden=false;renderTrial()}}
+  $('shortcutDaoNghiep').onclick=()=>open();$('closeDaoNghiep').onclick=close;
+  return {open,close,render,beginTribulation,resume};
+})();

@@ -1,0 +1,46 @@
+[
+  {
+    "engine": "chromium",
+    "status": "PASS",
+    "roots": 3,
+    "invalidNestedCases": 8,
+    "healthySavePreserved": true,
+    "awakening": {
+      "first": "huyen-nguyen",
+      "root": "Thiên linh căn (Thổ)",
+      "manual": "huyen-cot",
+      "expected": "huyen-cot"
+    },
+    "pendingManual": "huyen-nguyen",
+    "reincarnation": {
+      "oldGen": 1,
+      "newGen": 2,
+      "initial": "tu-linh",
+      "root": "Thiên linh căn (Thổ)",
+      "manual": "huyen-cot",
+      "expected": "huyen-cot"
+    }
+  },
+  {
+    "engine": "webkit",
+    "status": "PASS",
+    "roots": 3,
+    "invalidNestedCases": 8,
+    "healthySavePreserved": true,
+    "awakening": {
+      "first": "huyen-nguyen",
+      "root": "Thiên linh căn (Thổ)",
+      "manual": "huyen-cot",
+      "expected": "huyen-cot"
+    },
+    "pendingManual": "huyen-nguyen",
+    "reincarnation": {
+      "oldGen": 1,
+      "newGen": 2,
+      "initial": "huyen-cot",
+      "root": "Thiên linh căn (Thổ)",
+      "manual": "huyen-cot",
+      "expected": "huyen-cot"
+    }
+  }
+]

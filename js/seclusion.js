@@ -221,6 +221,7 @@ const Seclusion=(()=>{
     if(!data?.active||!Number.isSafeInteger(months)||months<1)return null;
     const previous=data.months;
     data.months=Math.min(Number.MAX_SAFE_INTEGER,previous+months);
+    DaoNghiep.progress(state,months);
     if(data.mode==='death'){
       data.lifeDamage=Math.min(Number.MAX_SAFE_INTEGER,data.lifeDamage+months*rules.deathVitalityCost);
       for(let i=0;i<months;i++){

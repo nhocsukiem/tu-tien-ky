@@ -1,0 +1,21 @@
+{
+  "release": "v2.8.0-rc",
+  "environment": "local HTTP 127.0.0.1:8765, Playwright Chromium and WebKit, isolated browser contexts",
+  "executed": [
+    {"script": "v280-development-smoke.cjs", "status": "PASS", "engines": ["chromium", "webkit"]},
+    {"script": "v280-p2-flow.cjs", "status": "PASS", "engines": ["chromium", "webkit"], "classification": "seeded state and controlled refinement RNG"},
+    {"script": "v280-failure-recovery.cjs", "status": "PASS", "engines": ["chromium", "webkit"], "classification": "seeded state and forced failure branch"},
+    {"script": "v280-save-migration.cjs", "status": "PASS", "engines": ["chromium", "webkit"]},
+    {"script": "v280-save-conflict.cjs", "status": "PASS", "engines": ["chromium", "webkit"]},
+    {"script": "v280-import.cjs", "status": "PASS", "engines": ["chromium", "webkit"]},
+    {"script": "v280-model-check.cjs", "status": "PASS", "engine": "chromium"},
+    {"script": "v280-responsive.cjs", "status": "PASS", "executions": 10, "engines": ["chromium", "webkit"], "viewports": ["320x568", "360x640", "390x844", "1366x768", "1920x1080"]},
+    {"script": "v280-balance.cjs", "status": "PASS", "engine": "chromium", "classification": "seeded formula simulation, 5000 samples per path and elite cohort; repeated output checksum matched"},
+    {"script": "v272-final-gameplay.cjs", "status": "PASS", "executions": 10, "engines": ["chromium", "webkit"]}
+  ],
+  "incomplete": [
+    {"script": "v280-accelerated-journey.cjs", "status": "INCOMPLETE", "classification": "unseeded accelerated UI run; did not reach Trúc Cơ", "evidence": "accelerated-journey.json"}
+  ],
+  "physicalDeviceTesting": "NOT RUN",
+  "naturalFullJourney": "NOT VERIFIED"
+}

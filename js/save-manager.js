@@ -8,7 +8,7 @@
   const idPattern=/^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$/;
   const isObject=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
   const dangerousKeys=new Set(['__proto__','prototype','constructor']);
-  const importKeys=new Set(('_saveRevision saveSchemaVersion alch ascensionReviewed bdp boost breakthroughGrade completedLives danDao daoCo dead demon dmsg ee ev evT explorationYears fails garden gen gender heal herb herbGrades historicalLog hm hqs hurt insightRealm legacy life log m milestones mult name pT passiveCooldowns paused pill pillGrades previousMonths pts qi realm restM rolled rolling rolls root seclusion stone tl tname totalFailures world').split(' '));
+  const importKeys=new Set(('_saveRevision saveSchemaVersion alch ascensionReviewed bdp boost breakthroughGrade completedLives danDao daoCo daoNghiep dead demon dmsg ee ev evT explorationYears fails garden gen gender heal herb herbGrades historicalLog hm hqs hurt insightRealm legacy life log m milestones mult name pT passiveCooldowns paused pill pillGrades previousMonths pts qi realm restM rolled rolling rolls root seclusion stone tl tname totalFailures world').split(' '));
   const parseSave=text=>JSON.parse(text,(property,value)=>dangerousKeys.has(property)?undefined:value);
   let expectedRevision=0;
   const supportsWriterLock=()=>typeof navigator!=='undefined'&&!!navigator.locks?.request;
@@ -74,6 +74,8 @@
       if(value!=null&&(!isObject(value)||(value.v!==undefined&&value.v!==1)))
         throw new Error('Phiên bản '+label+' chưa được hỗ trợ');
     }
+    if(raw.daoNghiep!=null&&(!isObject(raw.daoNghiep)||raw.daoNghiep.v!==1))
+      throw new Error('Phiên bản Đạo Nghiệp chưa được hỗ trợ');
     if(raw.garden!=null&&(!isObject(raw.garden)||(raw.garden.v!==undefined&&raw.garden.v!==1)))
       throw new Error('Phiên bản Linh Điền chưa được hỗ trợ');
     assertSupportedWorld(raw);
@@ -133,7 +135,7 @@
     assertCurrent();
     restoreWorld(state);
     prepare?.();
-    state.saveSchemaVersion=1;
+    state.saveSchemaVersion=2;
     state._saveRevision=expectedRevision+1;
     localStorage.setItem(key,JSON.stringify(state));
     expectedRevision=state._saveRevision;
@@ -147,7 +149,7 @@
     backupCurrent();
     restoreWorld(state);
     prepare?.();
-    state.saveSchemaVersion=1;
+    state.saveSchemaVersion=2;
     state._saveRevision=1;
     const replacement=JSON.stringify(state);
     localStorage.setItem(key,replacement);
@@ -188,7 +190,7 @@
     restoreWorld(state);
     let previousRevision=0;
     try{previousRevision=expectedRaw?revision(JSON.parse(expectedRaw)):0}catch(e){}
-    state.saveSchemaVersion=1;
+    state.saveSchemaVersion=2;
     state._saveRevision=previousRevision+1;
     if(expectedRaw!==null)localStorage.setItem(preRecoveryKey,expectedRaw);
     localStorage.setItem(key,JSON.stringify(state));
@@ -209,7 +211,7 @@
     assertWriter();
     if(localStorage.getItem(key)!==expectedRaw){const error=new Error('save conflict');error.code='SAVE_CONFLICT';throw error}
     const state=inspectImport(text,validate);
-    state.saveSchemaVersion=1;
+    state.saveSchemaVersion=2;
     let previousRevision=0;
     try{previousRevision=expectedRaw?revision(JSON.parse(expectedRaw)):0}catch(e){}
     state._saveRevision=previousRevision+1;
