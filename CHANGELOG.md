@@ -1,5 +1,14 @@
 # Lịch sử cập nhật Thâm Uyên
 
+## V2.8.0 · Đạo Nghiệp và thông báo cập nhật — 25/12/2026
+
+- **Nội dung mới:** Đạo Nghiệp mở bốn Đạo Đồ và công pháp tương hợp; pháp bảo bản mệnh có luyện khí, ràng buộc, ôn dưỡng, tiến hóa, hư hại và tu phục. Kết Đan có ba pha Ngưng tụ Kim Đan, Tâm ma và Lôi kiếp, với phẩm Kim Đan được lưu trong hành trình.
+- **Cải tiến:** Tab Đạo Nghiệp, vùng chạm và bố cục mobile rõ ràng hơn; dẫn đường theo cảnh giới và bản lưu, phản hồi thao tác và số liệu tổng kết Xuất quan dễ đọc hơn.
+- **Cân bằng gameplay:** Phẩm chất, độ bền và tương hợp của pháp bảo/công pháp ảnh hưởng hiệu lực thực tế; lựa chọn Đan Kiếp dùng đúng điều kiện và tài nguyên.
+- **Sửa lỗi RC2 remediation:** Màn tử vong không bị cửa sổ phụ che, chuyển sinh dọn giao diện cũ; sửa tương phản sáng/tối, ảnh Thể Tu, ảnh thiếu dưới CSP, ID Đạo Nghiệp không hợp lệ trong bản nhập và phản hồi thu hái còn sót từ nhân vật trước.
+- **Thông báo cập nhật:** Tự hiện một lần cho mỗi phiên bản, ghi nhận đã xem độc lập với bản lưu, có thể mở lại từ Menu/Cài đặt và xem lịch sử phiên bản. Thông báo theo `APP_VERSION`; dữ liệu các phiên bản nằm tập trung trong `js/changelog.js`.
+- Đây là ứng viên Staging để Claude nghiệm thu độc lập; kết quả QA và giới hạn được lưu trong gói handoff, chưa phải xác nhận phát hành Production.
+
 ## V2.8.0 RC2 · Khắc phục review độc lập — 23/12/2026
 
 - Sửa công pháp khởi đầu theo linh căn thật của bản lưu cũ, lần thức tỉnh và luân hồi; bảo toàn lịch sử pháp bảo qua lần thức tỉnh mới.

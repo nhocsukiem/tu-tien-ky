@@ -1,6 +1,6 @@
 // ===== VÒNG LẶP GAME: tu luyện, đột phá, luyện đan, lưu, hiển thị, nút bấm =====
 const KEY=SaveManager.key;
-const APP_VERSION="v2.8.0-rc2";
+const APP_VERSION="v2.8.0";
 let S,auto=null;
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
@@ -263,6 +263,9 @@ function finishActivity(activity, exploreOpportunity=false){
   if(timed&&exploreOpportunity&&!event)S.evT=nextEv();
 }
 function die(msg){if(S.dead)return;S.ev=null;
+  closeSecondaryForDecision();
+  for(const id of ['cf','eventResult','daoTribulation'])$(id).hidden=true;
+  clearTransientCharacterUI();
   if(S.seclusion)S.seclusion.active=false;
   stopAuto();
   S.dead=true;
@@ -273,6 +276,8 @@ function die(msg){if(S.dead)return;S.ev=null;
   setTimeout(()=>deathCard(),0);
 }
 function reborn(){
+  closeSecondaryForDecision();
+  clearTransientCharacterUI();
   const L=S.legacy,G=S.gen+1;
   const previous=S;
   S=newLife(L,G);S.name=previous.name;S.gender=previous.gender;
@@ -744,6 +749,7 @@ function render(){
   }
   const hasLeg=S.ev!=null&&!S.dead;
   const hasEv=(hasLeg||!!eeEv)&&!S.dead&&!fxBusy;
+  if(hasEv&&typeof closeSecondaryForDecision==='function'&&!(typeof SeclusionUI!=='undefined'&&SeclusionUI.isOpen()))closeSecondaryForDecision();
   $("ev").hidden=!hasEv||(typeof HTMLElement!=='undefined'&&typeof SeclusionUI!=='undefined'&&SeclusionUI.isOpen()&&S.seclusion?.active);
   if(hasEv){
     const im=$("evim"),box=$("evO");
@@ -817,7 +823,7 @@ function render(){
           if(result.ok&&result.summary&&!S.log[0]?.t?.includes(result.summary))announceActivity(result.summary);
           if(result.ok&&!S.dead&&Seclusion.remainingLifeMonths(S)<=0)die();
           render();
-          if(result.ok)showEventResult(eeEv.title,result.summary||S.log[0]?.t);
+          if(result.ok&&!S.dead)showEventResult(eeEv.title,result.summary||S.log[0]?.t);
           if(ScreenManager.current()==='world'){
             WorldUI.render();
             if(result.ok)WorldUI.feedback('Đã xử lý '+eeEv.title+'. Lựa chọn đã được ghi vào hành trình.',
@@ -1181,7 +1187,7 @@ $("nextAction").onclick=()=>{
   if(id==='prepareBreakthrough'){$("bYear").click();return}
   if(id==='bag'){$("bBag").click();return}
   if(id==='ddOpen'||id==='alchemyPanel'){$("shortcutAlchemy").click();return}
-  if(id==='nurturePanel'){$("shortcutGarden").click();return}
+  if(id==='nurturePanel'){$("shortcutGarden").click();const section=$(id).closest('details');if(section)section.open=true;requestAnimationFrame(()=>id&&$('quickHarvestStatus')?.scrollIntoView({block:'nearest'}));return}
   if(id==='explorePanel'){$("shortcutExplore").click();return}
   const target=$(id);
   target?.scrollIntoView?.({behavior:'smooth',block:'center'});
@@ -1191,7 +1197,10 @@ document.addEventListener('click',event=>{
   const link=event.target.closest('a[href^="#"]');
   const target=link&&document.querySelector(link.getAttribute('href'));
   const shortcut={explorePanel:'shortcutExplore',nurturePanel:'shortcutGarden',alchemyPanel:'shortcutAlchemy'}[target?.id];
-  if(shortcut){event.preventDefault();$(shortcut).click()}
+  if(shortcut){event.preventDefault();$(shortcut).click();if(target?.id==='nurturePanel'){
+    const section=target.closest('details');if(section)section.open=true;
+    requestAnimationFrame(()=>target.scrollIntoView({block:'nearest'}));
+  }}
 });
 $("daoCoToggle").onclick=()=>{
   const expanded=$("daoCoPanel").classList.toggle('expanded');
@@ -1640,6 +1649,8 @@ function isResumableSave(saved){
 }
 function showMenu(){
   stopAuto();
+  if(typeof closeSecondaryForDecision==='function')closeSecondaryForDecision();
+  if(typeof clearTransientCharacterUI==='function')clearTransientCharacterUI();
   const saved=load();
   const playable=isResumableSave(saved);
   const slot=$("continueGame");

@@ -27,7 +27,8 @@ const DaoNghiep=(()=>{
       {id:'pill',label:'Dùng 1 Hồi Thương Đan hộ tâm',cost:{heal:1},bonus:()=>.03}],
     [{id:'endure',label:'Thuận thiên ứng kiếp · không tốn tài nguyên',bonus:s=>data(s).path==='body'?.035:.01},
       {id:'formation',label:'Dùng 2 linh thạch gia cố pháp trận',cost:{stone:2},bonus:()=>.04},
-      {id:'artifact',label:'Pháp bảo bản mệnh đỡ lôi · hao toàn vẹn',requires:s=>!!artifact(s),bonus:s=>power(s)*.4,effect:s=>damage(s,15)}]
+      // Binding starts at Kết Đan, after this Trúc Cơ → Kết Đan trial.
+      ]
   ];
   const goals=['normal','insight','nurture','prepare'];
   const finite=(v,min,max,fallback)=>Number.isFinite(v)?Math.min(max,Math.max(min,v)):fallback;
@@ -107,9 +108,10 @@ const DaoNghiep=(()=>{
     return Math.min(.12,(.025+.012*(a.quality-1)+.012*(a.stage-1))*(a.integrity/100)*(d.path===r.path?1:.55));
   }
   function cost(s,id){const r=own(recipes,id)?recipes[id]:null;if(!r)return null;return {stone:r.stone,herb:Math.max(1,r.herb-(data(s).path==='pill'&&r.path==='pill'?1:0))}}
+  function refineChance(s,id){const r=own(recipes,id)?recipes[id]:null;if(!r)return 0;const d=data(s);return Math.min(.92,.62+(d.path===r.path?.10:0)+(d.path==='pill'?.08:0)+(s.daoCo?.preparation?.purity||40)/1000)}
   function refine(s,id){const d=data(s),r=own(recipes,id)?recipes[id]:null,c=cost(s,id);if(blocked(s)||!r||s.realm<1||s.stone<c.stone||s.herb<c.herb||d.artifacts.length>=32)return null;
     const plan=LinhDuoc.planIngredients(s,c.herb);if(!plan||!LinhDuoc.consumePlan(s,plan))return null;s.stone-=c.stone;
-    const chance=Math.min(.92,.62+(d.path===r.path?.10:0)+(d.path==='pill'?.08:0)+(s.daoCo?.preparation?.purity||40)/1000);
+    const chance=refineChance(s,id);
     if(Math.random()>=chance)return {success:false};
     const a={id:'v280-'+s.gen+'-'+d.nextArtifact++,recipe:id,owner:s.gen,quality:Math.random()<.18?3:Math.random()<.55?2:1,stage:1,growth:0,integrity:100};
     d.artifacts.push(a);return {success:true,artifact:a};
@@ -158,5 +160,5 @@ const DaoNghiep=(()=>{
     ...d.artifacts.map(a=>{const r=recipes[a.recipe];return {id:a.id,n:r.name,c:1,art:'dn-'+r.art,category:'artifact',stackable:false,d:['','Hạ','Trung','Thượng'][a.quality]+' phẩm · bậc '+a.stage+' · toàn vẹn '+Math.floor(a.integrity)+'%'+(d.bound===a.id?' · pháp bảo bản mệnh':'')}})
   ]}
   function onRebirth(previous,next){const old=data(previous),d=data(next);d.history=[...new Map([...old.history,...(old.bound?[{gen:previous.gen,name:recipes[artifact(previous)?.recipe]?.name||'Pháp bảo bản mệnh'}]:[])].map(x=>[x.gen+':'+x.name,x])).values()].slice(-30)}
-  return {paths,techniques,recipes,tribulationChoices,fresh,restore,blocked,compatibility,discover,onExplore,learn,equip,choosePath,artifact,power,cost,refine,bind,repair,damage,goalAllowed,setGoal,progress,cultivationBonus,breakthroughBonus,onBreakthrough,onRebirth,inventoryRows,data};
+  return {paths,techniques,recipes,tribulationChoices,fresh,restore,blocked,compatibility,discover,onExplore,learn,equip,choosePath,artifact,power,cost,refineChance,refine,bind,repair,damage,goalAllowed,setGoal,progress,cultivationBonus,breakthroughBonus,onBreakthrough,onRebirth,inventoryRows,data};
 })();

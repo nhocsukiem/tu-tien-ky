@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="css/ux-v260.css">
 <link rel="stylesheet" href="css/seclusion-ui.css?v=272-theme-4">
 <link rel="stylesheet" href="css/dao-nghiep.css?v=280-rc">
-<meta name="application-name" content="Thâm Uyên V2.8.0 RC2 · Đạo Nghiệp">
+<link rel="stylesheet" href="css/changelog.css?v=280">
+<meta name="application-name" content="Thâm Uyên V2.8.0 · Đạo Nghiệp">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Thâm Uyên.">
 <meta property="og:title" content="Thâm Uyên">
 <meta property="og:image" content="https://tham-uyen.vercel.app/img/bi-canh.jpg">
@@ -37,6 +38,16 @@
   <button id="reloadLatestSave" type="button">Tải tiến trình mới nhất</button></div>
 </div>
 
+<div id="changelogDialog" role="dialog" aria-modal="true" aria-labelledby="changelogTitle" aria-describedby="changelogSubtitle" tabindex="-1" hidden>
+  <section class="changelog-shell">
+    <header class="changelog-header">
+      <div><span class="changelog-kicker">THÔNG BÁO CẬP NHẬT</span><h2 id="changelogTitle">Thiên Địa Đổi Mới</h2><p id="changelogSubtitle">Phiên bản V2.8.0 · Đạo Nghiệp</p></div>
+      <button id="closeChangelog" type="button" aria-label="Đóng thông báo cập nhật">×</button>
+    </header>
+    <div id="changelogBody" class="changelog-body" tabindex="0"></div>
+    <footer class="changelog-footer"><button id="continueFromChangelog" class="main" type="button">Tiếp tục tu hành</button><button id="changelogHistory" type="button">Xem lịch sử cập nhật</button></footer>
+  </section>
+</div>
 <div id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" tabindex="-1" hidden>
   <div class="card">
     <header class="bag-title"><h2 id="bagTitle">Túi trữ vật</h2><button id="bagTitleClose" aria-label="Đóng túi">×</button></header>
@@ -192,6 +203,7 @@
       <div class="save-recovery-actions"><button type="button" id="exportSave">Xuất bản lưu</button><button type="button" id="importSaveButton">Nhập bản lưu</button><input id="importSave" type="file" accept=".save,.json" hidden><button type="button" id="restoreBackup" hidden>Khôi phục bản sao lưu</button></div>
       <span id="saveRecoveryStatus" role="status"></span>
     </div>
+    <button id="openChangelogMenu" class="entry-changelog-link" type="button" aria-haspopup="dialog" aria-controls="changelogDialog">Xem lịch sử cập nhật</button>
   </div>
 </details>
 </div>
@@ -316,12 +328,12 @@
   <section class="secondary-shell explore-shell"><header><h2 id="exploreDialogTitle">Ngoại du</h2><button id="closeExplore" type="button">Đóng</button></header><div id="exploreWindowBody"></div></section>
 </div>
 <div id="settingsDialog" class="secondary-window" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle" tabindex="-1" hidden>
-  <section class="secondary-shell settings-shell"><header><h2 id="settingsDialogTitle">Cài đặt</h2><button id="closeSettings" type="button">Đóng</button></header><div id="settingsWindowBody"></div><div class="analytics-setting"><p>Thống kê sử dụng <span id="analyticsSettingsStatus"></span></p><button type="button" data-analytics-choice="declined">Tắt thống kê</button><button type="button" data-analytics-choice="accepted">Đồng ý</button><p><button type="button" id="exportSaveSettings">Xuất bản lưu</button></p></div></section>
+  <section class="secondary-shell settings-shell"><header><h2 id="settingsDialogTitle">Cài đặt</h2><button id="closeSettings" type="button">Đóng</button></header><div id="settingsWindowBody"></div><div class="analytics-setting"><p>Thống kê sử dụng <span id="analyticsSettingsStatus"></span></p><button type="button" data-analytics-choice="declined">Tắt thống kê</button><button type="button" data-analytics-choice="accepted">Đồng ý</button><p><button type="button" id="exportSaveSettings">Xuất bản lưu</button></p><p><button type="button" id="openChangelogSettings" aria-haspopup="dialog" aria-controls="changelogDialog">Xem lịch sử cập nhật</button></p></div></section>
 </div>
 <div id="daoNghiepDialog" class="secondary-window" role="dialog" aria-modal="true" aria-labelledby="daoNghiepTitle" tabindex="-1" hidden>
   <section class="secondary-shell dao-nghiep-shell"><header><h2 id="daoNghiepTitle">ĐẠO NGHIỆP</h2><button id="closeDaoNghiep" type="button" aria-label="Đóng Đạo Nghiệp">×</button></header>
     <nav id="daoNghiepTabs" aria-label="Đạo Nghiệp"><button data-dn-tab="techniques" type="button">Công Pháp</button><button data-dn-tab="paths" type="button">Đạo Đồ</button><button data-dn-tab="artifacts" type="button">Pháp Bảo</button><button data-dn-tab="core" type="button">Kết Đan</button></nav>
-    <div id="daoNghiepBody"></div></section>
+    <p id="daoNghiepMessage" class="dn-message" role="status" hidden></p><div id="daoNghiepBody"></div></section>
 </div>
 <div id="daoTribulation" class="secondary-window" role="alertdialog" aria-modal="true" aria-labelledby="daoTribulationTitle" tabindex="-1" hidden>
   <section class="secondary-shell dao-tribulation-shell"><img id="daoTribulationArt" alt="" width="720" height="240"><h2 id="daoTribulationTitle"></h2><p id="daoTribulationText"></p><div id="daoTribulationChoices"></div></section>
@@ -579,7 +591,7 @@
   <a href="#cultivationPanel">Tu hành</a><a id="mobileTrial" href="#trialPanel">Đột phá</a><a href="#secondaryShortcuts">Khu vực</a><button id="mobileWorld" type="button">Thiên Địa</button>
 </nav>
 <p id="activityToast" class="activity-toast" role="status"></p>
-<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh · <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></span><span id="verBadge" title="Tu Hành & Bế Quan" aria-label="Phiên bản v2.7.2">v2.7.2</span></footer>
+<footer class="field-footer"><span>Tác giả: Lam Ngo · Góp ý: Dat Trinh · <a href="privacy.html" target="_blank" rel="noopener">Quyền riêng tư</a></span><span id="verBadge" title="Tu Hành & Bế Quan" aria-label="Phiên bản v2.8.0">v2.8.0</span></footer>
 </main>
 <section id="worldScreen" class="world-screen" tabindex="-1" aria-labelledby="worldTitle" hidden>
   <header class="world-topbar">
@@ -694,6 +706,7 @@
 <script src="js/dao-nghiep-ui.js?v=280-rc"></script>
 <script src="js/seclusion-ui.js"></script>
 <script src="js/dialogs.js"></script>
+<script src="js/changelog.js?v=280"></script>
 <script src="js/layout.js"></script>
 <script src="js/entry-utilities.js?v=272"></script>
 </body>

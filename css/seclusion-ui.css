@@ -131,7 +131,7 @@ body:has(#analyticsConsent:not([hidden])){overflow:hidden}
 .sc-mode-list button{display:block;min-width:0;min-height:59px;padding:7px 9px;text-align:left;border:1px solid #789275;background:#102f26;color:#f2e2b9;white-space:normal}
 .sc-mode-list button[aria-pressed=true]{border-color:#eacb72;background:#245e42;box-shadow:inset 0 0 0 1px #c5aa60}.sc-mode-list strong,.sc-mode-list small{display:block}.sc-mode-list strong{font-size:13px}.sc-mode-list small{margin-top:2px;color:#cadccc;font-size:11px;line-height:1.3}
 .sc-prepare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}.sc-prepare-grid label{display:grid;gap:4px;min-width:0;color:#e8d39c;font-size:12px;font-weight:700}
-.sc-prepare select,.sc-prepare input[type=number]{width:100%;min-height:40px;padding:7px;border:1px solid #9f8554;border-radius:5px;background:#08261d;color:#fff0d0;font:13px var(--field-sans,system-ui)}
+.sc-prepare select,.sc-prepare input[type=number]{width:100%;min-height:44px;padding:7px;border:1px solid #9f8554;border-radius:5px;background:#08261d;color:#fff0d0;font:13px var(--field-sans,system-ui)}
 .sc-stop-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.sc-stop-list legend{grid-column:1/-1}.sc-stop-list label,.sc-death-confirm{display:flex;align-items:center;gap:6px;min-height:28px;font-size:11px;line-height:1.3}.sc-stop-list input,.sc-death-confirm input{width:16px;height:16px;flex:none;accent-color:#69c99b}
 .sc-estimate{padding:8px;border:1px solid #5a8066;border-radius:5px;background:#103629;color:#dbe9d2}.sc-death-confirm{margin:9px 0;padding:8px;border:1px solid #bb8065;border-radius:5px;background:#39241e;color:#ffdbc7}
 .sc-start{min-height:44px;background:linear-gradient(#3a9067,#145d40)!important;color:#fff0ca!important;font-size:15px!important;font-weight:700}
@@ -253,6 +253,7 @@ body:has(#analyticsConsent:not([hidden])){overflow:hidden}
 #seclusionDialog .sc-speed button[aria-pressed=true]::before{content:'✓ ';font-weight:900}
 :root[data-theme=light] #seclusionDialog .sc-speed button[aria-pressed=true]{background:#205b40!important;color:#fff!important;border-color:#9b6524!important;box-shadow:0 0 0 2px #f8f3e8,inset 0 0 0 1px #fff}
 #seclusionDialog #scStart:disabled{background:#3a4d43!important;color:#d7dfd8!important;border:2px dashed #98aa9b;box-shadow:none;cursor:not-allowed;opacity:1}
+#seclusionDialog .sc-speed button{min-width:44px;min-height:44px;font-size:13px}
 :root[data-theme=light] #seclusionDialog #scStart:disabled{background:#d5d9d1!important;color:#3b4c3f!important;border:2px dashed #6d8070;box-shadow:none;cursor:not-allowed;opacity:1}
 #seclusionDialog .sc-block-reason{margin:8px 0;padding:8px 10px;border:1px solid #e7bf75;border-radius:5px;background:#382a1b;color:#fff0d2;font-size:13px;line-height:1.4}
 :root[data-theme=light] #seclusionDialog .sc-block-reason{background:#fff4da;color:#5b351d;border-color:#9b632e}

@@ -59,6 +59,12 @@ function closeSecondaryForDecision(){
   if(!$secondary('daoNghiepDialog').hidden)$secondary('daoNghiepDialog').hidden=true;
   closeStats();closeExplore();closeSettings();
 }
+function clearTransientCharacterUI(){
+  if(typeof DaoNghiepUI!=='undefined')DaoNghiepUI.clearFeedback();
+  for(const id of ['quickHarvestStatus','quickAlchemyStatus','gardenMessage','daoNghiepMessage']){
+    const node=$secondary(id);if(node)node.textContent='';
+  }
+}
 
 if(document.querySelector('.col-left')){
 $secondary('shortcutAlchemy').onclick=()=>$secondary('ddOpen').click();

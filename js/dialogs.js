@@ -1,5 +1,5 @@
 // Keep keyboard navigation inside the uppermost visible overlay.
-const overlays=["analyticsConsent","saveConflict","daoTribulation","cf","bag","journalDialog","fx","gardenDialog","tribu","ev","eventResult","batchDialog","roll","ddPanel","daoNghiepDialog","statsDialog","exploreDialog","settingsDialog","seclusionDialog"].map($);
+const overlays=["analyticsConsent","saveConflict","changelogDialog","daoTribulation","cf","bag","journalDialog","fx","gardenDialog","tribu","ev","eventResult","batchDialog","roll","ddPanel","daoNghiepDialog","statsDialog","exploreDialog","settingsDialog","seclusionDialog"].map($);
 function markUnavailableAsset(image){
   if(image.id==="evim"||image.id==="fxim")return;
   image.hidden=true;
@@ -32,7 +32,8 @@ function syncDialogs(){
   if(top){
     gameSettings.open=false;
     if(!top.contains(document.activeElement)||document.activeElement===top){
-      const first=top===$("cf")&&top.classList.contains("intuition")?$("cfn"):
+      const first=top===$("changelogDialog")?top:
+        top===$("cf")&&top.classList.contains("intuition")?$("cfn"):
         top===$("fx")&&top.classList.contains("reincarnation")?$("fxt"):controls(top)[0];
       const batchAction=top===$("batchDialog")&&($("batchNext").hidden?$("batchEnd"):$("batchNext"));
       (batchAction||first||top).focus({preventScroll:true});
@@ -67,6 +68,7 @@ document.addEventListener("keydown",e=>{
     return;
   }
   if(e.key==="Escape"){
+    if(activeOverlay===$("changelogDialog")){e.preventDefault();Changelog.close();return}
     if(activeOverlay===$("seclusionDialog")){e.preventDefault();SeclusionUI.close()}
     if(activeOverlay===$("batchDialog")){e.preventDefault();if(!e.repeat)$("batchEnd").click()}
     if(activeOverlay===$("bag"))closeBag();

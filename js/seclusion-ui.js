@@ -13,6 +13,7 @@ const SeclusionUI=(()=>{
     return [years?years+' năm':'',remainder?remainder+' tháng':''].filter(Boolean).join(' ')||'0 tháng';
   };
   const ageText=months=>Math.floor(months/12)+' tuổi, tháng '+(Math.floor(months)%12+1);
+  const summaryDelta=value=>{const rounded=Math.round((value||0)*100)/100;return (rounded>0?'+':'')+fmtDecimal(rounded||0)};
   const shouldPause=()=>isOpen()&&(preparing||paused||S.seclusion?.paused||awaitContinue);
   function renderGrades(selectId){
     const select=byId(selectId),rows=pillQualityRows(S,'bdp:'+S.realm);
@@ -45,7 +46,7 @@ const SeclusionUI=(()=>{
   function pending(){return S.ev!=null||EventEngine.isEnabled()&&EventEngine.hasPending(S)}
   function close(force=false){
     if(!isOpen()||S.seclusion?.active&&!force)return;
-    panel.hidden=true;rate=1;paused=false;awaitContinue=false;outcome='';finished=false;preparing=false;
+    panel.hidden=true;rate=S.seclusion?.speed||1;paused=false;awaitContinue=false;outcome='';finished=false;preparing=false;
     byId('ev').hidden=!pending();
     stopAuto();startAuto();
   }
@@ -86,7 +87,7 @@ const SeclusionUI=(()=>{
       refineTarget:byId('scRefine').value,stop:{full:duration==='full'||byId('scStopFull').checked,
         lowLife:byId('scStopLife').checked,pillOut:byId('scStopPills').checked,
         toxicity:byId('scStopToxicity').checked,injury:byId('scStopInjury').checked,breakthrough:true},
-      speed:1,_confirmed:true};
+      speed:S.seclusion?.speed||1,_confirmed:true};
   }
   function renderPrepare(){
     byId('scPrepare').hidden=false;
@@ -151,7 +152,7 @@ const SeclusionUI=(()=>{
       (realmBreak&&!canBreak()?(bdHave()<1?' Thiếu '+BDAN[S.realm]+' ('+bdHave()+'/1).':' Chưa đủ điều kiện đột phá; xem bảng Đột phá.'):'');
   }
   function finish(){
-    stopAuto();panel.hidden=false;finished=true;paused=true;awaitContinue=false;rate=1;
+    stopAuto();panel.hidden=false;finished=true;paused=true;awaitContinue=false;rate=S.seclusion?.speed||1;
     outcome='';
     render();
   }
@@ -174,10 +175,10 @@ const SeclusionUI=(()=>{
       ['Sinh cơ hao thêm',yearsMonths(summary.lifeDamage)],
       ['Đan đã dùng',Math.max(summary.pillsUsed,-(summary.resourceChange?.breakthroughPills||0))+' viên'+
         (summary.pillLabel?' ('+summary.pillLabel+')':'')],
-      ['Đan độc',summary.toxicityChange>=0?'+'+fmtDecimal(summary.toxicityChange):fmtDecimal(summary.toxicityChange)],
-      ['Tinh thuần',summary.purityChange>=0?'+'+summary.purityChange:summary.purityChange],
-      ['Kinh mạch',summary.foundationChange?.meridians>=0?'+'+(summary.foundationChange?.meridians||0):(summary.foundationChange?.meridians||0)],
-      ['Mức nén tu vi',summary.foundationChange?.compression>=0?'+'+(summary.foundationChange?.compression||0):(summary.foundationChange?.compression||0)],
+      ['Đan độc',summaryDelta(summary.toxicityChange)],
+      ['Tinh thuần',summaryDelta(summary.purityChange)],
+      ['Kinh mạch',summaryDelta(summary.foundationChange?.meridians)],
+      ['Mức nén tu vi',summaryDelta(summary.foundationChange?.compression)],
       ['Sự kiện đã gặp',summary.events+' lần'],
       ['Biến động thế giới',(summary.world||[]).length+' tin'],
       ['Bình cảnh',summary.breakthroughReady?'Có thể chuẩn bị đột phá':'Chưa tới']
@@ -219,6 +220,7 @@ const SeclusionUI=(()=>{
         if(button.disabled)return;
         const prior=S.log[0];
         const eventTitle=byId('evT').textContent;
+        const wasPaused=paused||!!S.seclusion?.paused;
         awaitContinue=true;
         if(S.seclusion?.active)S.seclusion.paused=true;
         original.click();
@@ -230,10 +232,15 @@ const SeclusionUI=(()=>{
             history.push({title:eventTitle.slice(0,100),choice:label.slice(0,100),outcome:outcome.slice(0,200),month:S.m});
             if(history.length>20)history.shift();
           }
-          if(S.seclusion?.active){S.seclusion.paused=true;save()}
+          if(S.seclusion?.active){
+            const blocked=wasPaused||S.dead||!!S.seclusion.stopReason||!!S.seclusion.breakthrough?.resolved;
+            S.seclusion.paused=blocked;paused=blocked;awaitContinue=blocked;
+            save();
+          }
           else if(S.seclusion?.lastSummary){finish();byId('scClose').focus();return}
           render();
-          byId('scContinue').focus();
+          if(S.seclusion?.active&&!awaitContinue)startAuto();
+          else byId('scContinue').focus();
         }else if(S.log[0]===prior)awaitContinue=false;
       });
       host.append(button);

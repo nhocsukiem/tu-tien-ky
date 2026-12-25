@@ -861,6 +861,7 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .batch-heading{flex-wrap:wrap;row-gap:4px}
 .batch-picker{display:flex;align-items:center;gap:8px;margin-inline-start:auto;color:var(--mute);font-size:13px;white-space:nowrap}
 .batch-picker select{inline-size:7rem;min-height:34px;padding:3px 8px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:600 14px/1.25 var(--field-sans)}
+.batch-picker select,#expeditionCount,#alchemyBatch,#ddCount,#themeChoice,#worldThemeChoice{min-height:44px;line-height:1.35}
 .batch-picker select:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
 .field-link{display:inline-flex;align-items:center;width:max-content;max-width:100%;min-height:32px;color:var(--field-accent);text-underline-offset:3px;font-size:13px}
 #autoGuide{margin-top:4px}

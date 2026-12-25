@@ -1,5 +1,5 @@
 .layout-grid .secondary-shortcuts{grid-template-columns:repeat(5,minmax(0,1fr))}
-.dao-nghiep-shell{width:min(920px,calc(100vw - 32px));max-height:min(88vh,880px);overflow:hidden;border-color:#9d8554;background:#122620;color:#f3ead5}
+.dao-nghiep-shell{width:min(920px,calc(100vw - 32px));height:min(88vh,880px);max-height:min(88vh,880px);overflow:hidden;border-color:#9d8554;background:#122620;color:#f3ead5}
 .dao-nghiep-shell>header{flex:0 0 auto}
 .dao-nghiep-shell header{display:flex;justify-content:center;align-items:center;position:relative;border-bottom:1px solid #75684b;margin-bottom:12px;padding:7px 0}
 .dao-nghiep-shell header h2{font-family:Georgia,serif;letter-spacing:.08em;color:#ead7a4;margin:0;font-size:1.55rem}
@@ -27,11 +27,30 @@
 .dn-goals button[aria-pressed="true"]{background:#27644e;border-color:#d8bd75}
 .dn-progress{width:100%;height:10px;accent-color:#9bc98b}
 .journal-artifact-history{flex:0 1 auto;max-height:145px;overflow:auto;padding:10px 18px;border-top:1px solid #526b58}.journal-artifact-history h3{margin:0 0 7px;color:#ead7a4}.journal-artifact-history ol{margin:0;padding-left:20px}
-.dao-tribulation-shell{width:min(700px,calc(100vw - 24px));max-height:88vh;overflow:auto;background:#122620;border-color:#bb9f69;padding:16px}
+.dao-tribulation-shell{width:min(700px,calc(100vw - 24px));max-height:88vh;overflow:auto;background:#122620;color:#f3ead5;border-color:#bb9f69;padding:16px}
 .dao-tribulation-shell img{width:100%;height:200px;object-fit:cover;border-radius:5px}
 .dao-tribulation-shell h2{color:#f2d7a1}
 #daoTribulationChoices{display:grid;gap:8px}
 #daoTribulationChoices button{text-align:left;white-space:normal;min-height:47px}
+#daoTribulationChoices button small{display:block;margin-top:4px;line-height:1.35}
+.dn-message{margin:8px 12px;padding:9px 12px;border:1px solid #bca367;border-radius:6px;background:#294637;color:#fff3d8;line-height:1.4}
+.dn-message[hidden]{display:none}
+#daoNghiepBody{padding:0 14px 16px}
+#daoNghiepTabs{padding:0 12px 8px}
+.dn-card{display:flex;flex-direction:column;gap:4px}
+.dn-card>button,.dn-card>div:has(button){margin-top:auto}
+.dn-card .dn-item-art{float:none;margin:0 0 6px;width:72px;height:72px}
+.dn-card img[src*="path-body"]{object-position:center top}
+:root[data-theme=light] .dao-nghiep-shell{background:#f6f0e0;color:#263b32;border-color:#90784d}
+:root[data-theme=light] .dao-nghiep-shell header h2,:root[data-theme=light] #daoNghiepBody h3{color:#294d3a}
+:root[data-theme=light] .dn-card{background:#f8f3e8;color:#263b32;border-color:#8a9a83}
+:root[data-theme=light] .dn-card h4{color:#36583f}
+:root[data-theme=light] .dn-card small,:root[data-theme=light] .dn-muted{color:#40544a}
+:root[data-theme=light] #daoNghiepTabs button,:root[data-theme=light] .dn-card button,:root[data-theme=light] .dn-goals button{background:#e4eadc;color:#203d30;border-color:#728a70}
+:root[data-theme=light] #daoNghiepTabs button[aria-current=page],:root[data-theme=light] .dn-goals button[aria-pressed=true]{background:#27694d;color:#fff;border-color:#27694d}
+:root[data-theme=light] .dn-message{background:#e4eadc;color:#203d30;border-color:#728a70}
+@media(min-width:700px){.dao-nghiep-shell{min-height:min(650px,88vh)}}
+@media(max-width:500px){#daoNghiepTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#daoNghiepTabs button{min-width:0;min-height:44px;white-space:normal}}
 @media(max-width:699px){.layout-grid .secondary-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){.dao-nghiep-shell{width:100%;max-height:calc(100dvh - 48px);border-radius:12px 12px 0 0}.dn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dn-card img{height:98px}.dao-tribulation-shell img{height:120px}}
+@media(max-width:680px){.dao-nghiep-shell{width:100%;height:calc(100dvh - 48px);max-height:calc(100dvh - 48px);border-radius:12px 12px 0 0}.dn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dn-card img{height:98px}.dao-tribulation-shell img{height:120px}}
 @media(max-width:360px){.dn-grid{grid-template-columns:1fr}.dn-card img{height:110px}}
