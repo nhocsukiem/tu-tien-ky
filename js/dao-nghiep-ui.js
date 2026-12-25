@@ -86,8 +86,9 @@ const DaoNghiepUI=(()=>{
     const success=S.realm>before;
     $('daoTribulationArt').src=art(success?'core-success':'core-failure');
     $('daoTribulationTitle').textContent=success?'Kết Đan thành công':'Đan Kiếp chưa thành';
+    const consequence=S.seclusion?.session?.breakthroughOutcome;
     $('daoTribulationText').textContent=success?'Kim Đan đã ngưng tụ: '+(S.daoCo?.quality?.kimDan?'Kim Đan '+['','I','II','III','IV','V','VI','VII','VIII','IX'][S.daoCo.quality.kimDan]+' Phẩm.':'Phẩm chất được ghi vào Đạo Cơ và nhật ký.'):
-      'Căn cơ bị tổn hại; hãy hồi phục, luyện đan và chuẩn bị trước khi thử lại.';
+      'Đột phá thất bại: mất '+(consequence?.yearsLost||0)+' năm thọ nguyên, '+Math.round(consequence?.qiLost||0)+' tu vi và 1 đan đột phá. Căn cơ bị tổn hại; hãy hồi phục, luyện đan và chuẩn bị trước khi thử lại.';
     trialChoices.replaceChildren();const done=document.createElement('button');done.type='button';done.textContent='Tiếp tục tu hành';done.onclick=()=>{trial.hidden=true;SeclusionUI.render();globalThis.render();save()};
     trialChoices.append(done);trial.hidden=false;
   }

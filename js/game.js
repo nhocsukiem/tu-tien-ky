@@ -22,7 +22,7 @@ function sane(o){
     ['rolling','rolled','paused','dead','tl'].every(k=>!(k in o)||typeof o[k]==='boolean');
 }
 function importable(o){
-  if(!sane(o))return false;
+  if(!sane(o)||typeof o.name!=='string'||!o.name.trim())return false;
   const state={...newLife(o.legacy||0,o.gen||1),...structuredClone(o)};
   if(!Object.hasOwn(o,'daoNghiep'))delete state.daoNghiep;
   LinhDuoc.restore(state);
@@ -118,12 +118,6 @@ function rememberGenderDraft(gender){
   catch(e){}
 }
 function clearGenderDraft(){try{localStorage.removeItem(GENDER_DRAFT_KEY)}catch(e){}}
-let menuIntent=false;
-try{menuIntent=sessionStorage.getItem('tutien_menu_intent')==='1'}catch(e){}
-function setMenuIntent(value){
-  menuIntent=value;
-  try{sessionStorage.setItem('tutien_menu_intent',value?'1':'0')}catch(e){}
-}
 let saveConflict=false;
 let conflictReason='stale';
 let replacingUnreadableRaw=null;
@@ -553,7 +547,6 @@ function startLife(){
   if(!name)return;
   S.name=name;stopRoll();S.rolling=false;Seclusion.restore(S);
   ScreenManager.navigate('cultivation',{force:true});setTimeout(startAuto,0);
-  setMenuIntent(false);
   say("Năm 16 tuổi, "+S.name+" mang "+S.root+", thể chất "+S.tname+" (hệ số tu luyện ×"+
     fmtDecimal(cultivationAptitude()*Math.min(10,1+.05*S.legacy))+"), bước lên đường tu hành. Trong tay có chiếc bình xanh kỳ lạ, có thể thúc linh thảo mau lớn.","y",'cultivation');
   render();
@@ -1670,7 +1663,7 @@ function showMenu(){
   }
   if(S.rolling)S.gender=readGenderDraft()??S.gender;
   $("nameIn").value=S.name||"";
-  ScreenManager.navigate('start',{force:true});
+  ScreenManager.navigate(S.dead&&S.realm===TOP?'cultivation':'start',{force:true});
   render();
   if(S.dead&&!S.ascensionReviewed){S.deathShown=false;deathCard()}
 }
@@ -1703,7 +1696,6 @@ $("continueGame").onclick=()=>{
   clearGenderDraft();
   previewingNewLife=false;
   SaveManager.clearPendingAwakening();
-  setMenuIntent(false);
   S=saved;
   $("nameIn").value=S.name;
   ScreenManager.navigate('cultivation',{force:true});
@@ -1721,7 +1713,6 @@ $("backToMenu").onclick=()=>{
     return;
   }
   $("gameSettings").open=false;
-  setMenuIntent(true);
   $("saveStatus").textContent="";
   showMenu();
 };
@@ -1753,7 +1744,7 @@ $("importSave").onchange=async event=>{
   let text,parsed;
   try{text=await file.text();parsed=JSON.parse(text)}
   catch(e){$("saveRecoveryStatus").textContent='Tệp không đọc được hoặc không đúng định dạng bản lưu. Tiến trình hiện tại được giữ nguyên.';return}
-  if(!sane(parsed)){
+  if(!sane(parsed)||typeof parsed?.name!=='string'||!parsed.name.trim()){
     const reason=parsed?.saveSchemaVersion!==undefined&&![1,2].includes(parsed.saveSchemaVersion)?
       'Phiên bản bản lưu này chưa được hỗ trợ.':typeof parsed?.name!=='string'||!parsed.name.trim()||parsed.name.length>20?
       'Danh xưng trong bản lưu không hợp lệ (1–20 ký tự).':'Cấu trúc hoặc dữ liệu bản lưu không hợp lệ.';
@@ -1765,7 +1756,7 @@ $("importSave").onchange=async event=>{
   const expectedRaw=localStorage.getItem(KEY);
   const install=()=>{
     try{SaveManager.importSave(text,importable,expectedRaw);unreadableSlot=false;replacingUnreadableRaw=null;showMenu();
-      $("saveRecoveryStatus").textContent='Đã nhập bản lưu; bản trước được giữ làm bản sao lưu.'}
+      $("saveRecoveryStatus").textContent=expectedRaw===null?'Đã nhập bản lưu.':'Đã nhập bản lưu; bản trước được giữ làm bản sao lưu.'}
     catch(e){$("saveRecoveryStatus").textContent='Chưa nhập được bản lưu. Tiến trình hiện tại được giữ nguyên.'}
   };
   if(expectedRaw!==null)askConfirm('Nhập bản lưu của '+parsed.name+'? Bản hiện tại sẽ được sao lưu trước khi thay thế.',install,'Nhập bản lưu','Hủy');
@@ -1847,14 +1838,8 @@ if(SaveManager.supportsWriterLock()){
       const finish=()=>{
         if(!acquired){blockStaleSession('occupied');return}
         if(saveConflict)clearSaveConflict();
-        if(!menuIntent&&isResumableSave(load())&&!SaveManager.readPendingAwakening()){
-          let lastScreen='cultivation';
-          try{lastScreen=sessionStorage.getItem('tutien_last_screen')||lastScreen}catch(e){}
-          $("continueGame").click();
-          if(lastScreen==='world')WorldUI.open();
-        }
       };
-      // seclusion-ui.js loads after game.js. Resume only after all scripts load.
+      // Wait until the document is ready before resolving the writer state.
       if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',finish,{once:true});
       else finish();
   });

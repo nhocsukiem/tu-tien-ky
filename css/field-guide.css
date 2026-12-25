@@ -702,7 +702,7 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 .bag-title{justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--gold)}
 .bag-title h2{margin:0;display:flex;align-items:center;gap:8px;color:var(--field-heading)}
 .bag-title h2::before{content:"";width:32px;height:32px;background:url("../img/jade/bag.jpg") center/cover;border-radius:50%}
-#bag .bag-title button,.bag-sort{width:36px;height:36px;display:grid;place-items:center;color:var(--field-heading);background:var(--panel2);border:1px solid var(--line);border-radius:7px;font-size:22px}
+#bag .bag-title button,.bag-sort{width:44px;height:44px;display:grid;place-items:center;color:var(--field-heading);background:var(--panel2);border:1px solid var(--line);border-radius:7px;font-size:22px}
 .bag-tools{justify-content:space-between}
 #bagFilter{overflow-x:auto;padding:2px;min-width:0}
 #bagFilter button{width:auto;flex:none;display:flex;align-items:center;gap:5px;padding:5px 9px;min-height:36px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--ink)}
@@ -722,6 +722,11 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 #bag .stock-card[data-grade=high] small{color:var(--herb-high);border-color:currentColor}
 #bag .stock-card[data-grade=supreme] small{color:var(--herb-supreme);border-color:currentColor}
 #bag :is(.bag-title button,#bagFilter button,.bag-sort){min-height:44px}
+@media(max-width:620px){#bag .bag-tools{align-items:stretch}#bagFilter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;overflow:visible}#bagFilter button{justify-content:center;min-width:0;white-space:normal}}
+#bag .bag-sort{min-width:44px}
+:root[data-theme=light] #alchemyHeading{color:#294d3a}
+.saved-portrait-recovery summary{display:flex;align-items:center;min-height:44px}
+.journal-time{font-size:11px}
 #bag .storage-item p{line-height:1.5}
 #bagTotal{color:var(--mute)}
 #bag .close{margin:0}

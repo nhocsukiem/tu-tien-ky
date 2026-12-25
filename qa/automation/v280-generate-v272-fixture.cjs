@@ -1,0 +1,25 @@
+'use strict';
+const {chromium}=require('./playwright-runtime.cjs');
+const fs=require('node:fs');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../..');
+const output=path.join(root,'qa/fixtures/final/generated-v272.save');
+(async()=>{
+  const browser=await chromium.launch({headless:true});
+  const context=await browser.newContext();
+  const page=await context.newPage();
+  await page.goto('http://127.0.0.1:8766/',{waitUntil:'load'});
+  assert.equal(await page.evaluate(()=>APP_VERSION),'v2.7.2');
+  if(await page.locator('#analyticsConsent').isVisible())await page.locator('#declineAnalyticsConsent').click();
+  await page.waitForFunction(()=>SaveManager.hasWriter());
+  await page.locator('#nameIn').fill('QA V272 Goc');
+  await page.evaluate(()=>{S.rolled=true;S.gender='female';render()});
+  assert.equal(await page.evaluate(()=>startLife()),true);
+  await page.evaluate(()=>{stopAuto();S.paused=true;save()});
+  const raw=await page.evaluate(()=>localStorage.getItem(SaveManager.key));
+  assert.ok(raw);
+  fs.writeFileSync(output,raw);
+  await browser.close();
+  console.log(JSON.stringify({output,source:'git tag v2.7.2',name:JSON.parse(raw).name,bytes:Buffer.byteLength(raw)}));
+})().catch(error=>{console.error(error);process.exitCode=1});

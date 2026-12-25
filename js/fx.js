@@ -150,5 +150,7 @@ function deathCard(){
 }
 function reviewAscension(){
   S.ascensionReviewed=true;
+  ScreenManager.navigate('cultivation',{force:true});
+  render();save();
   setTimeout(()=>$("journeySummary").focus(),0);
 }

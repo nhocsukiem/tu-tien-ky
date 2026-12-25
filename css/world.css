@@ -274,6 +274,17 @@
 }
 @media(max-width:360px){.world-theme-label{display:none}.world-map-marker-label{font-size:9px;max-width:96px}}
 
+/* Keep compact world labels legible on phones and on the light palette. */
+@media(max-width:620px){
+  .world-kicker,.world-theme-label,.world-traveler span:not(.world-traveler-label),.world-breadcrumb,
+  .world-map-caption,.world-map-marker-label,.world-place-visual-caption span,
+  .world-place-visual-caption p,.world-action-copy small{font-size:11px}
+  .world-screen[data-mode="place"] .world-map-back{font-size:11px}
+}
+@media(max-width:360px){.world-map-marker-label{font-size:11px}}
+:root[data-theme=light] .world-screen :is(.world-kicker,.world-section-heading span,.world-location-state,.world-theme-label,.world-breadcrumb,.world-map-foot,.world-explore-meta,.world-action-item small){color:#365247}
+:root[data-theme=light] .world-screen .world-explore-status[data-state="inactive"]{color:#365247}
+
 @media(min-width:851px) and (max-width:1100px){
   .world-grid{grid-template-columns:minmax(0,1fr)}
   .world-side{display:block}

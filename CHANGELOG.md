@@ -1,5 +1,13 @@
 # Lịch sử cập nhật Thâm Uyên
 
+## V2.8.0 · Khắc phục QA cuối cho Staging — 25/12/2026
+
+- Giữ màn hình đầu khi mở lại trang có bản lưu: hỏi lựa chọn Google Analytics nếu chưa chọn, hiển thị Changelog chưa xem, rồi để người chơi tự bấm Tiếp tục tu hành.
+- Sửa luồng Phi Thăng, xem lại hành trình và chuyển sinh; bản lưu Phi Thăng đã mắc kẹt mở lại được mà không cộng thưởng lần nữa.
+- Sửa cảnh báo bản lưu trên mobile, ngưỡng dừng Bế Quan đột phá, kết quả luyện đan giảm hiệu ứng, tương phản tiêu đề luyện đan, xác thực danh xưng bản nhập, tiêu điểm Changelog và thông báo sao lưu khi nhập lần đầu.
+- Làm rõ rằng pháp bảo thuộc từng kiếp; lịch sử pháp bảo được ghi lại khi chuyển sinh. Kết quả Đan Kiếp thất bại nêu rõ tổn thất.
+- Cải thiện tab hành trang, vùng chạm, bố cục Changelog ngang, cỡ chữ thông tin và tương phản thế giới ở giao diện sáng.
+
 ## V2.8.0 · Đạo Nghiệp và thông báo cập nhật — 25/12/2026
 
 - **Nội dung mới:** Đạo Nghiệp mở bốn Đạo Đồ và công pháp tương hợp; pháp bảo bản mệnh có luyện khí, ràng buộc, ôn dưỡng, tiến hóa, hư hại và tu phục. Kết Đan có ba pha Ngưng tụ Kim Đan, Tâm ma và Lôi kiếp, với phẩm Kim Đan được lưu trong hành trình.

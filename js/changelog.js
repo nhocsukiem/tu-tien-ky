@@ -7,7 +7,7 @@ const CHANGELOG_RELEASES=[
     groups:[
       {kind:'new',label:'Nội dung mới',items:[
         ['Hệ thống Đạo Nghiệp','Bốn Đạo Đồ, công pháp tương hợp và hướng phát triển nhân vật mới.'],
-        ['Pháp bảo bản mệnh','Luyện khí, ràng buộc, ôn dưỡng, tiến hóa và tu phục pháp bảo qua nhiều kiếp.'],
+        ['Pháp bảo bản mệnh','Luyện khí, ràng buộc, ôn dưỡng, tiến hóa và tu phục pháp bảo trong từng kiếp. Lịch sử pháp bảo được ghi lại khi chuyển sinh.'],
         ['Đan Kiếp nhiều lựa chọn','Ba pha Ngưng tụ Kim Đan, Tâm ma và Lôi kiếp với phẩm Kim Đan được lưu vào hành trình.']
       ]},
       {kind:'improvements',label:'Cải tiến',items:[
@@ -20,6 +20,7 @@ const CHANGELOG_RELEASES=[
         ['Lựa chọn Đan Kiếp','Tài nguyên, điều kiện và kết quả được tính theo lựa chọn hợp lệ của từng pha.']
       ]},
       {kind:'fixes',label:'Sửa lỗi',items:[
+        ['Mở lại hành trình','Bản lưu hiện trên màn hình đầu sau khi xử lý lựa chọn thống kê và thông báo cập nhật; chỉ vào game khi chọn Tiếp tục tu hành.'],
         ['Cửa sổ tử vong','Màn kết thúc hành trình không còn bị các cửa sổ phụ che khuất; chuyển sinh dọn trạng thái cũ.'],
         ['Đạo Nghiệp sáng và tối','Sửa tương phản, bố cục, ảnh Thể Tu và xử lý ảnh thiếu dưới CSP.'],
         ['Bản lưu và phản hồi','Chặn ID Đạo Nghiệp không hợp lệ; dọn kết quả thu hái cũ sau khi nhập bản lưu khác.']
@@ -51,7 +52,7 @@ const Changelog=(()=>{
   const historyButton=document.getElementById('changelogHistory');
   const ackKey='tutien_changelog_ack_v1';
   const version=typeof APP_VERSION==='string'?APP_VERSION:'v0.0.0';
-  let sessionAck=false,retryQueued=false,loaded=false;
+  let sessionAck=false,retryQueued=false,loaded=false,opener=null;
   const current=()=>CHANGELOG_RELEASES.find(entry=>entry.version===version)||{
     version,title:'Thiên Địa Đổi Mới',subtitle:'Phiên bản '+version.replace(/^v/,'V'),
     intro:'Đạo hữu, một phiên bản mới đã đến. Hãy xem lịch sử cập nhật để theo dõi hành trình phát triển.',groups:[]
@@ -98,12 +99,16 @@ const Changelog=(()=>{
     if(!document.getElementById('analyticsConsent').hidden||!document.getElementById('saveConflict').hidden)return true;
     return overlays.some(panel=>panel!==dialog&&panel.id!=='roll'&&!panel.hidden);
   }
-  function open(){
+  function open(trigger){
     if(blockers())return false;
+    opener=trigger||document.activeElement;
     renderEntry(current());dialog.hidden=false;
     return true;
   }
-  function close(){if(dialog.hidden)return;acknowledge();dialog.hidden=true}
+  function close(){if(dialog.hidden)return;acknowledge();dialog.hidden=true;
+    const target=opener;opener=null;
+    setTimeout(()=>{if(target?.isConnected&&!target.closest('[hidden]'))target.focus({preventScroll:true})},0);
+  }
   function maybeShow(){
     if(!loaded||acknowledged()||!dialog.hidden||blockers())return;
     if(typeof SaveManager!=='undefined'&&SaveManager.supportsWriterLock()&&!SaveManager.isCurrent()){
@@ -114,8 +119,8 @@ const Changelog=(()=>{
   }
   document.getElementById('closeChangelog').onclick=close;
   document.getElementById('continueFromChangelog').onclick=close;
-  document.getElementById('openChangelogMenu').onclick=()=>open();
-  document.getElementById('openChangelogSettings').onclick=()=>{document.getElementById('settingsDialog').hidden=true;open()};
+  document.getElementById('openChangelogMenu').onclick=event=>open(event.currentTarget);
+  document.getElementById('openChangelogSettings').onclick=()=>{document.getElementById('settingsDialog').hidden=true;const trigger=document.getElementById('openSettings');trigger.focus();open(trigger)};
   historyButton.onclick=()=>historyButton.dataset.view==='history'?renderHistory():renderEntry(current());
   body.addEventListener('click',event=>{const button=event.target.closest('[data-version]');if(!button)return;const entry=CHANGELOG_RELEASES.find(item=>item.version===button.dataset.version)||current();renderEntry(entry)});
   const observer=new MutationObserver(maybeShow);

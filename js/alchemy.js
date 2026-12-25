@@ -129,8 +129,7 @@ function alchemy(kind='qi',count=1,batch=count>1){
   const {res,produced,grade}=alchemyOnce(kind,quote);
   if(S.dead)return;
   if(reducedEffects()){
-    const feedback=document.getElementById('quickAlchemyStatus');
-    if(feedback)feedback.textContent=res.title+' · '+res.lines.join(' · ');
+    fxTransientCard(res,document.getElementById('shortcutAlchemy'));
     return;
   }
   const ending=res.boom?'burst':produced?'pill':'ash';

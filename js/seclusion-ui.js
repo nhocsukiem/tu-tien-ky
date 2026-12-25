@@ -416,7 +416,8 @@ const SeclusionUI=(()=>{
           'Đột phá thất bại: mất '+fmtNum(S.seclusion.session.breakthroughOutcome.qiLost)+' tu vi, '+
           S.seclusion.session.breakthroughOutcome.yearsLost+' năm thọ nguyên; thương '+
           ['không','nhẹ','nặng'][S.hurt||0]+'; thất bại '+S.fails+'/3.':S.log[0]?.t||'Đột phá thất bại.';
-      render();save();
+      render();globalThis.render();save();
+      if(S.dead)setTimeout(()=>deathCard(),0);
     }
   }
   byId('scAttempt').onclick=()=>{

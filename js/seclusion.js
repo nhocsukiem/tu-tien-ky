@@ -211,7 +211,7 @@ const Seclusion=(()=>{
     if(!data?.active)return null;
     if(data.limitMonths!==null&&data.months>=data.limitMonths)return 'Đã hết thời hạn bế quan.';
     if(data.stop.full&&!data.breakthrough&&state.qi>=ProgressiveCultivation.target(state))return 'Tu vi đã viên mãn.';
-    if(data.stop.lowLife&&remainingLifeMonths(state)<=state.life*12*rules.lifeWarningFraction)return 'Thọ nguyên sắp cạn.';
+    if(data.stop.lowLife&&!data.breakthrough&&remainingLifeMonths(state)<=state.life*12*rules.lifeWarningFraction)return 'Thọ nguyên sắp cạn.';
     if(data.stop.injury&&state.hurt>=2&&state.hurt>(data.session?.startInjury??state.hurt))return 'Thương thế đã trở nặng.';
     if(data.stop.toxicity&&DanDao.read(state).toxicity>=90)return 'Đan độc đã tới ngưỡng nguy hiểm.';
     return null;

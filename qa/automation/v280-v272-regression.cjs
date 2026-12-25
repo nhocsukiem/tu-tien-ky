@@ -30,6 +30,7 @@ async function session(engine,fixture,viewport){
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(site,{waitUntil:'domcontentloaded',timeout:15000});
   await page.waitForFunction(()=>SaveManager.hasWriter());
+  if(await page.locator('#changelogDialog').isVisible())await page.locator('#continueFromChangelog').click();
   return {browser,context,page,errors};
 }
 

@@ -49,6 +49,8 @@
 :root[data-theme=light] #daoNghiepTabs button,:root[data-theme=light] .dn-card button,:root[data-theme=light] .dn-goals button{background:#e4eadc;color:#203d30;border-color:#728a70}
 :root[data-theme=light] #daoNghiepTabs button[aria-current=page],:root[data-theme=light] .dn-goals button[aria-pressed=true]{background:#27694d;color:#fff;border-color:#27694d}
 :root[data-theme=light] .dn-message{background:#e4eadc;color:#203d30;border-color:#728a70}
+#closeDaoNghiep{min-width:44px;min-height:44px}
+@media(max-width:620px){#daoNghiepTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}#daoNghiepTabs button{min-width:0;min-height:44px}}
 @media(min-width:700px){.dao-nghiep-shell{min-height:min(650px,88vh)}}
 @media(max-width:500px){#daoNghiepTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#daoNghiepTabs button{min-width:0;min-height:44px;white-space:normal}}
 @media(max-width:699px){.layout-grid .secondary-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
