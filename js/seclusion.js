@@ -23,7 +23,7 @@ const Seclusion=(()=>{
   const resources=state=>({stone:state.stone||0,herb:state.herb||0,pill:state.pill||0,
     heal:state.heal||0,breakthroughPills:Object.values(state.bdp||{}).reduce((sum,n)=>sum+(Number(n)||0),0)});
   const fresh=()=>({v:1,active:false,months:0,instability:0,foundationAwards:[0,0,0],stageCleared:0,
-    breakthrough:null,mode:'normal',limitMonths:null,stop:stopDefaults(),pillId:null,pillInterval:rules.pillInterval,
+    breakthrough:null,mode:'normal',limitMonths:null,durationKind:'condition',stop:stopDefaults(),pillId:null,pillInterval:rules.pillInterval,
     refineTarget:'purity',speed:1,paused:false,stopReason:null,lifeDamage:0,session:null,lastSummary:null});
   function remainingLifeMonths(state){return Math.max(0,state.life*12-state.m-(state.seclusion?.lifeDamage||0))}
   function checkLife(state){if(remainingLifeMonths(state)<=0){die();return false}return true}
@@ -39,7 +39,9 @@ const Seclusion=(()=>{
     const pillInterval=Number.isSafeInteger(source.pillInterval)?clamp(source.pillInterval,1,120):rules.pillInterval;
     const refineTarget=['purity','compression','meridians','stability','detox'].includes(source.refineTarget)?source.refineTarget:'purity';
     const speed=[1,2,5].includes(source.speed)?source.speed:1;
-    return {mode,limitMonths,stop,pillId,pillInterval,refineTarget,speed};
+    const durationKind=['fixed','full','condition'].includes(source.durationKind)?source.durationKind:
+      limitMonths!==null?'fixed':stop.full?'full':'condition';
+    return {mode,limitMonths,durationKind,stop,pillId,pillInterval,refineTarget,speed};
   }
   function restore(state){
     const raw=state.seclusion;
@@ -225,7 +227,11 @@ const Seclusion=(()=>{
     if(data.mode==='death'){
       data.lifeDamage=Math.min(Number.MAX_SAFE_INTEGER,data.lifeDamage+months*rules.deathVitalityCost);
       for(let i=0;i<months;i++){
-        if(Math.random()<rules.deathInjuryChance)state.hurt=Math.min(2,(state.hurt||0)+1);
+        if(Math.random()<rules.deathInjuryChance){
+          const before=state.hurt||0;
+          state.hurt=Math.min(2,before+1);
+          if(state.hurt>before)say('Bế tử quan hao tổn kinh mạch; '+(state.hurt===2?'ngươi bị trọng thương.':'ngươi bị thương nhẹ.'),'b','injury');
+        }
         if(state.daoCo?.preparation&&Math.random()<rules.deathFoundationChance)
           state.daoCo.preparation.purity=Math.max(0,state.daoCo.preparation.purity-5);
       }

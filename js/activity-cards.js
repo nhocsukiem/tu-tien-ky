@@ -32,9 +32,7 @@ function bequan(months){
 }
 function travelResult(card,summary){
   if(!reducedEffects()){fxCard(card);return}
-  const lines=summary?[summary,...card.lines.slice(1)]:[card.title,...card.lines];
-  announceActivity(lines.join(' · '));
-  render();startAuto();
+  fxTransientCard(card,document.getElementById('bExp'));
 }
 function thamhiem(requested=1){
   if(S.dead||S.rolling||fxBusy||pendingEncounter())return;
@@ -45,10 +43,10 @@ function thamhiem(requested=1){
   if(S.dead){render();return}
   const lines=journalSince(first).map(entry=>entry.t);
   lines.unshift('Đã đi 1/1 lượt · '+fmtT(S.m-month));
-  travelResult({img:'thamhiem',title:'Thám Hiểm Bí Cảnh',lines});
+  travelResult({img:'thamhiem',title:'Ngoại du',lines});
 }
 
-// Completed turns are saved individually. Reloading abandons the unspent turns.
+// Completed turns are saved individually. A reload explicitly reports unspent turns.
 let activeBatch=null;
 
 function beginBatch(kind,total){
@@ -58,6 +56,7 @@ function beginBatch(kind,total){
   const b=activeBatch={kind,total,trip,unit,done:0,wins:0,pills:0,spent:0,
     month:S.m,stone:S.stone,herbs:S.herb,qi:S.qi,phase:'running',reason:'',
     timer:null,owner:S,reduced:reducedEffects(),encounterRow:null,scrollLog:false};
+  S.batchPending={kind,total,done:0};
   const dialog=$('batchDialog');
   dialog.dataset.activity=trip?'travel':'alchemy';
   dialog.dataset.motion=b.reduced?'reduced':'full';
@@ -82,6 +81,7 @@ function beginBatch(kind,total){
 function closeBatch(b){
   clearTimeout(b.timer);activeBatch=null;$('batchDialog').hidden=true;
   $('evBatch').hidden=true;$('evBatch').textContent='';
+  if(S===b.owner){delete S.batchPending;if(freshSession())save()}
 }
 function finishBatch(b,reason){
   clearTimeout(b.timer);b.timer=null;b.phase='finished';b.reason=reason;
@@ -116,7 +116,7 @@ function recordBatchEncounter(choice,prior){
 }
 function appendBatchRow(b,month,message,state){
   const row=document.createElement('li'),time=document.createElement('small'),text=document.createElement('span');
-  const start=fmtDecimal(Math.max(1,month-b.month)),end=fmtDecimal(Math.max(1,S.m-b.month));
+  const start=fmtDecimal(Math.max(1,month-b.month+1)),end=fmtDecimal(Math.max(1,S.m-b.month));
   time.textContent='Tháng '+start+'–'+end;
   text.textContent=message;
   row.dataset.state=state;
@@ -152,6 +152,7 @@ function stepBatch(b){
   const pending=pendingEncounter();
   if(pending)message=[message,'Cơ duyên · '+batchEncounterTitle()].filter(Boolean).join(' ');
   b.done++;
+  S.batchPending={kind:b.kind,total:b.total,done:b.done};
   const row=appendBatchRow(b,month,message||(danger?'Gặp nguy hiểm trên đường.':'Bình an trở về.'),pending||danger||boom?'interrupted':'');
   if(pending)b.encounterRow=row;
   save();
@@ -184,7 +185,17 @@ function renderBatchTotals(b){
   $('batchTotals').replaceChildren(...items);
 }
 function syncBatch(){
-  const b=activeBatch;if(!b)return;
+  const b=activeBatch;
+  if(!b){
+    const pending=S?.batchPending;
+    if(pending&&pending.done<pending.total){
+      const notice=(pending.kind==='explore'?'Ngoại du':'Luyện đan')+' '+pending.done+'/'+pending.total+
+        ' đã dừng khi tải lại; còn '+(pending.total-pending.done)+' lượt chưa thực hiện.';
+      if(pendingEncounter()){$('evBatch').hidden=false;$('evBatch').textContent=notice}
+      else{$('evBatch').hidden=true;say(notice,'y','cultivation');announceActivity(notice);delete S.batchPending;save()}
+    }
+    return;
+  }
   if(S!==b.owner||S.dead){closeBatch(b);return}
   const pending=pendingEncounter(),dialog=$('batchDialog');
   const progress=b.done+'/'+b.total+' '+b.unit;

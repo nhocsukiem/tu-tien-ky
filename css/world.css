@@ -284,6 +284,17 @@
   .world-screen[data-mode="place"] .world-map-back{font-size:11px}
 }
 @media(max-width:360px){.world-map-marker-label{font-size:11px}}
+@media(max-width:360px){
+  .world-map-art{aspect-ratio:auto;overflow:hidden}
+  .world-map-art>img{height:210px}
+  .world-map-route{height:210px}
+  .world-map-art::after{inset:170px 0 auto;height:40px}
+  .world-map-caption{top:182px;bottom:auto}
+  .world-map-markers{position:relative;inset:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;background:var(--jade-deep)}
+  .world-map-marker,.world-map-marker:hover:not(:disabled),.world-map-marker:active:not(:disabled){position:static;transform:none;width:100%;height:auto;min-height:44px;border:1px solid #bba46d;border-radius:6px;background:#103b32}
+  .world-map-marker::before{display:none}
+  .world-map-marker-label,.world-map-marker[data-location="location:sonmon"] .world-map-marker-label{position:static;transform:none;min-width:0;max-width:none;min-height:0;padding:5px;border:0;background:transparent;box-shadow:none}
+}
 :root[data-theme=light] .world-screen :is(.world-kicker,.world-section-heading span,.world-location-state,.world-theme-label,.world-breadcrumb,.world-map-foot,.world-explore-meta,.world-action-item small){color:#365247}
 :root[data-theme=light] .world-screen .world-explore-status[data-state="inactive"]{color:#365247}
 

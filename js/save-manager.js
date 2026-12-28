@@ -8,7 +8,7 @@
   const idPattern=/^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$/;
   const isObject=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
   const dangerousKeys=new Set(['__proto__','prototype','constructor']);
-  const importKeys=new Set(('_saveRevision saveSchemaVersion alch ascensionReviewed bdp boost breakthroughGrade completedLives danDao daoCo daoNghiep dead demon dmsg ee ev evT explorationYears fails garden gen gender heal herb herbGrades historicalLog hm hqs hurt insightRealm legacy life log m milestones mult name pT passiveCooldowns paused pill pillGrades previousMonths pts qi realm restM rolled rolling rolls root seclusion stone tl tname totalFailures world').split(' '));
+  const importKeys=new Set(('_saveRevision saveSchemaVersion alch ascensionReviewed batchPending bdp boost breakthroughGrade completedLives danDao daoCo daoNghiep dead demon dmsg ee ev evT explorationYears fails garden gen gender heal herb herbGrades historicalLog hm hqs hurt insightRealm legacy life log m milestones mult name pT passiveCooldowns paused pill pillGrades previousMonths pts qi realm restM rolled rolling rolls root seclusion stone tl tname totalFailures world').split(' '));
   const parseSave=text=>JSON.parse(text,(property,value)=>dangerousKeys.has(property)?undefined:value);
   let expectedRevision=0;
   const supportsWriterLock=()=>typeof navigator!=='undefined'&&!!navigator.locks?.request;

@@ -1,5 +1,12 @@
 # Lịch sử cập nhật Thâm Uyên
 
+## V2.8.0 · Khắc phục Game QC độc lập cho Staging — 28/12/2026
+
+- Đồng bộ Đạo Cơ sau khi đóng cửa sổ, làm tròn số hiển thị, báo rõ các lượt Ngoại Du chưa thực hiện sau tải lại và sửa các nhãn, trạng thái Bế Quan, nhật ký, Đan Kiếp.
+- Cải thiện tạo nhân vật ngang màn hình, bản đồ 320 px, Linh Điền, Changelog, cảnh báo thọ nguyên và thất bại đột phá, thẻ Đạo Đồ, Túi trữ vật và bảng Thuộc Tính.
+- Giữ nguyên công thức, phần thưởng và chi phí gameplay. Tự tiếp tục Ngoại Du sau cơ duyên cần quyết định thiết kế riêng; không thay đổi cơ chế trong bản vá này.
+- Candidate này dành cho Staging và vòng nghiệm thu độc lập tiếp theo. Báo cáo xác minh, giới hạn và manifest nằm trong gói bàn giao Game QC.
+
 ## V2.8.0 · Khắc phục QA cuối cho Staging — 25/12/2026
 
 - Sửa dòng thọ nguyên tràn khỏi thẻ ở desktop và mobile; cân lại độ sáng ảnh Tu hành, độ rõ nút Đạo Nghiệp và địa điểm bị khóa trong giao diện Huyền Mặc.

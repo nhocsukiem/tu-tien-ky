@@ -343,7 +343,7 @@ $('gardenTabs').onkeydown=e=>{
 function closeGarden(){
   if(fxBusy)return;
   gardenTabAnimation?.cancel();
-  gardenOpen=false;$('gardenDialog').hidden=true;startAuto();
+  gardenOpen=false;$('gardenDialog').hidden=true;render();startAuto();
 }
 $('openGarden').onclick=()=>{
   if(pendingEncounter()){announceActivity('Hãy giải quyết cơ duyên đang chờ trước khi vào Linh Điền.');return}

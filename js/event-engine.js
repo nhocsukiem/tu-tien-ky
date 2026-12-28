@@ -1008,7 +1008,8 @@
     if(typeof say==='function'&&(narrative||summary)){
       say([narrative,summary].filter(Boolean).join(' '),effects.logColor||'',{event:get(source),effects});
     }
-    if(loss>0&&typeof say==='function')say('Mất '+fmtQiAmount(loss)+' tu vi.',effects.logColor||'b','adverse');
+    if(loss>0&&get(source)?.activity!=='quan'&&typeof say==='function')
+      say('Mất '+fmtQiAmount(loss)+' tu vi.',effects.logColor||'b','adverse');
     return summary||narrative;
 
   }

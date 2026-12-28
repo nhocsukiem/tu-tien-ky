@@ -77,7 +77,7 @@ function fxTransientCard(res,focusAfterClose){
   $('fx').setAttribute('aria-describedby','fxl');
   fxTransient={resumeAuto,focusAfterClose};
 }
-const FX_TITLES={dpOk:'Đột Phá Thành Công',dpFail:'Đột Phá Thất Bại',bequan:'Bế Quan Tu Luyện',thamhiem:'Thám Hiểm Bí Cảnh'};
+const FX_TITLES={dpOk:'Đột Phá Thành Công',dpFail:'Đột Phá Thất Bại',bequan:'Bế Quan Tu Luyện',thamhiem:'Ngoại du'};
 const resultTiers={dpOk:'major',dpFail:'major',kyngo:'significant',bicanh:'major',ok:'significant',herb:'significant'};
 function fxResult(r,endingPlayed){
   $('fx').dataset.tier=r.presentation||resultTiers[r.img]||'standard';

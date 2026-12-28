@@ -6,14 +6,14 @@
 <title>Thâm Uyên</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/effects.css?v=231204b">
-<link rel="stylesheet" href="css/bag.css">
-<link rel="stylesheet" href="css/field-guide.css?v=272">
-<link rel="stylesheet" href="css/garden.css">
-<link rel="stylesheet" href="css/world.css">
+<link rel="stylesheet" href="css/bag.css?v=280-qc-remediation-1">
+<link rel="stylesheet" href="css/field-guide.css?v=280-qc-remediation-1">
+<link rel="stylesheet" href="css/garden.css?v=280-qc-remediation-1">
+<link rel="stylesheet" href="css/world.css?v=280-qc-remediation-1">
 <link rel="stylesheet" href="css/ux-v260.css">
-<link rel="stylesheet" href="css/seclusion-ui.css?v=272-theme-4">
-<link rel="stylesheet" href="css/dao-nghiep.css?v=280-dao-do-webp-1">
-<link rel="stylesheet" href="css/changelog.css?v=280">
+<link rel="stylesheet" href="css/seclusion-ui.css?v=280-qc-remediation-1">
+<link rel="stylesheet" href="css/dao-nghiep.css?v=280-qc-remediation-1">
+<link rel="stylesheet" href="css/changelog.css?v=280-qc-remediation-1">
 <meta name="application-name" content="Thâm Uyên V2.8.0 · Đạo Nghiệp">
 <meta name="description" content="Tu luyện, luyện đan và vượt thiên kiếp qua nhiều kiếp nhân sinh trong Thâm Uyên.">
 <meta property="og:title" content="Thâm Uyên">
@@ -138,7 +138,7 @@
           <section id="scEvent" class="sc-event" aria-labelledby="scEventTitle" hidden><img id="scEventArt" alt="Minh họa sự kiện"><div><small id="scEventHeading"></small><h3 id="scEventTitle"></h3><p id="scEventDescription"></p><div id="scEventChoices" class="sc-event-choices"></div></div></section>
           <div id="scQuiet" class="sc-quiet"><h3>Diễn biến bế quan</h3><p>Linh khí đang vận chuyển ổn định...</p><p id="scEventPlaceholder">Sự kiện và lựa chọn sẽ xuất hiện tại đây.</p><ol id="scEventHistory" aria-label="Sự kiện bế quan đã xử lý"></ol></div>
           <p id="scOutcome" class="sc-outcome" role="status" hidden></p>
-          <section id="scSummary" class="sc-summary" aria-labelledby="scSummaryTitle" hidden><h3 id="scSummaryTitle">Tổng kết xuất quan</h3><dl id="scSummaryRows"></dl><div class="sc-summary-next"><button id="scReenter" type="button">Bế quan tiếp</button><button id="scFoundation" type="button">Luyện Đạo Cơ</button><button id="scBreakthrough" type="button">Chuẩn bị đột phá</button></div></section>
+          <section id="scSummary" class="sc-summary" aria-labelledby="scSummaryTitle" hidden><h3 id="scSummaryTitle">Tổng kết xuất quan</h3><img id="scSummaryArt" src="img/dao-co/truc-co.webp" alt="Minh họa đột phá Trúc Cơ" hidden><dl id="scSummaryRows"></dl><div class="sc-summary-next"><button id="scReenter" type="button">Bế quan tiếp</button><button id="scFoundation" type="button">Luyện Đạo Cơ</button><button id="scBreakthrough" type="button">Chuẩn bị đột phá</button></div></section>
           <div class="sc-actions"><button id="scContinue" class="sc-primary" type="button">Tạm dừng bế quan</button><button id="scExit" type="button">Xuất quan</button></div>
           <p id="scRisk" class="sc-risk"></p>
         </div>
@@ -150,7 +150,7 @@
 <div id="roll" role="dialog" aria-modal="true" aria-label="Chọn nhân vật" tabindex="-1" hidden>
 <div class="roll-card">
 <div class="entry-cover">
-  <div class="entry-inscription"><span class="entry-seal">Kiếp <span id="rGen"></span></span><h1>Thâm Uyên</h1></div>
+<div class="entry-inscription"><span id="rGenBadge" class="entry-seal">Kiếp <span id="rGen"></span></span><h1>Thâm Uyên</h1></div>
   <span id="rN" hidden></span>
 </div>
 <div class="entry-page">
@@ -194,7 +194,7 @@
 </div>
 </div>
 <div class="entry-primary-action"><button class="main" id="rGo">Bắt đầu tu tiên</button></div>
-<details class="entry-utilities" open>
+<details class="entry-utilities">
   <summary><strong>Bản lưu &amp; khôi phục</strong><span>Giữ lại hành trình</span></summary>
   <div class="entry-utilities-content">
     <div class="save-recovery">
@@ -320,7 +320,9 @@
       <div><dt>Tu vi</dt><dd id="statsQi"></dd></div><div><dt>Thọ nguyên</dt><dd id="statsLife"></dd></div>
       <div><dt>Linh căn</dt><dd id="statsRoot"></dd></div><div><dt>Thể chất</dt><dd id="statsPhysique"></dd></div>
       <div><dt>Tốc độ tu luyện</dt><dd id="statsRate"></dd></div><div><dt>Linh thạch</dt><dd id="statsStone"></dd></div>
-      <div><dt>Đạo duyên</dt><dd id="statsLegacy"></dd></div><div><dt>Trạng thái</dt><dd id="statsStatus"></dd></div>
+      <div><dt>Đạo duyên</dt><dd id="statsLegacy"></dd></div><div><dt>Đạo Đồ</dt><dd id="statsPath"></dd></div>
+      <div><dt>Công pháp chủ tu</dt><dd id="statsTechnique"></dd></div><div><dt>Pháp bảo bản mệnh</dt><dd id="statsArtifact"></dd></div>
+      <div><dt>Trạng thái</dt><dd id="statsStatus"></dd></div>
     </dl>
   </section>
 </div>
@@ -328,7 +330,7 @@
   <section class="secondary-shell explore-shell"><header><h2 id="exploreDialogTitle">Ngoại du</h2><button id="closeExplore" type="button">Đóng</button></header><div id="exploreWindowBody"></div></section>
 </div>
 <div id="settingsDialog" class="secondary-window" role="dialog" aria-modal="true" aria-labelledby="settingsDialogTitle" tabindex="-1" hidden>
-  <section class="secondary-shell settings-shell"><header><h2 id="settingsDialogTitle">Cài đặt</h2><button id="closeSettings" type="button">Đóng</button></header><div id="settingsWindowBody"></div><div class="analytics-setting"><p>Thống kê sử dụng <span id="analyticsSettingsStatus"></span></p><button type="button" data-analytics-choice="declined">Tắt thống kê</button><button type="button" data-analytics-choice="accepted">Đồng ý</button><p><button type="button" id="exportSaveSettings">Xuất bản lưu</button></p><p><button type="button" id="openChangelogSettings" aria-haspopup="dialog" aria-controls="changelogDialog">Xem lịch sử cập nhật</button></p></div></section>
+  <section class="secondary-shell settings-shell"><header><h2 id="settingsDialogTitle">Cài đặt</h2><button id="closeSettings" type="button">Đóng</button></header><div id="settingsWindowBody"></div><div class="analytics-setting"><p>Thống kê sử dụng <span id="analyticsSettingsStatus"></span></p><button type="button" data-analytics-choice="declined">Tắt thống kê</button><button type="button" data-analytics-choice="accepted">Bật thống kê</button><p><button type="button" id="exportSaveSettings">Xuất bản lưu</button></p><p><button type="button" id="openChangelogSettings" aria-haspopup="dialog" aria-controls="changelogDialog">Xem lịch sử cập nhật</button></p></div></section>
 </div>
 <div id="daoNghiepDialog" class="secondary-window" role="dialog" aria-modal="true" aria-labelledby="daoNghiepTitle" tabindex="-1" hidden>
   <section class="secondary-shell dao-nghiep-shell"><header><h2 id="daoNghiepTitle">ĐẠO NGHIỆP</h2><button id="closeDaoNghiep" type="button" aria-label="Đóng Đạo Nghiệp">×</button></header>
@@ -459,7 +461,7 @@
 </section>
 <section id="trialPanel" class="field-panel trial-panel" aria-labelledby="trialHeading" tabindex="-1">
   <div class="panel-heading"><h2 id="trialHeading">Đột phá cảnh giới</h2>
-    <div id="trialGuide" class="trial-guide" hidden><span id="trialLife"></span><a class="field-link" id="trialExplore" href="#explorePanel" hidden>Thám hiểm kiếm linh thạch</a><a class="field-link" id="trialAlchemy" href="#alchemyPanel" hidden>Đến Luyện đan</a></div>
+    <div id="trialGuide" class="trial-guide" hidden><span id="trialLife"></span><a class="field-link" id="trialExplore" href="#explorePanel" hidden>Ngoại du kiếm linh thạch</a><a class="field-link" id="trialAlchemy" href="#alchemyPanel" hidden>Đến Luyện đan</a></div>
   </div>
   <div class="trial-body"><div class="formation-frame"><img id="trialFormationArt" class="formation-art" src="img/dao-co/truc-co.webp" alt="Minh họa mốc Trúc Cơ"></div>
     <div class="trial-requirements" id="trialRequirements">
@@ -479,7 +481,7 @@
       <button class="seal" id="bBreak">Đột phá</button>
     </div>
   </div>
-  <p class="sub" id="brkHint" hidden></p>
+  <p class="sub" id="brkHint" hidden></p><p id="brkFailureWarning" class="brk-failure-warning" hidden></p>
   <p id="daoCoHistory" class="sub"></p>
   <div class="trial-tools" id="trialTools">
     <button id="bInsight" hidden>Vào bế quan ngộ đạo</button>
@@ -555,7 +557,7 @@
   </div>
   <figure class="scenic-frame"><img src="img/tham-hiem-bi-canh.jpg" alt="" width="960" height="717" decoding="async"></figure>
   <p id="expeditionRisk">Mỗi lượt tốn ít nhất 3 tháng. Có thể nhận tu vi, linh thạch, linh thảo hoặc cơ duyên; cũng có thể mất tài nguyên, tu vi, thêm thời gian và chịu thương. Kết quả ngẫu nhiên.</p>
-  <button id="bExp" aria-describedby="expeditionTime expeditionRisk"><strong>Thám hiểm</strong><span class="action-meta" id="expeditionTime">3 tháng/lượt</span></button>
+  <button id="bExp" aria-describedby="expeditionTime expeditionRisk"><strong>Ngoại du</strong><span class="action-meta" id="expeditionTime">3 tháng/lượt</span></button>
 </section>
 <section id="nurturePanel" class="field-panel activity-panel nurture-panel" aria-labelledby="nurtureHeading" tabindex="-1">
   <div class="panel-heading"><h2 id="nurtureHeading">Dưỡng linh</h2><button id="openGarden" aria-haspopup="dialog" aria-controls="gardenDialog">Vào Linh Điền ›</button></div>
@@ -652,7 +654,7 @@
       <section class="world-current" aria-labelledby="worldActionTitle">
         <div class="world-place-hud" aria-label="Chỉ số nhân vật khi khám phá">
           <div><span>Thọ nguyên</span><strong id="worldHudLife"></strong></div>
-          <div><span>Tu vi</span><strong id="worldHudQi"></strong></div>
+          <div><span>Tu vi cảnh giới</span><strong id="worldHudQi"></strong></div>
           <div><span>Linh thạch</span><strong id="worldHudStone"></strong></div>
           <div><span>Thương thế</span><strong id="worldHudHurt"></strong></div>
         </div>
@@ -677,7 +679,7 @@
 <script src="js/events.js"></script>
 <script src="js/assets.js?v=280-dao-do-webp-1"></script>
 <script src="js/death-achievement-art.js"></script>
-<script src="js/fx.js"></script>
+<script src="js/fx.js?v=280-qc-remediation-1"></script>
 <script src="js/death-share.js"></script>
 <script src="js/dan-dao.js"></script>
 <script src="js/alchemy.js"></script>
@@ -686,28 +688,28 @@
 <script src="js/bag.js"></script>
 <script src="js/ui-effects.js"></script>
 <script src="js/confirm.js"></script>
-<script src="js/activity-cards.js"></script>
-<script src="js/event-engine.js"></script>
-<script src="js/events-v2.js"></script>
+<script src="js/activity-cards.js?v=280-qc-remediation-1"></script>
+<script src="js/event-engine.js?v=280-qc-remediation-1"></script>
+<script src="js/events-v2.js?v=280-qc-remediation-1"></script>
 <script src="js/content-registry.js"></script>
 <script src="js/world-data.js"></script>
 <script src="js/world-engine.js"></script>
 <script src="js/world-events.js"></script>
 <script src="js/world-actions.js"></script>
 <script src="js/screen-manager.js"></script>
-<script src="js/save-manager.js"></script>
+<script src="js/save-manager.js?v=280-qc-remediation-1"></script>
 <script src="js/dao-nghiep.js?v=280-rc"></script>
-<script src="js/seclusion.js"></script>
+<script src="js/seclusion.js?v=280-qc-remediation-1"></script>
 <script src="js/world-ui.js"></script>
 <script src="js/analytics.js?v=272-consent-6"></script>
-<script src="js/game.js"></script>
-<script src="js/garden-ui.js"></script>
-<script src="js/secondary-windows.js"></script>
-<script src="js/dao-nghiep-ui.js?v=280-dao-do-webp-1"></script>
-<script src="js/seclusion-ui.js"></script>
+<script src="js/game.js?v=280-qc-remediation-1"></script>
+<script src="js/garden-ui.js?v=280-qc-remediation-1"></script>
+<script src="js/secondary-windows.js?v=280-qc-remediation-1"></script>
+<script src="js/dao-nghiep-ui.js?v=280-qc-remediation-1"></script>
+<script src="js/seclusion-ui.js?v=280-qc-remediation-1"></script>
 <script src="js/dialogs.js"></script>
 <script src="js/changelog.js?v=280"></script>
 <script src="js/layout.js"></script>
-<script src="js/entry-utilities.js?v=272"></script>
+<script src="js/entry-utilities.js?v=280-qc-remediation-1"></script>
 </body>
 </html>

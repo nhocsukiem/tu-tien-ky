@@ -374,8 +374,8 @@ test('empty quality history adds no gap before breakthrough tools',async()=>{
   const {page,errors}=await pageAt(1920,900);
   await page.evaluate(()=>{S.qi=832;S.boost=1;render()});
   assert.equal(await page.locator('#daoCoHistory').isHidden(),true);
-  const gap=await page.evaluate(()=>document.getElementById('trialTools').getBoundingClientRect().top-document.querySelector('#trialPanel .trial-body').getBoundingClientRect().bottom);
-  assert.ok(gap<=8,'empty history should not reserve vertical space');
+  const gap=await page.evaluate(()=>document.getElementById('trialTools').getBoundingClientRect().top-document.getElementById('brkFailureWarning').getBoundingClientRect().bottom);
+  assert.ok(gap<=16,'empty history should not reserve vertical space after the failure warning');
   await page.evaluate(()=>{S.realm=1;DaoCo.restore(S);render()});
   assert.equal(await page.locator('#daoCoHistory').isVisible(),true);
   assert.match(await page.locator('#daoCoHistory').innerText(),/Chưa phân phẩm/);

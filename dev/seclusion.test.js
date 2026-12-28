@@ -16,7 +16,7 @@ test('legacy saves receive a bounded seclusion state and keep original cultivati
   const game=session();
   assert.deepEqual(game.val('S.seclusion'),{
     v:1,active:false,months:0,instability:0,foundationAwards:[0,0,0],stageCleared:0,breakthrough:null,
-    mode:'normal',limitMonths:null,stop:{full:false,lowLife:true,pillOut:false,toxicity:true,injury:true,breakthrough:true},
+    mode:'normal',limitMonths:null,durationKind:'condition',stop:{full:false,lowLife:true,pillOut:false,toxicity:true,injury:true,breakthrough:true},
     pillId:null,pillInterval:12,refineTarget:'purity',speed:1,paused:false,stopReason:null,
     lifeDamage:0,session:null,lastSummary:null
   });

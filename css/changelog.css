@@ -21,7 +21,7 @@
 .changelog-card h4{margin:0 0 2px;color:#f7edcf;font-size:15px;line-height:1.3}
 .changelog-card p{margin:0;color:#c9d5c8;font-size:13px;line-height:1.4}
 .changelog-history-list{display:grid;gap:8px}
-.changelog-history-list button{width:100%;min-height:54px;padding:9px 12px;text-align:left;border:1px solid #638270;border-radius:7px;background:#10382d;color:#f5eedb}
+.changelog-history-list button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;min-height:54px;padding:9px 12px;text-align:left;border:1px solid #638270;border-radius:7px;background:#10382d;color:#f5eedb}
 .changelog-history-list strong,.changelog-history-list span{display:block}
 .changelog-history-list span{margin-top:2px;color:#c8d3c5;font-size:12px}
 .changelog-footer{display:grid;gap:7px;flex:none;padding:12px 22px 13px;border-top:1px solid #7a6950;background:#102d24}

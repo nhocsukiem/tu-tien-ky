@@ -39,6 +39,10 @@ function renderStatsWindow(){
   $secondary('statsQi').textContent=$secondary('statsQi').textContent.replace(/^Tổng cảnh giới\s*/, '').replace(/^Tu vi\s*/, '');
   $secondary('statsPhysique').textContent=$secondary('statsPhysique').textContent.replace(/^Thể chất:\s*/, '');
   $secondary('statsRealm').textContent=[$secondary('realm').textContent,$secondary('stage').textContent].filter(Boolean).join(' · ');
+  const dao=DaoNghiep.data(S),bound=DaoNghiep.artifact(S);
+  $secondary('statsPath').textContent=DaoNghiep.paths[dao.path]?.name||'Chưa chọn';
+  $secondary('statsTechnique').textContent=DaoNghiep.techniques[dao.active]?.name||'Chưa trang bị';
+  $secondary('statsArtifact').textContent=bound?DaoNghiep.recipes[bound.recipe]?.name||'Chưa có':'Chưa nhận chủ';
   $secondary('statsStatus').textContent=$secondary('seclusionStatus').textContent||$secondary('cultivationStatus').textContent;
   $secondary('statsPortrait').src=$secondary('profilePortrait').src;
 }
