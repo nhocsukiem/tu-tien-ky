@@ -232,6 +232,8 @@
 .world-history li{padding:6px 8px;border-left:2px solid var(--jade);background:var(--panel2);color:var(--mute);font:500 11px/1.35 var(--field-sans)}
 .world-location.is-locked{opacity:.76}
 .world-location.is-locked button{cursor:not-allowed}
+:root[data-theme=dark] .world-location.is-locked{opacity:1;background:#0b281f;border-color:#385a48}
+:root[data-theme=dark] .world-location.is-locked button:disabled{opacity:1;background:#102c23;color:#b4c7b8;border-color:#476454}
 .world-map-marker.is-locked::before{background:#566e63;border-color:#b5b9a5;box-shadow:0 0 0 4px #123b32a8}
 .world-map-marker.is-locked:disabled{opacity:.9}
 .world-map-marker.is-locked .world-map-marker-label{border-color:#b9c2a6;background:#19382f;color:#f4ead0}

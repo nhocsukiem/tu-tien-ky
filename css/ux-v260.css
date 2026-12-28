@@ -216,6 +216,13 @@ main{max-width:1680px;padding-inline:clamp(12px,2vw,32px)}
 .profile .stat-life{min-width:150px}
 .profile .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
 .profile .stat{min-width:0}
+@media(min-width:860px) and (min-height:620px){
+  .profile .stat-life #lifeRemaining{grid-area:4/1/5/-1;justify-self:center;max-width:100%;white-space:normal;text-align:center;line-height:1.25}
+}
+@media(max-width:699px){
+  .profile .stat-life #lifeRemaining{max-width:100%;white-space:normal;text-align:center;line-height:1.2}
+}
+:root[data-theme=dark] #cultivationPanel .cultivation-scene img{filter:brightness(.78) saturate(.85)}
 #cultivationPanel{display:flex;flex-direction:column;gap:10px}
 #cultivationPanel .panel-heading{margin-bottom:0}
 #cultivationPanel .cultivation-scene{order:1}

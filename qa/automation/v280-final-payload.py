@@ -10,6 +10,7 @@ handoff = repo / 'qa' / 'handoff-v280-final'
 payload = handoff / 'payload'
 git = ['git', '-c', f'safe.directory={repo.as_posix()}']
 commit = subprocess.check_output(git + ['rev-parse', 'HEAD'], cwd=repo, text=True).strip()
+parent = subprocess.check_output(git + ['rev-parse', 'HEAD^'], cwd=repo, text=True).strip()
 if subprocess.check_output(git + ['status', '--porcelain', '--untracked-files=no'], cwd=repo, text=True).strip():
     raise SystemExit('Tracked source changed after commit')
 if payload.exists():
@@ -28,7 +29,7 @@ for name in runtime:
     rows.append({'path': name, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
                  'delivery': 'deployment-config' if name == 'vercel.json' else 'public-runtime'})
 source = {'manifestVersion': 1, 'candidateId': candidate, 'commit': commit,
-          'parentCommit': '40d206cf7e68edcdaa2fc65b3df37c6f17ad264f',
+          'parentCommit': parent,
           'packagedAtUtc': stamp, 'trackedRuntimeFiles': len(rows), 'files': rows}
 source_bytes = (json.dumps(source, ensure_ascii=False, indent=2) + '\n').encode()
 (handoff / 'source-manifest.json').write_bytes(source_bytes)

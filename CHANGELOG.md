@@ -2,6 +2,7 @@
 
 ## V2.8.0 · Khắc phục QA cuối cho Staging — 25/12/2026
 
+- Sửa dòng thọ nguyên tràn khỏi thẻ ở desktop và mobile; cân lại độ sáng ảnh Tu hành, độ rõ nút Đạo Nghiệp và địa điểm bị khóa trong giao diện Huyền Mặc.
 - Giữ màn hình đầu khi mở lại trang có bản lưu: hỏi lựa chọn Google Analytics nếu chưa chọn, hiển thị Changelog chưa xem, rồi để người chơi tự bấm Tiếp tục tu hành.
 - Sửa luồng Phi Thăng, xem lại hành trình và chuyển sinh; bản lưu Phi Thăng đã mắc kẹt mở lại được mà không cộng thưởng lần nữa.
 - Sửa cảnh báo bản lưu trên mobile, ngưỡng dừng Bế Quan đột phá, kết quả luyện đan giảm hiệu ứng, tương phản tiêu đề luyện đan, xác thực danh xưng bản nhập, tiêu điểm Changelog và thông báo sao lưu khi nhập lần đầu.
