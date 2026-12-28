@@ -185,41 +185,41 @@
       "assetId": "path-body",
       "featureId": "body",
       "category": "cultivation-path",
-      "file": "img/v280/path-body.jpg",
-      "width": 650,
-      "height": 975,
-      "bytes": 181229,
-      "sha256": "633307f4fad04bb1580c973a4d89e6247d6ed22f97be3fa7ff392a5d7c55a07a"
+      "file": "img/v280/the-tu.webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 34404,
+      "sha256": "4fe507d9ad4abf8509395eb531aa981a942947dc541016a37c9cb87feec67f40"
     },
     {
       "assetId": "path-magic",
       "featureId": "magic",
       "category": "cultivation-path",
-      "file": "img/v280/path-magic.jpg",
-      "width": 650,
-      "height": 867,
-      "bytes": 161632,
-      "sha256": "292e258b0bcfa46de55613e29cd257d7e9c5e884654939582cfeddb61df14dc1"
+      "file": "img/v280/phap-tu.webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 26296,
+      "sha256": "9dc4be5b3f54506109dec8393ea16a1edfcd2f5153080c4424915d0969bfa1f2"
     },
     {
       "assetId": "path-pill",
       "featureId": "pill",
       "category": "cultivation-path",
-      "file": "img/v280/path-pill.jpg",
-      "width": 650,
-      "height": 726,
-      "bytes": 148909,
-      "sha256": "e1e84fa58797b7544317bd25f54893e5ad8e306c545929a4fe4ccc2d8b19d780"
+      "file": "img/v280/dan-tu.webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 28782,
+      "sha256": "0244aacf0dc3e4d5dd43ce76a11fc117fa0bfd57759f2bcd1797234a38acf235"
     },
     {
       "assetId": "path-sword",
       "featureId": "sword",
       "category": "cultivation-path",
-      "file": "img/v280/path-sword.jpg",
-      "width": 650,
-      "height": 867,
-      "bytes": 140613,
-      "sha256": "4654797abfcc30a39ee826b3169c1515f046e5acb053dd3dcc8c5b8186fc41ab"
+      "file": "img/v280/kiem-tu.webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 23542,
+      "sha256": "46f3aa2477a820b0eac92e3b85eb54094198e29c16fcef8dad35a960a614db35"
     },
     {
       "assetId": "tech-body",

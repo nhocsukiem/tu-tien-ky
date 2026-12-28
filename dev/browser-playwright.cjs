@@ -5,7 +5,9 @@ const path=require('node:path');
 const os=require('node:os');
 const roots=[__dirname];
 if(process.env.APPDATA)roots.push(path.join(process.env.APPDATA,'npm','node_modules','omniroute','node_modules'));
-const {chromium}=require(require.resolve('playwright',{paths:roots}));
+let chromium;
+try{({chromium}=require(require.resolve('playwright',{paths:roots})))}
+catch{({chromium}=require('../qa/automation/playwright-runtime.cjs'))}
 const cache=path.join(process.env.LOCALAPPDATA||path.join(os.homedir(),'AppData','Local'),'ms-playwright');
 const installed=fs.existsSync(cache)?fs.readdirSync(cache)
   .filter(name=>name.startsWith('chromium_headless_shell-')).sort().reverse():[];

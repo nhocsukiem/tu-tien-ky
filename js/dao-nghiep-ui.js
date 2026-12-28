@@ -2,7 +2,7 @@
 const DaoNghiepUI=(()=>{
   const dialog=$('daoNghiepDialog'),body=$('daoNghiepBody'),tabs=$('daoNghiepTabs');
   const trial=$('daoTribulation'),trialChoices=$('daoTribulationChoices');
-  const art=id=>'img/v280/'+id+'.jpg';
+  const art=id=>IMG['dn-'+id]||'img/v280/'+id+'.jpg';
   const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   let tab='paths';
   function open(name='paths'){
@@ -11,7 +11,20 @@ const DaoNghiepUI=(()=>{
     feedback('');dialog.hidden=false;render();return true;
   }
   function close(){dialog.hidden=true;startAuto()}
-  function img(id,label,item=false){return `<img ${item?'class="dn-item-art"':''} src="${art(id)}" alt="${esc(label)}" width="320" height="220" loading="lazy">`}
+  function img(id,label,item=false){
+    if(id.startsWith('path-'))return `<div class="dn-path-art" role="img" aria-label="${esc(label)}"><img src="${art(id)}" alt="" width="600" height="400" loading="eager" decoding="async"><span class="dn-path-status" aria-hidden="true">Đang tải ảnh ${esc(label)}…</span></div>`;
+    return `<img ${item?'class="dn-item-art"':''} src="${art(id)}" alt="${esc(label)}" width="320" height="220" loading="lazy">`;
+  }
+  function pathImageState(event,loaded){
+    const image=event.target;
+    if(!image.matches?.('.dn-path-art img'))return;
+    const frame=image.parentElement,status=frame.querySelector('.dn-path-status');
+    frame.dataset.state=loaded?'ready':'error';
+    image.hidden=!loaded;status.hidden=loaded;
+    if(!loaded)status.textContent='Ảnh '+frame.getAttribute('aria-label')+' chưa tải được';
+  }
+  body.addEventListener('load',event=>pathImageState(event,true),true);
+  body.addEventListener('error',event=>pathImageState(event,false),true);
   function pathsPage(){
     const d=DaoNghiep.data(S);
     const reason=d.path&&S.stone<3?' Thiếu 3 linh thạch để đổi đạo.':'';

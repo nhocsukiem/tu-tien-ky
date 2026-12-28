@@ -14,6 +14,10 @@
 .dn-card{background:#1b3029;border:1px solid #566c5b;border-radius:7px;padding:10px;min-width:0;overflow:hidden}
 .dn-card[aria-selected="true"]{border-color:#b6d18f;box-shadow:inset 0 0 0 1px #99b181}
 .dn-card img{width:100%;height:125px;object-fit:cover;object-position:center 12%;border-radius:5px;border:1px solid #75836f;display:block}
+.dn-card .dn-path-art{position:relative;flex:none;width:100%;aspect-ratio:3/2;overflow:hidden;border:1px solid #75836f;border-radius:5px;background:linear-gradient(145deg,#243b33,#132820)}
+.dn-card .dn-path-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;border:0;border-radius:4px}
+.dn-card .dn-path-art img[hidden],.dn-path-status[hidden]{display:none}
+.dn-path-status{position:absolute;inset:0;display:grid;place-items:center;padding:12px;color:#e4d5b7;text-align:center;font-size:13px;line-height:1.4}
 .dn-card .dn-item-art{width:65px;height:65px;float:left;margin:0 9px 5px 0;object-position:center}
 .dn-card h4{color:#edd39d;font-size:.97rem;margin:8px 0 5px}
 .dn-card p{font-size:.85rem}

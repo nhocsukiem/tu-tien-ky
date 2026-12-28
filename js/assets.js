@@ -39,6 +39,10 @@ function journalKind(source,color,text=''){
 }
 const IMG={
   itemDetox:'img/jade/detox.webp',
+  'dn-path-sword':'img/v280/kiem-tu.webp',
+  'dn-path-body':'img/v280/the-tu.webp',
+  'dn-path-magic':'img/v280/phap-tu.webp',
+  'dn-path-pill':'img/v280/dan-tu.webp',
   'dn-tech-sword':'img/v280/tech-sword.jpg',
   'dn-tech-body':'img/v280/tech-body.jpg',
   'dn-tech-magic':'img/v280/tech-magic.jpg',
