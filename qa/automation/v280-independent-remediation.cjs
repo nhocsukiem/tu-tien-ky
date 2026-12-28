@@ -58,6 +58,7 @@ async function main(){
     await run(label+' paths, stats and warning',engine,async({page})=>{
       await page.evaluate(()=>{stopAuto();S.paused=true;S.realm=1;S.qi=0;S.stone=10;S.fails=2;render();DaoNghiepUI.open('paths')});
       assert.equal(await page.locator('.dn-path-art img').count(),4);
+      await page.waitForFunction(()=>[...document.querySelectorAll('.dn-path-art img')].every(image=>image.complete&&image.naturalWidth===600&&image.naturalHeight===400),null,{timeout:15000});
       const images=await page.locator('.dn-path-art img').evaluateAll(images=>images.map(image=>({ok:image.complete&&image.naturalWidth===600&&image.naturalHeight===400,src:image.getAttribute('src')})));
       assert(images.every(item=>item.ok));
       await page.locator('[data-dn-action="path"][data-id="sword"]').click();
