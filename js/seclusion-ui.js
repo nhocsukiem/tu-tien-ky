@@ -300,7 +300,8 @@ const SeclusionUI=(()=>{
     if(byId('scPortrait').getAttribute('src')!==portrait)byId('scPortrait').src=portrait;
     byId('scName').textContent=S.name;
     const rank=byId('stage').textContent;
-    byId('scRealm').textContent=REALMS[S.realm]+(rank?' · '+rank:'');
+    const step=S.realm===1?' · bước '+ProgressiveCultivation.stage(S)+'/9':'';
+    byId('scRealm').textContent=REALMS[S.realm]+(rank?' · '+rank:'')+step;
     byId('scAge').textContent=ageText(S.m);
     byId('scLife').textContent=fmtNum(S.life)+' năm';
     byId('scLifeMobile').textContent=fmtNum(S.life)+' năm';

@@ -89,7 +89,7 @@ async function main(){for(const [kind,launcher] of Object.entries({chromium,webk
   const before=await page.evaluate(()=>localStorage.getItem(SaveManager.key));
   const payload={...initial,name:'<b>QA</b>',paused:true};
   await at('#importSave').setInputFiles({name:'html.save',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(payload))});
-  assert(await at('#cf').isVisible());assert.equal(await at('#cf b').count(),0);await click('#cfn');assert.equal(await page.evaluate(()=>localStorage.getItem(SaveManager.key)),before);
+  await at('#cf').waitFor({state:'visible'});assert(await at('#cf').isVisible());assert.equal(await at('#cf b').count(),0);await click('#cfn');assert.equal(await page.evaluate(()=>localStorage.getItem(SaveManager.key)),before);
   await at('#importSave').setInputFiles({name:'html2.save',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(payload))});await click('#cfy');
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem(SaveManager.key)).name==='<b>QA</b>');
   await at('#nameIn').fill('Thay Thế QA');await click('#rAuto');await click('#rGo');assert(await at('#cf').isVisible());await click('#cfn');assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem(SaveManager.key)).name),'<b>QA</b>');
