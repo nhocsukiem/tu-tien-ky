@@ -25,6 +25,7 @@ async function open(engine,viewport={width:1280,height:720}){
     return route.fulfill({status:200,contentType:type,body:fs.readFileSync(file)});
   });
   const page=await context.newPage();
+  page.setDefaultTimeout(10000);
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   await page.goto(base,{waitUntil:'load',timeout:30000});
@@ -35,6 +36,124 @@ async function open(engine,viewport={width:1280,height:720}){
 async function run(name,engine,fn,viewport){if(process.env.V280_ONLY&&!name.includes(process.env.V280_ONLY))return;let s;try{s=await open(engine,viewport);const detail=await fn(s);assert.deepEqual(s.errors,[]);results.push({name,status:'PASS',detail})}catch(e){results.push({name,status:'FAIL',detail:e.stack||String(e)})}finally{await s?.browser.close()}}
 async function main(){
   for(const [label,engine] of [['chromium',chromium],['webkit',webkit]]){
+    await run(label+' closure UX-01 remember custom duration',engine,async({page})=>{
+      await page.evaluate(()=>{stopAuto();S.paused=true;S.qi=0;render();SeclusionUI.prepare()});
+      await page.locator('#scDuration').selectOption('custom');
+      await page.locator('#scCustomMonths').fill('17');
+      await page.locator('#scStart').click();
+      await page.evaluate(()=>stopAuto());
+      await page.locator('#scExit').click();
+      await page.locator('#scReenter').click();
+      assert.equal(await page.locator('#scDuration').inputValue(),'custom');
+      assert.equal(await page.locator('#scCustomMonths').inputValue(),'17');
+      return '17 months were restored after exiting and opening the setup again';
+    });
+    await run(label+' closure BUG-005 lifespan BUG-021 paused status',engine,async({page})=>{
+      await page.evaluate(()=>{stopAuto();S.paused=true;S.life=260;S.qi=0;render();SeclusionUI.prepare()});
+      await page.locator('#scDuration').selectOption('condition');
+      await page.locator('#scStart').click();
+      const remaining=await page.locator('#scRemaining').evaluate(node=>{
+        const row=node.parentElement;
+        return {text:node.textContent,width:row.clientWidth,content:row.scrollWidth};
+      });
+      assert.match(remaining.text,/năm/);
+      assert(remaining.width>0&&remaining.content<=remaining.width+1,JSON.stringify(remaining));
+      await page.evaluate(()=>{stopAuto();S.seclusion.paused=true;SeclusionUI.render()});
+      assert.match(await page.locator('#scQuiet').innerText(),/tạm dừng/);
+      assert.doesNotMatch(await page.locator('#scRisk').innerText(),/vẫn trôi/);
+      await page.screenshot({path:path.join(evidence,label+'-closure-seclusion-tablet.png')});
+      return remaining;
+    },{width:768,height:1024});
+    await run(label+' closure BUG-012 severe injury receipt',engine,async({page})=>{
+      const outcome=await page.evaluate(()=>{
+        stopAuto();S.hurt=1;Seclusion.enter(S,{mode:'death'});
+        const random=Math.random;
+        try {Math.random=()=>0;Seclusion.progress(S,1)}
+        finally {Math.random=random}
+        return {hurt:S.hurt,receipt:S.log.find(item=>item.kind==='injury')?.t};
+      });
+      assert.equal(outcome.hurt,2);
+      assert.match(outcome.receipt,/trọng thương/);
+      return outcome;
+    });
+    await run(label+' closure BUG-014 cultivation BUG-018 settings alignment',engine,async({page})=>{
+      await page.evaluate(()=>{stopAuto();S.paused=true;S.qi=478.99;render()});
+      assert.equal((await page.locator('#qi').textContent()).replace(/^Tu vi\s*/,''),(await page.locator('#trialQi').textContent()).replace(/^Tu vi:\s*/,''));
+      await page.locator('#openSettings').click();
+      for(const theme of ['dark','light']){
+        await page.evaluate(value=>document.documentElement.dataset.theme=value,theme);
+        const heading=await page.locator('.analytics-setting > p').first().boundingBox();
+        const button=await page.locator('.analytics-setting [data-analytics-choice="declined"]').boundingBox();
+        assert(Math.abs(heading.x-button.x)<1,JSON.stringify({theme,heading,button}));
+      }
+      return 'Controlled decimal input and actual Settings interaction in both themes';
+    });
+    await run(label+' closure BUG-008 choices BUG-010 displayed odds',engine,async({page})=>{
+      await page.evaluate(()=>{
+        stopAuto();S.paused=true;S.realm=1;S.life=260;S.stone=0;S.herb=0;S.heal=0;
+        DaoCo.restore(S);Seclusion.restore(S);S.seclusion.stageCleared=8;S.qi=need();S.bdp[1]=1;S.boost=1;
+        S.evT=1e9;S.pT=1e9;EventEngine.setEnabled(false);render();
+      });
+      assert.equal(await page.evaluate(()=>canBreak()),true);
+      assert.match(await page.locator('#trialOddsLabel').textContent(),/trước Bế Quan/);
+      await page.locator('#trialPrepare').click();
+      assert.match(await page.locator('#scBreakthroughPlan').innerText(),/trước khi nhận hỗ trợ Bế Quan/);
+      await page.locator('#scStart').click();
+      await page.evaluate(()=>{stopAuto();for(let i=0;i<30&&!S.seclusion.breakthrough?.resolved;i++)seclusionTick();render()});
+      await page.locator('#scAttempt').click();
+      const phases=[];
+      for(let phase=0;phase<3;phase++){
+        const choices=page.locator('#daoTribulationChoices button');
+        const locked=await choices.locator('small:not(.dn-choice-effect)').evaluateAll(nodes=>nodes.map(node=>({text:node.textContent,display:getComputedStyle(node).display})));
+        assert(locked.length>0,JSON.stringify({phase,locked}));
+        assert(locked.every(reason=>reason.display==='block'&&reason.text.trim()));
+        phases.push(locked);
+        const firstChoice=page.locator('#daoTribulationChoices button:not([disabled])').first();
+        await firstChoice.scrollIntoViewIfNeeded();
+        await firstChoice.click();
+      }
+      return phases;
+    });
+    await run(label+' closure BUG-017 expedition chain presentation',engine,async({page})=>{
+      const event=await page.evaluate(()=>{
+        stopAuto();S.paused=true;S.realm=1;S.life=260;EventEngine.setEnabled(true);
+        const event=EventEngine.trigger(S,'explore',undefined,'ee_linh_tuyen_1');render();
+        return {id:event?.id,title:$('evT').textContent,description:$('evDesc').textContent};
+      });
+      assert.equal(event.id,'ee_linh_tuyen_1');
+      assert.equal(event.title,'Phát hiện mạch linh tuyền');
+      assert.match(event.description,/chuyến ngoại du/);
+      return event;
+    });
+    await run(label+' closure BUG-020 matching activity and realm steps',engine,async({page})=>{
+      await page.evaluate(()=>{stopAuto();S.paused=true;S.realm=1;S.life=260;S.qi=0;DaoCo.restore(S);Seclusion.restore(S);render();SeclusionUI.prepare()});
+      assert.match(await page.locator('#reduceFxHint').textContent(),/ngoại du/);
+      assert.match(await page.locator('#bExp strong').textContent(),/Ngoại du/);
+      assert.match(await page.locator('#scRealm').textContent(),/bước 1/);
+      return 'The controlled Trúc Cơ fixture and expedition controls use the same terms';
+    });
+    await run(label+' closure BUG-009 garden layout BUG-015 dược tính',engine,async({page})=>{
+      await page.evaluate(()=>{stopAuto();S.paused=true;LinhDuoc.restore(S);render()});
+      await page.locator('#shortcutGarden').click();
+      await page.getByRole('button',{name:'Gieo vào ô 1',exact:true}).click();
+      const layout=await page.locator('.plot').first().evaluate(node=>{
+        const art=node.querySelector('.plot-art').getBoundingClientRect();
+        const label=node.querySelector('.plot-state').getBoundingClientRect();
+        return {artBottom:art.bottom,labelTop:label.top};
+      });
+      assert(layout.artBottom<=layout.labelTop+1,JSON.stringify(layout));
+      const receipt=await page.evaluate(()=>{
+        const plot=S.garden.plots[0];
+        const species=LinhDuoc.stage(S,0).sp;
+        plot.g=species.months*3-.01;
+        advance(1,true,'plant');
+        drawGarden();
+        return S.log.find(line=>line.t.includes('năm dược tính'))?.t;
+      });
+      assert.match(receipt,/1\.000 năm dược tính/);
+      assert.match(await page.locator('#gardenDialog').innerText(),/1\.000 năm dược tính/);
+      return {layout,receipt};
+    },{width:390,height:844});
     await run(label+' modal state and decimal',engine,async({page})=>{
       const v=await page.evaluate(()=>{
         stopAuto();S.paused=true;S.qi=ProgressiveCultivation.target(S);S.daoCo.preparation.purity=72.34500000000028;render();
@@ -166,7 +285,8 @@ async function main(){
     return {before:before.height,after:after.height};
   },{width:320,height:568});
   console.log(JSON.stringify(results,null,2));
-  fs.writeFileSync(path.join(evidence,'results.json'),JSON.stringify(results,null,2));
+  const reportName=process.env.V280_ONLY?.startsWith('closure')?'closure-results.json':'results.json';
+  fs.writeFileSync(path.join(evidence,reportName),JSON.stringify(results,null,2));
   if(results.some(row=>row.status==='FAIL'))process.exitCode=1;
 }
 main().catch(error=>{console.error(error);process.exitCode=1});

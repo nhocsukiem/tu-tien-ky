@@ -1,31 +1,12 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const path=require('node:path');
-const vm=require('node:vm');
+const {loadGame}=require('./harness.js');
 
 function session(raw){
-  let pending=null;
-  const elements=new Map(), listeners={};
-  function element(id){
-    if(!elements.has(id))elements.set(id,{value:'',hidden:id==='cf',dataset:{},style:{setProperty(){}},
-      classList:{add(){},toggle(){}},replaceChildren(){},setAttribute(k,v){this[k]=v},appendChild(){},prepend(){},append(){},removeAttribute(attr){delete this[attr]},addEventListener(){},querySelectorAll(){return []},getClientRects(){return this.hidden?[]:[{}]}});
-    return elements.get(id);
-  }
-  const ctx=vm.createContext({
-    document:{getElementById:element,querySelector:element,querySelectorAll:()=>[],createElement:()=>element(Symbol()),addEventListener:(k,f)=>listeners[k]=f},
-    localStorage:{getItem:key=>key==='tutien_save_v2'?raw:pending,
-      setItem:(key,value)=>{if(key==='tutien_save_v2')raw=value;else pending=value},
-      removeItem:key=>{if(key==='tutien_save_v2')raw=null;else pending=null}},
-    addEventListener:(k,f)=>listeners[k]=f,setTimeout(){},setInterval(){return 1},clearInterval(){}
-  });
-  ctx.window=ctx;
-  const run=code=>vm.runInContext(code,ctx);
-  for(const name of ['linh-duoc','dao-co','character','progressive-cultivation','events','assets','fx','dan-dao','alchemy','inventory','bag','activity-cards','tribulation','event-engine','events-v2','content-registry','world-data','world-engine','screen-manager','save-manager','seclusion','game']){
-    run(fs.readFileSync(path.join(__dirname,'../js',name+'.js'),'utf8'));
-  }
-  return {run,element,raw:()=>raw,leave:()=>listeners.pagehide()};
+  const key='tutien_save_v2';
+  const game=loadGame({storage:raw==null?{}:{[key]:raw}});
+  return {run:game.run,element:game.el,raw:()=>game.storage.get(key)??null,leave:()=>game.fire('pagehide')};
 }
 const base={root:'Chân linh căn',m:192,qi:0,life:120,realm:0,log:[],name:'An',paused:true};
 const from=extra=>session(JSON.stringify({...base,...extra}));

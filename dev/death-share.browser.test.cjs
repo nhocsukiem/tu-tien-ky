@@ -1,4 +1,5 @@
 'use strict';
+const {seedGameplayPreferences}=require('./gameplay-browser-fixture.cjs');
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -11,6 +12,7 @@ const save={root:'Chân linh căn',m:960,qi:500,stone:10,life:120,realm:2,log:[]
   gen:1,rolling:false,alch:12,milestones:[{gen:1,realm:1,name:'Trúc Cơ',age:30,quality:'Địa Đạo Trúc Cơ'},
     {gen:1,realm:2,name:'Kim Đan',age:62,quality:'Kim Đan III Phẩm'}]};
 async function loadDeath(page,url){
+  await seedGameplayPreferences(page);
   await page.goto(url);
   await page.waitForFunction(()=>typeof LinhDuoc!=='undefined'&&typeof showMenu==='function');
   await page.evaluate(saved=>{

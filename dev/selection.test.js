@@ -6,7 +6,7 @@ const path = require('node:path');
 
 function fixture(search = '') {
   const context = vm.createContext({ location: { search } });
-  for (const file of ['linh-duoc','dao-co','character','progressive-cultivation','dan-dao','alchemy','event-engine','events-v2']) {
+  for (const file of ['linh-duoc','dao-co','character','progressive-cultivation','dan-dao','alchemy','event-engine','events-v2','dao-nghiep']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', file + '.js'), 'utf8'), context);
   }
   vm.runInContext('const rnd=n=>Math.floor(Math.random()*n); var S=newLife(0,1);', context);

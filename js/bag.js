@@ -20,7 +20,7 @@ function renderEventStatuses(){
   const statuses=EventEngine.isEnabled()?EventEngine.statusRows(S):[];
   $('eventStatuses').hidden=!statuses.length;
   list.replaceChildren();
-  const activities={cultivation:'Tu luyện',quan:'Bế quan',explore:'Thám hiểm',plant:'Trồng linh thảo',alchemy:'Luyện đan',general:'Mọi hoạt động'};
+  const activities={cultivation:'Tu luyện',quan:'Bế quan',explore:'Ngoại du',plant:'Trồng linh thảo',alchemy:'Luyện đan',general:'Mọi hoạt động'};
   for(const status of statuses){
     const row=document.createElement('li');
     row.className=status.kind;

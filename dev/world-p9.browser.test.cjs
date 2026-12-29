@@ -1,4 +1,5 @@
 'use strict';
+const {seedGameplayPreferences,serveGameplayFixture}=require('./gameplay-browser-fixture.cjs');
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -11,6 +12,8 @@ const OUT=process.env.QA_EVIDENCE_DIR?path.join(path.resolve(process.env.QA_EVID
 fs.mkdirSync(OUT,{recursive:true});
 
 async function start(page){
+  await seedGameplayPreferences(page);
+  if(!process.env.QA_BASE_URL)await serveGameplayFixture(page);
   await page.goto(URL);
   await page.waitForFunction(()=>window.SaveManager?.hasWriter?.()===true);
   await page.locator('#rAuto').click();

@@ -1,4 +1,5 @@
 'use strict';
+const {seedGameplayPreferences}=require('./gameplay-browser-fixture.cjs');
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -18,6 +19,7 @@ test('Thiên Địa desktop/mobile, themes, focus, save/reload and pending gate'
       const page=await context.newPage();
       const errors=[];
       page.on('pageerror',error=>errors.push(String(error)));
+      await seedGameplayPreferences(page);
       await page.goto(URL);
       await page.locator('#rAuto').click();
       await page.locator('#nameIn').fill('Lữ Khách');

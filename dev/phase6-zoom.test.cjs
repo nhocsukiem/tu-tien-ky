@@ -1,4 +1,5 @@
 'use strict';
+const {seedGameplayPreferences}=require('./gameplay-browser-fixture.cjs');
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const path=require('node:path');
@@ -17,6 +18,7 @@ test('200% effective browser viewport keeps Dao Co controls and breakthrough acc
       // exercises the same responsive breakpoints and produces a physical-size screenshot.
       const page=await browser.newPage({viewport:{width:Math.round(width/2),height:Math.round(height/2)},deviceScaleFactor:2,reducedMotion:'reduce'});
       const errors=[];page.on('pageerror',error=>errors.push(error.stack));
+      await seedGameplayPreferences(page);
       await page.goto(url);
       await page.evaluate(()=>{
         S.rolling=false;S.paused=true;S.life=5000;S.realm=0;S.qi=need()*.8;

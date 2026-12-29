@@ -1,4 +1,5 @@
 'use strict';
+const {seedGameplayPreferences}=require('./gameplay-browser-fixture.cjs');
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {chromium,executablePath}=require('./browser-playwright.cjs');
@@ -11,6 +12,7 @@ test('mobile seclusion journal label and toggle do not overlap',async()=>{
       const errors=[];
       page.on('pageerror',error=>errors.push(error.message));
       try{
+        await seedGameplayPreferences(page);
         await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'networkidle'});
         await page.waitForFunction(()=>window.SaveManager?.hasWriter?.()===true);
         if(await page.locator('#analyticsConsent').isVisible())await page.locator('#declineAnalyticsConsent').click();

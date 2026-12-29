@@ -730,7 +730,7 @@ main{max-width:1920px;padding-inline:clamp(12px,2.1vw,40px)}
 #bag .stock-card[data-grade=supreme] small{color:var(--herb-supreme);border-color:currentColor}
 #bag :is(.bag-title button,#bagFilter button,.bag-sort){min-height:44px}
 @media(max-width:620px){#bag .bag-tools{align-items:stretch}#bagFilter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;overflow:visible}#bagFilter button{justify-content:center;min-width:0;white-space:normal}}
-@media(max-width:620px){#bagFilter{display:flex;flex:1;overflow-x:auto;scroll-snap-type:x proximity}#bagFilter button{min-width:105px;white-space:nowrap;scroll-snap-align:start}#bag .card{display:flex;flex-direction:column;max-height:94dvh}#bagl{overflow-y:auto;min-height:0;flex:1}}
+@media(max-width:620px){#bag .card{max-height:94dvh}}
 #bag .bag-sort{min-width:44px}
 :root[data-theme=light] #alchemyHeading{color:#294d3a}
 .saved-portrait-recovery summary{display:flex;align-items:center;min-height:44px}

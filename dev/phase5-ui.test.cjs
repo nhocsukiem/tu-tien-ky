@@ -1,4 +1,5 @@
 'use strict';
+const {seedGameplayPreferences}=require('./gameplay-browser-fixture.cjs');
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {chromium,executablePath}=require('./browser-playwright.cjs');
@@ -16,6 +17,7 @@ async function pageAt(width,height,theme='dark',motion='no-preference'){
   const page=await browser.newPage({viewport:{width,height},reducedMotion:motion});
   const errors=[];page.on('pageerror',e=>errors.push(e.stack));
   page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
+  await seedGameplayPreferences(page);
   await page.goto(url);
   await page.evaluate(theme=>{document.documentElement.dataset.theme=theme;S.rolling=false;S.paused=true;S.realm=0;S.life=5000;S.qi=need()*.76;S.evT=1e9;S.pT=1e9;ScreenManager.navigate('cultivation',{force:true});render()},theme);
   return {page,errors};
@@ -152,6 +154,7 @@ test('mobile journal responds to a real touch swipe',async()=>{
   const page=await context.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.stack));
   try{
+    await seedGameplayPreferences(page);
     await page.goto(url);
     await page.evaluate(()=>{
       stopAuto();S.rolling=false;S.paused=true;S.life=5000;

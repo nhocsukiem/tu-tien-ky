@@ -54,7 +54,7 @@ test('mỗi mẻ trong lô có cùng chi phí, xác suất và tiến trình nh�
   function brew(batch) {
     const game = journey();
     game.run("$('reduceFx').checked=true; S.herb=30; S.hqs=30; Math.random=()=>.25;");
-    game.run(batch?'alchemy("qi",5)':'for(let i=0;i<5;i++)alchemy("qi")');
+    game.run(batch?'alchemy("qi",5)':'for(let i=0;i<5;i++){alchemy("qi");if(fxBusy)$("fxok").onclick()}');
     return game.val('[S.herb,S.hqs,S.m,S.alch,S.pill,S.pillGrades]');
   }
   assert.deepEqual(brew(true), brew(false));

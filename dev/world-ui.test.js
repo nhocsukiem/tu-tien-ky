@@ -47,10 +47,10 @@ test('world theme control updates shared theme preference',()=>{
   assert.equal(game.el('themeChoice').value,'light');
 });
 
-test('release labels identify V2.7.2',()=>{
+test('release labels identify V2.8.0',()=>{
   const game=session();
-  assert.equal(game.run('APP_VERSION'),'v2.7.2');
-  assert.equal(game.el('verBadge').textContent,'v2.7.2');
+  assert.equal(game.run('APP_VERSION'),'v2.8.0');
+  assert.equal(game.el('verBadge').textContent,'v2.8.0');
   const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-  assert.match(html,/<meta name="application-name" content="Thâm Uyên V2\.7\.2/);
+  assert.match(html,/<meta name="application-name" content="Thâm Uyên V2\.8\.0/);
 });

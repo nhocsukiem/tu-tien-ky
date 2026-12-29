@@ -69,7 +69,12 @@ const SeclusionUI=(()=>{
       byId(id).checked=S.seclusion?.stop?.[key]??Seclusion.fresh().stop[key];
     byId('scAdvanced').open=!matchMedia('(max-width:700px)').matches&&!ProgressiveCultivation.bottleneck(S);
     if(!ProgressiveCultivation.bottleneck(S)){
-      try{const last=localStorage.getItem('tham-uyen-seclusion-duration');if([...byId('scDuration').options].some(option=>option.value===last))byId('scDuration').value=last}catch{}
+      try{
+        const last=localStorage.getItem('tham-uyen-seclusion-duration');
+        if([...byId('scDuration').options].some(option=>option.value===last))byId('scDuration').value=last;
+        const custom=Number(localStorage.getItem('tham-uyen-seclusion-custom-months'));
+        if(Number.isInteger(custom)&&custom>=1&&custom<=6000)byId('scCustomMonths').value=String(custom);
+      }catch{}
     }
     if(ProgressiveCultivation.bottleneck(S))byId('scDuration').value=ProgressiveCultivation.minorBottleneck(S)?'1':
       S.realm===0?'3':S.realm===1?'12':'custom';
@@ -382,10 +387,11 @@ const SeclusionUI=(()=>{
     byId('scClose').hidden=!finished;
     if(finished)byId('scClose').textContent='Về Tu hành';
     const fraction=Seclusion.remainingLifeMonths(S)/(S.life*12);
+    const timePaused=finished||hasEvent||!!b?.resolved||!!S.seclusion.stopReason||awaitContinue||paused||S.seclusion.paused;
     byId('scRisk').textContent=finished?'Phiên bế quan đã kết thúc; thời gian không tiếp tục trôi.':fraction<=.05?'Cảnh báo khẩn: thọ nguyên sắp cạn.':fraction<=.10?'Thọ nguyên chỉ còn dưới 10%.':
       fraction<=.25?'Thọ nguyên còn dưới 25%.':ProgressiveCultivation.daoHeart(S)?
         S.seclusion.instability>=70?'Tâm cảnh dao động mạnh. Cân nhắc xuất quan để tránh tẩu hỏa nhập ma.':
-          'Tâm cảnh có thể bất ổn khi bế quan kéo dài.':'Thọ nguyên vẫn trôi trong lúc bế quan.';
+          'Tâm cảnh có thể bất ổn khi bế quan kéo dài.':timePaused?'Thọ nguyên tạm ngừng trôi.':'Thọ nguyên vẫn trôi trong lúc bế quan.';
     if(!finished&&!b&&ProgressiveCultivation.minorBottleneck(S))byId('scRisk').textContent='Đã tới bình cảnh tiểu cảnh giới. Xuất quan, rồi chọn Bế quan đột phá để vượt qua.';
     else if(!finished&&!b&&ProgressiveCultivation.realmBottleneck(S))byId('scRisk').textContent='Tu vi cảnh giới đã viên mãn. Tiếp tục bế quan vẫn hao thọ nguyên nhưng không tăng tu vi; có thể xuất quan để chuẩn bị đột phá.';
     else if(!finished&&!b&&S.qi>=ProgressiveCultivation.target(S))byId('scRisk').textContent='Tu vi đã viên mãn. Cần chuẩn bị đột phá để tiến xa hơn.';
@@ -403,6 +409,9 @@ const SeclusionUI=(()=>{
   byId('scStart').onclick=()=>{
     if(byId('scStart').disabled)return;
     const options=configuration();
+    if(!ProgressiveCultivation.bottleneck(S)&&byId('scDuration').value==='custom'){
+      try{localStorage.setItem('tham-uyen-seclusion-custom-months',String(options.limitMonths))}catch{}
+    }
     preparing=false;
     toggleSeclusion(options);
     if(!S.seclusion?.active){preparing=true;render()}
@@ -414,7 +423,9 @@ const SeclusionUI=(()=>{
   for(const id of ['scDuration','scCustomMonths','scPill','scRefine','scDeathAgree','scStopFull','scStopLife','scStopPills','scStopToxicity','scStopInjury'])
     byId(id).addEventListener('input',render);
   byId('scDuration').addEventListener('change',()=>{
-    try{localStorage.setItem('tham-uyen-seclusion-duration',byId('scDuration').value)}catch{}
+    if(!ProgressiveCultivation.bottleneck(S)){
+      try{localStorage.setItem('tham-uyen-seclusion-duration',byId('scDuration').value)}catch{}
+    }
     byId('scStopFull').checked=['full','condition'].includes(byId('scDuration').value);render();
   });
   byId('scOpen').onclick=open;

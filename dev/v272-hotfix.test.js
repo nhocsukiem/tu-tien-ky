@@ -85,7 +85,7 @@ test('seclusion summary counts the breakthrough pill after a successful attempt'
 test('save import rejects invalid names and future schemas, and strips dangerous and unknown keys',()=>{
   const game=session();
   assert.equal(game.run("sane({...S,name:'A'.repeat(21)})"),false);
-  assert.equal(game.run('sane({...S,saveSchemaVersion:2})'),false);
+  assert.equal(game.run('sane({...S,saveSchemaVersion:3})'),false);
   const expected=game.storage.get(key);
   const imported={...JSON.parse(expected),name:'Safe',unsupported:{nested:true}};
   const text=JSON.stringify(imported).replace('"unsupported":', '"__proto__":{"polluted":true},"unsupported":');
@@ -96,7 +96,7 @@ test('save import rejects invalid names and future schemas, and strips dangerous
   assert.equal(stored.name,'Safe');
   assert.equal(Object.hasOwn(stored,'__proto__'),false);
   assert.equal(Object.hasOwn(stored,'unsupported'),false);
-  assert.equal(stored.saveSchemaVersion,1);
+  assert.equal(stored.saveSchemaVersion,2);
 });
 
 test('validated backup recovery preserves the previous slot and refuses a stale overwrite',()=>{
@@ -121,7 +121,7 @@ test('independent QA import fixtures accept history and reject malformed or host
     game.run('SaveManager.importSave(fixtureText,sane,expectedRaw)');
     const stored=JSON.parse(game.storage.get(key));
     assert.equal(Object.hasOwn(stored,'__proto__'),false,name);
-    assert.equal(stored.saveSchemaVersion,1,name);
+    assert.equal(stored.saveSchemaVersion,2,name);
   }
   for(const name of ['02-corrupt.json','03-xss-name-log.json','04-tampered-values.json','05-wrong-type.json','07-not-json.json']){
     const game=session();

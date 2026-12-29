@@ -1,9 +1,10 @@
 'use strict';
+const {seedGameplayPreferences,serveGameplayFixture}=require('./gameplay-browser-fixture.cjs');
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const {chromium,webkit}=require('playwright');
+const {chromium,webkit}=require('../qa/automation/playwright-runtime.cjs');
 const {executablePath}=require('./browser-playwright.cjs');
 
 const out=path.resolve(__dirname,'../qa/evidence/v271-remediation');
@@ -20,6 +21,8 @@ for(const [engine,type] of [['chromium',chromium],['webkit',webkit]]){
         const errors=[];
         page.on('pageerror',error=>errors.push(error.message));
         try{
+          await seedGameplayPreferences(page);
+          await serveGameplayFixture(page);
           await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'networkidle'});
           await page.waitForFunction(()=>window.SaveManager?.hasWriter?.()===true);
           await page.locator('#rAuto').click();
@@ -58,6 +61,8 @@ test('V2.7.1 save recovery UI preserves progress on invalid import and backs up 
   const context=await browser.newContext({acceptDownloads:true});
   const page=await context.newPage();
   try{
+    await seedGameplayPreferences(page);
+    await serveGameplayFixture(page);
     await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'networkidle'});
     await page.waitForFunction(()=>window.SaveManager?.hasWriter?.()===true);
     await page.locator('#rAuto').click();
@@ -68,13 +73,13 @@ test('V2.7.1 save recovery UI preserves progress on invalid import and backs up 
     const downloadPromise=page.waitForEvent('download');
     await page.locator('#exportSaveSettings').click();
     const download=await downloadPromise;
-    assert.match(download.suggestedFilename(),/\.json$/);
+    assert.match(download.suggestedFilename(),/\.save$/);
     await page.locator('#closeSettings').click();
     await page.locator('#backToMenu').click();
     const before=await page.evaluate(()=>localStorage.getItem('tutien_save_v2'));
     await page.locator('#importSave').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{bad')});
     assert.equal(await page.evaluate(()=>localStorage.getItem('tutien_save_v2')),before);
-    assert.match(await page.locator('#saveRecoveryStatus').innerText(),/không đúng định dạng JSON/i);
+    await page.waitForFunction(()=>/không đọc được hoặc không đúng định dạng bản lưu/i.test(document.getElementById('saveRecoveryStatus').textContent));
     await page.locator('#importSave').setInputFiles({name:'valid.json',mimeType:'application/json',buffer:Buffer.from(before)});
     await page.locator('#cfy').waitFor({state:'visible'});
     await page.locator('#cfy').click();
@@ -91,11 +96,9 @@ test('V2.7.1 configured CSP permits core gameplay',async()=>{
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
-  await page.route('http://127.0.0.1:8765/index.html',async route=>{
-    const response=await route.fetch();
-    await route.fulfill({response,headers:{...response.headers(),'content-security-policy':policy}});
-  });
+  await serveGameplayFixture(page,{policy});
   try{
+    await seedGameplayPreferences(page);
     await page.goto('http://127.0.0.1:8765/index.html',{waitUntil:'networkidle'});
     await page.waitForFunction(()=>window.SaveManager?.hasWriter?.()===true);
     if(await page.locator('#analyticsConsent').isVisible())await page.locator('#declineAnalyticsConsent').click();

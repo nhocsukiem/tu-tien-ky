@@ -1,4 +1,5 @@
 'use strict';
+const {seedGameplayPreferences}=require('./gameplay-browser-fixture.cjs');
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const path=require('node:path');
@@ -21,6 +22,7 @@ test('Phase 7: một hành trình UI từ tạo nhân vật đến chuyển sinh
   await page.route('https://fonts.googleapis.com/**',route=>route.fulfill({body:'',contentType:'text/css'}));
   await page.addInitScript(()=>{Math.random=()=>.48});
   try{
+    await seedGameplayPreferences(page);
     await page.goto(URL);
     await page.locator('#rAuto').click();
     await page.locator('#nameIn').fill('Kiểm thử trọn kiếp');
@@ -100,6 +102,7 @@ test('Phase 7: Ngụy linh căn chuẩn bị được khi còn thọ, khóa đú
   const browser=await chromium.launch({executablePath:CHROME});
   const page=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'reduce'});
   try{
+    await seedGameplayPreferences(page);
     await page.goto(URL);
     await page.evaluate(()=>{
       stopAuto();S.rolling=false;S.paused=true;S.name='Ngụy linh căn kiểm thử';
