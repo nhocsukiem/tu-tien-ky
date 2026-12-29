@@ -24,7 +24,7 @@ function loadAnalytics() {
 }
 function renderAnalyticsChoice() {
   const label = analyticsChoice === 'accepted' ? 'Đã đồng ý' : analyticsChoice === 'declined' ? 'Đã tắt' : 'Chưa chọn · mặc định tắt';
-  for (const id of ['analyticsStatus','analyticsSettingsStatus']) {
+  for (const id of ['analyticsSettingsStatus']) {
     const el = document.getElementById(id);
     if (el) el.textContent = label;
   }

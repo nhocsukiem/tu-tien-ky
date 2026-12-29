@@ -41,7 +41,7 @@ SUITES.forEach((s,i)=>{
   }else{
     const r=cp.spawnSync(s.cmd[0],s.cmd[1],{encoding:'utf8',timeout:600000,cwd:ROOT});code=r.status;out=(r.stdout||'')+(r.stderr||'');status=r.status===0?'PASS':'FAIL';
   }
-  const m=/(\d+) passed, (\d+) failed/.exec(out)||/(\d+)\/(\d+) mutations caught/.exec(out);
+  const m=s.id==='mutations'?/mutation tests: (\d+)\/(\d+) mutations caught/.exec(out):/(\d+) passed, (\d+) failed/.exec(out);
   const counts=m?(s.id==='mutations'?m[1]+'/'+m[2]+' caught':m[1]+' passed, '+m[2]+' failed'):'';
   rows.push({n,id:s.id,level:s.level,status,code,counts,secs:((Date.now()-t)/1000).toFixed(1)});
   console.log(n+' '+s.id.padEnd(17)+status.padEnd(8)+('exit '+code).padEnd(9)+counts.padEnd(22)+s.level);

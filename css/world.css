@@ -306,3 +306,5 @@
   .world-location-thumb{width:64px}
   .world-location button{grid-column:1/-1;width:100%}
 }
+
+:root[data-theme=light] .world-screen :is(.world-location-activity,.world-breadcrumb [aria-current]){color:#365247}

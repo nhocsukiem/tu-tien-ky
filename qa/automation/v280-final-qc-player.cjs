@@ -60,7 +60,7 @@ async function play(engine,name,viewport,fixture,test){
   }
 }
 const desktop={width:1440,height:900};
-const mobile={width:390,height:844};
+const mobile={width:Number(process.env.V280_MOBILE_WIDTH)||390,height:Number(process.env.V280_MOBILE_HEIGHT)||844};
 const foundation={id:'foundation',state:{m:660,qi:1200,stone:8,herb:40,bdp:{0:1},paused:true}};
 const insight={id:'insight',state:{realm:3,qi:324000,m:3000,life:1000,bdp:{},paused:true,evT:100000,pT:100000}};
 const missing={id:'missing',state:{realm:3,qi:324000,m:3000,life:1000,insightRealm:3,bdp:{},paused:true}};

@@ -852,7 +852,7 @@ function render(){
   $("emptySlot").hidden=previewingNewLife||S.gen>1||!S.rolling;
   $("rCont").hidden=!S.legacy;
   $("rCont").textContent=fmtNum(S.legacy)+" Đạo duyên mang theo · tốc độ ×"+fmtDecimal(Math.min(10,1+.05*S.legacy));
-  $("rGen").textContent=S.gen;$("rGenBadge").hidden=previewingNewLife;$("rN").textContent=S.rolls;
+  $("rGen").textContent=S.gen;$("rGenBadge").hidden=previewingNewLife||S.gen===1;$("rN").textContent=S.rolls;
   $("entryHeading").textContent=S.gen>1?"Chuyển sinh":previewingNewLife?"Tạo nhân vật mới":"Nhập đạo";
   const [rootName,elements]=S.root.split(" (");
   $("rRoot").textContent=S.rolled?rootName:"Chưa thức tỉnh linh căn";
