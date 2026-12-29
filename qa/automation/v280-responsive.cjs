@@ -3,11 +3,14 @@ const {chromium,webkit}=require('./playwright-runtime.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const out=path.join('qa','evidence','v280-rc');fs.mkdirSync(out,{recursive:true});
 (async()=>{const results=[];for(const [engine,label] of [[chromium,'chromium'],[webkit,'webkit']]){
-const browser=await engine.launch({headless:true});try{for(const [width,height] of [[320,568],[360,640],[390,844],[1366,768],[1920,1080]]){
+const browser=await engine.launch({headless:true});try{for(const [width,height] of [[320,568],[360,640],[375,812],[390,844],[430,932],[768,1024],[1024,768],[1280,720],[1366,768],[1440,900],[1920,1080],[844,390]]){
 console.log('Checking',label,width,height);
 const context=await browser.newContext({viewport:{width,height}}),page=await context.newPage(),errors=[];
 page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
-await page.goto('http://127.0.0.1:8765/');await page.locator('#nameIn').fill('Vân');await page.locator('#rAuto').click();await page.locator('#rGo').click();
+await page.goto('http://127.0.0.1:8765/');
+if(await page.locator('#analyticsConsent').isVisible())await page.locator('#declineAnalyticsConsent').click();
+if(await page.locator('#changelogDialog').isVisible())await page.locator('#continueFromChangelog').click();
+await page.locator('#nameIn').fill('Vân');await page.locator('#rAuto').click();await page.locator('#rGo').click();
 await page.locator('#shortcutDaoNghiep').click();await page.locator('[data-dn-tab="paths"]').click();
 assert(await page.locator('main').evaluate(el=>el.inert));
 for(const tab of ['techniques','paths','artifacts','core']){

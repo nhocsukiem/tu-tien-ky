@@ -136,7 +136,7 @@ test('full qi stops gains while indefinite seclusion continues until voluntary e
 });
 
 test('a full-Qi cultivator may start seclusion without a fixed duration',()=>{
-  const game=session({qi:1200});
+  const game=session({qi:1200,bdp:{0:1}});
   assert.equal(game.el('bYear').disabled,false);
   game.click('bYear');
   assert.equal(game.run('S.seclusion.active'),true);
@@ -178,24 +178,50 @@ test('seclusion consumes the last lifespan month and reincarnation starts outsid
   assert.equal(game.run('S.seclusion.months'),0);
 });
 
-test('full qi at a higher realm completes preparation once and exits if insight is missing',()=>{
+test('full qi without insight opens an ordinary retreat with a three-year fallback',()=>{
   const game=session({realm:3,qi:324000,life:1000});
   assert.equal(game.run('needsInsight(S)'),true);
-  assert.equal(game.el('bInsight').hidden,true);
+  assert.equal(game.el('bInsight').hidden,false);
+  assert.equal(game.run("Seclusion.enter(S,{mode:'death'})"),false);
   const before=game.run('S.m');
   game.click('bYear');
   assert.equal(game.run('S.seclusion.active'),true);
   assert.equal(game.run('load().seclusion.active'),true);
+  assert.equal(game.run('S.seclusion.breakthrough'),null);
   game.run('EventEngine.setEnabled(false);Math.random=()=>.99;S.evT=1e9;S.pT=1e9');
   game.run('for(let i=0;i<24;i++)seclusionTick()');
   assert.equal(game.run('S.m'),before+24);
   assert.equal(game.run('S.qi'),324000);
   assert.equal(game.run('S.insightRealm'),undefined);
   assert.equal(game.run('S.seclusion.active'),true);
+  assert.equal(game.run('S.seclusion.stopReason'),null);
+  game.run('for(let i=0;i<12;i++)seclusionTick()');
+  assert.equal(game.run('S.m'),before+36);
+  assert.equal(game.run('S.insightRealm'),3);
+  assert.equal(game.run('canBreak()'),false);
   assert.equal(game.run('canAuto()'),false);
   game.run('EventEngine.clearPending(S)');
   assert.equal(game.run('Seclusion.exit(S)'),true);
   assert.equal(game.run('S.seclusion.active'),false);
+});
+
+test('missing major breakthrough prerequisites block normal and death preparation without advancing time',()=>{
+  const game=session({qi:1200});
+  const before=game.run('S.m');
+  for(const mode of ['normal','death']){
+    assert.equal(game.run('Seclusion.enter(S,{mode:'+JSON.stringify(mode)+'})'),false);
+    assert.equal(game.run('S.seclusion.active'),false);
+    assert.equal(game.run('S.m'),before);
+  }
+});
+
+test('full cultivation allows ordinary refinement without creating a breakthrough attempt',()=>{
+  const game=session({qi:1200});
+  const before=game.run('S.m');
+  assert.equal(game.run("Seclusion.enter(S,{mode:'refine',refineTarget:'purity',limitMonths:3})"),true);
+  assert.equal(game.run('S.seclusion.breakthrough'),null);
+  assert.equal(game.run('resolveSeclusionBreakthrough()'),false);
+  assert.equal(game.run('S.m'),before);
 });
 
 test('qi deviation offers a safe exit and costly continuation without duplicate rewards',()=>{

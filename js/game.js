@@ -214,6 +214,12 @@ function save(){
   catch(e){if(e.code==='SAVE_CONFLICT')blockStaleSession();if(e.code==='SAVE_LOCKED')blockStaleSession('occupied');return false}
 }
 function say(t,c,source){
+  if(source==='encounter'&&t==='Nghe tin một tông môn nhỏ bị diệt môn, ngươi càng thêm cẩn trọng.'){
+    const reports=[t,'Các đạo hữu truyền tai nhau rằng Sơn Môn vừa đóng cửa kiểm tra trận pháp.',
+      'Một đoàn tán tu vừa đưa tin về những con đường an toàn qua dãy Thanh Sơn.'];
+    const previous=S.log.find(entry=>reports.includes(entry.t))?.t;
+    t=reports[(reports.indexOf(previous)+1)%reports.length];
+  }
   t=t.replace(/\bmeridians\b/g,'Kinh mạch');
   S.log.unshift({t:t,c:c||"",kind:journalKind(source,c,t),m:S.m});
   S.log=S.log.slice(0,120);
@@ -396,7 +402,7 @@ function exploreWorld(actionId){
     }
     const eligible=EventEngine.isEnabled()&&EventEngine.hasEligibleEvent(S,'explore',context);
     if(eligible&&Math.random()<action.encounterChance)found=EventEngine.trigger(S,'explore',context);
-    say('Ngươi '+action.label.toLowerCase()+' tại '+place.name+' trong '+action.cost.months+' tháng; '+reward+riskText,riskText?'b':'g','explore');
+    say('Ngươi '+action.label.toLowerCase()+' tại '+place.name+' trong '+action.cost.months+' tháng; '+reward+(riskText&&!reward.endsWith('.')?'.':'')+riskText,riskText?'b':'g','explore');
     const manual=DaoNghiep.onExplore(S);
     if(manual)say('Ngươi nhặt được truyền thừa '+manual+' khi khám phá '+place.name+'.','g','treasure');
   }
@@ -405,20 +411,20 @@ function exploreWorld(actionId){
   WorldUI.feedback(S.dead?'Kiếp tu hành đã kết thúc sau lượt khám phá.':found?
     'Gặp cơ duyên: '+found.title+'. Hãy chọn cách ứng phó trước khi tiếp tục.':
     'Đã '+action.label.toLowerCase()+' tại '+place.name+' trong '+action.cost.months+' tháng.'+riskText,
-    found?'event':riskText?'warning':'quiet',reward);
+    found?'event':riskText?'warning':'quiet',[reward,riskText.trim()].filter(Boolean).join(' '));
   if(found)$("ev").focus();
   save();
   return true;
 }
 function formationImprovesChance(){
-  return needPT()&&!S.boost||DanDao.breakthroughChance(S,(S.boost||0)+1)>DanDao.breakthroughChance(S);
+  return needPT()&&!S.boost||effectiveBreakthroughChance(0,(S.boost||0)+1)>effectiveBreakthroughChance();
 }
 function useStone(){
   const c=ptCost();
   if(S.dead||S.realm>=TOP||S.stone<c||S.boost>=3||!formationImprovesChance())return;
-  const before=DanDao.breakthroughChance(S);
+  const before=effectiveBreakthroughChance();
   S.stone-=c;S.boost++;
-  const increase=Math.round((DanDao.breakthroughChance(S)-before)*100);
+  const increase=Math.round((effectiveBreakthroughChance()-before)*100);
   say("Bày "+PT[Math.min(S.realm,8)]+" (tầng "+S.boost+"/3), tốn "+c+" linh thạch, "+
     (increase?"xác suất đột phá +"+increase+" điểm %.":"đáp ứng điều kiện pháp trận bắt buộc."),"g",'breakthrough');
 }
@@ -427,11 +433,14 @@ function fatalRisk(){
   const base=S.realm<=5?.05+S.realm*.025:S.realm===6?.20:.15+S.realm*.025;
   return base+.025*(S.demon||0);
 }
+function effectiveBreakthroughChance(extraChance=0,boost=S.boost||0){
+  const baseChance=DanDao.breakthroughChance(S,boost);
+  return baseChance>=1?1:Math.max(.05,Math.min(.95,baseChance+extraChance+DaoNghiep.breakthroughBonus(S)));
+}
 function breakthrough(extraChance=0){
   if(S.dead||!canBreak())return;
   stopAuto();
-  const baseChance=DanDao.breakthroughChance(S);
-  const p=baseChance>=1?1:Math.max(.05,Math.min(.95,baseChance+extraChance+DaoNghiep.breakthroughBonus(S)));
+  const p=effectiveBreakthroughChance(extraChance);
   const daoQuality=DaoCo.predict(S);
   const breakthroughDose=DanDao.takeDose(S,"bd");
   if(breakthroughDose&&S.seclusion?.active&&S.seclusion.session){
@@ -453,7 +462,8 @@ function breakthrough(extraChance=0){
       say("Thiên kiếp giáng xuống, ngươi vượt qua tất cả và phi thăng tiên giới! Nhận "+pts+" đạo duyên. Bắt đầu kiếp mới để tiếp tục.","y",'tribulation');
       S.dead=true;stopAuto();
     }else say("Đột phá thành công! Ngươi đã đạt cảnh giới "+REALMS[S.realm]+
-      (qualityAwarded?' · '+daoQuality.name+'.':'.'),"y",'breakthrough');
+      (qualityAwarded?' · '+daoQuality.name+'.':'.')+
+      (S.paused?' Tự tu luyện đang tạm dừng. Có thể bật lại trong Cài đặt.':''),"y",'breakthrough');
   }else{
     // Thất bại: cảnh giới càng cao, hậu quả càng nặng.
     // Tổn thọ: 5 + realm*5 năm (Luyện Khí 5, Trúc Cơ 10, Kết Đan 15 ... Độ Kiếp 45).
@@ -766,7 +776,8 @@ function render(){
       im.src=visual.src;
     }
     const description=$("evDesc");
-    description.textContent=hasLeg?EV[S.ev].t:eeEv.description;
+    description.textContent=hasLeg?EV[S.ev].t:eeEv.id==='ee_breakthrough_preparation'?
+      eeEv.description.replace('{realm}',REALMS[Math.min(TOP,S.realm+1)]):eeEv.description;
     description.hidden=!description.textContent||description.textContent===eeEv?.title;
     if(hasLeg){
       const index=S.ev,e=EV[index];$("evT").textContent=e.title;
@@ -906,9 +917,14 @@ function render(){
   if(typeof renderEventStatuses==='function')renderEventStatuses();
   $("legacy").textContent=fmtNum(S.legacy);
   $("gen").textContent=S.gen;
-  $("lifebar").style.width=(S.life>=99999?100:Math.max(0,100-age()/S.life*100))+"%";
-  const warn=!dead&&S.life<99999&&S.life-age()<=5;
-  $("lifeRemaining").textContent=S.life>=99999?"Vô hạn":"Còn "+fmtT(Seclusion.remainingLifeMonths(S));
+  $("lifebar").style.width=(S.life>=99999?100:Math.max(0,100*Seclusion.remainingLifeMonths(S)/(S.life*12)))+"%";
+  const remainingLife=Seclusion.remainingLifeMonths(S);
+  const lifeDamage=S.seclusion?.lifeDamage||0;
+  const warn=!dead&&S.life<99999&&remainingLife<=S.life*12*Seclusion.rules.lifeWarningFraction;
+  $("lifeDamage").hidden=!lifeDamage;
+  $("lifeDamage").textContent=lifeDamage?'Sinh cơ hao thêm: '+fmtT(lifeDamage):'';
+  $("lifeWarning").hidden=!warn;
+  $("lifeRemaining").textContent=S.life>=99999?"Vô hạn":"Còn "+fmtT(remainingLife);
   $("lifeRemaining").dataset.warning=warn?"yes":"no";
   $("lifebar").classList.toggle("warn",warn);$("age").classList.toggle("warn",warn);
   const full=S.qi>=max&&S.realm<TOP;
@@ -966,13 +982,13 @@ function render(){
     bottleneck&&!full?['Đã tới bình cảnh tiểu cảnh giới · bế quan ngắn để vượt qua.','bYear']:
     full?[canBreak()?'Tu vi đã đầy · sẵn sàng đột phá.':needsInsight(S)?'Tu vi đã đầy · cần ngộ đạo trước khi đột phá.':
       bdHave()<1?'Tu vi đã đầy · cần luyện đan đột phá.':needPT()&&S.boost<1?'Tu vi đã đầy · cần bày pháp trận.':
-      'Tu vi đã đầy · xem điều kiện đột phá.',canBreak()?'prepareBreakthrough':bdHave()<1?'alchemyPanel':'trialPanel']:
+      'Tu vi đã đầy · xem điều kiện đột phá.',canBreak()?'prepareBreakthrough':needsInsight(S)?'insightRetreat':bdHave()<1?'alchemyPanel':'trialPanel']:
     S.hurt?['Chữa thương để phục hồi tốc độ tu luyện.',S.heal>0?'bag':'trialPanel']:
     S.pill>0&&!DanDao.dose(S,'qi').useful?['Đan độc quá cao · nghỉ ngơi hoặc giải độc trước khi dùng đan.','ddOpen']:
     S.pill>0?['Có Tụ Linh Đan · mở túi và chọn Dùng để tăng tu vi.','bag']:
     progress>=75&&S.realm<=2?['Chuẩn bị Đạo Cơ để cải thiện phẩm chất đột phá.','daoCoPanel']:
     S.herb<3&&S.realm===0?['Thu linh thảo để luyện Tụ Linh Đan.','nurturePanel']:
-    [S.paused?'Tự tu luyện đang tạm dừng. Bật lại để tiếp tục tăng tu vi.':'Tự tu luyện đang tăng tu vi theo thời gian.',S.paused?'bAuto':'bYear'];
+    [S.paused?'Tự tu luyện đang tạm dừng. Bật lại để tiếp tục tăng tu vi.':'Tự tu luyện đang tăng tu vi theo thời gian.',S.paused?'autoSettings':'bYear'];
   $("nextAction").hidden=dead;
   $("nextActionText").textContent=step[0];
   $("nextAction").setAttribute('aria-label','Gợi ý tu hành: '+step[0]);
@@ -983,7 +999,7 @@ function render(){
   $("ring").classList.toggle("full",full);
   $("seclusionAction").textContent=breakthroughSession?.resolved?'Xuất quan':
     secluded?breakthroughSession?'Gián đoạn bế quan':'Xuất quan':
-    bottleneck?'Bế quan đột phá':'Bế quan tu luyện';
+    Seclusion.insightRetreat(S)?'Bế quan ngộ đạo':bottleneck?'Bế quan đột phá':'Bế quan tu luyện';
   $("retreatTime").textContent=breakthroughSession?fmtT(breakthroughSession.months)+' / '+fmtT(breakthroughSession.required):
     secluded?'Đã bế quan '+fmtT(S.seclusion.months):'Chọn thời hạn khi nhập quan';
   $("seclusionInfo").hidden=dead||S.rolling||S.realm>=TOP;
@@ -1024,7 +1040,7 @@ function render(){
     $("daoCoCompact").textContent=progress<75?'Mở chuẩn bị ở 75% tu vi.':
       (forecast?.name||'Đạo Cơ đang hình thành')+' · Điểm '+(forecast?.score||0)+'/100';
     $("daoCoScore").textContent='Điểm Đạo Cơ '+(forecast?.score||0)+'/100 · Đã đầu tư '+fmtT(S.daoCo.spent||0)+' (không tăng tu vi) · Bonus hiện có +'+fmtDecimal(DaoCo.bonus(S)*100)+'% tốc độ'+
-      (DaoCo.bonusParts(S).length?' ('+DaoCo.bonusParts(S).map(part=>part.name+' +'+fmtDecimal(part.rate*100)+'%').join(' · ')+')':'')+'.';
+      (DaoCo.bonusParts(S).length?' ('+DaoCo.bonusParts(S).map(part=>part.name+' +'+fmtDecimal(part.rate*100)+'%').join(' · ')+'; hệ số 100% / 50% / 25% theo mức thưởng giảm dần, tối đa +10%)':'')+'.';
     $("daoCoCriteria").textContent=S.realm===0?
       'Địa Đạo: điểm ≥60, Kinh mạch ≥50, Bất ổn <40. Thiên Đạo: điểm ≥85, Tinh thuần ≥85, Nén ≥80, Kinh mạch ≥80, Bất ổn ≤12.':
       S.realm===1?'Kim Đan I–IX Phẩm: điểm càng cao, phẩm càng cao; Bất ổn ≥40 chỉ đạt I Phẩm.':
@@ -1094,7 +1110,7 @@ function render(){
   const missingStone=Math.max(0,ptCost()-S.stone);
   $("prepCost").textContent=S.boost>=3?"Đã đủ 3 tầng":!usefulFormation?"Xác suất đã tối đa · không cần thêm tầng":fmtNum(ptCost())+" linh thạch/tầng · "+S.boost+"/3"+
     (missingStone?" · Thiếu "+fmtNum(missingStone)+" linh thạch":"");
-  const p=Math.round(DanDao.breakthroughChance(S)*100);
+  const p=Math.round(effectiveBreakthroughChance()*100);
   const readyToBreak=!dead&&canBreak();
   $("bBreak").textContent=dead?"Chuyển thế luân hồi":readyToBreak?"Đột phá":"Chưa thể đột phá";
   $("bBreak").disabled=true;
@@ -1123,7 +1139,7 @@ function render(){
   $("daoCoHistory").textContent=qualityHistory.map((name,i)=>{
     const part=daoBonuses.find(item=>item.key===daoKeys[i]);
     return name+(part?' (+'+fmtDecimal(part.rate*100)+'%)':'');
-  }).join(' · ')+(daoBonuses.length?' · Tổng bonus hiện tại +'+fmtDecimal(DaoCo.bonus(S)*100)+'% tốc độ.':'');
+  }).join(' · ')+(daoBonuses.length?' · Tổng bonus hiện tại +'+fmtDecimal(DaoCo.bonus(S)*100)+'% tốc độ. Tính theo mức thưởng giảm dần với hệ số 100% / 50% / 25%, tối đa +10%.':'');
   $("bBreak").hidden=true;
   $("trialPrepare").hidden=!readyToBreak||secluded;
   $("trialPrepare").textContent=readyToBreak?'Bế quan chuẩn bị '+REALMS[S.realm+1]+' · '+p+'% trước khi chuẩn bị':'Bế quan chuẩn bị đột phá';
@@ -1158,7 +1174,7 @@ function render(){
     $("trialInsight").hidden=S.realm<3;
     showRequirement("trialInsight",seeking?"Chưa ngộ đạo · vào Bế quan ngộ đạo bên dưới":"Đã ngộ đạo",!seeking);
   }
-  $("bInsight").hidden=true;
+  $("bInsight").hidden=!Seclusion.insightRetreat(S)||secluded;
   $("bStudy").hidden=!seeking||secluded||!EventEngine.isEnabled();
   $("bStudy").disabled=!(S.ee?.items?.scrollFragment>0);
   const warnings=[];
@@ -1184,6 +1200,8 @@ function render(){
 }
 $("nextAction").onclick=()=>{
   const id=$("nextAction").dataset.target;
+  if(id==='insightRetreat'){$("bInsight").click();return}
+  if(id==='autoSettings'){$("openSettings").click();$("bAuto").focus();return}
   if(id==='prepareBreakthrough'){$("bYear").click();return}
   if(id==='bag'){$("bBag").click();return}
   if(id==='ddOpen'||id==='alchemyPanel'){$("shortcutAlchemy").click();return}
@@ -1415,7 +1433,7 @@ function renderIngredientPreference(){
   for(const lot of S.garden?.lots||[]){
     if(lot.locked)continue;
     const name=LinhDuoc.byId.get(lot.id)?.name;
-    select.append(choice('Ưu tiên '+name+' · '+lot.age+' năm · '+QN[lot.q]+' (có '+lot.n+')',
+    select.append(choice('Ưu tiên '+name+' · '+fmtNum(lot.age)+' năm · '+QN[lot.q]+' (có '+lot.n+')',
       'lot:'+LinhDuoc.lotKey(lot)));
   }
   select.value=current;
@@ -1443,7 +1461,7 @@ function recipeChecks(kind,r){
     const strongest=Math.max(0,...lots.filter(lot=>lot.age>=rule.age).map(LinhDuoc.potency));
     const eligible=LinhDuoc.countIngredients(S,rule);
     checks.push([total>=rule.n,LinhDuoc.byId.get(rule.id).name+': '+total+'/'+rule.n+' gốc',LinhDuoc.byId.get(rule.id).name+' · '+total+'/'+rule.n+' gốc'],
-      [oldest>=rule.age,'Tuổi linh thảo: '+oldest+'/'+rule.age+' năm','Tuổi thảo · '+oldest+'/'+rule.age+' năm'],
+      [oldest>=rule.age,'Tuổi linh thảo: '+fmtNum(oldest)+'/'+fmtNum(rule.age)+' năm','Tuổi thảo · '+fmtNum(oldest)+'/'+fmtNum(rule.age)+' năm'],
       [strongest>=rule.potency,'Dược lực: '+strongest+'/'+rule.potency,'Dược lực · '+strongest+'/'+rule.potency],
       [eligible>=rule.n,'Gốc đủ tuổi và dược lực: '+eligible+'/'+rule.n,'Đủ tuổi và lực · '+eligible+'/'+rule.n+' gốc']);
   }
@@ -1477,7 +1495,7 @@ function basicPillGuidance(kind,r){
       'Chưa cần dùng: không bị thương và không có tâm ma.':'Dùng trong Túi trữ vật để chữa thương hoặc xua tâm ma.';
   }else{
     preview='Tự tiêu hao 1 viên ('+grade+') khi đột phá lên '+REALMS[S.realm+1]+'. Cơ hội hiện tại '+
-      fmtDecimal(DanDao.breakthroughChance(S)*100)+'% · '+(showToxin?'Đan độc +'+dose.toxin+' · ':'')+
+      fmtDecimal(effectiveBreakthroughChance()*100)+'% · '+(showToxin?'Đan độc +'+dose.toxin+' · ':'')+
       'Kháng đột phá '+fmtDecimal(resistance)+'/80 → '+fmtDecimal(after)+'/80.';
     status=!count?'Chưa có đan dược trong túi.':S.qi<need()?'Chưa đủ tu vi để đột phá.':
       needsInsight(S)?'Chưa tham ngộ cảnh giới hiện tại.':needPT()&&S.boost<1?'Chưa bày pháp trận.':
@@ -1590,7 +1608,7 @@ function requestAlchemy(kind,allowPreview=false){
   }
   const ingredients='Nguồn tiêu hao tối đa theo kho hiện tại: '+commonUsed+' linh thảo chung'+
     [...usage].map(([key,n])=>{const lot=(S.garden?.lots||[]).find(item=>LinhDuoc.lotKey(item)===key);
-      return n+' '+LinhDuoc.byId.get(lot.id).name+' '+lot.age+' năm '+QN[lot.q];}).map(x=>' · '+x).join('')+'.\n';
+      return n+' '+LinhDuoc.byId.get(lot.id).name+' '+fmtNum(lot.age)+' năm '+QN[lot.q];}).map(x=>' · '+x).join('')+'.\n';
   const gradeText=odds.map((n,i)=>ITEM_QUALITY[QUALITY_IDS[i]]+' '+fmtPercent(n)).join(' · ');
   const forecast=(ready?"Lần đầu":"Ước tính mỗi lần")+" · "+chance+" thành công · "+fmtPercent(1-success)+" thất bại · Nổ lò "+fmtPercent(blast)+" khi thất bại. Nổ lò làm mất nguyên liệu, gây thương nhẹ và giảm tốc độ tu luyện.\n"
     +"Khi thành đan: "+gradeText+".\n"
@@ -1610,7 +1628,7 @@ function requestAlchemy(kind,allowPreview=false){
   $("cf").style.setProperty("--pill-aura",visual.aura);
   $("cf").dataset.motion=reducedEffects()?'reduced':'full';
   askConfirm(text,ready?()=>{
-    closeDanDao();
+    if(requested>1)closeDanDao();
     alchemy(kind,count,requested>1);render();save();
   }:null,"Bắt đầu luyện đan",ready?"Để sau":"Đóng xem trước",(ready?"Luyện đan — ":"Xem trước luyện đan — ")+r.name);
 }

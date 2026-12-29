@@ -64,8 +64,9 @@ function beginBatch(kind,total){
   $('batchLog').replaceChildren();
   $('batchEnd').onclick=()=>{
     if(activeBatch!==b)return;
-    if(b.phase==='finished'){closeBatch(b);startAuto();return}
+    if(b.phase==='finished'){closeBatch(b);render();startAuto();return}
     S.paused=true;
+    delete S.batchPending;
     const saved=save();
     finishBatch(b,'Đã kết thúc sớm. '+(saved?'Tiến độ đã được lưu.':'Không thể ghi bản lưu.'));
     render();

@@ -1,4 +1,5 @@
 'use strict';
+const {continueSavedGame}=require('../../dev/gameplay-browser-fixture.cjs');
 const {chromium,webkit}=require('./playwright-runtime.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -11,7 +12,7 @@ const fs=require('node:fs'),path=require('node:path');
     await page.locator('#expandJournal').click();assert(await page.locator('#journalArtifactHistory').isVisible());
     assert.match(await page.locator('#journalArtifactHistory').innerText(),/Kiếp 1 · Thanh Huyền Phi Kiếm/);
     await page.screenshot({path:path.join('qa','evidence','v280-acceptance',`${label}-artifact-history.png`)});
-    await page.locator('#closeJournal').click();await page.reload();await page.waitForFunction(()=>S.name==='Cố Nhân'&&!S.rolling);
+    await page.locator('#closeJournal').click();await page.reload();await continueSavedGame(page);await page.waitForFunction(()=>S.name==='Cố Nhân'&&!S.rolling);
     assert.equal(await page.evaluate(()=>S.daoNghiep.history.length),1);assert.equal(await page.evaluate(()=>DaoNghiep.power(S)),0);
     results.push({engine:label,status:'PASS',history:before.history,resetPower:before.power,refreshStable:true});await page.close();
   }finally{await browser.close()}

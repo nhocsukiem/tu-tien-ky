@@ -3,7 +3,7 @@ const Seclusion=(()=>{
   ContentRegistry.defineType('cultivation-mode');
   const rules=ContentRegistry.register({id:'cultivation-mode:seclusion',type:'cultivation-mode',name:'Bế quan',
     bonusCalm:.12,bonusStrained:.06,instabilityPerMonth:.45,riskAt:55,foundationChance:.12,
-    insightChance:.16,maxFoundationAwards:2,deathBonus:.18,deathVitalityCost:2,
+    insightChance:.16,insightMonths:36,maxFoundationAwards:2,deathBonus:.18,deathVitalityCost:2,
     deathInjuryChance:.025,deathFoundationChance:.018,deathPrepFactor:2/3,deathBreakthroughBonus:.05,
     pillInterval:12,lifeWarningFraction:.10});
   // Động phủ theo nơi đang dừng chân. Không lưu hạng vào save: đổi địa điểm là đổi nơi bế quan.
@@ -115,13 +115,26 @@ const Seclusion=(()=>{
     state.seclusion=next;
     return next;
   }
+  function insightRetreat(state){
+    return ProgressiveCultivation.realmBottleneck(state)&&needsInsight(state);
+  }
   function enter(state,options){
     // newLife() can supply the V2.6 shape before the first save or after rebirth.
     // Normalize it here as well as on load so vitality costs never become NaN.
     let data=state.seclusion;
     if(!data||data.v===1&&!Number.isSafeInteger(data.lifeDamage))data=restore(state);
     if(!data||data.active||state.dead||state.rolling||state.realm>=TOP||remainingLifeMonths(state)<=0)return false;
+    const insight=insightRetreat(state);
     const chosen=normalizeOptions(options);
+    const preparesBreakthrough=chosen.mode==='normal'||chosen.mode==='death';
+    const realmBreak=preparesBreakthrough&&ProgressiveCultivation.realmBottleneck(state)&&!insight;
+    if(insight){
+      if(chosen.mode!=='normal')return false;
+      chosen.limitMonths=rules.insightMonths;
+      chosen.durationKind='fixed';
+      chosen.stop.full=false;
+    }
+    if(realmBreak&&!canBreak(state))return false;
     if(chosen.mode==='pill'&&(!chosen.pillId||!DanDao.stock(state,DanDao.dose(state,chosen.pillId)?.r.stock)||
       !DanDao.dose(state,chosen.pillId)?.useful))return false;
     if(chosen.mode==='refine'&&(chosen.refineTarget==='detox'?
@@ -140,8 +153,8 @@ const Seclusion=(()=>{
       startLifeDamage:data.lifeDamage,pillsUsed:0,events:0,qiGained:0,eventHistory:[],
       startRealm:state.realm,startResources:resources(state),startMilestones:state.milestones?.length||0};
     const preparationTime=months=>chosen.mode==='death'?Math.max(1,Math.ceil(months*rules.deathPrepFactor)):months;
-    if(ProgressiveCultivation.minorBottleneck(state))data.breakthrough={kind:'minor',months:0,required:1,resolved:false,attempted:false};
-    else if(ProgressiveCultivation.realmBottleneck(state))data.breakthrough={kind:'realm',months:0,
+    if(preparesBreakthrough&&ProgressiveCultivation.minorBottleneck(state))data.breakthrough={kind:'minor',months:0,required:1,resolved:false,attempted:false};
+    else if(realmBreak)data.breakthrough={kind:'realm',months:0,
       required:preparationTime(state.realm===0?3:state.realm===1?12:24),resolved:false,attempted:false};
     else data.breakthrough=null;
     return true;
@@ -251,12 +264,13 @@ const Seclusion=(()=>{
     }
     if(ProgressiveCultivation.daoHeart(state))
       data.instability=Math.round(Math.min(100,data.instability+months*rules.instabilityPerMonth)*100)/100;
-    if(fromEvent||data.breakthrough||Math.floor(data.months/12)===Math.floor(previous/12))return null;
-    if(needsInsight(state)&&state.qi>=need(state)*.75&&
-      (data.months>=36&&state.qi>=need(state)||Math.random()<rules.insightChance)){
+    const yearlyTick=!fromEvent&&Math.floor(data.months/12)!==Math.floor(previous/12);
+    if(!data.breakthrough&&needsInsight(state)&&state.qi>=need(state)*.75&&
+      (data.months>=rules.insightMonths&&state.qi>=need(state)||yearlyTick&&Math.random()<rules.insightChance)){
       state.insightRealm=state.realm;
       say('Trong bế quan, ngươi ngộ ra đạo lý của cảnh giới '+REALMS[state.realm]+'.','g','cultivation');
     }
+    if(!yearlyTick||data.breakthrough)return null;
     if(state.realm<=2&&state.qi>=need(state)*.75&&
       data.foundationAwards[state.realm]<rules.maxFoundationAwards&&Math.random()<rules.foundationChance){
       const kind=DaoCo.canOpportunity(state,'spring')?'spring':DaoCo.canOpportunity(state,'cave')?'cave':null;
@@ -272,6 +286,6 @@ const Seclusion=(()=>{
     }
     return null;
   }
-  return {rules,modes,durations,caveFor,fresh,restore,enter,exit,bonus,breakthroughBonus,riskChance,recover,progress,
+  return {rules,modes,durations,caveFor,insightRetreat,fresh,restore,enter,exit,bonus,breakthroughBonus,riskChance,recover,progress,
     remainingLifeMonths,checkLife,normalizeOptions,beforeTick,stopReason};
 })();

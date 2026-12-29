@@ -9,14 +9,19 @@ const required=['character','luyen-khi','truc-co','path','discovery','learned','
   for(let attempt=0;attempt<60;attempt++){
     context=await browser.newContext({viewport:{width:1366,height:768}});
     await context.addInitScript(()=>{const original=setInterval;window.setInterval=(fn,ms,...args)=>original(fn,Math.min(ms,8),...args)});
-    page=await context.newPage();await page.goto('http://127.0.0.1:8765/');await page.waitForFunction(()=>typeof S==='object'&&S?.rolling);await page.locator('#nameIn').fill('Hành Trình Tự Nhiên');await page.locator('#rAuto').click();
-    const roll=await page.evaluate(()=>({root:S.root,mult:S.mult}));rolls.push(roll);
+    page=await context.newPage();await page.goto('http://127.0.0.1:8765/');
+    if(await page.locator('#analyticsConsent').isVisible())await page.locator('#declineAnalyticsConsent').click();
+    if(await page.locator('#changelogDialog').isVisible())await page.locator('#continueFromChangelog').click();
+    await page.waitForFunction(()=>typeof S==='object'&&S?.rolling);await page.locator('#nameIn').fill('Hành Trình Tự Nhiên');await page.locator('#genderMale').check();await page.locator('#rAuto').click();
+    const roll=await page.evaluate(()=>({root:S.root,mult:S.mult,gender:S.gender}));rolls.push(roll);
     if(roll.mult>=2)break;
     await context.close();context=null;page=null;
   }
   if(!page)throw Error('Không có linh căn phù hợp trong 60 lượt thức tỉnh tự nhiên');
   page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`)});
   await page.locator('#rGo').click();
+  await page.locator('#openSettings').click();await page.locator('#bAuto').click();await page.locator('#closeSettings').click();
+  actions.push('Paused automatic cultivation through Settings; cultivation proceeds through player seclusion actions.');
   const mark=(id,s)=>{if(!milestones[id])milestones[id]={month:s.m,realm:s.realm,age:Math.floor(s.m/12),action:actions.at(-1)||'khởi tạo'}};
   const visible=async selector=>{const node=page.locator(selector).first();return await node.count()&&await node.isVisible()};
   const click=async(selector,force=false)=>{if(!await visible(selector))return false;try{await page.locator(selector).first().click({timeout:750,force});actions.push(selector);return true}catch(error){if(clickFailures.length<20)clickFailures.push({selector,reason:String(error.message).split('\n')[0]});return false}};

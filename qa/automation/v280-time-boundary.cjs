@@ -1,4 +1,5 @@
 'use strict';
+const {continueSavedGame}=require('../../dev/gameplay-browser-fixture.cjs');
 const {chromium,webkit}=require('./playwright-runtime.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -8,7 +9,7 @@ const fs=require('node:fs'),path=require('node:path');
     const comparison=await page.evaluate(()=>{stopAuto();S.paused=true;S.evT=1e9;S.pT=1e9;S.life=120;S.m=120*12-12;const initial=structuredClone(S);for(let i=0;i<12;i++)advance(1,true,'meditate');const slow={m:S.m,age:age(),dead:S.dead};S=structuredClone(initial);advance(12,true,'meditate');const fast={m:S.m,age:age(),dead:S.dead};return {slow,fast}});
     assert.deepEqual(comparison.slow,comparison.fast);assert.equal(comparison.fast.age,120);assert.equal(comparison.fast.dead,true);
     await page.evaluate(()=>{S=newLife(0,1);S.name='Thọ Nguyên';S.rolling=false;S.rolled=true;S.paused=true;S.life=120;S.m=120*12-1;S.evT=1e9;S.pT=1e9;render();save()});
-    await page.reload();await page.waitForFunction(()=>S.name==='Thọ Nguyên'&&!S.rolling&&S.m===1439);
+    await page.reload();await continueSavedGame(page);await page.waitForFunction(()=>S.name==='Thọ Nguyên'&&!S.rolling&&S.m===1439);
     const boundary=await page.evaluate(()=>{const before={m:S.m,age:age(),dead:S.dead};advance(1,true,'meditate');return {before,after:{m:S.m,age:age(),dead:S.dead}}});
     assert.equal(boundary.before.age,119);assert.equal(boundary.before.dead,false);assert.equal(boundary.after.age,120);assert.equal(boundary.after.dead,true);
     results.push({engine:label,status:'PASS',comparison,boundary});await page.close();

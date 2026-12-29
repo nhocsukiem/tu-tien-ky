@@ -98,8 +98,8 @@ const BDAN=['Trúc Cơ Đan','Kết Kim Đan','Ngưng Anh Đan','Hóa Thần Đa
 const PT=['Hộ Pháp Trận','Tụ Linh Trận','Thanh Liên Trận','Ngũ Hành Đại Trận','Lục Hợp Thiên Trận','Bát Quái Thần Trận','Cửu Cung Linh Trận','Chu Thiên Tinh Đấu Trận','Thiên Cương Đại Trận'];
 const PTCOST=[1,4,6,9,13,18,25,34,45];            // linh thạch cho mỗi tầng pháp trận
 const ptCost=()=>PTCOST[Math.min(S.realm,8)];
-const needPT=()=>S.realm>=1;                       // từ Trúc Cơ pháp trận là bắt buộc
+const needPT=(state=S)=>state.realm>=1;                       // từ Trúc Cơ pháp trận là bắt buộc
 const bdHerbs=()=>DanDao.recipe(S,'bd')?.cost??0;                     // linh thảo cho mỗi lần luyện đan đột phá
-const bdHave=()=>(S.bdp&&S.bdp[S.realm])||0;       // số đan đột phá đang có cho cảnh giới kế tiếp
+const bdHave=(state=S)=>state.bdp?.[state.realm]||0;       // số đan đột phá đang có cho cảnh giới kế tiếp
 function needsInsight(s){return s.realm>=3&&s.realm<TOP&&s.insightRealm!==s.realm}
-function canBreak(){return S.realm<TOP&&!needsInsight(S)&&S.qi>=need()&&bdHave()>=1&&(!needPT()||S.boost>=1)}
+function canBreak(state=S){return state.realm<TOP&&!needsInsight(state)&&state.qi>=need(state)&&bdHave(state)>=1&&(!needPT(state)||state.boost>=1)}

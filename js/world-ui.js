@@ -74,11 +74,11 @@
     }
     byId('worldCharacter').textContent=S.name||'Vô danh';
     byId('worldRealm').textContent=REALMS[S.realm];
-    byId('worldAge').textContent='Kiếp '+S.gen+' · '+Math.floor(S.m/12)+' tuổi';
+    byId('worldAge').textContent='Kiếp '+S.gen+' · '+fmtNum(Math.floor(S.m/12))+' tuổi';
     byId('worldVisitedCount').textContent='Đã khám phá '+(S.world?.visitedLocationIds?.length||0)+' địa điểm';
     const pending=S.ev!=null||EventEngine.hasPending(S);
     if(mode==='place'){
-      byId('worldHudLife').textContent=Math.floor(S.m/12)+' / '+(S.life>=99999?'∞':S.life);
+      byId('worldHudLife').textContent=fmtNum(Math.floor(S.m/12))+' / '+(S.life>=99999?'∞':fmtNum(S.life));
       byId('worldHudQi').textContent=Math.min(100,Math.floor(S.qi/Math.max(1,need())*100))+'%';
       byId('worldHudStone').textContent=fmtNum(S.stone);
       byId('worldHudHurt').textContent=['Bình an','Thương nhẹ','Thương nặng'][S.hurt||0];

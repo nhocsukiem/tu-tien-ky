@@ -103,7 +103,12 @@ console.log('6. Canaries: runtime errors must surface, never be swallowed');
 })();
 (()=>{
   const c=loadGame({seed:2});
-  ok('stats counters are live (DOM reads/writes and lookups are counted)',c.stats.lookups>0&&c.stats.domReads>0&&c.stats.domWrites>0&&c.stats.nullLookups===0,JSON.stringify(c.stats));
+  const missingBefore=c.stats.nullLookups;
+  const lookupsBefore=c.stats.lookups;
+  c.run("document.getElementById('missing-counter-canary')");
+  ok('stats counters are live (DOM reads/writes and lookups are counted)',
+    c.stats.lookups===lookupsBefore+1&&c.stats.domReads>0&&c.stats.domWrites>0&&
+    c.stats.nullLookups===missingBefore+1,JSON.stringify(c.stats));
 })();
 
 console.log('\nharness tests: '+pass+' passed, '+fail+' failed');

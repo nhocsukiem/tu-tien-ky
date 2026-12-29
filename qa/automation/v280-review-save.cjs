@@ -1,4 +1,5 @@
 'use strict';
+const {continueSavedGame}=require('../../dev/gameplay-browser-fixture.cjs');
 const {chromium,webkit}=require('./playwright-runtime.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -10,11 +11,11 @@ const out=path.join('qa','evidence','v280-acceptance');fs.mkdirSync(out,{recursi
     await page.waitForFunction(()=>typeof SaveManager==='object'&&typeof newLife==='function');
     for(const [root,manual] of [['Thiên linh căn (Thủy)','huyen-nguyen'],['Thiên linh căn (Mộc)','tu-linh'],['Thiên linh căn (Kim)','thanh-phong']]){
       await page.evaluate(root=>{SaveManager.relinquishWriter();const old=newLife(7,2);old.name='Cựu Tu';old.root=root;old.rolling=false;old.rolled=true;old.paused=true;old.realm=2;old.life=LIFE[2];old.m=2688;old.qi=345;old.stone=19;old.herb=8;old.daoCo.quality.kimDan=4;old.log=[{t:'Ghi chép cũ',c:'g',m:2688}];delete old.daoNghiep;old.saveSchemaVersion=1;localStorage.setItem(SaveManager.key,JSON.stringify(old))},root);
-      await page.reload();
+      await page.reload();await continueSavedGame(page);
       await page.waitForFunction(root=>S.name==='Cựu Tu'&&S.root===root,root);
       const current=await page.evaluate(()=>({root:S.root,manual:S.daoNghiep.discovered[0],quality:S.daoCo.quality.kimDan,stone:S.stone,herb:S.herb}));
       assert.equal(current.root,root);assert.equal(current.manual,manual);assert.equal(current.quality,4);assert.equal(current.stone,19);assert.equal(current.herb,8);
-      await page.evaluate(()=>save());await page.reload();await page.waitForFunction(root=>S.name==='Cựu Tu'&&S.root===root,root);assert.equal(await page.evaluate(()=>S.daoNghiep.discovered[0]),manual);
+      await page.evaluate(()=>save());await page.reload();await continueSavedGame(page);await page.waitForFunction(root=>S.name==='Cựu Tu'&&S.root===root,root);assert.equal(await page.evaluate(()=>S.daoNghiep.discovered[0]),manual);
     }
     const invalids=await page.evaluate(()=>{const base=structuredClone(S),cases=[
       {path:'toString'},{discovered:['toString']},{learned:['toString']},{active:'toString'},

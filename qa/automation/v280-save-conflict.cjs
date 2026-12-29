@@ -15,7 +15,7 @@ const downloadPromise=first.waitForEvent('download');await first.evaluate(()=>ex
 const second=await context.newPage();await serveGameplayFixture(second);await second.goto('http://127.0.0.1:8765/');await second.locator('#saveConflict').waitFor({state:'visible',timeout:10000});
 assert.equal(await second.evaluate(()=>SaveManager.hasWriter()),false);
 assert.equal(await second.evaluate(()=>JSON.parse(localStorage.getItem('tutien_save_v2'))._saveRevision),revision);
-await first.evaluate(()=>{S.stone++;save()});assert.equal(await second.evaluate(()=>JSON.parse(localStorage.getItem('tutien_save_v2')).stone),8);
+await first.evaluate(()=>{S.stone++;save()});await second.waitForFunction(()=>JSON.parse(localStorage.getItem('tutien_save_v2')).stone===8);assert.equal(await second.evaluate(()=>JSON.parse(localStorage.getItem('tutien_save_v2')).stone),8);
 assert.equal(await second.evaluate(()=>SaveManager.hasWriter()),false);
 console.log(JSON.stringify({engine:label,status:'PASS',singleWriter:true,staleTabBlocked:true,export:download.suggestedFilename()}));await context.close()
 }finally{await browser.close()}}})().catch(e=>{console.error(e);process.exitCode=1});

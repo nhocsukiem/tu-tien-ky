@@ -73,6 +73,8 @@ const IMG={
   daoCave:'img/dao-co/cave.webp',
   worldCoc:'img/world/coc-tu-linh.webp',
   worldSon:'img/world/son-mon.webp',
+  worldVanHai:'img/world/world-hero.webp',
+  worldQuanTinh:'img/world/dai-quan-tinh.jpg',
   daoTruc:'img/dao-co/truc-co.webp',
   daoKim:'img/dao-co/kim-dan.webp',
   daoAnh:'img/dao-co/nguyen-anh.webp',

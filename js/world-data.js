@@ -45,7 +45,7 @@
     summary:'Đài đá trên đỉnh cao chỉ hiện đường lên khi tu sĩ đạt Kết Đan.',
     description:'Từ đài đá nhìn xuống biển mây, những vết khắc cổ theo ánh sao hé lộ một góc đạo vận.',
     explorationHint:'Đạo vận · tinh tượng · cổ trận',mapPosition:{x:84,y:66},
-    thumbnailSrc:'img/world/dong-chau-thanh-son.webp',backgroundSrc:'img/world/dong-chau-thanh-son.webp',
+    thumbnailSrc:'img/world/dai-quan-tinh.jpg',backgroundSrc:'img/world/dai-quan-tinh.jpg',
     actionIds:['action:quantinh-observe','action:quantinh-inspect','action:quantinh-meditate'],
     eventPool:['ee_world_quantinh_stars','ee_world_quantinh_guardian'],
     capabilities:[],requirements:{realmMin:2}});

@@ -11,7 +11,8 @@
     category:'cultivation',
     activity:'general',
     group:'insight',
-    title:'Ngươi nhặt được một mảnh tàn quyển đạo kinh khắc trên trúc giản cũ, nét chữ mờ nhạt nhưng hàm chứa đạo vận.',
+    title:'Tàn quyển đạo kinh',
+    description:'Ngươi nhặt được một mảnh tàn quyển đạo kinh khắc trên trúc giản cũ, nét chữ mờ nhạt nhưng hàm chứa đạo vận.',
     conditions:{realm:{min:0}},
     cooldown:{turns:4,months:24},
     weight:2,
@@ -42,7 +43,8 @@
     id:'ee_spirit_flame',
     category:'alchemy',
     group:'fire_control',
-    title:'Trong khe đá cạnh động phủ xuất hiện một tia Địa Hỏa tàn dư, nhiệt lực ôn hòa khác thường.',
+    title:'Địa Hỏa trong khe đá',
+    description:'Trong khe đá cạnh động phủ xuất hiện một tia Địa Hỏa tàn dư, nhiệt lực ôn hòa khác thường.',
     conditions:{and:[{realm:{min:1}},{items:{herb:2}}]},
     cooldown:{turns:5,months:36},
     weight:2,
@@ -111,7 +113,8 @@
     category:'chain',
     activity:'cultivation',
     group:'spirit_vein',
-    title:'Mạch nước ngầm sau khi khai thông phun trào linh khí cuồn cuộn, nhưng áp lực trong lòng đất bắt đầu tăng mạnh.',
+    title:'Linh tuyền phun trào',
+    description:'Mạch nước ngầm sau khi khai thông phun trào linh khí cuồn cuộn, nhưng áp lực trong lòng đất bắt đầu tăng mạnh.',
     conditions:{chain:{id:'linh_tuyen',step:1,branch:'unblock',completed:false}},
     chain:{id:'linh_tuyen',step:2},
     choices:[
@@ -137,7 +140,8 @@
     category:'chain',
     activity:'plant',
     group:'plant_variation',
-    title:'Gốc linh thảo được tưới nước ngầm bỗng sinh ra nhánh non phát sáng, hương thơm lan khắp động phủ.',
+    title:'Mầm non linh thảo',
+    description:'Gốc linh thảo được tưới nước ngầm bỗng sinh ra nhánh non phát sáng, hương thơm lan khắp động phủ.',
     conditions:{chain:{id:'linh_tuyen',step:1,branch:'nurture',completed:false}},
     chain:{id:'linh_tuyen',step:2},
     choices:[
@@ -160,7 +164,8 @@
     id:'ee_linh_tuyen_3',
     category:'chain',
     group:'spirit_vein',
-    title:'Dư ba của mạch linh tuyền dần lắng xuống, để lại dấu ấn lâu dài trong động phủ của ngươi.',
+    title:'Dư ba linh tuyền',
+    description:'Dư ba của mạch linh tuyền dần lắng xuống, để lại dấu ấn lâu dài trong động phủ của ngươi.',
     conditions:{and:[{chain:{id:'linh_tuyen',step:2,completed:false}},{history:{seen:['ee_linh_tuyen_1']}}]},
     chain:{id:'linh_tuyen',step:3,isEnd:true},
     choices:[
@@ -189,7 +194,8 @@
     id:'ee_sky_resonance',
     category:'resonance',
     group:'omen',
-    title:'Đêm thanh vắng, tinh tú trên trời bỗng cộng hưởng với linh căn của ngươi, rọi xuống một luồng tinh quang.',
+    title:'Tinh tú cộng hưởng',
+    description:'Đêm thanh vắng, tinh tú trên trời bỗng cộng hưởng với linh căn của ngươi, rọi xuống một luồng tinh quang.',
     conditions:{
       and:[
         {remainingLife:{min:15}},
@@ -224,7 +230,8 @@
     id:'ee_lk_foundation',
     category:'cultivation',
     group:'foundation',
-    title:'Linh khí trong đan điền đã bắt đầu ngưng tụ thành xoáy nhỏ, thích hợp để củng cố căn cơ Luyện Khí.',
+    title:'Linh khí ngưng tụ',
+    description:'Linh khí trong đan điền đã bắt đầu ngưng tụ thành xoáy nhỏ, thích hợp để củng cố căn cơ Luyện Khí.',
     conditions:{cultivation:{realm:0,layer:{min:5,max:13}}},
     cooldown:{turns:5,months:24},
     weight:1,
@@ -249,7 +256,8 @@
     category:'comprehension',
     activity:'cultivation',
     group:'insight',
-    title:'Đạo tâm soi chiếu năm tháng tu hành, ngươi cảm nhận rõ dấu ấn của căn cơ và thời gian trên con đường đại đạo.',
+    title:'Đạo tâm soi chiếu',
+    description:'Đạo tâm soi chiếu năm tháng tu hành, ngươi cảm nhận rõ dấu ấn của căn cơ và thời gian trên con đường đại đạo.',
     conditions:{
       or:[
         {cultivation:{min:{realm:'Kim Đan',stage:'mid'}}},
@@ -1934,7 +1942,7 @@
   EE.register({
     id:'ee_breakthrough_preparation',category:'quan',activity:'quan',group:'breakthrough',weight:1,
     title:'Thiên tượng trước bình cảnh',
-    description:'Linh khí lắng lại trước lần kết đan. Ngươi chọn cách giữ đạo tâm khi bế quan đột phá.',
+    description:'Linh khí lắng lại trước khi đột phá lên {realm}. Ngươi chọn cách giữ đạo tâm khi bế quan đột phá.',
     conditions:(s,ee)=>ee.pending==='ee_breakthrough_preparation'||
       !!s.seclusion?.active&&s.seclusion.breakthrough?.kind==='realm'&&s.realm>=1,
     choices:[
@@ -1967,7 +1975,7 @@
     ['poison','Đan độc phát tác','Tạp chất từ đan dược gây cảm giác bỏng rát trong khí hải.',{seclusionInstability:9,log:'Đan độc làm tâm cảnh khó giữ ổn định.',logColor:'b'},'pill'],
     ['wavering','Đạo tâm dao động','Nghi ngờ thoáng qua khiến nhịp thổ nạp rối loạn.',{seclusionInstability:10,log:'Đạo tâm dao động trong chốc lát.',logColor:'b'}],
     ['weak_vein','Linh mạch suy yếu','Linh mạch dưới động phủ tạm thời chậm lại.',{qiLoss:.02,log:'Nguồn linh khí yếu đi, tu vi hao một ít.',logColor:'b'}],
-    ['backlash','Công pháp phản phệ','Một đoạn khẩu quyết sai nhịp gây phản phệ.',{qiLoss:.04,hurt:1,log:'Ngươi điều tức để ngăn công pháp phản phệ.',logColor:'b'}],
+    ['backlash','Công pháp phản phệ','Một đoạn khẩu quyết sai nhịp gây phản phệ.',{qiLoss:.04,hurt:1,log:'Ngươi gắng chịu công pháp phản phệ, hao hụt tu vi và chịu thương.',logColor:'b'}],
     ['vitality','Sinh cơ suy kiệt','Nhiều ngày khép kín khiến khí huyết khô cạn.',{vitalityDamage:6,seclusionInstability:10,log:'Sinh cơ suy yếu; nên cân nhắc xuất quan.',logColor:'b'},'death']
   ];
   for(const [slug,title,description,effects,mode] of positive){

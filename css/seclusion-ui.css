@@ -140,7 +140,7 @@ body:has(#analyticsConsent:not([hidden])){overflow:hidden}
 
 .sc-summary{padding:12px;border:1px solid #9e844f;border-radius:6px;background:#103528;color:#e8e9d8}
 .sc-summary[hidden]{display:none}.sc-summary h3{margin:0 0 9px;color:#f2d791;font-size:19px}
-.sc-summary #scSummaryArt{display:block;width:100%;max-height:180px;object-fit:contain;margin:0 0 10px;border-radius:6px}.sc-summary #scSummaryArt[hidden]{display:none}
+.sc-milestone-art{display:block;width:100%;max-height:230px;object-fit:contain;margin:0 0 10px;border-radius:6px}.sc-milestone-art[hidden]{display:none}
 .sc-summary dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px;margin:0}
 .sc-summary dl>div{display:flex;justify-content:space-between;gap:8px;min-width:0;padding:5px 0;border-bottom:1px solid #466a58}
 .sc-summary dt{color:#cbd9c9}.sc-summary dd{margin:0;text-align:right;color:#fff1c7;font-weight:700}
@@ -159,12 +159,12 @@ body:has(#analyticsConsent:not([hidden])){overflow:hidden}
 .sc-progress-section[hidden]{display:none}.sc-preparation{padding-top:9px;border-top:1px solid #496a50}
 .sc-lifespan>div{display:flex;justify-content:space-between;gap:5px;font:11px/1.35 var(--field-sans,system-ui)}.sc-lifespan strong{color:#fff1c7;white-space:nowrap}
 @media(min-width:701px) and (max-width:1050px){.sc-lifespan>div{display:grid;gap:2px}.sc-lifespan strong{white-space:normal;overflow-wrap:anywhere}}
-.sc-condition-mobile,.sc-journal h2 button span{display:none}
+.sc-condition-mobile{display:none}
 .sc-journal ol{scrollbar-width:thin;scrollbar-color:#a78b55 #09291f}.sc-journal ol::-webkit-scrollbar{width:8px}.sc-journal ol::-webkit-scrollbar-thumb{border-radius:8px;background:#a78b55}.sc-journal ol::-webkit-scrollbar-track{background:#09291f}
 #scPrepProgress{display:block;width:100%;height:11px;margin:4px 0 7px;appearance:none;border:1px solid #bfa469;border-radius:30px;background:#3c311b;overflow:hidden}
 #scPrepProgress::-webkit-progress-bar{background:#3c311b}#scPrepProgress::-webkit-progress-value{background:#c6a35c}#scPrepProgress::-moz-progress-bar{background:#c6a35c}
 .sc-prep-bonus{margin:5px 0 0;color:#e8ca82;font:12px/1.35 var(--field-sans,system-ui)}.sc-prep-bonus[hidden]{display:none}
-.sc-journal h2 button{width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit}.sc-journal h2 button span{float:right}
+.sc-journal h2 button{width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit}.sc-journal h2 button span{float:right}.sc-journal h2 button[aria-expanded=true] span{transform:rotate(180deg)}
 .sc-journal ol[hidden]{display:none}
 @media(max-width:700px){.sc-summary dl{grid-template-columns:1fr}.sc-summary{padding:9px}.sc-summary h3{font-size:17px}}
 
@@ -246,7 +246,7 @@ body:has(#analyticsConsent:not([hidden])){overflow:hidden}
 :root[data-theme=light] #seclusionDialog .sc-event-choices .event-choice-detail{color:#eef8ec}
 :root[data-theme=light] #seclusionDialog .sc-event-choices button:disabled{background:#dfe6da;color:#345744;opacity:1}
 :root[data-theme=light] #seclusionDialog .sc-event-choices button:disabled .event-choice-detail{color:#405b49}
-:root[data-theme=light] #seclusionDialog .sc-mode-list button[aria-pressed=true] small{color:#ecf5e9}
+:root[data-theme=light] #seclusionDialog .sc-mode-list button[aria-pressed=true] small{color:#ecf5e9}.sc-mode-list button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
 /* Final acceptance: preserve readable event odds and unmistakable action states. */
 #seclusionDialog .sc-event-choices button:not(:disabled) .choice-benefit{color:#f3ffdb}
 #seclusionDialog .sc-event-choices button:not(:disabled) .choice-risk{color:#ffe4d6}

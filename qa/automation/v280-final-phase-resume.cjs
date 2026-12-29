@@ -1,4 +1,5 @@
 'use strict';
+const {continueSavedGame}=require('../../dev/gameplay-browser-fixture.cjs');
 const {chromium,webkit}=require('./playwright-runtime.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -11,10 +12,10 @@ const fs=require('node:fs'),path=require('node:path');
     await page.evaluate(()=>{SeclusionUI.completeAttempt=()=>{}});
     await page.locator('#daoTribulationChoices button:not([disabled])').first().click();
     const before=await page.evaluate(()=>({phase:JSON.parse(localStorage.getItem(SaveManager.key)).daoNghiep.tribulation.phase,stone:S.stone,herb:S.herb,m:S.m,realm:S.realm}));assert.equal(before.phase,3);
-    await page.reload();await page.waitForFunction(()=>S.name==='Gián Đoạn'&&!S.daoNghiep.tribulation&&S.seclusion?.breakthrough?.attempted);
+    await page.reload();await continueSavedGame(page);await page.waitForFunction(()=>S.name==='Gián Đoạn'&&!S.daoNghiep.tribulation&&S.seclusion?.breakthrough?.attempted);
     const after=await page.evaluate(()=>({stone:S.stone,herb:S.herb,m:S.m,realm:S.realm,attempted:S.seclusion.breakthrough.attempted,phase:S.daoNghiep.tribulation}));
     assert(after.attempted);assert.equal(after.phase,null);assert(after.stone>=0&&after.herb>=0);assert(after.realm===1||after.realm===2);
-    await page.reload();await page.waitForFunction(()=>S.name==='Gián Đoạn'&&!S.daoNghiep.tribulation&&S.seclusion?.breakthrough?.attempted);
+    await page.reload();await continueSavedGame(page);await page.waitForFunction(()=>S.name==='Gián Đoạn'&&!S.daoNghiep.tribulation&&S.seclusion?.breakthrough?.attempted);
     assert.equal(await page.evaluate(()=>S.realm),after.realm);assert.deepEqual(errors,[]);
     results.push({engine:label,status:'PASS',before,after,secondReloadStable:true});await page.close();
   }finally{await browser.close()}

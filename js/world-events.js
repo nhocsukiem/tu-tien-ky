@@ -143,7 +143,7 @@
   EE.register({
     id:'ee_world_vanhai_relic',title:'Vết khắc trên vách mây',
     description:'Dưới lớp rêu có một vết khắc chỉ cách giữ hơi thở giữa gió núi.',
-    img:'worldSon',presentation:'significant',category:'explore',group:'ancient_site',activity:'explore',
+    img:'worldVanHai',presentation:'significant',category:'explore',group:'ancient_site',activity:'explore',
     world:{locationId:'location:vanhai'},conditions:{realm:{min:1}},cooldown:{turns:6,months:36},maxPerLife:2,
     choices:[
       {id:'study',label:'Tham ngộ vết khắc',effects:{qiScale:5,log:'Ngươi lĩnh hội một phần tâm pháp cổ.',logColor:'g'}},
@@ -154,7 +154,7 @@
   EE.register({
     id:'ee_world_quantinh_stars',title:'Tinh văn chuyển động',
     description:'Các vết khắc trên Đài Quan Tinh sáng lên theo nhịp sao đêm.',
-    img:'worldSon',presentation:'significant',category:'explore',group:'comprehension',activity:'explore',
+    img:'worldQuanTinh',presentation:'significant',category:'explore',group:'comprehension',activity:'explore',
     world:{locationId:'location:quantinh'},conditions:{realm:{min:2}},cooldown:{turns:7,months:42},maxPerLife:2,
     choices:[
       {id:'read',label:'Tĩnh tâm đọc tinh văn',effects:{qiScale:6,log:'Một đoạn đạo vận sáng tỏ trong tâm trí ngươi.',logColor:'g'}},
@@ -167,7 +167,7 @@
   EE.register({
     id:'ee_world_quantinh_guardian',title:'Tàn trận hộ đài',
     description:'Một vòng trận cũ rung lên khi ngươi chạm vào phiến đá dưới chân đài.',
-    img:'worldSon',presentation:'significant',category:'explore',group:'ancient_site',activity:'explore',
+    img:'worldQuanTinh',presentation:'significant',category:'explore',group:'ancient_site',activity:'explore',
     world:{locationId:'location:quantinh'},conditions:{realm:{min:2}},cooldown:{turns:8,months:48},maxPerLife:2,
     choices:[
       {id:'inspect',label:'Giải từng vòng trận',chance:.6,

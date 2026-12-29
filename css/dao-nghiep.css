@@ -12,8 +12,8 @@
 #daoNghiepBody p{line-height:1.45;margin:5px 0 9px}
 .dn-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
 .dn-card{background:#1b3029;border:1px solid #566c5b;border-radius:7px;padding:10px;min-width:0;overflow:hidden}
-.dn-card[aria-selected="true"]{border-color:#b6d18f;box-shadow:inset 0 0 0 1px #99b181}
-.dn-card[aria-selected="true"]{border-width:2px;background:#244a38}
+.dn-card[aria-selected="true"]{border-color:#b6d18f;box-shadow:inset 0 0 0 2px #99b181}
+.dn-card[aria-selected="true"]{background:#244a38}
 .dn-card img{width:100%;height:125px;object-fit:cover;object-position:center 12%;border-radius:5px;border:1px solid #75836f;display:block}
 .dn-card .dn-path-art{position:relative;flex:none;width:100%;aspect-ratio:3/2;overflow:hidden;border:1px solid #75836f;border-radius:5px;background:linear-gradient(145deg,#243b33,#132820)}
 .dn-card .dn-path-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;border:0;border-radius:4px}
@@ -36,8 +36,10 @@
 .dao-tribulation-shell img{width:100%;height:200px;object-fit:cover;border-radius:5px}
 .dao-tribulation-shell h2{color:#f2d7a1}
 #daoTribulationChoices{display:grid;gap:8px}
-#daoTribulationChoices button{text-align:left;white-space:normal;min-height:47px}
-#daoTribulationChoices button small{display:block;margin-top:4px;line-height:1.35}
+#daoTribulationChoices button{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;text-align:left;white-space:normal;min-height:47px}
+#daoTribulationChoices button small{display:block;line-height:1.35}
+:root[data-theme=light] .dao-tribulation-shell{background:#f8f3e8;color:#263b32;border-color:#9a8151}
+:root[data-theme=light] :is(.dao-tribulation-shell h2,.journal-artifact-history h3){color:#36583f}
 .dn-message{margin:8px 12px;padding:9px 12px;border:1px solid #bca367;border-radius:6px;background:#294637;color:#fff3d8;line-height:1.4}
 .dn-message[hidden]{display:none}
 #daoNghiepBody{padding:0 14px 16px}

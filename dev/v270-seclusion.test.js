@@ -112,8 +112,8 @@ test('life-and-death retreat ages normally, damages vitality and cannot begin wi
 });
 
 test('life-and-death mode shortens existing breakthrough preparation without changing realm names',()=>{
-  const normal=gameWith({qi:1200});
-  const desperate=gameWith({qi:1200});
+  const normal=gameWith({qi:1200,bdp:{0:1}});
+  const desperate=gameWith({qi:1200,bdp:{0:1}});
   normal.run('Seclusion.enter(S,'+opts('normal',6)+')');
   desperate.run('Seclusion.enter(S,'+opts('death',6)+')');
   assert.equal(normal.run('S.seclusion.breakthrough.required'),3);

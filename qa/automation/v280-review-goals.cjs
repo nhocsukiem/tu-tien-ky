@@ -1,4 +1,5 @@
 'use strict';
+const {continueSavedGame}=require('../../dev/gameplay-browser-fixture.cjs');
 const {chromium,webkit}=require('./playwright-runtime.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -15,7 +16,7 @@ const fs=require('node:fs'),path=require('node:path');
     const result=await page.evaluate(()=>{
       stopAuto();S.paused=true;S.stone=2;const id=S.daoNghiep.discovered[0];DaoNghiep.learn(S,id);DaoNghiep.setGoal(S,'insight');Seclusion.enter(S,{mode:'normal'});DaoNghiep.progress(S,8);const first=S.daoNghiep.mastery[id];const milestones=S.log.filter(x=>x.t.includes('lĩnh ngộ đạt')).map(x=>x.t);Seclusion.exit(S);const retained=S.daoNghiep.goal;Seclusion.enter(S,{mode:'normal'});DaoNghiep.progress(S,1);Seclusion.exit(S);S.daoNghiep.active=null;Seclusion.enter(S,{mode:'normal'});DaoNghiep.progress(S,1);const reset=S.daoNghiep.goal;Seclusion.exit(S);render();save();return {id,first,milestones,retained,reset}});
     assert(result.first>=25);assert.equal(result.milestones.filter(x=>x.includes('25%')).length,1);assert.equal(result.retained,'insight');assert.equal(result.reset,'normal');
-    await page.reload();await page.waitForFunction(()=>S.name==='Lĩnh Ngộ'&&!S.rolling);
+    await page.reload();await continueSavedGame(page);await page.waitForFunction(()=>S.name==='Lĩnh Ngộ'&&!S.rolling);
     const persisted=await page.evaluate(()=>({goal:S.daoNghiep.goal,mastery:S.daoNghiep.mastery}));assert.equal(persisted.goal,'normal');assert(persisted.mastery[result.id]>=result.first);
     results.push({engine:label,status:'PASS',...result,persistedGoal:persisted.goal});await page.close();
   }finally{await browser.close()}

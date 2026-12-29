@@ -111,7 +111,7 @@
             <button type="button" data-sc-mode="death" aria-pressed="false"><strong>Bế tử quan</strong><small>Tiến nhanh hơn nhưng hao sinh cơ, có thể trọng thương hoặc tọa hóa.</small></button>
           </fieldset>
           <div class="sc-prepare-grid">
-            <label>Thời hạn<select id="scDuration"><option value="1">1 tháng</option><option value="3">3 tháng</option><option value="6">6 tháng</option><option value="12" selected>1 năm</option><option value="36">3 năm</option><option value="60">5 năm</option><option value="custom">Tùy chỉnh</option><option value="full">Đến khi đầy tu vi</option><option value="condition">Đến khi gặp điều kiện dừng</option></select></label>
+            <label id="scDurationWrap">Thời hạn<select id="scDuration"><option value="1">1 tháng</option><option value="3">3 tháng</option><option value="6">6 tháng</option><option value="12" selected>1 năm</option><option value="36">3 năm</option><option value="60">5 năm</option><option value="custom">Tùy chỉnh</option><option value="full">Đến khi đầy tu vi</option><option value="condition">Đến khi gặp điều kiện dừng</option></select></label>
             <label id="scCustomWrap" hidden>Số tháng<input id="scCustomMonths" type="number" min="1" max="6000" value="12" inputmode="numeric" aria-describedby="scCustomError"><span id="scCustomError" role="status" hidden></span></label>
             <label id="scPillWrap" hidden>Đan tự dùng<select id="scPill"><option value="qi">Tụ Linh Đan</option><option value="essence">Tinh Nguyên Đan</option><option value="detox">Thanh Độc Đan</option></select></label>
             <label id="scRefineWrap" hidden>Hướng luyện hóa<select id="scRefine"><option value="purity">Tinh luyện linh lực</option><option value="compression">Nén tu vi</option><option value="meridians">Cường hóa kinh mạch</option><option value="stability">Ổn định Đạo Cơ</option><option value="detox">Tĩnh tọa giảm đan độc</option></select></label>
@@ -137,8 +137,8 @@
           <div class="sc-measures"><span id="scElapsed"></span><span id="scGain"></span><span id="scInstability"></span></div>
           <section id="scEvent" class="sc-event" aria-labelledby="scEventTitle" hidden><img id="scEventArt" alt="Minh họa sự kiện"><div><small id="scEventHeading"></small><h3 id="scEventTitle"></h3><p id="scEventDescription"></p><div id="scEventChoices" class="sc-event-choices"></div></div></section>
           <div id="scQuiet" class="sc-quiet"><h3>Diễn biến bế quan</h3><p>Linh khí đang vận chuyển ổn định...</p><p id="scEventPlaceholder">Sự kiện và lựa chọn sẽ xuất hiện tại đây.</p><ol id="scEventHistory" aria-label="Sự kiện bế quan đã xử lý"></ol></div>
-          <p id="scOutcome" class="sc-outcome" role="status" hidden></p>
-          <section id="scSummary" class="sc-summary" aria-labelledby="scSummaryTitle" hidden><h3 id="scSummaryTitle">Tổng kết xuất quan</h3><img id="scSummaryArt" src="img/dao-co/truc-co.webp" alt="Minh họa đột phá Trúc Cơ" hidden><dl id="scSummaryRows"></dl><div class="sc-summary-next"><button id="scReenter" type="button">Bế quan tiếp</button><button id="scFoundation" type="button">Luyện Đạo Cơ</button><button id="scBreakthrough" type="button">Chuẩn bị đột phá</button></div></section>
+          <p id="scOutcome" class="sc-outcome" role="status" hidden></p><img id="scOutcomeArt" class="sc-milestone-art" alt="" hidden>
+          <section id="scSummary" class="sc-summary" aria-labelledby="scSummaryTitle" hidden><h3 id="scSummaryTitle">Tổng kết xuất quan</h3><img id="scSummaryArt" class="sc-milestone-art" src="img/dao-co/truc-co.webp" alt="Minh họa đột phá Trúc Cơ" hidden><dl id="scSummaryRows"></dl><div class="sc-summary-next"><button id="scReenter" type="button">Bế quan tiếp</button><button id="scFoundation" type="button">Luyện Đạo Cơ</button><button id="scBreakthrough" type="button">Chuẩn bị đột phá</button></div></section>
           <div class="sc-actions"><button id="scContinue" class="sc-primary" type="button">Tạm dừng bế quan</button><button id="scExit" type="button">Xuất quan</button></div>
           <p id="scRisk" class="sc-risk"></p>
         </div>
@@ -386,7 +386,7 @@
   </div>
   <div class="profile-progress traits-strip"><span id="root"></span><span id="physique"></span></div>
   <div class="stats">
-    <div id="lifeStat" class="stat stat-life"><span>Thọ nguyên</span><b id="age"></b><small id="lifeRemaining"></small><div class="life" aria-hidden="true"><i id="lifebar"></i></div></div>
+    <div id="lifeStat" class="stat stat-life"><span>Thọ nguyên</span><b id="age"></b><div class="life-details"><small id="lifeRemaining"></small><small id="lifeDamage" hidden></small><small id="lifeWarning" hidden>Thọ nguyên sắp cạn</small></div><div class="life" aria-hidden="true"><i id="lifebar"></i></div></div>
     <div class="stat stone-stat"><span>Linh thạch</span><b id="stone"></b></div>
     <div class="stat" title="Đạo duyên tăng tốc độ tu luyện ở kiếp sau"><span>Đạo duyên</span><b id="legacy"></b></div>
   </div>

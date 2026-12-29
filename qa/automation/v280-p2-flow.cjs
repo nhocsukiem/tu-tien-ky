@@ -1,4 +1,5 @@
 'use strict';
+const {continueSavedGame}=require('../../dev/gameplay-browser-fixture.cjs');
 const {chromium,webkit}=require('./playwright-runtime.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -18,7 +19,7 @@ const evidence=path.join('qa','evidence','v280-rc');fs.mkdirSync(evidence,{recur
     assert.equal(await page.evaluate(()=>S.daoNghiep.active),'thanh-phong');
     await page.locator('[data-dn-tab="artifacts"]').click();
     await page.evaluate(()=>{window.__random=Math.random;Math.random=()=>.1});
-    await page.locator('[data-dn-action="refine"][data-id="phi-kiem"]').click();
+    await page.locator('[data-dn-action="refine"][data-id="phi-kiem"]').click();await page.locator('#cfy').click();
     await page.screenshot({path:path.join(evidence,`${name}-refined-artifact.png`)});
     await page.evaluate(()=>{Math.random=window.__random});
     assert.equal(await page.evaluate(()=>S.daoNghiep.artifacts.length),1);
@@ -44,7 +45,7 @@ const evidence=path.join('qa','evidence','v280-rc');fs.mkdirSync(evidence,{recur
     await page.screenshot({path:path.join(evidence,`${name}-core-condensation.png`)});
     await page.locator('#daoTribulationChoices button').first().click();assert.equal(await page.evaluate(()=>S.daoNghiep.tribulation.phase),1);
     await page.screenshot({path:path.join(evidence,`${name}-core-inner-demon.png`)});
-    await page.reload();await page.locator('#daoTribulation').waitFor({state:'visible',timeout:10000});
+    await page.reload();await continueSavedGame(page);await page.locator('#daoTribulation').waitFor({state:'visible',timeout:10000});
     await page.locator('#daoTribulationChoices button').first().click();await page.screenshot({path:path.join(evidence,`${name}-core-lightning.png`)});await page.locator('#daoTribulationChoices button').first().click();
     assert.equal(await page.evaluate(()=>S.daoNghiep.tribulation),null);
     assert.equal(await page.evaluate(()=>S.seclusion.breakthrough.attempted),true);

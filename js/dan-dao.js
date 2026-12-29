@@ -35,7 +35,7 @@ const DanDao=(()=>{
   }
   const requirementText=r=>r.ingredient?[
     r.ingredient.n+' '+LinhDuoc.byId.get(r.ingredient.id).name,
-    'từ '+r.ingredient.age+' năm', 'dược lực ≥ '+r.ingredient.potency
+    'từ '+fmtNum(r.ingredient.age)+' năm', 'dược lực ≥ '+r.ingredient.potency
   ].join(' · '):'';
   function known(s,id){
     const r=recipe(s,id);

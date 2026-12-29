@@ -30,4 +30,9 @@ async function serveGameplayFixture(page,options={}){
   });
 }
 
-module.exports={seedGameplayPreferences,serveGameplayFixture};
+async function continueSavedGame(page){
+  const control=page.locator('#continueGame');
+  if(await control.isVisible())await control.click();
+}
+
+module.exports={seedGameplayPreferences,serveGameplayFixture,continueSavedGame};

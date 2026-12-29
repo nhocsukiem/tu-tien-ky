@@ -30,15 +30,16 @@ function htmlInfo(){
 // DOM properties the game is allowed to use on an element. Anything else throws, so a typo or a new
 // unsupported DOM call can never pass silently.
 const KNOWN=new Set(['hidden','textContent','innerHTML','value','disabled','className','style','dataset','classList','setAttribute',
-  'onclick','oninput','onkeydown','onchange','onload','onerror','src','alt','title','id','width','height',
+  'onclick','oninput','onkeydown','onchange','onload','onerror','src','naturalWidth','naturalHeight','complete','alt','title','id','width','height',
   'appendChild','children','click','focus','getContext','placeholder','_last','_markup','checked','inert','open',
-  'animate','getAnimations','max','scrollTop','scrollHeight','removeAttribute','replaceChildren','append','prepend','remove','getClientRects','contains','querySelectorAll','closest','addEventListener','removeEventListener','dispatchEvent']);
+  'animate','getAnimations','max','scrollTop','scrollHeight','removeAttribute','replaceChildren','append','prepend','remove','getClientRects','contains','querySelector','querySelectorAll','closest','addEventListener','removeEventListener','dispatchEvent']);
 
 function mkEl(id,info,stats,dom={}){
   const st={hidden:!!(info&&info.hidden),disabled:!!(info&&info.disabled),textContent:'',innerHTML:'',value:'',src:'',alt:'',title:'',
-    onclick:null,oninput:null,style:{setProperty(k,v){this[k]=v}},dataset:{},children:[]};
+    onclick:null,oninput:null,naturalWidth:0,naturalHeight:0,complete:false,style:{setProperty(k,v){this[k]=v}},dataset:{},children:[]};
   const cls=new Set(info?info.classes:[]);
   const listeners=new Map();
+  let markupImage=null;
   const classList={add:(...c)=>c.forEach(x=>cls.add(x)),remove:(...c)=>c.forEach(x=>cls.delete(x)),
     toggle:(c,f)=>{const on=f===undefined?!cls.has(c):!!f;on?cls.add(c):cls.delete(c);return on},contains:c=>cls.has(c)};
   const label='#'+id;
@@ -66,6 +67,11 @@ function mkEl(id,info,stats,dom={}){
       if(k==='setAttribute')return(name,value)=>{st[name]=String(value)};
       if(k==='getClientRects')return()=>st.hidden?[]:[{}];
       if(k==='contains')return child=>child===element||st.children.includes(child);
+      if(k==='querySelector')return selector=>{
+        if(selector!=='img')fail(selector,'selector');
+        if(!/<img\b/.test(st.innerHTML))return null;
+        return markupImage??=mkEl(id+':img',{tag:'img'},stats,dom);
+      };
       if(k==='querySelectorAll')return selector=>{
         if(selector==='.dao-co-help')return st.children.filter(child=>child.classList?.contains('dao-co-help'));
         if(selector!=="button:enabled:not([tabindex='-1']),input:enabled,select:enabled,summary,a[href],[tabindex='0']")fail(selector,'selector');
@@ -82,7 +88,7 @@ function mkEl(id,info,stats,dom={}){
       if(!KNOWN.has(k))fail(k,'write');
       stats.domWrites++;
       if(k==='className'){cls.clear();String(v).split(/\s+/).filter(Boolean).forEach(x=>cls.add(x));return true}
-      if(k==='innerHTML'){st.innerHTML=v;if(v==='')st.children.length=0;return true}
+      if(k==='innerHTML'){markupImage=null;st.innerHTML=v;if(v==='')st.children.length=0;return true}
       st[k]=v;return true;
     }
   });

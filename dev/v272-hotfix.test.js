@@ -64,9 +64,10 @@ test('full Qi stop does not interrupt mandatory three-month breakthrough prepara
 });
 
 test('missing breakthrough pill cannot execute or consume an attempt',()=>{
-  const game=session({qi:1200});
+  const game=session({qi:1200,bdp:{0:1}});
   game.run("Seclusion.enter(S,{mode:'normal',limitMonths:3})");
   game.run('seclusionTick();seclusionTick();seclusionTick()');
+  game.run('S.bdp[0]=0');
   const before=game.val('({m:S.m,realm:S.realm,life:S.life})');
   assert.equal(game.run('resolveSeclusionBreakthrough()'),false);
   assert.equal(game.run('S.seclusion.breakthrough.attempted'),false);
