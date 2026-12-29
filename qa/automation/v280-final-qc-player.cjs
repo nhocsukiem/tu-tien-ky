@@ -39,7 +39,7 @@ async function play(engine,name,viewport,fixture,test){
   };
   try{
     if(fixture?.theme)await context.addInitScript(theme=>localStorage.setItem('tutien_theme',theme),fixture.theme);
-    await page.goto(base,{waitUntil:'domcontentloaded',timeout:30000});
+    await page.goto(base,{waitUntil:'load',timeout:30000});
     await dismiss();
     if(fixture){
       const payload={...initial,name:'QA '+fixture.id,log:initial.log.slice(),...fixture.state};
